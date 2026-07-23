@@ -17,7 +17,11 @@ from mineru_rocm import config as adapter_config
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 PLATFORMS = ("linux-rocm", "windows-hip")
 SUB_ADAPTERS = {"pipeline": "pipeline",
-                "vlm-vllm": "vlm", "vlm-transformers": "vlm"}
+                "vlm-vllm": "vlm", "vlm-transformers": "vlm",
+                "vlm-llamacpp": "vlm"}
+
+BACKENDS = ("smoke", "pipeline", "vlm-vllm", "vlm-transformers",
+            "vlm-llamacpp")
 
 
 def _import_sub(name: str):
@@ -38,7 +42,9 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
     try:
         sub = None if backend == "smoke" else _import_sub(SUB_ADAPTERS[backend])
     except KeyError:
-        raise ValueError(f"unknown backend: {backend!r} (expected smoke|pipeline|vlm-vllm|vlm-transformers)")
+        raise ValueError(
+            f"unknown backend: {backend!r} (expected {'|'.join(BACKENDS)})"
+        )
 
     for img in imgs:
         out_md = out_dir / f"{img.stem}.md"
@@ -90,6 +96,12 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
                 except OSError:
                     pass
 
+    if sub is not None and hasattr(sub, "finalize_run"):
+        try:
+            sub.finalize_run(cfg)
+        except Exception as exc:
+            cfg["backend_finalization_error"] = str(exc)
+
     ok = sum(1 for s in stats if s.status == "ok")
     fail = sum(1 for s in stats if s.status.startswith("failed"))
     fallback = sum(1 for s in stats if s.status.startswith("fallback"))
@@ -124,6 +136,28 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
         "pytorch_hip_version",
         "pytorch_gpu_available",
         "pytorch_gpu_name",
+        "vlm_model_path",
+        "vlm_model_revision",
+        "vlm_parameter_count",
+        "vlm_parameter_devices",
+        "vlm_non_gpu_parameter_count",
+        "vlm_hf_device_map",
+        "llamacpp_server_url",
+        "llamacpp_model_name",
+        "llamacpp_health_status",
+        "llamacpp_slot_count",
+        "llamacpp_slot_context_sizes",
+        "llamacpp_models",
+        "llamacpp_binary_path",
+        "llamacpp_binary_sha256",
+        "llamacpp_binary_version",
+        "llamacpp_build_commit",
+        "llamacpp_text_model_path",
+        "llamacpp_text_model_sha256",
+        "llamacpp_mmproj_path",
+        "llamacpp_mmproj_sha256",
+        "llamacpp_metrics",
+        "backend_finalization_error",
         "pipeline_empty_markdown_recovery_count",
         "pipeline_empty_markdown_recovery_events",
     ):
@@ -150,18 +184,36 @@ def main(argv=None) -> int:
     p.add_argument("--backend", default=None)
     p.add_argument("--server-url", default=None)
     p.add_argument("--api-model-name", default=None)
+    p.add_argument("--vlm-model-path", default=None)
+    p.add_argument("--llamacpp-binary-path", default=None)
+    p.add_argument("--llamacpp-text-model-path", default=None)
+    p.add_argument("--llamacpp-mmproj-path", default=None)
+    p.add_argument("--llamacpp-build-commit", default=None)
     p.add_argument("--skip-existing", action="store_true",
                    help="resume: skip images whose .md already exists in out-dir (non-empty only)")
     a = p.parse_args(argv)
     cfg = adapter_config.as_dict()
     if a.backend is not None:
         if a.backend != "smoke" and a.backend not in SUB_ADAPTERS:
-            raise SystemExit(f"unknown backend: {a.backend!r} (expected smoke|pipeline|vlm-vllm|vlm-transformers)")
+            raise SystemExit(
+                f"unknown backend: {a.backend!r} "
+                f"(expected {'|'.join(BACKENDS)})"
+            )
         cfg["backend"] = a.backend
     if a.server_url is not None:
         cfg["server_url"] = a.server_url
     if a.api_model_name is not None:
         cfg["api_model_name"] = a.api_model_name
+    if a.vlm_model_path is not None:
+        cfg["vlm_model_path"] = a.vlm_model_path
+    if a.llamacpp_binary_path is not None:
+        cfg["llamacpp_binary_path"] = a.llamacpp_binary_path
+    if a.llamacpp_text_model_path is not None:
+        cfg["llamacpp_text_model_path"] = a.llamacpp_text_model_path
+    if a.llamacpp_mmproj_path is not None:
+        cfg["llamacpp_mmproj_path"] = a.llamacpp_mmproj_path
+    if a.llamacpp_build_commit is not None:
+        cfg["llamacpp_build_commit"] = a.llamacpp_build_commit
     run_adapter(Path(a.img_dir), Path(a.out_dir), platform=a.platform, config=cfg,
                 skip_existing=a.skip_existing)
     return 0

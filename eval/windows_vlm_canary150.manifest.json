@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "name": "windows-vlm-canary150",
+  "selection_algorithm": "proportional-data-source-hamilton-sha256-v1",
+  "selection_seed": "windows-vlm-canary150-v1:",
+  "expected_count": 150,
+  "full_gt_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496",
+  "source_json_sha256": "3baa1588bd23c9e605b2f2cee05cd3df684358064543475a5d4ddc0af8399258",
+  "data_source_quotas": {
+    "PPT2PDF": 23,
+    "academic_literature": 19,
+    "book": 25,
+    "colorful_textbook": 14,
+    "exam_paper": 17,
+    "historical_document": 1,
+    "magazine": 14,
+    "newspaper": 14,
+    "note": 11,
+    "research_report": 12
+  },
+  "distributions": {
+    "data_source": {
+      "PPT2PDF": 23,
+      "academic_literature": 19,
+      "book": 25,
+      "colorful_textbook": 14,
+      "exam_paper": 17,
+      "historical_document": 1,
+      "magazine": 14,
+      "newspaper": 14,
+      "note": 11,
+      "research_report": 12
+    },
+    "language": {
+      "en_ch_mixed": 9,
+      "english": 65,
+      "other": 1,
+      "simplified_chinese": 72,
+      "traditional_chinese": 3
+    },
+    "layout": {
+      "1andmore_column": 10,
+      "double_column": 18,
+      "other_layout": 35,
+      "single_column": 84,
+      "three_column": 3
+    },
+    "subset": {
+      "equation_hard": 8,
+      "layout_hard": 8,
+      "table_hard": 13,
+      "v1.5": 121
+    },
+    "special_issue": {
+      "None": 45,
+      "colorful_backgroud": 28,
+      "fuzzy_scan": 3,
+      "geometric_deformation": 1,
+      "table_fewer_line": 7,
+      "table_full_line": 16,
+      "table_horizontal": 26,
+      "table_omission_line": 2,
+      "table_span": 8,
+      "table_wireless_line": 1,
+      "table_with_formula": 4,
+      "table_with_img": 2,
+      "text_O-shaped_wrap": 1,
+      "watermark": 8,
+      "with_watermark": 2
+    }
+  },
+  "pages": [
+    {
+      "image_path": "PPT_1001115_eng_page_003.png",
+      "stem": "PPT_1001115_eng_page_003",
+      "sample_id": 990
+    },
+    {
+      "image_path": "PPT_13 fallacies LALT2012_page_001.png",
+      "stem": "PPT_13 fallacies LALT2012_page_001",
+      "sample_id": 1334
+    },
+    {
+      "image_path": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_006.png",
+      "stem": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_006",
+      "sample_id": 1006
+    },
+    {
+      "image_path": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png",
+      "stem": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010",
+      "sample_id": 1340
+    },
+    {
+      "image_path": "PPT_Transfer-Orientation-2012_page_004.png",
+      "stem": "PPT_Transfer-Orientation-2012_page_004",
+      "sample_id": 1049
+    },
+    {
+      "image_path": "PPT_all655920_page_001.png",
+      "stem": "PPT_all655920_page_001",
+      "sample_id": 1007
+    },
+    {
+      "image_path": "PPT_english-studies-s6-on-the-road-resource-3_page_003.png",
+      "stem": "PPT_english-studies-s6-on-the-road-resource-3_page_003",
+      "sample_id": 1051
+    },
+    {
+      "image_path": "book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0092.png",
+      "stem": "book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0092",
+      "sample_id": 1138
+    },
+    {
+      "image_path": "book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0363.png",
+      "stem": "book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0363",
+      "sample_id": 1154
+    },
+    {
+      "image_path": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0017.png",
+      "stem": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0017",
+      "sample_id": 1156
+    },
+    {
+      "image_path": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0119.png",
+      "stem": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0119",
+      "sample_id": 1167
+    },
+    {
+      "image_path": "book_zh_CNASGL0072018_extracted_page_48.png",
+      "stem": "book_zh_CNASGL0072018_extracted_page_48",
+      "sample_id": 1111
+    },
+    {
+      "image_path": "book_zh_DLT10902008_extracted_page_8.png",
+      "stem": "book_zh_DLT10902008_extracted_page_8",
+      "sample_id": 1107
+    },
+    {
+      "image_path": "book_zh_HGT51022016_extracted_page_12.png",
+      "stem": "book_zh_HGT51022016_extracted_page_12",
+      "sample_id": 1123
+    },
+    {
+      "image_path": "book_zh_TB100782001_extracted_page_21.png",
+      "stem": "book_zh_TB100782001_extracted_page_21",
+      "sample_id": 1126
+    },
+    {
+      "image_path": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_017.png",
+      "stem": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_017",
+      "sample_id": 1191
+    },
+    {
+      "image_path": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_048.png",
+      "stem": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_048",
+      "sample_id": 1193
+    },
+    {
+      "image_path": "color_textbook_教材全解1+1二年级下册英语上海牛津版_page_066.png",
+      "stem": "color_textbook_教材全解1+1二年级下册英语上海牛津版_page_066",
+      "sample_id": 1220
+    },
+    {
+      "image_path": "docstructbench_00039896.1983.10545823.pdf_1.jpg",
+      "stem": "docstructbench_00039896.1983.10545823.pdf_1",
+      "sample_id": 311
+    },
+    {
+      "image_path": "docstructbench_dianzishu_zhongwenzaixian-o.O-61465568.pdf_186.jpg",
+      "stem": "docstructbench_dianzishu_zhongwenzaixian-o.O-61465568.pdf_186",
+      "sample_id": 208
+    },
+    {
+      "image_path": "docstructbench_dianzishu_zhongwenzaixian-o.O-61524043.pdf_156.jpg",
+      "stem": "docstructbench_dianzishu_zhongwenzaixian-o.O-61524043.pdf_156",
+      "sample_id": 318
+    },
+    {
+      "image_path": "docstructbench_dianzishu_zhongwenzaixian-o.O-61564860.pdf_81.jpg",
+      "stem": "docstructbench_dianzishu_zhongwenzaixian-o.O-61564860.pdf_81",
+      "sample_id": 320
+    },
+    {
+      "image_path": "docstructbench_dianzishu_zhongwenzaixian-o.O-63708140.pdf_170.jpg",
+      "stem": "docstructbench_dianzishu_zhongwenzaixian-o.O-63708140.pdf_170",
+      "sample_id": 235
+    },
+    {
+      "image_path": "docstructbench_dianzishu_zhongwenzaixian-o.O-63710614.pdf_149.jpg",
+      "stem": "docstructbench_dianzishu_zhongwenzaixian-o.O-63710614.pdf_149",
+      "sample_id": 326
+    },
+    {
+      "image_path": "docstructbench_enbook-zlib-o.O-17208435.pdf_57.jpg",
+      "stem": "docstructbench_enbook-zlib-o.O-17208435.pdf_57",
+      "sample_id": 242
+    },
+    {
+      "image_path": "docstructbench_enbook-zlib-o.O-17342542.pdf_25.jpg",
+      "stem": "docstructbench_enbook-zlib-o.O-17342542.pdf_25",
+      "sample_id": 243
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-chem.200700285.pdf_4.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-chem.200700285.pdf_4",
+      "sample_id": 333
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-chem.200701412.pdf_10.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-chem.200701412.pdf_10",
+      "sample_id": 141
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.1445-2197.2003.02751.x.pdf_3.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-j.1445-2197.2003.02751.x.pdf_3",
+      "sample_id": 162
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.apcata.2007.01.024.pdf_7.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-j.apcata.2007.01.024.pdf_7",
+      "sample_id": 168
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.jcp.2010.12.006.pdf_5.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-j.jcp.2010.12.006.pdf_5",
+      "sample_id": 178
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.mseb.2009.12.004.pdf_2.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-j.mseb.2009.12.004.pdf_2",
+      "sample_id": 180
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3",
+      "sample_id": 185
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-s00128-009-9772-y.pdf_1.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-s00128-009-9772-y.pdf_1",
+      "sample_id": 192
+    },
+    {
+      "image_path": "docstructbench_llm-raw-scihub-o.O-s10555-005-1578-8.pdf_5.jpg",
+      "stem": "docstructbench_llm-raw-scihub-o.O-s10555-005-1578-8.pdf_5",
+      "sample_id": 346
+    },
+    {
+      "image_path": "docstructbench_llm-raw-the-eye-o.O-Screen%20Printing%20Booklet.pdf_8.jpg",
+      "stem": "docstructbench_llm-raw-the-eye-o.O-Screen%20Printing%20Booklet.pdf_8",
+      "sample_id": 354
+    },
+    {
+      "image_path": "eastmoney_03e39833d520af7d1abb96dd624dcd15f2b57d061969d196e80922e2f590503f.pdf_22.jpg",
+      "stem": "eastmoney_03e39833d520af7d1abb96dd624dcd15f2b57d061969d196e80922e2f590503f.pdf_22",
+      "sample_id": 826
+    },
+    {
+      "image_path": "eastmoney_5c22c7d248262382ae63af18e9ef65bd26ffdf78c2f3af32137e0b4f92a0ba92.pdf_4.jpg",
+      "stem": "eastmoney_5c22c7d248262382ae63af18e9ef65bd26ffdf78c2f3af32137e0b4f92a0ba92.pdf_4",
+      "sample_id": 832
+    },
+    {
+      "image_path": "eastmoney_7cae1642250a3dbabfef7624d3424ec6e162ae91c8de4acfa89a9779092b0189.pdf_16.jpg",
+      "stem": "eastmoney_7cae1642250a3dbabfef7624d3424ec6e162ae91c8de4acfa89a9779092b0189.pdf_16",
+      "sample_id": 1
+    },
+    {
+      "image_path": "eastmoney_a2542ccf95ec3bb51dcc6fb90a7c32b18f883e10a3cb301901a428882d8d2015.pdf_2.jpg",
+      "stem": "eastmoney_a2542ccf95ec3bb51dcc6fb90a7c32b18f883e10a3cb301901a428882d8d2015.pdf_2",
+      "sample_id": 846
+    },
+    {
+      "image_path": "eastmoney_e480008a65ea31d8c1a5e86900788b67d07422f02dbc5296aedf9423e1a23b4e.pdf_6.jpg",
+      "stem": "eastmoney_e480008a65ea31d8c1a5e86900788b67d07422f02dbc5296aedf9423e1a23b4e.pdf_6",
+      "sample_id": 866
+    },
+    {
+      "image_path": "exam_paper_2004-2019上海高考英语听力原文和答案_page_002.png",
+      "stem": "exam_paper_2004-2019上海高考英语听力原文和答案_page_002",
+      "sample_id": 1223
+    },
+    {
+      "image_path": "exam_paper_2016年安徽省中考英语试题（解析）_page_015.png",
+      "stem": "exam_paper_2016年安徽省中考英语试题（解析）_page_015",
+      "sample_id": 1250
+    },
+    {
+      "image_path": "exam_paper_en-file-putnam-archive_1997_Problems_1997_page_001.png",
+      "stem": "exam_paper_en-file-putnam-archive_1997_Problems_1997_page_001",
+      "sample_id": 1244
+    },
+    {
+      "image_path": "exam_paper_en-file-putnam-archive_2001_Solutions_2001s_page_002.png",
+      "stem": "exam_paper_en-file-putnam-archive_2001_Solutions_2001s_page_002",
+      "sample_id": 1281
+    },
+    {
+      "image_path": "exam_paper_en-file-putnam-archive_2005_Solutions_2005s_page_007.png",
+      "stem": "exam_paper_en-file-putnam-archive_2005_Solutions_2005s_page_007",
+      "sample_id": 1235
+    },
+    {
+      "image_path": "exam_paper_en-file-putnam-archive_2008_Solutions_2008s_page_007.png",
+      "stem": "exam_paper_en-file-putnam-archive_2008_Solutions_2008s_page_007",
+      "sample_id": 1232
+    },
+    {
+      "image_path": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png",
+      "stem": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006",
+      "sample_id": 1265
+    },
+    {
+      "image_path": "jiaocai_jiaocai_en_37.jpg",
+      "stem": "jiaocai_jiaocai_en_37",
+      "sample_id": 305
+    },
+    {
+      "image_path": "jiaocai_jiaocai_en_6.jpg",
+      "stem": "jiaocai_jiaocai_en_6",
+      "sample_id": 308
+    },
+    {
+      "image_path": "jiaocaineedrop_7bc671081823aec9e2a6ef2a011c3fbb.pdf_20.jpg",
+      "stem": "jiaocaineedrop_7bc671081823aec9e2a6ef2a011c3fbb.pdf_20",
+      "sample_id": 368
+    },
+    {
+      "image_path": "jiaocaineedrop_chap10.pdf_8.jpg",
+      "stem": "jiaocaineedrop_chap10.pdf_8",
+      "sample_id": 382
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_101.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_101",
+      "sample_id": 397
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_1349.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_1349",
+      "sample_id": 413
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_1826.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_1826",
+      "sample_id": 441
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_1959.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_1959",
+      "sample_id": 450
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_2017.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_2017",
+      "sample_id": 453
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_276.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_276",
+      "sample_id": 490
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_3313.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_3313",
+      "sample_id": 509
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_3685.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_3685",
+      "sample_id": 517
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_3738.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_3738",
+      "sample_id": 520
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_377.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_377",
+      "sample_id": 523
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_3937.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_3937",
+      "sample_id": 527
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_429.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_429",
+      "sample_id": 532
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_482.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_482",
+      "sample_id": 539
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_541.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_541",
+      "sample_id": 540
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_546.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_546",
+      "sample_id": 541
+    },
+    {
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_918.jpg",
+      "stem": "jiaocaineedrop_jiaocai_needrop_en_918",
+      "sample_id": 561
+    },
+    {
+      "image_path": "magazine_TheEconomist.2023.11.18_page_071.png",
+      "stem": "magazine_TheEconomist.2023.11.18_page_071",
+      "sample_id": 1294
+    },
+    {
+      "image_path": "newspaper_0ce88e1e131aef7a59d0533be36870de_1.jpg",
+      "stem": "newspaper_0ce88e1e131aef7a59d0533be36870de_1",
+      "sample_id": 721
+    },
+    {
+      "image_path": "newspaper_14b9d21f7fed39fb42849e9cde233930_1.jpg",
+      "stem": "newspaper_14b9d21f7fed39fb42849e9cde233930_1",
+      "sample_id": 724
+    },
+    {
+      "image_path": "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_2.jpg",
+      "stem": "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_2",
+      "sample_id": 740
+    },
+    {
+      "image_path": "newspaper_41a09cb64841567c220d8cac3c1cc193_1.jpg",
+      "stem": "newspaper_41a09cb64841567c220d8cac3c1cc193_1",
+      "sample_id": 754
+    },
+    {
+      "image_path": "newspaper_4790b51e8fa793743699647c09a93ccb_1.jpg",
+      "stem": "newspaper_4790b51e8fa793743699647c09a93ccb_1",
+      "sample_id": 755
+    },
+    {
+      "image_path": "newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg",
+      "stem": "newspaper_5e266dfd9c498cab274e12a7b4a75755_1",
+      "sample_id": 764
+    },
+    {
+      "image_path": "newspaper_5e266dfd9c498cab274e12a7b4a75755_3.jpg",
+      "stem": "newspaper_5e266dfd9c498cab274e12a7b4a75755_3",
+      "sample_id": 766
+    },
+    {
+      "image_path": "newspaper_Daily Mirror 2025-1-8@magazinesclubnew_page_058.png",
+      "stem": "newspaper_Daily Mirror 2025-1-8@magazinesclubnew_page_058",
+      "sample_id": 1070
+    },
+    {
+      "image_path": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_027.png",
+      "stem": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_027",
+      "sample_id": 1069
+    },
+    {
+      "image_path": "newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_021.png",
+      "stem": "newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_021",
+      "sample_id": 1103
+    },
+    {
+      "image_path": "newspaper_b95d1d8eb0d756cc94a5d8b5db3cf69b_1.jpg",
+      "stem": "newspaper_b95d1d8eb0d756cc94a5d8b5db3cf69b_1",
+      "sample_id": 788
+    },
+    {
+      "image_path": "newspaper_bf784eedb0c377adb9a0f286954af785_2.jpg",
+      "stem": "newspaper_bf784eedb0c377adb9a0f286954af785_2",
+      "sample_id": 793
+    },
+    {
+      "image_path": "newspaper_e81b9b3561d4d4e865ff6713782fd432_1.jpg",
+      "stem": "newspaper_e81b9b3561d4d4e865ff6713782fd432_1",
+      "sample_id": 814
+    },
+    {
+      "image_path": "newspaper_fe2c8b45b2a086cd75984640bb3080e1_1.jpg",
+      "stem": "newspaper_fe2c8b45b2a086cd75984640bb3080e1_1",
+      "sample_id": 819
+    },
+    {
+      "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_10.jpg",
+      "stem": "notes_1ba14cb325bc448f7201b20502ecf2b5_10",
+      "sample_id": 598
+    },
+    {
+      "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_120.jpg",
+      "stem": "notes_1ba14cb325bc448f7201b20502ecf2b5_120",
+      "sample_id": 608
+    },
+    {
+      "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_33.jpg",
+      "stem": "notes_1ba14cb325bc448f7201b20502ecf2b5_33",
+      "sample_id": 622
+    },
+    {
+      "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_35.jpg",
+      "stem": "notes_1ba14cb325bc448f7201b20502ecf2b5_35",
+      "sample_id": 624
+    },
+    {
+      "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_8.jpg",
+      "stem": "notes_1ba14cb325bc448f7201b20502ecf2b5_8",
+      "sample_id": 643
+    },
+    {
+      "image_path": "notes_9e951846094758afac08c620144e3a76_10.jpg",
+      "stem": "notes_9e951846094758afac08c620144e3a76_10",
+      "sample_id": 652
+    },
+    {
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_52.jpg",
+      "stem": "notes_f7f010b78016aeebd76e56d9283eb67f_52",
+      "sample_id": 690
+    },
+    {
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_67.jpg",
+      "stem": "notes_f7f010b78016aeebd76e56d9283eb67f_67",
+      "sample_id": 693
+    },
+    {
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_73.jpg",
+      "stem": "notes_f7f010b78016aeebd76e56d9283eb67f_73",
+      "sample_id": 700
+    },
+    {
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_75.jpg",
+      "stem": "notes_f7f010b78016aeebd76e56d9283eb67f_75",
+      "sample_id": 702
+    },
+    {
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_8.jpg",
+      "stem": "notes_f7f010b78016aeebd76e56d9283eb67f_8",
+      "sample_id": 703
+    },
+    {
+      "image_path": "page-19300c18-7995-4099-a94c-b4c61d7622cb.png",
+      "stem": "page-19300c18-7995-4099-a94c-b4c61d7622cb",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-21967f5d-667d-488e-a5b3-76b9d6f53656.png",
+      "stem": "page-21967f5d-667d-488e-a5b3-76b9d6f53656",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-24b49b01-6c1f-46d2-a389-6e537f9902e1.png",
+      "stem": "page-24b49b01-6c1f-46d2-a389-6e537f9902e1",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-25cb2b2a-e44a-4043-90e1-3f7058d8b99e.png",
+      "stem": "page-25cb2b2a-e44a-4043-90e1-3f7058d8b99e",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-2ff22832-e343-46a7-b94f-47ed864ce486.png",
+      "stem": "page-2ff22832-e343-46a7-b94f-47ed864ce486",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-4009495f-1a7c-46dc-9f52-7f80f5f0cc5c.png",
+      "stem": "page-4009495f-1a7c-46dc-9f52-7f80f5f0cc5c",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-423cdc11-af52-4e41-8feb-a40741b15855.png",
+      "stem": "page-423cdc11-af52-4e41-8feb-a40741b15855",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-5cb4b2fe-c14d-450e-9b97-4b6e7c99493b.png",
+      "stem": "page-5cb4b2fe-c14d-450e-9b97-4b6e7c99493b",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-5ef91820-15a4-41af-b57f-36ec76879fee.png",
+      "stem": "page-5ef91820-15a4-41af-b57f-36ec76879fee",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-632fad6b-6da9-4567-bd2d-a4763a03a314.png",
+      "stem": "page-632fad6b-6da9-4567-bd2d-a4763a03a314",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-6486c98f-3fc3-4c8f-b35c-ce6005ecb876.png",
+      "stem": "page-6486c98f-3fc3-4c8f-b35c-ce6005ecb876",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-6788acda-bfb0-479c-bc2a-9b471ec2cc33.png",
+      "stem": "page-6788acda-bfb0-479c-bc2a-9b471ec2cc33",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-73432bc8-cd0f-4e14-b119-0a9de73ab141.png",
+      "stem": "page-73432bc8-cd0f-4e14-b119-0a9de73ab141",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-8792f466-c570-468c-86dc-402a510e9bb7.png",
+      "stem": "page-8792f466-c570-468c-86dc-402a510e9bb7",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-8d707810-de48-43ba-81a7-b976918e7be2.png",
+      "stem": "page-8d707810-de48-43ba-81a7-b976918e7be2",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-8f6792bd-b5e4-435e-b1b0-1b2daa3f7234.png",
+      "stem": "page-8f6792bd-b5e4-435e-b1b0-1b2daa3f7234",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-92062914-ea02-4640-8f54-24623dba4388.png",
+      "stem": "page-92062914-ea02-4640-8f54-24623dba4388",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-affbb0cc-d616-481d-b493-80ed1ccb5a10.png",
+      "stem": "page-affbb0cc-d616-481d-b493-80ed1ccb5a10",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-b145da5c-182f-4d4e-813a-28b8d6971b0f.png",
+      "stem": "page-b145da5c-182f-4d4e-813a-28b8d6971b0f",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-b21c7247-a843-4316-a44d-c3365077f077.png",
+      "stem": "page-b21c7247-a843-4316-a44d-c3365077f077",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-d0b2bb59-ce8e-4a1c-9ba1-a805606a477f.png",
+      "stem": "page-d0b2bb59-ce8e-4a1c-9ba1-a805606a477f",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-d2816bbe-3c28-4905-ad6d-5f873b525de3.png",
+      "stem": "page-d2816bbe-3c28-4905-ad6d-5f873b525de3",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-d2cdac80-318c-4157-ac6e-bdab333f66bd.png",
+      "stem": "page-d2cdac80-318c-4157-ac6e-bdab333f66bd",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-dad79c54-8125-4927-9988-ee1d2a139d7b.png",
+      "stem": "page-dad79c54-8125-4927-9988-ee1d2a139d7b",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-dc728bd5-50a9-41e8-9e5a-d4b01e6664a2.png",
+      "stem": "page-dc728bd5-50a9-41e8-9e5a-d4b01e6664a2",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-dd5b0a99-4cc6-4fa9-ab63-a277947735b1.png",
+      "stem": "page-dd5b0a99-4cc6-4fa9-ab63-a277947735b1",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-ddb9d794-5230-4b43-b1ec-273b9e7ebc11.png",
+      "stem": "page-ddb9d794-5230-4b43-b1ec-273b9e7ebc11",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-f46e72b1-865d-43e6-ab94-afae16c5f178.png",
+      "stem": "page-f46e72b1-865d-43e6-ab94-afae16c5f178",
+      "sample_id": null
+    },
+    {
+      "image_path": "page-f9583127-1277-4424-be9d-35430e0aedd6.png",
+      "stem": "page-f9583127-1277-4424-be9d-35430e0aedd6",
+      "sample_id": null
+    },
+    {
+      "image_path": "scihub_jee%2Ftoaa103.pdf_2.jpg",
+      "stem": "scihub_jee%2Ftoaa103.pdf_2",
+      "sample_id": 925
+    },
+    {
+      "image_path": "yanbaopptmerge_1c5f17c3dfa38c45b86802b9d014da18.pdf_1372.jpg",
+      "stem": "yanbaopptmerge_1c5f17c3dfa38c45b86802b9d014da18.pdf_1372",
+      "sample_id": 939
+    },
+    {
+      "image_path": "yanbaopptmerge_2325ef43385f09f3c8539d0f817edf9b39a086325d416958e4b481904f9867db.pdf_12.jpg",
+      "stem": "yanbaopptmerge_2325ef43385f09f3c8539d0f817edf9b39a086325d416958e4b481904f9867db.pdf_12",
+      "sample_id": 879
+    },
+    {
+      "image_path": "yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg",
+      "stem": "yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327",
+      "sample_id": 249
+    },
+    {
+      "image_path": "yanbaopptmerge_SE14.pdf_1.jpg",
+      "stem": "yanbaopptmerge_SE14.pdf_1",
+      "sample_id": 6
+    },
+    {
+      "image_path": "yanbaopptmerge_SE17.pdf_10.jpg",
+      "stem": "yanbaopptmerge_SE17.pdf_10",
+      "sample_id": 7
+    },
+    {
+      "image_path": "yanbaopptmerge_SE20.pdf_2.jpg",
+      "stem": "yanbaopptmerge_SE20.pdf_2",
+      "sample_id": 8
+    },
+    {
+      "image_path": "yanbaopptmerge_ba38a4c7e8f15937f3ae537cf2de2cd5.pdf_104.jpg",
+      "stem": "yanbaopptmerge_ba38a4c7e8f15937f3ae537cf2de2cd5.pdf_104",
+      "sample_id": 255
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_1360.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_1360",
+      "sample_id": 19
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_1465.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_1465",
+      "sample_id": 22
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_1695.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_1695",
+      "sample_id": 28
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_2545.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_2545",
+      "sample_id": 38
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_4150.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_4150",
+      "sample_id": 56
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_4310.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_4310",
+      "sample_id": 61
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_4565.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_4565",
+      "sample_id": 66
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_4900.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_4900",
+      "sample_id": 77
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_5205.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_5205",
+      "sample_id": 84
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_5885.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_5885",
+      "sample_id": 97
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_825.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_825",
+      "sample_id": 115
+    },
+    {
+      "image_path": "yanbaopptmerge_yanbaoPPT_840.jpg",
+      "stem": "yanbaopptmerge_yanbaoPPT_840",
+      "sample_id": 116
+    },
+    {
+      "image_path": "yanbaor2_a019c26b871cb84ec8fecb95b55ec68f2edec0db3c504de5fdaa72caba95d995.pdf_3.jpg",
+      "stem": "yanbaor2_a019c26b871cb84ec8fecb95b55ec68f2edec0db3c504de5fdaa72caba95d995.pdf_3",
+      "sample_id": 273
+    },
+    {
+      "image_path": "yanbaor2_a6a80b48db3438977793c75185e980ee4aff22f79083427cb03ea4134f7b241f.pdf_67.jpg",
+      "stem": "yanbaor2_a6a80b48db3438977793c75185e980ee4aff22f79083427cb03ea4134f7b241f.pdf_67",
+      "sample_id": 954
+    },
+    {
+      "image_path": "yanbaor2_b997efc056ce194205f46dbd1c669eb32da025c4a3055c88d5f19ce434040b7b.pdf_46.jpg",
+      "stem": "yanbaor2_b997efc056ce194205f46dbd1c669eb32da025c4a3055c88d5f19ce434040b7b.pdf_46",
+      "sample_id": 584
+    },
+    {
+      "image_path": "yanbaor2_decf70a006d6f8f66725ead2f27b248a911016d258a236cefcdd26c6aff1d463.pdf_40.jpg",
+      "stem": "yanbaor2_decf70a006d6f8f66725ead2f27b248a911016d258a236cefcdd26c6aff1d463.pdf_40",
+      "sample_id": 589
+    },
+    {
+      "image_path": "yanbaor2_f285730f47c99283aba722e704b936c4362d8c175463dc13de640fc54e8887ac.pdf_75.jpg",
+      "stem": "yanbaor2_f285730f47c99283aba722e704b936c4362d8c175463dc13de640fc54e8887ac.pdf_75",
+      "sample_id": 287
+    },
+    {
+      "image_path": "yanbaor2_yanbaoPPT_2432.jpg",
+      "stem": "yanbaor2_yanbaoPPT_2432",
+      "sample_id": 290
+    },
+    {
+      "image_path": "yanbaor2_yanbaoPPT_4618.jpg",
+      "stem": "yanbaor2_yanbaoPPT_4618",
+      "sample_id": 596
+    }
+  ]
+}

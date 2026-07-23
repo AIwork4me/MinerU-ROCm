@@ -11,7 +11,7 @@ that work from a wheel install (no repo checkout):
   validate           -- pre-score validation of a prediction dir
   manifest verify    -- conservation-law check of a run_manifest.json
   canary materialize -- rebuild the canary subset from the full GT
-  predict            -- robust run path via mineru_rocm.driver (pipeline | vlm-vllm)
+  predict            -- robust run path (pipeline | vlm-vllm | vlm-llamacpp)
   score              -- OmniDocBench v1.6 scoring via mineru_rocm.scoring
 
 Top-level imports are stdlib + ``mineru_rocm.runner`` (stdlib-only); the heavy
@@ -231,7 +231,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     pr = sub.add_parser(
         "predict",
-        help="robust run path via mineru_rocm.driver (pipeline | vlm-vllm)",
+        help=(
+            "robust run path via mineru_rocm.driver "
+            "(pipeline | vlm-vllm | vlm-llamacpp)"
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Driver flags (--gt-json, --images-dir, --pred-dir, --model, --platform, "

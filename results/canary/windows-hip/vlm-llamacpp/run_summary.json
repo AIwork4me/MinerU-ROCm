@@ -1,0 +1,226 @@
+{
+    "save_name": "mineru2_5_llamacpp_windows_canary150_score_quick_match",
+    "runtime_environment": {
+        "system": {
+            "platform": "Windows-10-10.0.26200-SP0",
+            "python_version": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+            "python_executable": "C:\\Users\\rocm\\Desktop\\omnidocbench-amd-windows\\.venv\\Scripts\\python.exe",
+            "python_prefix": "C:\\Users\\rocm\\Desktop\\omnidocbench-amd-windows\\.venv",
+            "conda_env": "",
+            "conda_prefix": "",
+            "libc": "",
+            "uname": "Windows DESKTOP-IF0424E 10 10.0.26200 AMD64 AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+            "os_release": {}
+        },
+        "system_packages": {
+            "package_manager": "unavailable",
+            "tracked_packages": {
+                "ghostscript": "unavailable (no supported package manager found)",
+                "imagemagick": "unavailable (no supported package manager found)",
+                "fontconfig": "unavailable (no supported package manager found)",
+                "python3": "unavailable (no supported package manager found)",
+                "python3-pip": "unavailable (no supported package manager found)",
+                "python3-setuptools": "unavailable (no supported package manager found)",
+                "python3-wheel": "unavailable (no supported package manager found)",
+                "texlive-base": "unavailable (no supported package manager found)",
+                "texlive-binaries": "unavailable (no supported package manager found)",
+                "texlive-lang-chinese": "unavailable (no supported package manager found)",
+                "texlive-lang-cjk": "unavailable (no supported package manager found)",
+                "texlive-latex-base": "unavailable (no supported package manager found)",
+                "texlive-latex-extra": "unavailable (no supported package manager found)",
+                "texlive-fonts-recommended": "unavailable (no supported package manager found)",
+                "texlive-plain-generic": "unavailable (no supported package manager found)",
+                "latexml": "unavailable (no supported package manager found)"
+            }
+        },
+        "python_packages": {
+            "apted": "1.0.3",
+            "beautifulsoup4": "4.15.0",
+            "evaluate": "0.4.6",
+            "func-timeout": "4.3.5",
+            "Levenshtein": "0.27.3",
+            "loguru": "0.7.3",
+            "lxml": "6.1.1",
+            "matplotlib": "3.11.0",
+            "nltk": "3.9.4",
+            "numpy": "2.3.5",
+            "pandas": "3.0.3",
+            "Pillow": "12.3.0",
+            "pylatexenc": "2.10",
+            "PyYAML": "6.0.2",
+            "scipy": "1.17.1",
+            "tabulate": "0.10.0",
+            "tqdm": "4.68.3",
+            "pip": "26.1.2",
+            "setuptools": "79.0.1",
+            "wheel": "unavailable"
+        },
+        "external_tools": {
+            "pdflatex": {
+                "path": "C:\\texlive\\2026\\bin\\windows\\pdflatex.EXE",
+                "returncode": 0,
+                "output": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026) | kpathsea version 6.4.2 | Copyright 2026 Han The Thanh (pdfTeX) et al. | There is NO warranty.  Redistribution of this software is | covered by the terms of both the pdfTeX copyright and"
+            },
+            "kpsewhich": {
+                "path": "C:\\texlive\\2026\\bin\\windows\\kpsewhich.EXE",
+                "returncode": 0,
+                "output": "kpathsea version 6.4.2 | Copyright 2026 Karl Berry & Olaf Weber. | License LGPLv2.1+: GNU Lesser GPL version 2.1 or later <https://gnu.org/licenses/lgpl.html> | This is free software: you are free to change and redistribute it. | There is NO WARRANTY, to the extent permitted by law."
+            },
+            "tlmgr": {
+                "path": "C:\\texlive\\2026\\bin\\windows\\tlmgr.BAT",
+                "returncode": null,
+                "output": "unavailable (FileNotFoundError: [WinError 2] 系统找不到指定的文件。)"
+            },
+            "ghostscript": {
+                "path": "gs",
+                "returncode": null,
+                "output": "unavailable (FileNotFoundError: [WinError 2] 系统找不到指定的文件。)"
+            },
+            "magick": {
+                "path": "C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.EXE",
+                "returncode": 0,
+                "output": "Version: ImageMagick 7.1.2-26 Q16-HDRI x64 38ba210:20260621 https://imagemagick.org | Copyright: (C) 1999 ImageMagick Studio LLC | License: https://imagemagick.org/license/ | Features: Channel-masks(64-bit) Cipher DPC HDRI Modules OpenCL OpenMP(2.0) | Delegates (built-in): bzlib cairo freetype gslib heic jng jp2 jpeg jxl lcms lqr lzma openexr pangocairo png ps raqm raw rsvg tiff webp xml zip zlib"
+            },
+            "convert": {
+                "path": "C:\\Windows\\system32\\convert.EXE",
+                "returncode": 4,
+                "output": "Invalid drive specification."
+            },
+            "identify": {
+                "path": "C:\\Users\\rocm\\AppData\\Local\\Microsoft\\WindowsApps\\identify.EXE",
+                "returncode": null,
+                "output": "unavailable (TimeoutExpired: Command '['identify', '-version']' timed out after 5 seconds)"
+            },
+            "latexmlc": {
+                "path": "latexmlc",
+                "returncode": null,
+                "output": "unavailable (FileNotFoundError: [WinError 2] 系统找不到指定的文件。)"
+            }
+        },
+        "texlive": {
+            "cjk_font_family": "gkai",
+            "cjk_sty": {
+                "path": "c:\\texlive\\2026\\texmf-dist\\tex\\latex\\cjk\\texinput\\CJK.sty",
+                "version": "4.8.5 (16-Oct-2021)",
+                "date": "2021/10/16",
+                "header": "% This is the file CJK.sty of the CJK package",
+                "status": "ok"
+            },
+            "cjk_font_fd": {
+                "path": "c:\\texlive\\2026\\texmf-dist\\tex\\latex\\cjk\\texinput\\UTF8\\c70gkai.fd",
+                "version": "4.8.5 (16-Oct-2021)",
+                "date": "2021/10/16",
+                "header": "% This is the file c70gkai.fd of the CJK package",
+                "status": "ok"
+            }
+        }
+    },
+    "stage_execution": {
+        "page_match": {
+            "workers": 13,
+            "page_count": 150,
+            "quick_match_truncated_timeout_sec": 300,
+            "match_timeout_sec": 420,
+            "fallbacks": {
+                "quick_match_timeout": {
+                    "count": 0,
+                    "cases": []
+                },
+                "page_timeout": {
+                    "count": 0,
+                    "cases": []
+                }
+            }
+        },
+        "metrics": {
+            "display_formula": {
+                "CDM": {
+                    "workers": 13,
+                    "timeout_sec": null,
+                    "sample_count": 285,
+                    "timeout_case_count": 0,
+                    "timeout_cases": [],
+                    "error_case_count": 0,
+                    "error_cases": [],
+                    "exception_case_count": 0,
+                    "exception_cases": []
+                }
+            },
+            "table": {
+                "TEDS": {
+                    "workers": 13,
+                    "timeout_sec": 120.0,
+                    "sample_count": 54,
+                    "timeout_case_count": 0,
+                    "timeout_cases": [],
+                    "error_case_count": 0,
+                    "error_cases": [],
+                    "exception_case_count": 0,
+                    "exception_cases": []
+                }
+            }
+        }
+    },
+    "page_denominators": {
+        "text_block": {
+            "Edit_dist": {
+                "ALL": 144
+            }
+        },
+        "display_formula": {
+            "Edit_dist": {
+                "ALL": 31
+            },
+            "CDM": {
+                "ALL": 31
+            }
+        },
+        "table": {
+            "TEDS": {
+                "ALL": 39
+            },
+            "Edit_dist": {
+                "ALL": 39
+            },
+            "TEDS_structure_only": {
+                "ALL": 39
+            }
+        },
+        "reading_order": {
+            "Edit_dist": {
+                "ALL": 150
+            }
+        }
+    },
+    "notebook_metric_summary": {
+        "source": "tools/generate_result_tables.ipynb#cell-2",
+        "metrics": {
+            "text_block_Edit_dist": {
+                "raw": 0.026425638535154686,
+                "page_denominator": 144,
+                "notebook_value": 0.026425638535154686
+            },
+            "display_formula_CDM": {
+                "raw": 0.9746919137156328,
+                "page_denominator": 31,
+                "notebook_value": 97.46919137156328
+            },
+            "table_TEDS": {
+                "raw": 0.9512714855892772,
+                "page_denominator": 39,
+                "notebook_value": 95.12714855892771
+            },
+            "table_TEDS_structure_only": {
+                "raw": 0.9816370952495709,
+                "page_denominator": 39,
+                "notebook_value": 98.16370952495708
+            },
+            "reading_order_Edit_dist": {
+                "raw": 0.09954010388431234,
+                "page_denominator": 150,
+                "notebook_value": 0.09954010388431234
+            }
+        },
+        "overall_notebook": 96.65125869232519
+    }
+}

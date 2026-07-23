@@ -2,8 +2,9 @@
 # Copyright 2026 AIwork4me
 """Backend-parameterized inference driver — the robust run path.
 
-Orchestrates one MinerU backend (pipeline | vlm-vllm, both single-endpoint /
-in-process) over an OmniDocBench page set using the ``mineru_rocm.runner``
+Orchestrates one MinerU backend (pipeline | vlm-vllm | vlm-llamacpp, all
+single-endpoint / in-process) over an OmniDocBench page set using the
+``mineru_rocm.runner``
 primitives: atomic per-page writes, structured error records, resumability that
 skips only genuinely-complete pages, an exclusive writer lock, and a
 conservation-checked ``run_manifest.json``. This is a NEW path parallel to the
@@ -98,10 +99,20 @@ def add_arguments(parser):
     parser.add_argument("--gt-json", required=True)
     parser.add_argument("--images-dir", required=True)
     parser.add_argument("--pred-dir", required=True)
-    parser.add_argument("--backend", required=True, choices=["pipeline", "vlm-vllm"])
+    parser.add_argument(
+        "--backend",
+        required=True,
+        choices=["pipeline", "vlm-vllm", "vlm-llamacpp"],
+    )
     parser.add_argument("--model", default=None, help="advisory model name for the manifest (default per backend)")
     parser.add_argument("--platform", default="linux-rocm")
     parser.add_argument("--lang", default="ch")
+    parser.add_argument("--server-url", default=None)
+    parser.add_argument("--api-model-name", default=None)
+    parser.add_argument("--llamacpp-binary-path", default=None)
+    parser.add_argument("--llamacpp-text-model-path", default=None)
+    parser.add_argument("--llamacpp-mmproj-path", default=None)
+    parser.add_argument("--llamacpp-build-commit", default=None)
     parser.add_argument("--max-retries", type=int, default=2)
     parser.add_argument("--retry-backoff", type=float, default=2.0)
     parser.add_argument("--overwrite", action="store_true", help="re-run every page (ignore existing complete pages)")
@@ -127,7 +138,7 @@ def run(args, command=None) -> int:
     if args.backend == "pipeline":
         from mineru_rocm.backends import pipeline as backend_mod
         model = args.model or "mineru-3.4-pipeline"
-    elif args.backend == "vlm-vllm":
+    elif args.backend in ("vlm-vllm", "vlm-llamacpp"):
         from mineru_rocm.backends import vlm as backend_mod
         model = args.model or "mineru-2.5-pro"
     else:  # argparse choices prevents this, but be explicit
@@ -135,6 +146,17 @@ def run(args, command=None) -> int:
         return 2
 
     cfg = {**config.as_dict(), "lang": args.lang, "backend": args.backend}
+    for name in (
+        "server_url",
+        "api_model_name",
+        "llamacpp_binary_path",
+        "llamacpp_text_model_path",
+        "llamacpp_mmproj_path",
+        "llamacpp_build_commit",
+    ):
+        value = getattr(args, name, None)
+        if value is not None:
+            cfg[name] = value
     return _orchestrate(
         args, infer_page=backend_mod.infer_page, backend=args.backend,
         model=model, cfg=cfg, platform=args.platform, command=command,

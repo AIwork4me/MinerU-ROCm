@@ -8,8 +8,9 @@ The dispatcher calls infer_page(img, platform, cfg) per page; we lazily create o
 MinerUClient and reuse it. Per-page failures propagate to the dispatcher's
 try/except (R2).
 
-Two backends, same two-step (MinerUClient.two_step_extract → json2md):
+Three runtimes, same two-step (MinerUClient.two_step_extract → json2md):
   * vlm-vllm         → MinerUClient(backend="http-client", server_url, model_name)
+  * vlm-llamacpp     → same OpenAI-compatible client, distinct auditable engine
   * vlm-transformers → MinerUClient(backend="transformers", model_path=<snapshot|HF id>)
 
 no-repeat-100-gram: the vLLM path uses MinerULogitsProcessor (server-side); the
@@ -18,7 +19,11 @@ MinerUSamplingParams(no_repeat_ngram_size=100, ...) the transformers backend map
 to HF generate(no_repeat_ngram_size=100) (verified Task 6 Step 1 — see load()).
 """
 from __future__ import annotations
+import hashlib
+import json
 import re
+import subprocess
+import urllib.request
 from pathlib import Path
 
 # Safety markers mineru-vl-utils may emit around/inside the markdown (spike §2):
@@ -34,6 +39,52 @@ def normalize_vlm_markdown(md: str) -> str:
 _runner = None  # lazy singleton
 
 
+def _sha256(path: str) -> str:
+    if not path or not Path(path).is_file():
+        return ""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _llamacpp_base_url(server_url: str) -> str:
+    value = server_url.rstrip("/")
+    return value[:-3] if value.endswith("/v1") else value
+
+
+def _read_url(url: str, *, timeout: int = 10) -> str:
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return response.read().decode("utf-8")
+
+
+def _read_json(url: str, *, timeout: int = 10):
+    return json.loads(_read_url(url, timeout=timeout))
+
+
+def _parse_prometheus_metrics(text: str) -> dict[str, float]:
+    keep = {
+        "llamacpp:prompt_tokens_total",
+        "llamacpp:prompt_seconds_total",
+        "llamacpp:tokens_predicted_total",
+        "llamacpp:tokens_predicted_seconds_total",
+        "llamacpp:prompt_tokens_seconds",
+        "llamacpp:predicted_tokens_seconds",
+        "llamacpp:n_busy_slots_per_decode",
+        "llamacpp:requests_processing",
+        "llamacpp:requests_deferred",
+    }
+    result = {}
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        name, _, raw = line.partition(" ")
+        if name in keep:
+            result[name.removeprefix("llamacpp:")] = float(raw)
+    return result
+
+
 def infer_page(img: Path, platform: str, cfg: dict) -> str:
     """Return Markdown for one page image via the VLM two-step path."""
     global _runner
@@ -41,6 +92,12 @@ def infer_page(img: Path, platform: str, cfg: dict) -> str:
         _runner = MineruVLRunner(platform=platform, cfg=cfg)
         _runner.load()
     return normalize_vlm_markdown(_runner.extract(img))
+
+
+def finalize_run(cfg: dict) -> None:
+    """Capture final llama.cpp counters after all page requests have drained."""
+    if _runner is not None and _runner.backend == "vlm-llamacpp":
+        _runner.record_llamacpp_metrics()
 
 
 class MineruVLRunner:
@@ -59,8 +116,8 @@ class MineruVLRunner:
     def __init__(self, platform: str, cfg: dict):
         self.platform = platform
         self.cfg = cfg
-        # cfg["backend"] ∈ {"vlm-vllm", "vlm-transformers"} (dispatcher routes both
-        # here). Default to vlm-vllm for back-compat if invoked directly.
+        # The dispatcher routes all VLM engines here. Default to vlm-vllm for
+        # backwards compatibility if invoked directly.
         self.backend = cfg.get("backend", "vlm-vllm")
         self.server_url = cfg.get("server_url") or "http://127.0.0.1:8265/v1"
         # http-client: served model name (NOT the HF id). Default "mineru-pro" is the
@@ -104,12 +161,122 @@ class MineruVLRunner:
                 model_path=model_path,
                 processor=processor,
             )
-        else:  # vlm-vllm → http-client against a persistent vLLM server
+            self._record_transformers_runtime(model_path)
+        else:  # OpenAI-compatible persistent vLLM or llama.cpp server
             self._client = MinerUClient(
                 backend="http-client",
                 server_url=self.server_url,
                 model_name=self.model_name,
             )
+            if self.backend == "vlm-llamacpp":
+                self._record_llamacpp_runtime()
+
+    def _record_llamacpp_runtime(self) -> None:
+        """Attach immutable inputs plus live llama.cpp server identity."""
+        base_url = _llamacpp_base_url(self.server_url)
+        health = _read_json(f"{base_url}/health")
+        slots = _read_json(f"{base_url}/slots")
+        models = _read_json(f"{base_url}/v1/models")
+        slot_items = slots if isinstance(slots, list) else slots.get("data", [])
+        if not slot_items and isinstance(slots, dict):
+            slot_items = slots.get("value", [])
+        model_items = []
+        if isinstance(models, dict):
+            model_items = models.get("models") or models.get("data") or []
+
+        binary_path = self.cfg.get("llamacpp_binary_path", "")
+        binary_version = ""
+        if binary_path and Path(binary_path).is_file():
+            completed = subprocess.run(
+                [binary_path, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+            binary_version = "\n".join(
+                value.strip()
+                for value in (completed.stdout, completed.stderr)
+                if value.strip()
+            )
+
+        text_model = self.cfg.get("llamacpp_text_model_path", "")
+        mmproj = self.cfg.get("llamacpp_mmproj_path", "")
+        self.cfg.update({
+            "llamacpp_server_url": self.server_url,
+            "llamacpp_model_name": self.model_name,
+            "llamacpp_health_status": health.get("status", ""),
+            "llamacpp_slot_count": len(slot_items),
+            "llamacpp_slot_context_sizes": [
+                int(item.get("n_ctx", 0)) for item in slot_items
+            ],
+            "llamacpp_models": [
+                {
+                    "id": item.get("id", ""),
+                    "name": item.get("name", item.get("model", "")),
+                    "owned_by": item.get("owned_by", ""),
+                    "capabilities": item.get("capabilities", []),
+                    "meta": item.get("meta", {}),
+                }
+                for item in model_items
+            ],
+            "llamacpp_binary_path": binary_path,
+            "llamacpp_binary_sha256": _sha256(binary_path),
+            "llamacpp_binary_version": binary_version,
+            "llamacpp_build_commit": self.cfg.get(
+                "llamacpp_build_commit", ""
+            ),
+            "llamacpp_text_model_path": text_model,
+            "llamacpp_text_model_sha256": _sha256(text_model),
+            "llamacpp_mmproj_path": mmproj,
+            "llamacpp_mmproj_sha256": _sha256(mmproj),
+        })
+        self.record_llamacpp_metrics()
+
+    def record_llamacpp_metrics(self) -> None:
+        base_url = _llamacpp_base_url(self.server_url)
+        self.cfg["llamacpp_metrics"] = _parse_prometheus_metrics(
+            _read_url(f"{base_url}/metrics")
+        )
+
+    def _record_transformers_runtime(self, model_path: str) -> None:
+        """Attach auditable device placement to the dispatcher's run stats."""
+        import torch
+
+        model = self._client.client.model
+        parameter_devices: dict[str, int] = {}
+        parameter_count = 0
+        non_gpu_parameter_count = 0
+        for parameter in model.parameters():
+            count = int(parameter.numel())
+            device = str(parameter.device)
+            parameter_count += count
+            parameter_devices[device] = parameter_devices.get(device, 0) + count
+            if not device.startswith("cuda"):
+                non_gpu_parameter_count += count
+
+        path_name = Path(model_path).name
+        revision = path_name if re.fullmatch(r"[0-9a-fA-F]{40}", path_name) else ""
+        device_map = {
+            str(key): str(value)
+            for key, value in getattr(model, "hf_device_map", {}).items()
+        }
+        gpu_available = bool(torch.cuda.is_available())
+        self.cfg.update({
+            "pytorch_device_mode": "cuda" if gpu_available else "cpu",
+            "pytorch_version": torch.__version__,
+            "pytorch_hip_version": torch.version.hip,
+            "pytorch_gpu_available": gpu_available,
+            "pytorch_gpu_name": (
+                torch.cuda.get_device_name(0) if gpu_available else ""
+            ),
+            "vlm_model_path": str(model_path),
+            "vlm_model_revision": revision,
+            "vlm_parameter_count": parameter_count,
+            "vlm_parameter_devices": parameter_devices,
+            "vlm_non_gpu_parameter_count": non_gpu_parameter_count,
+            "vlm_hf_device_map": device_map,
+        })
 
     @staticmethod
     def _load_processor_with_template(model_path: str):
