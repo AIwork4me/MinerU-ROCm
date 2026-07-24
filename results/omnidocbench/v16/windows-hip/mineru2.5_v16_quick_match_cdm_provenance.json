@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-07-24T23:39:50.862417+00:00",
+  "git_commit": "274c4fe",
+  "engine_version": "0.3.2",
+  "model_id": "mineru2.5",
+  "platform": "windows-hip",
+  "vlm_server_url": "http://127.0.0.1:8266/v1",
+  "api_model_name": "mineru-pro",
+  "adapter_command": "powershell scripts/run_vlm_llamacpp_windows.ps1 -backend vlm-llamacpp -platform windows-hip",
+  "scoring_config_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\tmp\\mineru2_5_llamacpp_windows_full1651_scoring.yaml",
+  "dataset_manifest_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_dataset_manifest.json",
+  "dataset_revision": "2b161d0",
+  "prediction_dir": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\tmp\\mineru2_5_llamacpp_windows_full1651",
+  "page_count": 1651,
+  "ok_pages": 1649,
+  "failed_pages": 2,
+  "fallback_pages": 0,
+  "metric_result_paths": [
+    "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_metric_result.json"
+  ],
+  "run_summary_paths": [
+    "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_run_summary.json"
+  ],
+  "run_stats_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_run_stats.json",
+  "backend": "vlm-llamacpp",
+  "packaging_commit": "274c4fe",
+  "prediction_source_commit": "274c4fe",
+  "prediction_source_command": "",
+  "prediction_source_run_manifest": "",
+  "prediction_manifest_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_prediction_manifest.json",
+  "prediction_manifest_sha256": "3467d3595d9d047df3bf3fe99535a481339361f6c4e22d1e510de0eeb8912c9c",
+  "dataset_identity_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\results\\omnidocbench\\v16\\windows-hip\\mineru2.5_v16_quick_match_cdm_dataset_manifest.json",
+  "source_metric_result_path": "C:\\Users\\rocm\\Desktop\\omnidocbench-amd-windows\\eval-infra\\01-omnidocbench\\OmniDocBench\\result\\mineru2_5_llamacpp_windows_full1651_score_quick_match_metric_result.json",
+  "source_run_stats_path": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\tmp\\mineru2_5_llamacpp_windows_full1651\\_run_stats.json",
+  "source_prediction_dir": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\tmp\\mineru2_5_llamacpp_windows_full1651",
+  "migration_type": ""
+}

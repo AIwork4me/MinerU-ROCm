@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 AIwork4me
-"""MinerU-ROCm adapter dispatcher — implements the omnidocbench-rocm contract.
+"""MinerU-ROCm adapter dispatcher 鈥?implements the omnidocbench-rocm contract.
  
 Routes --backend to the right sub-adapter (pipeline | vlm-*). Keeps the
 contract signature and the out_dir/<image_stem>.md + _run_stats.json output
-convention. Per-page failures are caught and recorded (R2) — never raised.
+convention. Per-page failures are caught and recorded (R2) 鈥?never raised.
 """
 from __future__ import annotations
 import argparse
 import importlib
 import time
+import os
 from pathlib import Path
 from mineru_rocm.types import RunSummary, PageStatus
 from mineru_rocm import config as adapter_config
@@ -34,6 +35,25 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
     assert platform in PLATFORMS, f"unknown platform: {platform}"
     cfg = {**adapter_config.as_dict(), **config}
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    _lock_path = out_dir / '_run.lock'
+    _my_pid = str(os.getpid())
+    if _lock_path.exists():
+        try:
+            _stale_pid = _lock_path.read_text(encoding='ascii').strip()
+            if _stale_pid and _stale_pid != _my_pid:
+                import ctypes
+                _h = ctypes.windll.kernel32.OpenProcess(0x0400, False, int(_stale_pid))
+                if _h:
+                    ctypes.windll.kernel32.CloseHandle(_h)
+                    raise SystemExit('Another dispatcher (PID ' + _stale_pid + ') is already writing to ' + str(out_dir) + '.')
+        except (ValueError, SystemExit):
+            raise
+        except Exception:
+            pass
+    _lock_path.write_text(_my_pid, encoding='ascii')
+    import atexit
+    atexit.register(lambda: _lock_path.unlink(missing_ok=True))
     imgs = sorted(p for p in Path(img_dir).iterdir() if p.suffix.lower() in IMG_EXT)
     count = len(imgs)
     stats: list[PageStatus] = []
@@ -71,7 +91,7 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
                 cfg.get("onnxruntime_directml_fallback_count", 0)
             )
             if sub is None:
-                md = f"# {img.stem}\n\n(smoke output — backend=smoke)\n"
+                md = f"# {img.stem}\n\n(smoke output 鈥?backend=smoke)\n"
             else:
                 md = sub.infer_page(img, platform, cfg)
             if not isinstance(md, str):

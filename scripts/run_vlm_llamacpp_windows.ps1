@@ -49,6 +49,8 @@ if ($health.status -ne "ok") {
 
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $env:PYTHONPATH = Join-Path $repoRoot "src"
+$venvScripts = Join-Path $repoRoot ".venv\Scripts"
+$env:PATH = "$venvScripts;$env:PATH"
 $arguments = @(
     "-m", "mineru_rocm.dispatcher",
     "--img-dir", $ImagesDir,
