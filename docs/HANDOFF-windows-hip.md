@@ -5,9 +5,9 @@
 > EditDist **0.0565**, formula CDM **83.39**, table TEDS **82.04**, reading-order
 > EditDist **0.1531** (`page.ALL`). The self-contained evidence bundle is under
 > `results/omnidocbench/v16/windows-hip/`; validate it against
-> `model_card.pipeline.windows-hip.json`. Phase 2 VLM single-page inference is
-> now verified; full-set VLM inference and scoring remain pending. See
-> `docs/windows-vlm-phase2.md`. The live llama.cpp HIP canary/full-run handoff,
+> model_card.pipeline.windows-hip.json. Phase 2 VLM (llama.cpp HIP) is now
+> complete: 1649/1651 ok, Overall 95.46 (identical to Linux vLLM baseline). See
+> docs/windows-vlm-phase2.md and model_card.windows-hip.json.
 > including exact PIDs, paths, hashes, recovery commands, quality gates, and
 > publish steps, is `docs/HANDOFF-windows-vlm-llamacpp.md`.
 
