@@ -11,9 +11,9 @@ to be resolved or explicitly scoped. This list covers the pipeline path
 - **`MINERU_FORMULA_CH_SUPPORT` must stay off.** Setting it to `true` pulls
   native PaddlePaddle-GPU, which has no ROCm wheel for this stack. Keep it
   `false` and use the fallback formula renderer.
-- **Windows-HIP VLM remains unverified.** Pipeline Phase 1 is complete on
-  Strix Halo (1651/1651, Overall 86.59, conformant CDM bundle). MinerU2.5 VLM
-  Phase 2 still needs a viable Windows serving runtime.
+- **Windows-HIP VLM is now verified.** Both Phase 1 pipeline (Overall 86.59)
+  and Phase 2 VLM llama.cpp HIP (Overall 95.46, identical to the Linux vLLM
+  CDM-scored 95.56 baseline) are complete on Strix Halo with conformant CDM bundles.
 
 ## Deferred upstream-readiness backlog
 

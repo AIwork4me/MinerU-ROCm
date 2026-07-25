@@ -155,6 +155,21 @@ benchmark:
         eval_date: '2026-07-23'
         prediction_source_commit: 66e662f21c6268138282860554a3cda9e661a77c
       vlm: not_run
+      vlm_llamacpp:
+        overall: 95.46
+        overall_unrounded: 95.46356593337375
+        text_edit_dist: 0.037344865867471884
+        formula_cdm: 0.9700793731826515
+        table_teds: 0.931054371724098
+        reading_order_edit_dist: 0.12250478392812689
+        empty_pages: 2
+        ok_pages: 1649
+        failed_pages: 2
+        fallback_pages: 0
+        eval_date: '2026-07-24'
+        prediction_source_commit: 274c4fe6ecc9ae2a1d19c5cea75a4a9cdd55e31a
+        backend: vlm-llamacpp
+        server: llama.cpp HIP b9892 (commit ee445f93)
   official_reference:
     source: verified
     source_url: https://github.com/opendatalab/MinerU/blob/master/README.md

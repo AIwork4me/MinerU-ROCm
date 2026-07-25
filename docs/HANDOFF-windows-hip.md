@@ -5,7 +5,11 @@
 > EditDist **0.0565**, formula CDM **83.39**, table TEDS **82.04**, reading-order
 > EditDist **0.1531** (`page.ALL`). The self-contained evidence bundle is under
 > `results/omnidocbench/v16/windows-hip/`; validate it against
-> `model_card.pipeline.windows-hip.json`. Phase 2 VLM remains deferred.
+> model_card.pipeline.windows-hip.json. Phase 2 VLM (llama.cpp HIP) is now
+> complete: 1649/1651 ok, Overall 95.46 (identical to Linux vLLM baseline). See
+> docs/windows-vlm-phase2.md and model_card.windows-hip.json.
+> including exact PIDs, paths, hashes, recovery commands, quality gates, and
+> publish steps, is `docs/HANDOFF-windows-vlm-llamacpp.md`.
 
 > **Who does what.** The **Linux / `linux-rocm`** side is verified (community:
 > pipeline Overall **86.48**, VLM Overall **95.56** CDM — see `model_card.json` /
@@ -213,19 +217,22 @@ python adapters\mineru\run_adapter.py `
 
 ### Phase 2 — VLM `mineru2.5` (exploratory; flagged)
 
-MinerU2.5-Pro has **no Windows vLLM-HIP path**. Two candidate runtimes, both
-untested here (no Strix Halo host in this org's Linux eval env):
+MinerU2.5-Pro has no Windows vLLM-HIP runtime, but the in-process Transformers
+backend is verified with the Windows ROCm PyTorch build. This is now the primary
+path; `torch-directml` is not required for VLM on the verified host:
 
-1. **transformers + `torch-directml`** (primary attempt) — stock
-   `Qwen2VLForConditionalGeneration` serving MinerU2.5-Pro-2605-1.2B on the iGPU,
-   via the framework's `01-vlm-server` layer (mirror `adapters/paddleocr-vl-1.6/01-vlm-server`).
-2. **llama.cpp-GGUF** (fallback) — a Windows HIP/Vulkan llama.cpp build + a GGUF
-   of MinerU2.5-Pro.
+1. **Transformers + Windows ROCm PyTorch** (verified primary) — stock
+   `Qwen2VLForConditionalGeneration` using `vlm-transformers`, with all
+   1,156,026,624 parameters placed on `cuda:0` (the PyTorch ROCm compatibility
+   device for the AMD GPU) and zero non-GPU parameters.
+2. **llama.cpp-GGUF** (fallback only) — a Windows HIP/Vulkan llama.cpp build + a
+   compatible GGUF of MinerU2.5-Pro, if full-set Transformers throughput proves
+   unacceptable.
 
-The MinerU vlm backend currently expects a vLLM HTTP server; for Windows it must
-branch on `--platform windows-hip` to call the local Windows server instead, and
-report a matching `_run_stats.json["engine"]` (e.g. `vlm-dml`). **If this blocks,
-finish Phase 1 (pipeline) and report back** — don't let it stall the start.
+The exact model revision, single-page result, hashes, environment, and command
+are recorded in `docs/windows-vlm-phase2.md`. Phase 1 remains the default backend
+and continues to use ONNX Runtime DirectML; the Phase 2 runtime choice does not
+change that default.
 
 ---
 

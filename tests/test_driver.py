@@ -159,6 +159,20 @@ def test_run_routes_to_vlm_backend(tmp_path, monkeypatch):
     assert driver.run(a) == 0
 
 
+def test_run_routes_to_llamacpp_vlm_backend(tmp_path, monkeypatch):
+    gt, img_dir = _make_gt_and_images(tmp_path, ["a"])
+    from mineru_rocm.backends import vlm as be
+    monkeypatch.setattr(
+        be,
+        "infer_page",
+        lambda img, platform, cfg: f"# {Path(img).stem}\n",
+    )
+    a = _args(tmp_path, gt, img_dir, backend="vlm-llamacpp")
+    a.server_url = "http://127.0.0.1:8266/v1"
+    a.api_model_name = "mineru-pro"
+    assert driver.run(a) == 0
+
+
 def test_module_is_runnable_help():
     """`python -m mineru_rocm.driver --help` exits 0 and shows the flags."""
     import subprocess

@@ -1,0 +1,1102 @@
+{
+  "schema_version": 1,
+  "count": 150,
+  "ok": 150,
+  "fail": 0,
+  "fallback": 0,
+  "limit_pages": null,
+  "engine": "vlm-llamacpp",
+  "stats": [
+    {
+      "image": "book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0092.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 40.810930252075195,
+      "attempts": 1
+    },
+    {
+      "image": "book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0363.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 43.367071866989136,
+      "attempts": 1
+    },
+    {
+      "image": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0017.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 30.47740149497986,
+      "attempts": 1
+    },
+    {
+      "image": "book_en_国外数学教材-非数学专业教材-线性代数-Gilbert Strang—Linear Algebra and Its Applications 4e_0119.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 39.912182331085205,
+      "attempts": 1
+    },
+    {
+      "image": "book_zh_CNASGL0072018_extracted_page_48.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 52.029125690460205,
+      "attempts": 1
+    },
+    {
+      "image": "book_zh_DLT10902008_extracted_page_8.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 42.36621451377869,
+      "attempts": 1
+    },
+    {
+      "image": "book_zh_HGT51022016_extracted_page_12.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 56.59059762954712,
+      "attempts": 1
+    },
+    {
+      "image": "book_zh_TB100782001_extracted_page_21.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 84.01979541778564,
+      "attempts": 1
+    },
+    {
+      "image": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_017.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 6.0509724617004395,
+      "attempts": 1
+    },
+    {
+      "image": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点四年级英语下册_课本_人教新起点英语4B电子课本_page_048.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.226722955703735,
+      "attempts": 1
+    },
+    {
+      "image": "color_textbook_教材全解1+1二年级下册英语上海牛津版_page_066.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 34.06843304634094,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_00039896.1983.10545823.pdf_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 35.44339084625244,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61465568.pdf_186.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 13.463913202285767,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61524043.pdf_156.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 18.580352783203125,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61564860.pdf_81.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.66171360015869,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-63708140.pdf_170.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.623233556747437,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-63710614.pdf_149.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 20.82871413230896,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_enbook-zlib-o.O-17208435.pdf_57.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 364.7410190105438,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_enbook-zlib-o.O-17342542.pdf_25.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 8.082228183746338,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-chem.200700285.pdf_4.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 30.47215986251831,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-chem.200701412.pdf_10.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 50.56910181045532,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.1445-2197.2003.02751.x.pdf_3.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 37.2780442237854,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.apcata.2007.01.024.pdf_7.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.34010124206543,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.jcp.2010.12.006.pdf_5.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 70.7001621723175,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.mseb.2009.12.004.pdf_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 32.14745807647705,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 59.780537366867065,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-s00128-009-9772-y.pdf_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 25.170643091201782,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-s10555-005-1578-8.pdf_5.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 33.317649126052856,
+      "attempts": 1
+    },
+    {
+      "image": "docstructbench_llm-raw-the-eye-o.O-Screen%20Printing%20Booklet.pdf_8.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 20.093926906585693,
+      "attempts": 1
+    },
+    {
+      "image": "eastmoney_03e39833d520af7d1abb96dd624dcd15f2b57d061969d196e80922e2f590503f.pdf_22.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 31.833662509918213,
+      "attempts": 1
+    },
+    {
+      "image": "eastmoney_5c22c7d248262382ae63af18e9ef65bd26ffdf78c2f3af32137e0b4f92a0ba92.pdf_4.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 27.702634811401367,
+      "attempts": 1
+    },
+    {
+      "image": "eastmoney_7cae1642250a3dbabfef7624d3424ec6e162ae91c8de4acfa89a9779092b0189.pdf_16.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 25.49646258354187,
+      "attempts": 1
+    },
+    {
+      "image": "eastmoney_a2542ccf95ec3bb51dcc6fb90a7c32b18f883e10a3cb301901a428882d8d2015.pdf_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 41.58349108695984,
+      "attempts": 1
+    },
+    {
+      "image": "eastmoney_e480008a65ea31d8c1a5e86900788b67d07422f02dbc5296aedf9423e1a23b4e.pdf_6.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 31.286195993423462,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_2004-2019上海高考英语听力原文和答案_page_002.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 48.50194001197815,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_2016年安徽省中考英语试题（解析）_page_015.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 48.54437279701233,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_en-file-putnam-archive_1997_Problems_1997_page_001.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 51.92997479438782,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_en-file-putnam-archive_2001_Solutions_2001s_page_002.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 70.49041724205017,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_en-file-putnam-archive_2005_Solutions_2005s_page_007.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 44.4428231716156,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_en-file-putnam-archive_2008_Solutions_2008s_page_007.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 49.369298219680786,
+      "attempts": 1
+    },
+    {
+      "image": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 100.08273553848267,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocai_jiaocai_en_37.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 27.406450748443604,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocai_jiaocai_en_6.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 40.761000633239746,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_7bc671081823aec9e2a6ef2a011c3fbb.pdf_20.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 20.29349422454834,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_chap10.pdf_8.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 47.21081304550171,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_101.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 59.088371992111206,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_1349.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 102.55229353904724,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_1826.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.7157940864563,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_1959.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 42.887615442276,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_2017.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 37.65711283683777,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_276.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 26.428003549575806,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_3313.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 73.01289772987366,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_3685.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 56.09199905395508,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_3738.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 80.23359560966492,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_377.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 219.90310287475586,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_3937.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 59.841670989990234,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_429.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 74.8387815952301,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_482.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 208.77586364746094,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_541.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 35.049315452575684,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_546.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 55.08195924758911,
+      "attempts": 1
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_918.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 43.403186321258545,
+      "attempts": 1
+    },
+    {
+      "image": "magazine_TheEconomist.2023.11.18_page_071.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 66.41870999336243,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_0ce88e1e131aef7a59d0533be36870de_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 144.23015332221985,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_14b9d21f7fed39fb42849e9cde233930_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 176.45893025398254,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 51.92456579208374,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_41a09cb64841567c220d8cac3c1cc193_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 192.86007022857666,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_4790b51e8fa793743699647c09a93ccb_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 172.9021418094635,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 127.9438853263855,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_5e266dfd9c498cab274e12a7b4a75755_3.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 54.016380071640015,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_b95d1d8eb0d756cc94a5d8b5db3cf69b_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 141.9849979877472,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_bf784eedb0c377adb9a0f286954af785_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 70.0269079208374,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_Daily Mirror 2025-1-8@magazinesclubnew_page_058.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 95.23715329170227,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_e81b9b3561d4d4e865ff6713782fd432_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 180.66257047653198,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_fe2c8b45b2a086cd75984640bb3080e1_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 154.63654780387878,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_027.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 100.97873568534851,
+      "attempts": 1
+    },
+    {
+      "image": "newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_021.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 111.20740270614624,
+      "attempts": 1
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_10.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 38.03202676773071,
+      "attempts": 1
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_120.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 17.69939684867859,
+      "attempts": 1
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_33.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 27.470434427261353,
+      "attempts": 1
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_35.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 22.38352131843567,
+      "attempts": 1
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_8.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 46.0941219329834,
+      "attempts": 1
+    },
+    {
+      "image": "notes_9e951846094758afac08c620144e3a76_10.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 30.902063369750977,
+      "attempts": 1
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_52.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 35.36879110336304,
+      "attempts": 1
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_67.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 37.857765913009644,
+      "attempts": 1
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_73.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 105.4685890674591,
+      "attempts": 1
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_75.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 92.7589647769928,
+      "attempts": 1
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_8.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 54.17040014266968,
+      "attempts": 1
+    },
+    {
+      "image": "page-19300c18-7995-4099-a94c-b4c61d7622cb.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 29.58343529701233,
+      "attempts": 1
+    },
+    {
+      "image": "page-21967f5d-667d-488e-a5b3-76b9d6f53656.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 67.87301635742188,
+      "attempts": 1
+    },
+    {
+      "image": "page-24b49b01-6c1f-46d2-a389-6e537f9902e1.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 21.157079458236694,
+      "attempts": 1
+    },
+    {
+      "image": "page-25cb2b2a-e44a-4043-90e1-3f7058d8b99e.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 31.178956747055054,
+      "attempts": 1
+    },
+    {
+      "image": "page-2ff22832-e343-46a7-b94f-47ed864ce486.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 20.476583242416382,
+      "attempts": 1
+    },
+    {
+      "image": "page-4009495f-1a7c-46dc-9f52-7f80f5f0cc5c.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 65.58003973960876,
+      "attempts": 1
+    },
+    {
+      "image": "page-423cdc11-af52-4e41-8feb-a40741b15855.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 21.13421630859375,
+      "attempts": 1
+    },
+    {
+      "image": "page-5cb4b2fe-c14d-450e-9b97-4b6e7c99493b.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.72707176208496,
+      "attempts": 1
+    },
+    {
+      "image": "page-5ef91820-15a4-41af-b57f-36ec76879fee.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 24.175615072250366,
+      "attempts": 1
+    },
+    {
+      "image": "page-632fad6b-6da9-4567-bd2d-a4763a03a314.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.90100073814392,
+      "attempts": 1
+    },
+    {
+      "image": "page-6486c98f-3fc3-4c8f-b35c-ce6005ecb876.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 60.90391564369202,
+      "attempts": 1
+    },
+    {
+      "image": "page-6788acda-bfb0-479c-bc2a-9b471ec2cc33.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 43.11884331703186,
+      "attempts": 1
+    },
+    {
+      "image": "page-73432bc8-cd0f-4e14-b119-0a9de73ab141.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 40.19750118255615,
+      "attempts": 1
+    },
+    {
+      "image": "page-8792f466-c570-468c-86dc-402a510e9bb7.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 22.524428606033325,
+      "attempts": 1
+    },
+    {
+      "image": "page-8d707810-de48-43ba-81a7-b976918e7be2.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 38.590200424194336,
+      "attempts": 1
+    },
+    {
+      "image": "page-8f6792bd-b5e4-435e-b1b0-1b2daa3f7234.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 32.17848253250122,
+      "attempts": 1
+    },
+    {
+      "image": "page-92062914-ea02-4640-8f54-24623dba4388.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 26.87359046936035,
+      "attempts": 1
+    },
+    {
+      "image": "page-affbb0cc-d616-481d-b493-80ed1ccb5a10.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.791603088378906,
+      "attempts": 1
+    },
+    {
+      "image": "page-b145da5c-182f-4d4e-813a-28b8d6971b0f.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 44.526684522628784,
+      "attempts": 1
+    },
+    {
+      "image": "page-b21c7247-a843-4316-a44d-c3365077f077.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 36.298126459121704,
+      "attempts": 1
+    },
+    {
+      "image": "page-d0b2bb59-ce8e-4a1c-9ba1-a805606a477f.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 18.57554602622986,
+      "attempts": 1
+    },
+    {
+      "image": "page-d2816bbe-3c28-4905-ad6d-5f873b525de3.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 43.409884452819824,
+      "attempts": 1
+    },
+    {
+      "image": "page-d2cdac80-318c-4157-ac6e-bdab333f66bd.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.936633110046387,
+      "attempts": 1
+    },
+    {
+      "image": "page-dad79c54-8125-4927-9988-ee1d2a139d7b.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 92.6483826637268,
+      "attempts": 1
+    },
+    {
+      "image": "page-dc728bd5-50a9-41e8-9e5a-d4b01e6664a2.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 50.17296552658081,
+      "attempts": 1
+    },
+    {
+      "image": "page-dd5b0a99-4cc6-4fa9-ab63-a277947735b1.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 41.074751138687134,
+      "attempts": 1
+    },
+    {
+      "image": "page-ddb9d794-5230-4b43-b1ec-273b9e7ebc11.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 21.55421733856201,
+      "attempts": 1
+    },
+    {
+      "image": "page-f46e72b1-865d-43e6-ab94-afae16c5f178.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 19.443188905715942,
+      "attempts": 1
+    },
+    {
+      "image": "page-f9583127-1277-4424-be9d-35430e0aedd6.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 38.894455671310425,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_1001115_eng_page_003.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 13.97181510925293,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_13 fallacies LALT2012_page_001.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 11.765297889709473,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_all655920_page_001.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 14.747986078262329,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_english-studies-s6-on-the-road-resource-3_page_003.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 7.7343831062316895,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_006.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.473866939544678,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 5.9902825355529785,
+      "attempts": 1
+    },
+    {
+      "image": "PPT_Transfer-Orientation-2012_page_004.png",
+      "status": "ok",
+      "error": "",
+      "seconds": 22.18367886543274,
+      "attempts": 1
+    },
+    {
+      "image": "scihub_jee%2Ftoaa103.pdf_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 36.83700633049011,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_1c5f17c3dfa38c45b86802b9d014da18.pdf_1372.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 28.58946967124939,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_2325ef43385f09f3c8539d0f817edf9b39a086325d416958e4b481904f9867db.pdf_12.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 24.294148683547974,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 49.049439907073975,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_ba38a4c7e8f15937f3ae537cf2de2cd5.pdf_104.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 24.434066772460938,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_SE14.pdf_1.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 15.87826156616211,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_SE17.pdf_10.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 18.169554471969604,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_SE20.pdf_2.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 12.589449882507324,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_1360.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 13.83039665222168,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_1465.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 22.02516746520996,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_1695.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 10.022670269012451,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_2545.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 15.627540826797485,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_4150.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 15.99237060546875,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_4310.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 15.87900972366333,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_4565.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.190082788467407,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_4900.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 13.81482481956482,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_5205.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 9.683341979980469,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_5885.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 10.053489923477173,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_825.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 10.318966388702393,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_840.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 9.621748685836792,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_a019c26b871cb84ec8fecb95b55ec68f2edec0db3c504de5fdaa72caba95d995.pdf_3.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 25.824058294296265,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_a6a80b48db3438977793c75185e980ee4aff22f79083427cb03ea4134f7b241f.pdf_67.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 33.898526430130005,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_b997efc056ce194205f46dbd1c669eb32da025c4a3055c88d5f19ce434040b7b.pdf_46.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 19.85116672515869,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_decf70a006d6f8f66725ead2f27b248a911016d258a236cefcdd26c6aff1d463.pdf_40.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 29.6354763507843,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_f285730f47c99283aba722e704b936c4362d8c175463dc13de640fc54e8887ac.pdf_75.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 23.750766277313232,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_yanbaoPPT_2432.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 20.326483488082886,
+      "attempts": 1
+    },
+    {
+      "image": "yanbaor2_yanbaoPPT_4618.jpg",
+      "status": "ok",
+      "error": "",
+      "seconds": 33.41809296607971,
+      "attempts": 1
+    }
+  ],
+  "_extra": {
+    "vlm_model_path": "",
+    "llamacpp_server_url": "http://127.0.0.1:8266/v1",
+    "llamacpp_model_name": "mineru-pro",
+    "llamacpp_health_status": "ok",
+    "llamacpp_slot_count": 1,
+    "llamacpp_slot_context_sizes": [
+      8192
+    ],
+    "llamacpp_models": [
+      {
+        "id": "",
+        "name": "mineru-pro",
+        "owned_by": "",
+        "capabilities": [
+          "completion",
+          "multimodal"
+        ],
+        "meta": {}
+      }
+    ],
+    "llamacpp_binary_path": "C:\\Users\\rocm\\Desktop\\omnidocbench-amd-windows\\llama-b9892-bin-win-hip-radeon-x64\\llama-server.exe",
+    "llamacpp_binary_sha256": "aaf567c3f717614370e013e3e28e0a668c9c77a00b11f65932c273f98f121c68",
+    "llamacpp_binary_version": "HIP Library Path: C:\\Windows\\SYSTEM32\\amdhip64_7.dll\nversion: 9892 (ee445f93d)\nbuilt with Clang 20.1.8 for Windows x86_64",
+    "llamacpp_build_commit": "ee445f93d8a0a5033a46d1960e901ef5caec9a41",
+    "llamacpp_text_model_path": "C:\\Users\\rocm\\Models\\MinerU2.5-Pro-2605-1.2B-GGUF\\bff20d4ae2bf202df9f45284b4d43681555a97ed-llama-b9892\\text-q8_0.gguf",
+    "llamacpp_text_model_sha256": "b07100c2f069bca4495b137c193de3fe38c715ed42ebea08267a5c6ad3210b07",
+    "llamacpp_mmproj_path": "C:\\Users\\rocm\\Models\\MinerU2.5-Pro-2605-1.2B-GGUF\\bff20d4ae2bf202df9f45284b4d43681555a97ed-llama-b9892\\mmproj-q8_0.gguf",
+    "llamacpp_mmproj_sha256": "fc798865739c21f740de2c6d836e761d3a567c9b0c8b95daf469dc0c54641179",
+    "llamacpp_metrics": {
+      "prompt_tokens_total": 3936990.0,
+      "prompt_seconds_total": 5945.86,
+      "tokens_predicted_total": 235380.0,
+      "tokens_predicted_seconds_total": 1304.61,
+      "prompt_tokens_seconds": 662.14,
+      "predicted_tokens_seconds": 180.422,
+      "requests_processing": 0.0,
+      "requests_deferred": 0.0,
+      "n_busy_slots_per_decode": 1.0
+    }
+  }
+}

@@ -219,6 +219,27 @@ def test_adapter_cli_backend_overrides_default(tmp_path, monkeypatch):
     assert rs["engine"] == "smoke"
 
 
+def test_adapter_cli_accepts_local_vlm_model_path(tmp_path, monkeypatch):
+    captured = {}
+
+    def fake_run_adapter(img_dir, out_dir, *, platform, config,
+                         skip_existing=False):
+        captured.update(config)
+        return {}
+
+    monkeypatch.setattr(dispatcher, "run_adapter", fake_run_adapter)
+    model_path = tmp_path / "models" / "fixed-revision"
+    rv = dispatcher.main([
+        "--img-dir", str(tmp_path),
+        "--out-dir", str(tmp_path / "out"),
+        "--platform", "windows-hip",
+        "--backend", "vlm-transformers",
+        "--vlm-model-path", str(model_path),
+    ])
+    assert rv == 0
+    assert captured["vlm_model_path"] == str(model_path)
+
+
 def test_pipeline_backend_is_explicitly_selectable(tmp_path, monkeypatch):
     _write_img(tmp_path)
     monkeypatch.setattr(dispatcher, "_import_sub",
@@ -335,6 +356,24 @@ def test_vlm_vllm_backend_is_explicitly_selectable(tmp_path, monkeypatch):
     assert rs["engine"] == "vlm-vllm"
 
 
+def test_vlm_llamacpp_backend_has_distinct_engine_name(tmp_path, monkeypatch):
+    _write_img(tmp_path)
+    monkeypatch.setattr(
+        dispatcher,
+        "_import_sub",
+        lambda name: SimpleNamespace(infer_page=lambda img, p, c: "# llama\n"),
+    )
+    out = tmp_path / "out"
+    dispatcher.run_adapter(
+        tmp_path,
+        out,
+        platform="windows-hip",
+        config={"backend": "vlm-llamacpp"},
+    )
+    rs = json.loads((out / "_run_stats.json").read_text())
+    assert rs["engine"] == "vlm-llamacpp"
+
+
 def test_unknown_backend_exits_with_actionable_error(tmp_path):
     _write_img(tmp_path)
     try:
@@ -362,13 +401,15 @@ def test_unknown_backend_cli_gives_actionable_error(tmp_path):
 def test_pyproject_declares_omnidocbench_rocm_extra():
     import tomllib
     pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
-    cfg = tomllib.loads(pyproject.read_text())
+    cfg = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     extras = cfg["project"]["optional-dependencies"]
     assert "omnidocbench-rocm" in (extras.get("platform") or [""])[0]
 
 
 def test_makefile_uses_omnidocbench_rocm():
-    makefile = (Path(__file__).resolve().parents[1] / "Makefile").read_text()
+    makefile = (Path(__file__).resolve().parents[1] / "Makefile").read_text(
+        encoding="utf-8"
+    )
     assert "omnidocbench-rocm" in makefile
     assert "omnidocbench-amd" not in makefile
 
