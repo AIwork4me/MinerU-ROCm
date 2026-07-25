@@ -30,5 +30,4 @@ These items do not invalidate the committed full-set result bundles:
   W7900 GPUs; `gpu_count_per_benchmark: 1` is the load-bearing fact.
 - **`gpu-smoke.yml`** is not present because a safe self-hosted gfx1100 runner
   topology has not been established.
-- **Windows-HIP VLM** remains `community-wanted`; the pipeline result is
-  `community`.
+- **Windows-HIP VLM** is `community` (Overall 95.46, Phase 2 complete); the pipeline result is `community` (Overall 86.59, Phase 1 complete). Independent reproduction is pending; badge upgrades to `verified` on successful independent repro.

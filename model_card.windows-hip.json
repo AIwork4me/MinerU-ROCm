@@ -39,5 +39,6 @@
   },
   "bundle": "results/omnidocbench/v16/windows-hip/",
   "source_commit": "274c4fe",
-  "community_badge": "windows-hip-verified"
+  "community_badge": "community",
+  "_note": "badge remains 'community' pending independent reproduction per release-checklist.md"
 }

@@ -169,7 +169,7 @@ Not affiliated with the MinerU Team / OpenDataLab.
 ## Known Gaps
 
 - The `smoke` backend emits placeholder text, not real OCR. CI/conformance can force `smoke` via `--backend smoke` to validate the adapter contract without a GPU.
-- **Windows-HIP pipeline Phase 1** is `community` with a conformant 1651-page CDM bundle; the MinerU2.5 VLM remains `community-wanted` for Phase 2.
+- **Windows-HIP pipeline Phase 1** is `community` with a conformant 1651-page CDM bundle; **Phase 2 VLM (llama.cpp HIP)** is `community` with Overall 95.46, identical to the Linux vLLM baseline.
 - **Provisioning scripts** (`adapter/setup/`) are stubs that document the steps; they do not automate full environment setup.
 - **Platform-standard artifacts** for `results/omnidocbench/v16/linux-rocm/` were generated on 2026-07-21 (self-contained CDM bundles for `mineru2.5` and `mineru-pipeline`: `run_summary` + `provenance` + `metric_result` + `run_stats` + a SHA256 `prediction_manifest` + `dataset_identity`). The legacy results under `results/omnidocbench/v1.6/` are retained for historical comparison and prediction-source provenance. Validate any bundle with `omnidocbench-rocm validate-bundle results/omnidocbench/v16/linux-rocm`.
 - **VLM empty outputs:** 2 of 1651 VLM pages produced empty predictions (recorded as failures + listed in the prediction manifest).
