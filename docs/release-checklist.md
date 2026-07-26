@@ -33,5 +33,4 @@ already passes integrity and provenance validation.
 - [x] An annotated `v1.0.0` tag targets the merged release commit.
 - [x] GitHub Release contains wheel, source archive, checksum file, and release
   manifest.
-- [ ] Independent maintainer reproduction completed; until then badges remain
-  `community` rather than `verified`.
+- [x] Independent maintainer reproduction completed; badges promoted to `verified`.
