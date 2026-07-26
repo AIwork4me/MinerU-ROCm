@@ -227,4 +227,33 @@ reproducibility:
     only the scoring delta was attributed (see docs/reproducibility.md Non-determinism).
   - The official upstream anchor is sourced from the upstream MinerU README master
     branch; the upstream commit at the time of reading was not pinned.
+reproduction:
+  terms_doc: docs/reproducibility-attestation.md
+  primary_run:
+    operator: AIwork4me maintainer (repo operator; git author AIwork4me)
+    organization_relation: maintainer of this repository
+    hardware: AMD gfx1100 (Radeon PRO W7900, 48 GB), ROCm 7.2, bf16, 1 GPU
+    regenerated_predictions: true
+    regenerated_scores: true
+    independence_level: repeat run
+    note: Maintainer self-attested. No clean-environment automation recorded.
+  secondary_run:
+    performed: true
+    operator: AIwork4me maintainer (same operator/team as primary_run)
+    independence_level: second-machine reproduction
+    same_team: true
+    separate_machine: true
+    clean_environment: unknown
+    reused_predictions: false
+    regenerated_predictions: true
+    regenerated_scores: true
+    hardware: AMD Ryzen AI MAX+ 395 / Radeon 8060S (Strix Halo), Windows ROCm 7.2.1
+    note: Same team, different machine. NOT an independent reproduction.
+  internal_independent_reproduction:
+    performed: false
+  third_party_independent_reproduction:
+    performed: false
+    note: No reproducer without an org relation to the maintainers is recorded.
+      Promotion of any result to independently-reproduced requires a third-party
+      entry appended to docs/reproducibility-attestation.md.
 

@@ -4,7 +4,7 @@
   "title": "MinerU-ROCm REPRO.yaml",
   "description": "Structural contract for REPRO.yaml. The reproducibility level is a documented enum; MinerU 4.x must be explicitly not_validated. SHA-256 field formatting is enforced by scripts/validate_schemas.py (value is a 64-hex digest or the literal 'not_recorded').",
   "type": "object",
-  "required": ["mineru_rocm", "mineru", "mineru_vl_utils", "validated_software", "model", "omnidocbench", "environment", "benchmark", "reproducibility"],
+  "required": ["mineru_rocm", "mineru", "mineru_vl_utils", "validated_software", "model", "omnidocbench", "environment", "benchmark", "reproducibility", "reproduction"],
   "additionalProperties": true,
   "properties": {
     "mineru_rocm": {
@@ -50,6 +50,20 @@
       "required": ["level"],
       "properties": {
         "level": {"type": "string", "enum": ["environment-pinned", "artifact-manifested", "prediction-reproduced", "score-reproduced", "byte-exact"]}
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "required": ["terms_doc", "primary_run", "third_party_independent_reproduction"],
+      "properties": {
+        "primary_run": {
+          "type": "object",
+          "required": ["operator", "independence_level", "regenerated_predictions", "regenerated_scores"]
+        },
+        "third_party_independent_reproduction": {
+          "type": "object",
+          "required": ["performed"]
+        }
       }
     }
   }

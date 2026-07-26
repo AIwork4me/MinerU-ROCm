@@ -2,14 +2,14 @@
   "algorithm": "sha256",
   "tool": "scripts/generate_evidence_manifest.py",
   "tool_version": "1.0",
-  "generated_at": "2026-07-26T15:35:54Z",
-  "git_commit": "cddb8b616f30c66423cb66a30cabdbd9cfe8e309",
+  "generated_at": "2026-07-26T15:38:56Z",
+  "git_commit": "a1cef80ae731eb79d503ef3f9ae58d08e56c7ca5",
   "file_count": 44,
   "entries": [
     {
       "path": "REPRO.yaml",
-      "sha256": "4140c28f87528c8fec82a84ca812c21396e4ebc85ffba9b5172d344957936892",
-      "size": 9101
+      "sha256": "de45071965a4889fc99eeb483cfca66ebe76d567943f04403f23482491f2074d",
+      "size": 10389
     },
     {
       "path": "eval/configs/omnidocbench_v16.yaml",
