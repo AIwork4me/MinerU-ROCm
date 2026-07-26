@@ -16,7 +16,7 @@ mineru 3.4.4（pipeline）；mineru_vl_utils 1.0.5 + vLLM-on-ROCm 0.16.1（VLM�
 ### 关键配置：HSA_OVERRIDE_GFX_VERSION（仅 gfx1100 已验证）
 - **pipeline 后端**（进程内 PyTorch）：**无需** override —— PyTorch-ROCm 自动识别 gfx1100。
 - **VLM 后端经 vLLM**：**必须** `export HSA_OVERRIDE_GFX_VERSION=11.0.0`（实测该 vLLM-on-ROCm 版本所需；仅 gfx1100 验证，非 MinerU 源码要求）。
-- Windows 原生 ROCm 可能不识别此 override（windows-hip 未验证）。
+- Windows：本节配置针对 Linux/vLLM。Windows-HIP 上的 VLM 已单独验证（经 llama.cpp HIP / `vlm-llamacpp`，Strix Halo gfx1151，Overall 95.46；详见 [AIwork4me/MinerU-ROCm](https://github.com/AIwork4me/MinerU-ROCm) 的 `docs/upstream-documentation-source.md`），不走 vLLM，也不依赖此 override。
 
 ### 性能：重要
 - **pipeline**：无需补丁，~3–6 s/页，速度正常。
