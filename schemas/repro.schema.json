@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIwork4me/MinerU-ROCm/schemas/repro.schema.json",
+  "title": "MinerU-ROCm REPRO.yaml",
+  "description": "Structural contract for REPRO.yaml. The reproducibility level is a documented enum; MinerU 4.x must be explicitly not_validated. SHA-256 field formatting is enforced by scripts/validate_schemas.py (value is a 64-hex digest or the literal 'not_recorded').",
+  "type": "object",
+  "required": ["mineru_rocm", "mineru", "mineru_vl_utils", "validated_software", "model", "omnidocbench", "environment", "benchmark", "reproducibility"],
+  "additionalProperties": true,
+  "properties": {
+    "mineru_rocm": {
+      "type": "object",
+      "required": ["repo", "release", "benchmark_run_commits"],
+      "properties": {
+        "release": {
+          "type": "object",
+          "required": ["tag", "commit", "tag_object_sha"],
+          "properties": {
+            "tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+"},
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "tag_object_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+          }
+        }
+      }
+    },
+    "mineru": {"type": "object", "required": ["repo", "commit", "version"]},
+    "mineru_vl_utils": {"type": "object", "required": ["repo", "commit", "version"]},
+    "validated_software": {
+      "type": "object",
+      "required": ["mineru", "mineru_4"],
+      "properties": {
+        "mineru": {
+          "type": "object",
+          "required": ["version", "validated"],
+          "properties": {"validated": {"type": "boolean"}}
+        },
+        "mineru_4": {
+          "type": "object",
+          "required": ["validated", "status"],
+          "properties": {
+            "validated": {"type": "boolean"},
+            "status": {"type": "string", "enum": ["not_validated", "validated"]}
+          }
+        }
+      }
+    },
+    "omnidocbench": {"type": "object", "required": ["version", "scorer_commit"]},
+    "benchmark": {"type": "object"},
+    "reproducibility": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": {"type": "string", "enum": ["environment-pinned", "artifact-manifested", "prediction-reproduced", "score-reproduced", "byte-exact"]}
+      }
+    }
+  }
+}

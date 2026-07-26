@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIwork4me/MinerU-ROCm/schemas/model-card.schema.json",
+  "title": "MinerU-ROCm model card",
+  "description": "Unified field model for every model_card*.json. Support-status values are the documented enum (see docs/reproducibility-attestation.md).",
+  "type": "object",
+  "required": ["schema_version", "model_id", "platforms", "badge", "omnidocbench_version", "overall", "artifacts"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"const": 1},
+    "model_id": {"type": "string", "enum": ["mineru2.5", "mineru-pipeline"]},
+    "model_version": {"type": "string"},
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "enum": ["linux-rocm", "windows-hip"]}
+    },
+    "badge": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["community-tested", "independently-reproduced", "experimental", "not-tested", "unsupported"]
+      }
+    },
+    "eval_date": {"type": "string"},
+    "omnidocbench_version": {"const": "v1.6"},
+    "mineru_software": {
+      "type": "object",
+      "required": ["mineru", "mineru_4"],
+      "properties": {
+        "mineru": {"type": "string"},
+        "mineru_commit": {"type": "string"},
+        "mineru_vl_utils": {"type": "string"},
+        "mineru_4": {"type": "string", "enum": ["not_validated", "validated"]}
+      },
+      "additionalProperties": true
+    },
+    "overall": {"type": "number"},
+    "submetrics": {"type": "object"},
+    "hardware": {"type": "object"},
+    "backend": {"type": "string"},
+    "artifacts": {"type": "object", "minProperties": 1}
+  }
+}
