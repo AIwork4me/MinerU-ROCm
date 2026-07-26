@@ -77,10 +77,8 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
                 stats.append(PageStatus(img.name, f"failed: existing file unreadable: {e}",
                                         error=str(e), seconds=0.0))
                 continue
-            if not existing.strip():
-                stats.append(PageStatus(img.name, "failed: existing prediction is empty",
-                                        error="existing prediction is empty", seconds=0.0))
-                continue
+            # An existing empty .md is a legitimate blank-page prediction (see
+            # the infer path below): resume counts it as ok.
             stats.append(PageStatus(img.name, "ok",
                                     seconds=0.0, attempts=0))
             resumed_existing += 1
@@ -96,9 +94,17 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
                 md = sub.infer_page(img, platform, cfg)
             if not isinstance(md, str):
                 raise TypeError(f"prediction is not a string (got {type(md).__name__})")
-            if not md.strip():
-                raise RuntimeError("empty prediction")
+            # An empty prediction returned by a *successful* inference is a
+            # legitimate blank / image-only page (the model correctly found no
+            # text) -- not a failure. Real inference errors raise, caught below.
+            # Write the (possibly empty) .md so the page can be scored, and
+            # audit the legitimate-empty outcome for visibility.
             out_md.write_text(md, encoding="utf-8")
+            if not md.strip():
+                cfg["empty_markdown_blank_page_count"] = int(
+                    cfg.get("empty_markdown_blank_page_count", 0)) + 1
+                cfg.setdefault(
+                    "empty_markdown_blank_page_events", []).append({"image": img.name})
             directml_fallbacks_after = int(
                 cfg.get("onnxruntime_directml_fallback_count", 0)
             )
@@ -180,6 +186,8 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
         "backend_finalization_error",
         "pipeline_empty_markdown_recovery_count",
         "pipeline_empty_markdown_recovery_events",
+        "empty_markdown_blank_page_count",
+        "empty_markdown_blank_page_events",
     ):
         if key in cfg:
             extra[key] = cfg[key]
