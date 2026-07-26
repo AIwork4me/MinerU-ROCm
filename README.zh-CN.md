@@ -139,6 +139,11 @@ Pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`。已知：1 个空�
 "Local Deployment" 表，作为社区验证锚点，非官方支持。详见
 `docs/reproducibility.md`。
 
+**版本边界：** 已验证版本为 MinerU **3.4.4**（commit `0dfc9460`，记录于
+`REPRO.yaml` 的 `validated_software`）。MinerU 4.x / 4.0 alpha **未经验证**；
+结果不得外推到未测试的 MinerU 版本。CLI/backend 名称（`pipeline`、
+`vlm-vllm`、`vlm-llamacpp`）与该版本一致；`vlm-transformers` 仅为采样验证。
+
 ## License —— 下载权重前必读
 
 本仓为 **Apache-2.0**（原创打包/工具）。MinerU pipeline 遵循 **MinerU Open Source License**

@@ -145,6 +145,12 @@ The official reference (pipeline 86.47, vlm-engine 95.30) is sourced from the
 upstream MinerU README "Local Deployment" table as a community-verified anchor,
 not official support. See `docs/reproducibility.md` for the full recipe.
 
+**Version boundary.** Validated with MinerU **3.4.4** (commit `0dfc9460`,
+recorded in `REPRO.yaml` under `validated_software`). MinerU 4.x / 4.0 alpha
+has **not** been validated; results must not be extrapolated to untested
+MinerU releases. CLI/backend names (`pipeline`, `vlm-vllm`, `vlm-llamacpp`)
+match that version; `vlm-transformers` is sample-only.
+
 Release consumers should also read [`docs/release-artifact.md`](docs/release-artifact.md),
 [`docs/hardware-matrix.md`](docs/hardware-matrix.md), and
 [`docs/architecture.md`](docs/architecture.md). The release checklist is

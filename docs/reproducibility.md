@@ -2,6 +2,10 @@
 
 A score is only meaningful if someone else can reproduce it from the committed repo. The canonical published results are the **OmniDocBench-ROCm platform CDM bundles** under `results/omnidocbench/v16/{linux-rocm,windows-hip}/`; the standalone `mineru-rocm` CLI remains available for developer debugging. `REPRO.yaml` is the single source of truth (pinned commits, byte-exact weight/GT SHAs, scorer commit, environments, the metric formula, the official anchors, and the ROCm recipes).
 
+## MinerU version boundary
+
+Validated with MinerU **3.4.4** (upstream commit `0dfc9460cd9ab693b9af60ae3fbffd7bc111b062`; `mineru_vl_utils` 1.0.5). This is recorded structurally in `REPRO.yaml` under `validated_software`. **MinerU 4.x / 4.0 alpha has not been validated** and is explicitly marked `not_validated`; results must not be extrapolated to untested MinerU releases. The CLI/backend names used here (`pipeline`, `vlm-vllm`, `vlm-llamacpp`) are the ones validated against MinerU 3.4.4; `vlm-transformers` is sample-only.
+
 ## Results (OmniDocBench v1.6, full 1651 pages)
 
 | Backend | Overall | Text EditDist ↓ | Formula CDM ↑ | Table TEDS ↑ | read-order EditDist |

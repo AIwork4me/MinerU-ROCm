@@ -16,6 +16,24 @@ mineru_vl_utils:
   repo: https://github.com/opendatalab/mineru-vl-utils
   commit: cc467faaddb53d8b276cedf88f09302f540a7b83
   version: 1.0.5
+validated_software:
+  mineru:
+    version: "3.4.4"
+    commit: 0dfc9460cd9ab693b9af60ae3fbffd7bc111b062
+    source: "git checkout at the validated commit; pip install -U 'mineru[all]'"
+    validated: true
+    scope: "linux-rocm pipeline + vlm-vllm; windows-hip pipeline. The windows-hip VLM (vlm-llamacpp) runs mineru_vl_utils against a llama.cpp HIP server, not the mineru pipeline package."
+  mineru_vl_utils:
+    version: "1.0.5"
+    validated: true
+  mineru_4:
+    validated: false
+    status: "not_validated"
+    note: "MinerU 4.x / 4.0 alpha was not covered by this validation. Results must not be extrapolated to untested MinerU releases."
+  cli_backend_names:
+    validated: ["pipeline", "vlm-vllm", "vlm-llamacpp"]
+    not_validated: ["vlm-transformers"]
+    note: "vlm-transformers is sample-only (benchmark.full_1651.vlm_transformers: not_run)."
 model:
   vlm:
     hf_repo: opendatalab/MinerU2.5-Pro-2605-1.2B
