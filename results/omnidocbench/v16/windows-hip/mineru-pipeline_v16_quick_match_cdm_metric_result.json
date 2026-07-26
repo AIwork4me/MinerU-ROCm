@@ -133,7 +133,7 @@
         "metric_debug": {
             "CDM": {
                 "stage": "CDM",
-                "workers": 8,
+                "workers": 13,
                 "sample_count": 2352,
                 "timeout_case_count": 0,
                 "timeout_cases": [],
@@ -257,7 +257,7 @@
         "metric_debug": {
             "TEDS": {
                 "stage": "TEDS",
-                "workers": 16,
+                "workers": 13,
                 "timeout_sec": 120.0,
                 "sample_count": 665,
                 "timeout_case_count": 0,
@@ -321,7 +321,7 @@
         }
     },
     "match_debug": {
-        "workers": 24,
+        "workers": 13,
         "page_count": 1651,
         "quick_match_truncated_timeout_sec": 300,
         "match_timeout_sec": 420,

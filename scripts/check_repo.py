@@ -40,7 +40,7 @@ def find_engine_imports(pkg_dir: Path) -> list[str]:
 
 
 def _load_lock():
-    p = REPO / "reproducibility.lock.yaml"
+    p = REPO / "REPRO.yaml"
     if not p.is_file():
         return None
     import yaml  # PyYAML is a core dep
@@ -50,7 +50,7 @@ def _load_lock():
 def check_lock_sections(lock) -> list[str]:
     if lock is None:
         return []
-    return [f"reproducibility.lock.yaml missing section: {k}" for k in REQUIRED_LOCK_SECTIONS if k not in lock]
+    return [f"REPRO.yaml missing section: {k}" for k in REQUIRED_LOCK_SECTIONS if k not in lock]
 
 
 def check_spdx(repo=REPO) -> list[str]:
@@ -417,11 +417,11 @@ def check_score_commands_have_scorer_args(repo=REPO) -> list[str]:
             if "--omnidocbench-repo" not in block and "OMNIDOCBENCH_REPO" not in block:
                 rel = p.relative_to(repo).as_posix()
                 findings.append(f"{rel}: `mineru-rocm score` example lacks --omnidocbench-repo / OMNIDOCBENCH_REPO")
-    lockp = repo / "reproducibility.lock.yaml"
+    lockp = repo / "REPRO.yaml"
     if lockp.is_file():
         for line in lockp.read_text(encoding="utf-8").splitlines():
             if "mineru-rocm score" in line and "--omnidocbench-repo" not in line:
-                findings.append("reproducibility.lock.yaml: rocm_recipe.cli score line lacks --omnidocbench-repo")
+                findings.append("REPRO.yaml: rocm_recipe.cli score line lacks --omnidocbench-repo")
     return findings
 
 

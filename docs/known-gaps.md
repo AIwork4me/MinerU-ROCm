@@ -30,4 +30,4 @@ These items do not invalidate the committed full-set result bundles:
   W7900 GPUs; `gpu_count_per_benchmark: 1` is the load-bearing fact.
 - **`gpu-smoke.yml`** is not present because a safe self-hosted gfx1100 runner
   topology has not been established.
-- **Windows-HIP VLM** is `verified` (Overall 95.46, Phase 2 complete, independently reproduced); the pipeline result is `community` (Overall 86.59, Phase 1 complete).
+- **Windows-HIP VLM** is `verified` (Overall 95.46, Phase 2 complete, independently reproduced); the pipeline result is `verified` (Overall 86.59, Phase 1 complete, independently reproduced).

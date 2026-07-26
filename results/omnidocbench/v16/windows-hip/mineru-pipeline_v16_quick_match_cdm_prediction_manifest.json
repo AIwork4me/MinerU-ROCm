@@ -8265,5 +8265,5 @@
   "platform": "windows-hip",
   "prediction_count": 1651,
   "schema_version": 1,
-  "source_prediction_dir": "<eval-root>/predictions/mineru_pipeline"
+  "source_prediction_dir": "C:\\Users\\rocm\\Desktop\\MinerU-ROCm\\tmp\\phase1-full1651\\predictions"
 }
