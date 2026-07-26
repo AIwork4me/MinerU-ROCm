@@ -1,0 +1,230 @@
+{
+  "algorithm": "sha256",
+  "tool": "scripts/generate_evidence_manifest.py",
+  "tool_version": "1.0",
+  "generated_at": "2026-07-26T15:35:54Z",
+  "git_commit": "cddb8b616f30c66423cb66a30cabdbd9cfe8e309",
+  "file_count": 44,
+  "entries": [
+    {
+      "path": "REPRO.yaml",
+      "sha256": "4140c28f87528c8fec82a84ca812c21396e4ebc85ffba9b5172d344957936892",
+      "size": 9101
+    },
+    {
+      "path": "eval/configs/omnidocbench_v16.yaml",
+      "sha256": "133228816344acf4375ef187cf3656f16fcdef6398d31ad8d7a35c18f3b8e32f",
+      "size": 363
+    },
+    {
+      "path": "model_card.json",
+      "sha256": "a3da0dcee95ad275d19705a1e5d12be9feee405156dcd183fc0e63e90f653dbe",
+      "size": 1737
+    },
+    {
+      "path": "model_card.pipeline.json",
+      "sha256": "6897a0e37dc7cf5bc99ae9ec978b7f074b96e37441ecb23da46c4b78efb25b33",
+      "size": 2108
+    },
+    {
+      "path": "model_card.pipeline.windows-hip.json",
+      "sha256": "2cede7af73adad6aa702fc50965e0b710a2a8befd59ecccb8958a028199885c0",
+      "size": 1947
+    },
+    {
+      "path": "model_card.windows-hip.json",
+      "sha256": "9850bb358960b3e9f58ba6d79231543e0eb2460bdda7fb3b6b68cea204ebc1f3",
+      "size": 2543
+    },
+    {
+      "path": "results/omnidocbench/v1.6/pipeline/_errors.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "results/omnidocbench/v1.6/pipeline/metric_result.json",
+      "sha256": "9caebd71d498856661bc6979253226fbe0ce5f26cd8565c19b6ba319be7352aa",
+      "size": 10153
+    },
+    {
+      "path": "results/omnidocbench/v1.6/pipeline/predict.log.tail",
+      "sha256": "70d77c7c58deb42c1ec877a4ab4e6b952dee5dda38ae16f6ad5df286a4a726fa",
+      "size": 384
+    },
+    {
+      "path": "results/omnidocbench/v1.6/pipeline/run_manifest.json",
+      "sha256": "b380f73fa66860b85c0e83317cc975602a1631fd76c44fc9f76a64f8da469278",
+      "size": 933
+    },
+    {
+      "path": "results/omnidocbench/v1.6/pipeline/sample_predictions/manifest.json",
+      "sha256": "7fd99ec978bbba9e80395e847000e975845929249b935c5dadb3a0d90b370e56",
+      "size": 1472
+    },
+    {
+      "path": "results/omnidocbench/v1.6/vlm-vllm/_errors.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "results/omnidocbench/v1.6/vlm-vllm/metric_result.json",
+      "sha256": "a038b2bad304409fa40d07f1e22eec25548708b717a907b6ce74440d008eeda7",
+      "size": 10247
+    },
+    {
+      "path": "results/omnidocbench/v1.6/vlm-vllm/predict.log.tail",
+      "sha256": "6cef14a65b2a4f6df06d890b35e63c42c7af2449a7824404210c3d2e9a93537b",
+      "size": 254
+    },
+    {
+      "path": "results/omnidocbench/v1.6/vlm-vllm/run_manifest.json",
+      "sha256": "8638bdf228476e596a4c8b37dbaf513362c5f553beebe291a8013ac0af181f21",
+      "size": 954
+    },
+    {
+      "path": "results/omnidocbench/v1.6/vlm-vllm/sample_predictions/manifest.json",
+      "sha256": "ab1428563ac38a082cf53fb0f7429c2087917775109b39d84a9fcd06da776082",
+      "size": 1472
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_dataset_identity.json",
+      "sha256": "f29578a108406deb4d173a1db457608d1cee09c85f6b21bef83be1d9dc03861b",
+      "size": 236
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_metric_result.json",
+      "sha256": "d5e9ea8e9119496a38d9d8805d0ae0f1373794f0d2d4d976e29cdcd6e821b0ea",
+      "size": 15886
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json",
+      "sha256": "65a6ff4ce252906fc134780bcd41367f9fcf76d25b461e7b864d1e858d7976ac",
+      "size": 335004
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_provenance.json",
+      "sha256": "5119bacf78406d64e2cb864cd68ed6296384d6ba1a2ed163b419f2b8e5ea8678",
+      "size": 2287
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_run_stats.json",
+      "sha256": "5d42d58da4ad1eff39333d2b0a0bd146cf1aeab9a981fd98a553459c9dec3cf6",
+      "size": 249364
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_run_summary.json",
+      "sha256": "a382c7299eec7bd5ac6f814984a0a2eccf670da5bde2e23f1f985ed9f1a64bbd",
+      "size": 1227
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_scoring_config.yaml",
+      "sha256": "133228816344acf4375ef187cf3656f16fcdef6398d31ad8d7a35c18f3b8e32f",
+      "size": 363
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_dataset_identity.json",
+      "sha256": "f29578a108406deb4d173a1db457608d1cee09c85f6b21bef83be1d9dc03861b",
+      "size": 236
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_metric_result.json",
+      "sha256": "20a06cddcd5865cecff72933abca8c59b308325b5381c21ca5c724ffe98aef0c",
+      "size": 15939
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_prediction_manifest.json",
+      "sha256": "9f4bf28e81e3bd9c981c1e879eafa29bde96594303accbb44e0b871590b097eb",
+      "size": 334878
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_provenance.json",
+      "sha256": "41d1390025f149cf2c53b16d7000521aaf7d9e39f139fccf90b01fea483027e8",
+      "size": 2345
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_run_stats.json",
+      "sha256": "9699846aac2e23377a28ebfcde90e585c3299385d52547d39436772ef1ffa84a",
+      "size": 249421
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_run_summary.json",
+      "sha256": "de46689a8b4b575eda65692cb0db9ca8852e1c8e9dcf868be2d6523381645f63",
+      "size": 1664
+    },
+    {
+      "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_scoring_config.yaml",
+      "sha256": "133228816344acf4375ef187cf3656f16fcdef6398d31ad8d7a35c18f3b8e32f",
+      "size": 363
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_dataset_identity.json",
+      "sha256": "f29578a108406deb4d173a1db457608d1cee09c85f6b21bef83be1d9dc03861b",
+      "size": 236
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_metric_result.json",
+      "sha256": "42528062645fff6d43536f05997bd2aa75effe59eb4baf695970bbf1fedbd176",
+      "size": 15878
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json",
+      "sha256": "0c36bb569ceb6728c5e805181a0782fbc062fcfc3bd7932dc4af4d3b2c7b2f95",
+      "size": 335087
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_provenance.json",
+      "sha256": "73ec8e27ece08d8c4a8ad1380c76a033c7421ec5a121a37cbe5b00b00f479647",
+      "size": 2322
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_run_stats.json",
+      "sha256": "f5a922c3d84b085a3079478c810ef9025a60544d1fa84c720cae2d1352ee2224",
+      "size": 308989
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_run_summary.json",
+      "sha256": "3d527bb7c1a3ca676bbd48f854322002c77120bdea537a7f1d9bc424bea0048c",
+      "size": 1014
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_scoring_config.yaml",
+      "sha256": "b5a95007de166d7e45b857d8278781e87e52a8ec9478d25faea1e2ddb14a57a1",
+      "size": 752
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_dataset_manifest.json",
+      "sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496",
+      "size": 42208096
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_metric_result.json",
+      "sha256": "b67d8a793c4a8ca74206e594a2aa7221564273a79dd6ed85d6a1ef3becc5cbae",
+      "size": 16046
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_prediction_manifest.json",
+      "sha256": "e264a2c77f04bd0ba8d7e9a0ca13f62961d4c3a01c8166290140d092afc39d9b",
+      "size": 334945
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_provenance.json",
+      "sha256": "119ec89c53796269320572a3690f47f49cbb07faa4dda93700c299d628317ac4",
+      "size": 2453
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_stats.json",
+      "sha256": "b97ea338ea7febb6f51674dae9ef2d12dcff34fa38975722eb94f52c7af1ad4c",
+      "size": 282674
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_summary.json",
+      "sha256": "4f34d7e366cc94ec454518a48c6804271dcdff6fcd7058ae578de64282b8493e",
+      "size": 1784
+    },
+    {
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_scoring_config.yaml",
+      "sha256": "101d5b211aa499fb63e22fe93591d070119581de97cbcf12780ed9a7a068c26b",
+      "size": 776
+    }
+  ]
+}
