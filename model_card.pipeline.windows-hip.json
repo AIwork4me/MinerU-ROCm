@@ -3,7 +3,7 @@
   "model_id": "mineru-pipeline",
   "model_version": "3.4.4",
   "platforms": ["windows-hip"],
-  "badge": {"windows-hip": "community"},
+  "badge": {"windows-hip": "community-tested"},
   "eval_date": "2026-07-23",
   "omnidocbench_version": "v1.6",
   "overall": 86.59,

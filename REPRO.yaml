@@ -1,9 +1,11 @@
 mineru_rocm:
   repo: https://github.com/AIwork4me/MinerU-ROCm
   release:
-    tag: v0.1.0
-    commit: 839776e1774a1d85be8f9314a830e612d44a6926
-    tag_object_sha: dd591469d009cac246f5090daa7398623d2fd878
+    # Latest existing release tag at the time of writing (HEAD 6a64af5 is newer
+    # and untagged). Annotated tag; commit = peeled tag commit.
+    tag: v1.1.0
+    commit: 339a5e5699f093e680cf3c646dba94f7ad324a2a
+    tag_object_sha: 04be8fe7659ed2c2771e9f03b6edfd62ef2193ec
   benchmark_run_commits:
     pipeline: e05eec322dd8bf45447c3dec53349454f0424e61
     vlm_vllm: b75f788419d35a4210c201159a6c67923d60d65c
@@ -197,4 +199,32 @@ benchmark:
     inference_engine: vlm-engine
     provenance_note: Official anchors are OmniDocBench v1.6 Overall from the upstream
       README 'Local Deployment' table. The prior 'official 95.75' was unverified and
-      is withdrawn.
+      is withdrawn. The upstream MinerU commit at the time these anchors were read
+      was NOT pinned (source_url points at the moving master branch); the anchors are
+      therefore a community-verified contextual reference, not an immutable citation.
+reproducibility:
+  level: artifact-manifested
+  levels_documented:
+    environment-pinned: Pinned commits, venvs, the ROCm recipe, and the metric formula
+      are recorded in this lock.
+    artifact-manifested: Locally-available artifacts carry SHA-256 (VLM safetensors +
+      config, GT-full, eval_config, pipeline layout/formula/ocr); regenerate the
+      manifest with scripts/generate_evidence_manifest.py.
+    prediction-reproduced: Each formal prediction is represented by filename + SHA-256
+      in its committed prediction_manifest; bulk Markdown predictions stay out of Git.
+    score-reproduced: metric_result.json is committed and regenerable from the pinned
+      scorer commit.
+    byte-exact: All inputs and artifacts carry SHA-256 AND re-runs are bit-identical.
+      NOT reached in this repo (see limitations).
+  limitations:
+  - pipeline_weights.table_sha256 is not_recorded; the table sub-model is pinned by
+    PDF-Extract-Kit-1.0 revision ed6b654c but its file SHA was not recorded.
+  - canary GT (gt_json_canary_sha256, canary_manifest_sha256) is not_recorded; the
+    canary subset is not materialized (docs/known-gaps.md).
+  - environment.inference.hip_visible_devices.pipeline is not_recorded in the historic
+    Linux run manifest; gpu_count_per_benchmark = 1 is the load-bearing fact.
+  - VLM (vLLM, bf16) shows run-to-run inference drift that was not separately isolated;
+    only the scoring delta was attributed (see docs/reproducibility.md Non-determinism).
+  - The official upstream anchor is sourced from the upstream MinerU README master
+    branch; the upstream commit at the time of reading was not pinned.
+

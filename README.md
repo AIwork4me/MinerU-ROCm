@@ -21,6 +21,14 @@
 - **Most important limitation.** **Not precision-aligned.** No same-engine CUDA control exists; the upstream headline may be measured with a different engine. The official anchor (vlm-engine 95.30) is aligned to the upstream README "Local Deployment" table and is **community-verified, not official support**.
 - **Upstream.** This is a port OF [opendatalab/MinerU](https://github.com/opendatalab/MinerU); the [omnidocbench-rocm](https://github.com/AIwork4me/OmniDocBench-ROCm) engine is one *optional* consumer (install the `[platform]` extra), not the definition of this repo.
 
+> **Support scope.** These configurations are **community-tested** on the
+> explicitly listed hardware and software versions (see
+> [`docs/hardware-matrix.md`](docs/hardware-matrix.md)). They do **not**
+> represent generic AMD GPU support, MinerU upstream support guarantees, or AMD
+> product certification. Status terms (`community-tested` /
+> `independently-reproduced` / `experimental` / `not-tested`) are defined in
+> [`docs/reproducibility-attestation.md`](docs/reproducibility-attestation.md).
+
 ## Install
 
 The core package is GPU-free and has no platform dependency.
@@ -114,15 +122,13 @@ developer debugging — see `docs/reproducibility.md` for the full recipe.
 | **ours MinerU2.5-Pro (vlm-vllm, ROCm)** | **95.56** | 0.0359 | 96.73 | 93.54 |
 | ours MinerU2.5-Pro (vlm-transformers, ROCm) | _sample-only_ | | | |
 
-The `vlm-vllm` row is reproduced on linux-rocm (self-attested, `badge: community`):
-1651/1651 pages attempted, 1649 non-empty predictions (2 empty), no process
-crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240.
-Overall 95.56 is consistent with the published upstream reference range
-1651/1651 pages attempted, 1649 non-empty predictions (2 empty), no process
-crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240. The
-lm-llamacpp row is reproduced on windows-hip (Strix Halo): 1649/1651 ok,
-2 empty (cover/decoration pages), Overall 95.46 identical to the Linux vLLM
-standalone score. See docs/windows-vlm-phase2.md.
+The `vlm-vllm` row is reproduced on linux-rocm (self-attested, `badge: community`): 1651/1651 pages attempted, 1649 non-empty predictions (2 empty), no process crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240. Overall 95.56 is consistent with the upstream vlm-engine anchor (95.30; Δ +0.26 pp — **not** a controlled CUDA-vs-ROCm comparison). The `vlm-llamacpp` row is reproduced on windows-hip (Strix Halo): 1649/1651 ok, 2 empty (cover/decoration pages), Overall 95.46. See `docs/windows-vlm-phase2.md`.
+
+### Results — MinerU 3.4 Pipeline (supplementary, `mineru-pipeline`)
+
+| Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
+|---|---:|---:|---:|---:|
+| _official_ MinerU 3.4 pipeline _(upstream README; community-verified, not official support)_ | 86.47 | — | — | — |
 | **ours MinerU 3.4 pipeline (ROCm gfx1100, linux-rocm)** | **86.48** | 0.0566 | 83.07 | 82.04 |
 | **ours MinerU 3.4 pipeline (Strix Halo, windows-hip)** | **86.59** | 0.0565 | 83.39 | 82.04 |
 
@@ -136,9 +142,11 @@ supplementary card in the same repo — see `model_card.pipeline.json` and
 ## Reproducibility
 
 [`REPRO.yaml`](REPRO.yaml) is the single source of
-truth — pinned commits, byte-exact weight/GT SHA256 cross-checked against the
-upstream HF repos, environment versions, and the metric formula. Verified values
-were populated from the full 1651-page reruns completed on 2026-07-19.
+truth — pinned commits, SHA-256-pinned weights/GT (where recorded; see
+`reproducibility.level` = `artifact-manifested`, plus the documented
+`not_recorded` limitations), environment versions, and the metric formula.
+Verified values were populated from the full 1651-page reruns completed on
+2026-07-19.
 
 Hardware: AMD gfx1100 (Radeon PRO W7900), 48 GB VRAM, ROCm 7.2, bf16.
 The official reference (pipeline 86.47, vlm-engine 95.30) is sourced from the

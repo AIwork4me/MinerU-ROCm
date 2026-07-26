@@ -1,6 +1,6 @@
 # Reproducibility
 
-A score is only meaningful if someone else can reproduce it from the committed repo. The canonical published results are the **OmniDocBench-ROCm platform CDM bundles** under `results/omnidocbench/v16/{linux-rocm,windows-hip}/`; the standalone `mineru-rocm` CLI remains available for developer debugging. `REPRO.yaml` is the single source of truth (pinned commits, byte-exact weight/GT SHAs, scorer commit, environments, the metric formula, the official anchors, and the ROCm recipes).
+A score is only meaningful if someone else can reproduce it from the committed repo. The canonical published results are the **OmniDocBench-ROCm platform CDM bundles** under `results/omnidocbench/v16/{linux-rocm,windows-hip}/`; the standalone `mineru-rocm` CLI remains available for developer debugging. `REPRO.yaml` is the single source of truth (pinned commits, SHA-256-pinned weights/GT **where recorded** — see `reproducibility.level: artifact-manifested` and the `not_recorded` limitations, plus the scorer commit, environments, the metric formula, the official anchors, and the ROCm recipes).
 
 ## MinerU version boundary
 
@@ -88,9 +88,9 @@ The tested server launch script is tracked in `examples/serve_vlm_vllm.sh`; its 
 
 ## Non-determinism
 
-- **pipeline**: deterministic within a fixed environment (byte-identical predictions). The Windows-HIP score is +0.11 pp from linux-rocm, within the declared cross-platform tolerance.
+- **pipeline**: deterministic within a fixed environment (the recorded reruns produced matching predictions on the same machine). The Windows-HIP score is +0.11 pp from linux-rocm, within the declared cross-platform tolerance.
 - **VLM (vLLM)**: the platform CDM-scored Overall is **95.56**; the prior standalone-path score was **95.46** (same 1651 predictions, scorer revision `2b161d0`). The Δ +0.10 pp is the Formula-CDM submetric (96.46 → 96.73), attributable to the CDM scoring configuration at scoring time — **not** run-to-run inference drift. Inference-level run-to-run drift was not separately isolated.
 
 ## Provenance in the lock
 
-`REPRO.yaml` records: the `mineru_rocm.release` tag + release commit + annotated-tag object SHA, the **per-run benchmark commits** (`mineru_rocm.benchmark_run_commits`, also recorded in each `run_manifest.json`), the **upstream `mineru`/`mineru_vl_utils` git commits** (resolved via `git ls-remote` against the release tags), byte-exact weight + GT SHAs, the scorer commit, both venvs' full environment, the official anchors, and the metric formula. Deferred fields (`canary_*`, `table_sha256`) are annotated `→ docs/known-gaps.md`.
+`REPRO.yaml` records: the `mineru_rocm.release` tag + release commit + annotated-tag object SHA, the **per-run benchmark commits** (`mineru_rocm.benchmark_run_commits`, also recorded in each `run_manifest.json`), the **upstream `mineru`/`mineru_vl_utils` git commits** (resolved via `git ls-remote` against the release tags), SHA-256-pinned weight + GT artifacts **where recorded** (deferred fields `canary_*`, `table_sha256` are `not_recorded` — see `reproducibility.limitations` and `→ docs/known-gaps.md`), the scorer commit, both venvs' full environment, the official anchors, and the metric formula.

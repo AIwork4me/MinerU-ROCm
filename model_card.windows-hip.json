@@ -1,7 +1,14 @@
 {
+  "schema_version": 1,
   "model_id": "mineru2.5",
-  "platform": "windows-hip",
+  "model_version": "2605",
+  "platforms": ["windows-hip"],
+  "badge": {"windows-hip": "community-tested"},
+  "eval_date": "2026-07-24",
+  "omnidocbench_version": "v1.6",
+  "mineru_software": {"mineru": "3.4.4", "mineru_commit": "0dfc9460cd9ab693b9af60ae3fbffd7bc111b062", "mineru_vl_utils": "1.0.5", "mineru_4": "not_validated"},
   "backend": "vlm-llamacpp",
+  "overall": 95.46,
   "backend_detail": {
     "server": "llama.cpp HIP (build b9892, commit ee445f93)",
     "quantization": "Q8_0 (text + mmproj)",
@@ -34,11 +41,18 @@
   },
   "comparison": {
     "baseline": "Linux vLLM on ROCm (1,651 pages)",
-    "baseline_overall": 95.46,
-    "delta_overall": 0.0
+    "baseline_overall": 95.56,
+    "delta_overall": -0.1
   },
-  "bundle": "results/omnidocbench/v16/windows-hip/",
-  "source_commit": "274c4fe",
-  "community_badge": "community",
-  "_note": "badge remains 'community' pending independent reproduction per release-checklist.md"
+  "artifacts": {
+    "bundle_readme": "results/omnidocbench/v16/windows-hip/README.md",
+    "metric_result": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_metric_result.json",
+    "prediction_manifest": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_prediction_manifest.json",
+    "provenance": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_provenance.json",
+    "run_stats": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_stats.json",
+    "run_summary": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_summary.json",
+    "scoring_config": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_scoring_config.yaml"
+  },
+  "source_commit": "274c4fe6ecc9ae2a1d19c5cea75a4a9cdd55e31a",
+  "note": "Windows-HIP VLM community-tested result (Phase 2). The baseline_overall is the Linux vLLM platform-CDM 95.56 (same prediction set, different platform); the prior standalone-path Linux score was 95.46. Not independently-reproduced; see docs/reproducibility-attestation.md."
 }

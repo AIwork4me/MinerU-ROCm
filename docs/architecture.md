@@ -23,7 +23,7 @@ It does not fork model weights or replace the upstream model APIs.
 | Linux pipeline | In-process MinerU 3.4.4 | PyTorch ROCm; pipeline ONNX components may use CPU |
 | Linux VLM | OpenAI-compatible vLLM server | vLLM ROCm on one gfx1100 GPU |
 | Windows pipeline | In-process MinerU 3.4.4 | Windows ROCm PyTorch plus ONNX Runtime DirectML |
-| Windows VLM | Not released | Phase 2 serving runtime remains exploratory |
+| Windows VLM | llama.cpp HIP server (`vlm-llamacpp`) | HIP via the llama.cpp ROCm build (Strix Halo, gfx1151) |
 
 On Windows, all compatible ONNX sessions are DirectML-first. The known
 DirectML-incompatible `slanet-plus.onnx` control-flow model is routed through an
@@ -39,5 +39,6 @@ every formal prediction is represented by filename and SHA-256 in its manifest.
 
 The primary VLM card is `model_card.json`. The pipeline is a supplementary
 result with `model_card.pipeline.json` and platform-specific cards. A
-`community` badge is self-attested; promotion to `verified` requires an
-independent maintainer reproduction.
+`community-tested` badge is self-attested by the repo maintainers; promotion to
+`independently-reproduced` requires a separate-operator reproduction per
+`docs/reproducibility-attestation.md`. Status terms are defined there.

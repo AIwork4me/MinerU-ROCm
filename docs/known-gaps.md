@@ -1,7 +1,8 @@
 # Known gaps
 
-Track the open items for `MinerU-ROCm` here. A `verified` badge requires these
-to be resolved or explicitly scoped. This list covers the pipeline path
+Track the open items for `MinerU-ROCm` here. Promotion from `community-tested`
+to `independently-reproduced` requires these to be resolved or explicitly scoped
+(see `docs/reproducibility-attestation.md`). This list covers the pipeline path
 (MinerU 3.4); VLM-path gaps are tracked separately.
 
 - **ONNX tables run on CPU on Linux ROCm.** The RapidOCR / RapidTable ONNX
@@ -11,9 +12,11 @@ to be resolved or explicitly scoped. This list covers the pipeline path
 - **`MINERU_FORMULA_CH_SUPPORT` must stay off.** Setting it to `true` pulls
   native PaddlePaddle-GPU, which has no ROCm wheel for this stack. Keep it
   `false` and use the fallback formula renderer.
-- **Windows-HIP VLM is now verified.** Both Phase 1 pipeline (Overall 86.59)
-  and Phase 2 VLM llama.cpp HIP (Overall 95.46, identical to the Linux vLLM
-  CDM-scored 95.56 baseline) are complete on Strix Halo with conformant CDM bundles.
+- **Windows-HIP VLM is `community-tested`.** Both Phase 1 pipeline (Overall
+  86.59) and Phase 2 VLM llama.cpp HIP (Overall 95.46, same prediction set as
+  the Linux vLLM platform-CDM 95.56) are complete on Strix Halo with conformant
+  CDM bundles. Not `independently-reproduced` (see
+  `docs/reproducibility-attestation.md`).
 
 ## Deferred upstream-readiness backlog
 
@@ -30,4 +33,4 @@ These items do not invalidate the committed full-set result bundles:
   W7900 GPUs; `gpu_count_per_benchmark: 1` is the load-bearing fact.
 - **`gpu-smoke.yml`** is not present because a safe self-hosted gfx1100 runner
   topology has not been established.
-- **Windows-HIP VLM** is `community` (Overall 95.46, Phase 2 complete); the pipeline result is `community` (Overall 86.59, Phase 1 complete). Independent reproduction is pending; badge upgrades to `verified` on successful independent repro.
+- **Windows-HIP VLM** is `community-tested` (Overall 95.46, Phase 2 complete); the pipeline result is `community-tested` (Overall 86.59, Phase 1 complete). Promotion to `independently-reproduced` is pending a separate-operator reproduction per `docs/reproducibility-attestation.md`.

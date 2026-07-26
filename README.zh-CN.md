@@ -13,6 +13,13 @@
 
 > 国内用户优先使用镜像与 ModelScope 拉取模型/数据集，速度更稳定。
 
+> **支持范围：** 以下配置仅在明确列出的硬件与软件版本上经过**社区验证**
+> （community-tested，见 [`docs/hardware-matrix.md`](docs/hardware-matrix.md)）。
+> 这些**不代表**通用 AMD GPU 支持、MinerU 上游官方支持保证，也不代表 AMD 产品认证。
+> 状态术语（`community-tested` / `independently-reproduced` / `experimental` /
+> `not-tested`）定义见
+> [`docs/reproducibility-attestation.md`](docs/reproducibility-attestation.md)。
+
 ## Install（安装）
 
 核心包不依赖 GPU，也无平台依赖。
@@ -100,16 +107,16 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 | Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
 |---|---:|---:|---:|---:|
 | _official_ MinerU2.5-Pro _(上游 README vlm-engine 行；社区验证，非官方支持)_ | 95.30 | — | — | — |
+| **ours MinerU2.5-Pro（vlm-llamacpp，Windows-HIP）** | **95.46** | 0.0373 | 97.01 | 93.11 |
 | **ours MinerU2.5-Pro（vlm-vllm，ROCm）** | **95.56** | 0.0359 | 96.73 | 93.54 |
 | ours MinerU2.5-Pro（vlm-transformers，ROCm） | _仅采样_ | | | |
 
 `vlm-vllm` 行在 linux-rocm **已复现**（自证，`badge: community`）：1651/1651 页
 已尝试，1649 个产生非空预测（2 个空输出），无进程崩溃；单卡（gfx1100）约
-7 小时；阅读顺序 EditDist 0.1240。Overall 95.56 与公开发布的上游参考区间**一致**
-（vlm-engine 95.30；delta +0.26 pp —— **非**受控 CUDA-vs-ROCm 对照）。上游锚点
-取自上游 README "Local Deployment" 表，属**社区验证、非官方支持** —— 见
-`REPRO.yaml`（`benchmark.official_reference`）。`windows-hip`
-仍为 `community-wanted`（暂无结果）。
+7 小时；阅读顺序 EditDist 0.1240。Overall 95.56 与上游 vlm-engine 锚点**一致**
+（95.30；Δ +0.26 pp —— **非**受控 CUDA-vs-ROCm 对照）。`vlm-llamacpp` 行在
+windows-hip（Strix Halo）**已复现**：1649/1651 成功，2 个空输出（封面/装饰页），
+Overall 95.46。详见 `docs/windows-vlm-phase2.md`。
 
 > **历史分数说明：** 此前独立 `mineru-rocm score` 路径在同一份 1651 页预测上得分为
 > **95.46**（Formula CDM 96.46）；当前平台 CDM 得分 **95.56**（Formula CDM 96.73）。
@@ -120,9 +127,9 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 
 | Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
 |---|---:|---:|---:|---:|
-| _official_ MinerU 3.4 pipeline | 86.47 | — | — | — |
+| _official_ MinerU 3.4 pipeline _(上游 README；社区验证，非官方支持)_ | 86.47 | — | — | — |
 | **ours MinerU 3.4 pipeline（ROCm gfx1100，linux-rocm）** | **86.48** | 0.0566 | 83.07 | 82.04 |
-| windows-hip | _community-wanted_ | | | |
+| **ours MinerU 3.4 pipeline（Strix Halo，windows-hip）** | **86.59** | 0.0565 | 83.39 | 82.04 |
 
 Pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`。已知：1 个空输出页面。
 主 registry card 为 `mineru2.5`（VLM）；pipeline 为同仓补充 card —— 见
@@ -131,7 +138,8 @@ Pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`。已知：1 个空�
 ## Reproducibility（可复现性）
 
 [`REPRO.yaml`](REPRO.yaml) 是唯一事实来源 ——
-锁定的 commit、与上游 HF 仓交叉校验的逐字节权重/GT SHA256、环境版本，以及
+锁定的 commit、SHA-256 记录的权重/GT（已记录部分；见 `reproducibility.level` =
+`artifact-manifested` 及其中文档化的 `not_recorded` 限制）、环境版本，以及
 指标公式。已验证值来自 2026-07-19 完成的全量 1651 页重跑。
 
 硬件：AMD gfx1100（Radeon PRO W7900），48 GB VRAM，ROCm 7.2，bf16。
@@ -161,7 +169,7 @@ license —— 视为授权不明，请勿再分发。完整分解见 [NOTICE](N
 ## Known Gaps（已知限制）
 
 - `smoke` 后端输出的是占位文本，并非真实 OCR。CI/conformance 可通过 `--backend smoke` 验证适配器契约而无需 GPU。
-- **Windows-HIP** 为 `community-wanted` —— 尚无正式结果。两个 model card 的 `windows-hip` badge 均为 `community-wanted`。
+- **Windows-HIP** 为 `community`（社区验证）：Phase 1 pipeline（Overall 86.59）与 Phase 2 VLM llama.cpp HIP（Overall 95.46，与 Linux vLLM 平台 CDM 得分 95.56 同一预测集）均已完成，附带符合规范的 CDM bundle。
 - **环境准备脚本**（`adapter/setup/`）为桩代码，仅记录手动步骤，未完全自动化环境安装。
 - **平台标准 artifacts** 已于 2026-07-21 在 `results/omnidocbench/v16/linux-rocm/` 生成（`mineru2.5` 与 `mineru-pipeline` 的自包含 CDM bundle：`run_summary` + `provenance` + `metric_result` + `run_stats` + SHA256 `prediction_manifest` + `dataset_identity`）。`results/omnidocbench/v1.6/` 下的遗留结果保留用于历史对比与预测来源 provenance。可用 `omnidocbench-rocm validate-bundle results/omnidocbench/v16/linux-rocm` 校验任意 bundle。
 - **VLM 空输出：** 1651 个 VLM 页面中 2 个产生空预测（已记录为失败）。
