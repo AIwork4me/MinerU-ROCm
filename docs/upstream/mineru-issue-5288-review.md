@@ -13,7 +13,7 @@ the repo files/logs/lock, not from the issue's prior wording.
 | `README.md` | "48 GB ×4" → "1 GPU per benchmark; host has 4× W7900" |
 | `README.zh-CN.md` | same fix (zh) |
 | `docs/benchmark-methodology.md` | same fix |
-| `reproducibility.lock.yaml` | `rocm_recipe.gpu_arch` comment: removed untested-GPU list (7900 XTX/GRE/7800 XT/7700 XT/7600) → "only gfx1100 tested" |
+| `REPRO.yaml` | `rocm_recipe.gpu_arch` comment: removed untested-GPU list (7900 XTX/GRE/7800 XT/7700 XT/7600) → "only gfx1100 tested" |
 | `scripts/check_repo.py` | added `check_version_consistency` (key-version agreement + ROCm-overclaim guardrail) |
 | `tests/test_check_repo.py` | +2 tests (clean-on-repo, overclaim-flagged) |
 
@@ -77,4 +77,4 @@ the repo files/logs/lock, not from the issue's prior wording.
 - `scripts/check_repo.py` → clean (incl. the new `check_version_consistency`).
 - `git diff --check` → no whitespace errors.
 - Markdown tables in the draft → 3/3 well-formed (consistent column counts).
-- Draft link `…/MinerU-ROCm/blob/main/reproducibility.lock.yaml` → HTTP 200.
+- Draft link `…/MinerU-ROCm/blob/main/REPRO.yaml` → HTTP 200.

@@ -10,7 +10,7 @@
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)
 [![VLM full](https://img.shields.io/badge/MinerU2.5--Pro%20VLM%20(full)-95.56-green)](#evaluation)
 [![pipeline full](https://img.shields.io/badge/MinerU%203.4%20pipeline%20(full)-86.48-yellowgreen)](#evaluation)
-[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](reproducibility.lock.yaml)
+[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](REPRO.yaml)
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0%20(+MinerU%20terms)-blue)](NOTICE)
 
 ## At a glance
@@ -135,7 +135,7 @@ supplementary card in the same repo — see `model_card.pipeline.json` and
 
 ## Reproducibility
 
-[`reproducibility.lock.yaml`](reproducibility.lock.yaml) is the single source of
+[`REPRO.yaml`](REPRO.yaml) is the single source of
 truth — pinned commits, byte-exact weight/GT SHA256 cross-checked against the
 upstream HF repos, environment versions, and the metric formula. Verified values
 were populated from the full 1651-page reruns completed on 2026-07-19.

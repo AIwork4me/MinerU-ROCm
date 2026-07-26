@@ -39,8 +39,11 @@ def find_engine_imports(pkg_dir: Path) -> list[str]:
     return errs
 
 
+LOCK_FILENAME = "REPRO.yaml"
+
+
 def _load_lock():
-    p = REPO / "reproducibility.lock.yaml"
+    p = REPO / LOCK_FILENAME
     if not p.is_file():
         return None
     import yaml  # PyYAML is a core dep
@@ -50,7 +53,7 @@ def _load_lock():
 def check_lock_sections(lock) -> list[str]:
     if lock is None:
         return []
-    return [f"reproducibility.lock.yaml missing section: {k}" for k in REQUIRED_LOCK_SECTIONS if k not in lock]
+    return [f"{LOCK_FILENAME} missing section: {k}" for k in REQUIRED_LOCK_SECTIONS if k not in lock]
 
 
 def check_spdx(repo=REPO) -> list[str]:
@@ -165,7 +168,10 @@ def check_modelcard_lock_agreement(lock) -> list[str]:
 
 def _current_vlm_overall(lock):
     """The canonical current VLM Overall, sourced from the lock (single source
-    of truth). None when not filled."""
+    of truth). None when not filled (or when the lock itself is absent, so a
+    missing lock reports cleanly instead of crashing the gate)."""
+    if lock is None:
+        return None
     return (((lock.get("benchmark") or {}).get("full_1651") or {}).get("vlm_vllm") or {}).get("overall")
 
 
@@ -417,11 +423,11 @@ def check_score_commands_have_scorer_args(repo=REPO) -> list[str]:
             if "--omnidocbench-repo" not in block and "OMNIDOCBENCH_REPO" not in block:
                 rel = p.relative_to(repo).as_posix()
                 findings.append(f"{rel}: `mineru-rocm score` example lacks --omnidocbench-repo / OMNIDOCBENCH_REPO")
-    lockp = repo / "reproducibility.lock.yaml"
+    lockp = repo / LOCK_FILENAME
     if lockp.is_file():
         for line in lockp.read_text(encoding="utf-8").splitlines():
             if "mineru-rocm score" in line and "--omnidocbench-repo" not in line:
-                findings.append("reproducibility.lock.yaml: rocm_recipe.cli score line lacks --omnidocbench-repo")
+                findings.append(f"{LOCK_FILENAME}: rocm_recipe.cli score line lacks --omnidocbench-repo")
     return findings
 
 

@@ -4,7 +4,7 @@
 > the upstream opendatalab/MinerU models on AMD ROCm and scores them on
 > OmniDocBench v1.6 — the same dataset + scorer the upstream uses. It does NOT
 > claim bit-identical results vs a CUDA baseline (no same-engine CUDA control
-> exists). The numbers below are reproducible from `reproducibility.lock.yaml`.
+> exists). The numbers below are reproducible from `REPRO.yaml`.
 
 ## What this repo measures
 
@@ -49,7 +49,7 @@ a controlled CUDA-vs-ROCm hardware-level comparison.
 - **The official anchor is community-verified.** The upstream README "Local
   Deployment" table records vlm-engine 95.30 / pipeline 86.47; we cite these
   as the comparison anchors (aligned to that table, not as official support).
-  See `reproducibility.lock.yaml` (`benchmark.official_reference: source:
+  See `REPRO.yaml` (`benchmark.official_reference: source:
   verified`). The prior withdrawn unofficial anchor is no longer cited.
 
 ## The Overall formula
@@ -85,6 +85,6 @@ mineru-rocm score \
 mineru-rocm manifest verify --pred-dir <output/>
 ```
 
-Every input is pinned in `reproducibility.lock.yaml` (code commit, model weight
+Every input is pinned in `REPRO.yaml` (code commit, model weight
 SHAs, dataset SHA, scorer commit, environment versions). See that file for the
 exact provenance.

@@ -119,7 +119,7 @@ powershell -ExecutionPolicy Bypass -File eval-infra\01-omnidocbench\setup.ps1
 powershell -ExecutionPolicy Bypass -File eval-infra\01-omnidocbench\verify.ps1
 ```
 The dataset revision **must** be `2b161d0` (the pinned dataset + scorer revision
-this repo's `reproducibility.lock.yaml` records). Note the images directory path
+this repo's `REPRO.yaml` records). Note the images directory path
 (`eval-infra\01-omnidocbench\data\images`); you'll pass it to the adapter.
 
 ```powershell

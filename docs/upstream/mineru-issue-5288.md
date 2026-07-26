@@ -2,7 +2,7 @@
 
 > Staging file for the live GitHub issue. Evidence-first, professional, scoped to what
 > was actually tested. Every number/version below is sourced from
-> `reproducibility.lock.yaml`, `results/omnidocbench/v1.6/**`, the run manifests, or
+> `REPRO.yaml`, `results/omnidocbench/v1.6/**`, the run manifests, or
 > the upstream README. Status: community-validated configuration — **not** an
 > official-support claim, and the upstream comparison is **not** a controlled
 > CUDA-vs-ROCm parity measurement.
@@ -23,7 +23,7 @@ We ran MinerU 3.4 (pipeline) and MinerU2.5-Pro (VLM served via vLLM) end-to-end 
 
 ## Verified configuration
 
-All entries are recorded (with source comments) in [`reproducibility.lock.yaml`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/reproducibility.lock.yaml).
+All entries are recorded (with source comments) in [`REPRO.yaml`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/REPRO.yaml).
 
 | Component | Value (verified) |
 |---|---|
@@ -84,7 +84,7 @@ pip install -e .
 mineru-rocm --help             # sanity: prints the 6 subcommands
 ```
 
-`pip install -e .` installs **only** the lightweight `mineru-rocm` CLI package (core dep: PyYAML). It does **not** install the ROCm runtime, ROCm PyTorch, MinerU models, vLLM-on-ROCm, or the OmniDocBench scorer — those are a separate, larger environment pinned in the lock (see [`docs/reproducibility.md`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/docs/reproducibility.md) and [`reproducibility.lock.yaml`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/reproducibility.lock.yaml)).
+`pip install -e .` installs **only** the lightweight `mineru-rocm` CLI package (core dep: PyYAML). It does **not** install the ROCm runtime, ROCm PyTorch, MinerU models, vLLM-on-ROCm, or the OmniDocBench scorer — those are a separate, larger environment pinned in the lock (see [`docs/reproducibility.md`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/docs/reproducibility.md) and [`REPRO.yaml`](https://github.com/AIwork4me/MinerU-ROCm/blob/main/REPRO.yaml)).
 
 ### 2. Full benchmark dependencies (not provided by the CLI install)
 

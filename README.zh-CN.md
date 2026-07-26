@@ -8,7 +8,7 @@
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)
 [![VLM full](https://img.shields.io/badge/MinerU2.5--Pro%20VLM%20(full)-95.56-green)](#evaluation评测)
 [![pipeline full](https://img.shields.io/badge/MinerU%203.4%20pipeline%20(full)-86.48-yellowgreen)](#evaluation评测)
-[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](reproducibility.lock.yaml)
+[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](REPRO.yaml)
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0%20(+MinerU%20terms)-blue)](NOTICE)
 
 > 国内用户优先使用镜像与 ModelScope 拉取模型/数据集，速度更稳定。
@@ -108,7 +108,7 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 7 小时；阅读顺序 EditDist 0.1240。Overall 95.56 与公开发布的上游参考区间**一致**
 （vlm-engine 95.30；delta +0.26 pp —— **非**受控 CUDA-vs-ROCm 对照）。上游锚点
 取自上游 README "Local Deployment" 表，属**社区验证、非官方支持** —— 见
-`reproducibility.lock.yaml`（`benchmark.official_reference`）。`windows-hip`
+`REPRO.yaml`（`benchmark.official_reference`）。`windows-hip`
 仍为 `community-wanted`（暂无结果）。
 
 > **历史分数说明：** 此前独立 `mineru-rocm score` 路径在同一份 1651 页预测上得分为
@@ -130,7 +130,7 @@ Pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`。已知：1 个空�
 
 ## Reproducibility（可复现性）
 
-[`reproducibility.lock.yaml`](reproducibility.lock.yaml) 是唯一事实来源 ——
+[`REPRO.yaml`](REPRO.yaml) 是唯一事实来源 ——
 锁定的 commit、与上游 HF 仓交叉校验的逐字节权重/GT SHA256、环境版本，以及
 指标公式。已验证值来自 2026-07-19 完成的全量 1651 页重跑。
 

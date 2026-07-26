@@ -4,7 +4,7 @@ All notable changes to MinerU-ROCm are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Versions are tagged on `main`; see `docs/superpowers/specs/` for the design
-behind each phase and `reproducibility.lock.yaml` for the exact provenance.
+behind each phase and `REPRO.yaml` for the exact provenance.
 
 ## [1.0.0] — 2026-07-23
 
@@ -64,7 +64,7 @@ Cross-repo consistency fix with OmniDocBench-ROCm P0.1 (platform 0.3.1).
 ### Fixed
 - `scripts/check_repo.py`: replaced the hard-coded `_STALE=95.56` /
   `_CURRENT=95.46` gate with a **data-driven** check sourced from
-  `reproducibility.lock.yaml` (current overall) + the legacy v1.6 metric
+  `REPRO.yaml` (current overall) + the legacy v1.6 metric
   (prior overall): the README VLM badge must state the current overall, and the
   prior overall may appear only alongside the current one.
 - `Makefile` `eval-*` targets: `--cdm` on by default, `--skip-existing` only
@@ -103,7 +103,7 @@ Hardening for upstream MinerU PR #5288 (ROCm docs contribution) — evidence-bas
 - `docs/upstream-pr/` — staged docs-only contribution to `opendatalab/MinerU` (zh AMD.md section + README GPU row + #5288 process-gate comment).
 
 ### Resolved (previously open in [0.1.0])
-- The **official upstream anchor** is now verified and sourced from the upstream README "Local Deployment" table (vlm-engine 95.30, pipeline 86.47) — see `reproducibility.lock.yaml` → `benchmark.official_reference: source: verified`. The prior withdrawn unofficial anchor is no longer cited anywhere in user-facing surfaces.
+- The **official upstream anchor** is now verified and sourced from the upstream README "Local Deployment" table (vlm-engine 95.30, pipeline 86.47) — see `REPRO.yaml` → `benchmark.official_reference: source: verified`. The prior withdrawn unofficial anchor is no longer cited anywhere in user-facing surfaces.
 - `mineru`/`mineru_vl_utils` upstream commits are now pinned in the lock (resolved via `git ls-remote`).
 
 ## [0.1.0] — 2026-07-19
@@ -124,7 +124,7 @@ scoring, and reproducibility lock.
 - **`scripts/check_repo.py`** — CI consistency gate: AST no-engine-import scan,
   `pip install -e .` smoke (PEP 639 guard), SPDX-header check, README↔lock
   value cross-check (drift gate).
-- **`reproducibility.lock.yaml`** — filled with byte-exact SHAs (code commit,
+- **`REPRO.yaml`** — filled with byte-exact SHAs (code commit,
   model weights, GT json, eval config, scorer commit) + the re-run metrics +
   both venvs' full environment. The single source of truth.
 - **Results reproduced** via `mineru-rocm predict | score` on AMD gfx1100:

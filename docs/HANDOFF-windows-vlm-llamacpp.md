@@ -727,7 +727,7 @@ $tool = "C:\Users\rocm\miniconda3\envs\mineru-win-rocm\Scripts\omnidocbench-rocm
 - `README.md` Windows VLM 行；
 - `docs/windows-vlm-phase2.md`；
 - `docs/HANDOFF-windows-hip.md`；
-- `reproducibility.lock.yaml` 的
+- `REPRO.yaml` 的
   `benchmark.windows_hip.full_1651.vlm`；
 - root `model_card.json` 的 Windows badge/artifact 指针（保留 Linux 成绩）；
 - 新 `model_card.windows-hip.json`；
@@ -750,7 +750,7 @@ git status --short
 
 ```powershell
 git add README.md docs eval scripts src tests results `
-  model_card.json model_card.windows-hip.json reproducibility.lock.yaml
+  model_card.json model_card.windows-hip.json REPRO.yaml
 git commit -m "results(windows-hip): publish MinerU2.5 llama.cpp validation"
 git push -u origin codex/windows-vlm-phase2
 ```

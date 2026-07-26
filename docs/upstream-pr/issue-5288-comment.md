@@ -6,4 +6,4 @@ Thanks for the earlier discussion. We've prepared the docs-only contribution and
 2. **`README.md`** — extend the GPU-Acceleration **row only** to mention AMD ROCm (gfx1100/RDNA3); the Accuracy row is unchanged.
 3. **English mirror** — the acceleration_cards family is currently zh-only; would you like an `en/usage/acceleration_cards/AMD.md` mirror in the same PR, or keep it zh-only for consistency?
 
-Two questions: (a) is this scope welcome as one docs-only PR? (b) any sign-off/DCO convention we should follow (we didn't find a CONTRIBUTING.md)? Full reproducibility lock: https://github.com/AIwork4me/MinerU-ROCm/blob/main/reproducibility.lock.yaml
+Two questions: (a) is this scope welcome as one docs-only PR? (b) any sign-off/DCO convention we should follow (we didn't find a CONTRIBUTING.md)? Full reproducibility lock: https://github.com/AIwork4me/MinerU-ROCm/blob/main/REPRO.yaml

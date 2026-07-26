@@ -32,4 +32,4 @@ mineru 3.4.4（pipeline）；mineru_vl_utils 1.0.5 + vLLM-on-ROCm 0.16.1（VLM�
 
 与上游 README "Local Deployment" 表的公开锚点**一致**（非受控 CUDA-vs-ROCm 对照）：pipeline 86.47（Δ+0.01pp）、vlm-engine 95.30（Δ+0.16pp）。
 完整可复现锁定（代码 commit、权重 SHA256、评分器 commit、环境）见
-[reproducibility.lock.yaml](https://github.com/AIwork4me/MinerU-ROCm/blob/main/reproducibility.lock.yaml)。
+[REPRO.yaml](https://github.com/AIwork4me/MinerU-ROCm/blob/main/REPRO.yaml)。
