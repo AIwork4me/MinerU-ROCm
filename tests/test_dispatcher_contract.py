@@ -17,10 +17,18 @@ def _write_img(d, name="p1.jpg"):
 
 
 # ---------------------------------------------------------------------------
-# Task 3: empty prediction tests
+# Empty-prediction tests.
+#
+# An empty (or whitespace-only) prediction returned by a *successful* inference
+# is a legitimate blank / image-only page — the model correctly found no text.
+# It is recorded as "ok" (not "failed"), the (empty) .md is written so the page
+# can still be scored, and an audit counter is incremented for visibility. Real
+# inference errors raise and remain failures (see
+# test_per_page_failure_is_recorded_not_raised in test_dispatcher.py and
+# test_non_string_prediction_is_recorded_as_failure below).
 # ---------------------------------------------------------------------------
 
-def test_empty_prediction_is_recorded_as_failure(tmp_path, monkeypatch):
+def test_empty_prediction_blank_page_is_ok(tmp_path, monkeypatch):
     _write_img(tmp_path)
     monkeypatch.setattr(dispatcher, "_import_sub",
                         lambda name: SimpleNamespace(infer_page=lambda img, p, c: ""))
@@ -28,21 +36,25 @@ def test_empty_prediction_is_recorded_as_failure(tmp_path, monkeypatch):
     dispatcher.run_adapter(tmp_path, out, platform="linux-rocm", config={"backend": "pipeline"})
     rs = json.loads((out / "_run_stats.json").read_text())
     assert rs["count"] == 1
-    assert rs["ok"] == 0
-    assert rs["fail"] == 1
-    assert rs["stats"][0]["status"].startswith("failed")
-    assert "empty" in rs["stats"][0]["status"].lower()
-    assert not (out / "p1.md").exists()
+    assert rs["ok"] == 1
+    assert rs["fail"] == 0
+    assert rs["stats"][0]["status"] == "ok"
+    # the (empty) .md is written so the page can be scored
+    assert (out / "p1.md").exists()
+    assert (out / "p1.md").read_text() == ""
+    # the legitimate-empty outcome is audited
+    assert rs["_extra"]["empty_markdown_blank_page_count"] == 1
+    assert rs["_extra"]["empty_markdown_blank_page_events"][0]["image"] == "p1.jpg"
 
 
-def test_whitespace_prediction_is_recorded_as_failure(tmp_path, monkeypatch):
+def test_whitespace_prediction_blank_page_is_ok(tmp_path, monkeypatch):
     _write_img(tmp_path)
     monkeypatch.setattr(dispatcher, "_import_sub",
                         lambda name: SimpleNamespace(infer_page=lambda img, p, c: "   \n\n  "))
     out = tmp_path / "out"
     dispatcher.run_adapter(tmp_path, out, platform="linux-rocm", config={"backend": "pipeline"})
     rs = json.loads((out / "_run_stats.json").read_text())
-    assert rs["fail"] == 1 and rs["ok"] == 0
+    assert rs["ok"] == 1 and rs["fail"] == 0
 
 
 def test_non_string_prediction_is_recorded_as_failure(tmp_path, monkeypatch):
@@ -55,13 +67,13 @@ def test_non_string_prediction_is_recorded_as_failure(tmp_path, monkeypatch):
     assert rs["fail"] == 1
 
 
-def test_empty_prediction_does_not_leave_md_file(tmp_path, monkeypatch):
+def test_empty_prediction_writes_empty_md_file(tmp_path, monkeypatch):
     _write_img(tmp_path)
     monkeypatch.setattr(dispatcher, "_import_sub",
                         lambda name: SimpleNamespace(infer_page=lambda img, p, c: ""))
     out = tmp_path / "out"
     dispatcher.run_adapter(tmp_path, out, platform="linux-rocm", config={"backend": "pipeline"})
-    assert not (out / "p1.md").exists()
+    assert (out / "p1.md").exists()
 
 
 def test_run_continues_after_empty_prediction(tmp_path, monkeypatch):
@@ -80,11 +92,11 @@ def test_run_continues_after_empty_prediction(tmp_path, monkeypatch):
     dispatcher.run_adapter(tmp_path, out, platform="linux-rocm", config={"backend": "pipeline"})
     rs = json.loads((out / "_run_stats.json").read_text())
     assert rs["count"] == 3
-    assert rs["ok"] == 2
-    assert rs["fail"] == 1
+    assert rs["ok"] == 3        # the blank page is ok too, not failed
+    assert rs["fail"] == 0
     assert (out / "ok.md").exists()
     assert (out / "also_ok.md").exists()
-    assert not (out / "empty.md").exists()
+    assert (out / "empty.md").exists()   # empty .md is written
 
 
 # ---------------------------------------------------------------------------
@@ -119,7 +131,7 @@ def test_skip_existing_preserves_count_conservation(tmp_path):
     assert len(rs["stats"]) == rs["count"]
 
 
-def test_skip_existing_empty_prediction_is_not_ok(tmp_path):
+def test_skip_existing_empty_prediction_is_ok(tmp_path):
     _write_img(tmp_path, "empty.jpg")
     out = tmp_path / "out"
     out.mkdir()
@@ -128,9 +140,8 @@ def test_skip_existing_empty_prediction_is_not_ok(tmp_path):
                            config={"backend": "smoke"}, skip_existing=True)
     rs = json.loads((out / "_run_stats.json").read_text())
     assert rs["count"] == 1
-    assert rs["ok"] == 0
-    assert rs["fail"] == 1
-    assert "empty" in rs["stats"][0]["status"].lower()
+    assert rs["ok"] == 1       # an existing empty .md is a legitimate blank-page result
+    assert rs["fail"] == 0
 
 
 def test_skip_existing_stats_contains_every_input_page(tmp_path):
