@@ -227,6 +227,13 @@ reproducibility:
     only the scoring delta was attributed (see docs/reproducibility.md Non-determinism).
   - The official upstream anchor is sourced from the upstream MinerU README master
     branch; the upstream commit at the time of reading was not pinned.
+  - The benchmark pipeline torch (2.14.0.dev20260717+rocm7.2) is an AMD internal
+    nightly NOT on the public pytorch.org rocm7.2 index (py3.12 has 2.11.0+ stable).
+    Verified 2026-07-26 (evidence/smoke-real-pipeline-2026-07-26.log) — the pipeline
+    runs end-to-end on the publicly-installable stable torch 2.11.0+rocm7.2
+    (python 3.12.3, /root/venvs/mineru-pipeline, gfx1100) and produces correct OCR
+    on examples/sample.png. The stable torch is the recommended public-reproduction
+    path; the nightly pin above is what produced the 1651-page benchmark scores.
 reproduction:
   terms_doc: docs/reproducibility-attestation.md
   primary_run:

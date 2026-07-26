@@ -1,0 +1,16 @@
+# Real MinerU pipeline smoke — SUCCESS on stable torch (2026-07-26)
+# Env: /root/venvs/mineru-pipeline | python 3.12.3 | torch 2.11.0+rocm7.2 | torchvision 0.26.0+rocm7.2 | transformers 4.57.6 | mineru 3.4.4 + mineru[pipeline]
+# GPU: AMD gfx1100 (W7900, 48 GB), CUDA_VISIBLE_DEVICES=0, ROCm 7.2
+# Source: MINERU_MODEL_SOURCE=huggingface, HF_ENDPOINT=https://hf-mirror.com (HF direct blocked)
+# Input: examples/sample.png (2000x1500)  ->  read_fn (image->pdf bytes) -> do_parse(backend=pipeline)
+# Result: rc=0; DocAnalysis init done; sample.md = 376 bytes of correct OCR;
+#         full bundle: sample.md + sample_layout.pdf + sample_span.pdf + sample_origin.pdf + content_list.json + middle.json + model.json
+# OCR sample (first lines of sample.md):
+#   ## Who Am I?
+#   
+#   ## • Min-Te Sun (Peter) Sun
+#   
+#   — An associate professor of Computer Science & Information Engineering, National Central University
+#   
+# NOTE: the validated benchmark torch (REPRO.yaml 2.14.0.dev20260717+rocm7.2, an AMD nightly) is NOT on the
+#       public pytorch.org rocm7.2 index; this smoke proves the PUBLICLY INSTALLABLE stable torch works.
