@@ -7,7 +7,19 @@ export VLLM_USE_V1=1                             # MANDATORY: v1 logits-processo
 export HF_ENDPOINT="${HF_ENDPOINT:-https://huggingface.co}"
 export LD_LIBRARY_PATH="/opt/rocm/lib:${LD_LIBRARY_PATH:-}"
 
-MODEL_DIR="$(ls -d /root/.cache/huggingface/models--opendatalab--MinerU2.5-Pro-2605-1.2B/snapshots/* | head -1)"
+# MODEL_DIR may be set explicitly; otherwise derive it from the HF cache
+# ($HF_HOME, then the default ~/.cache/huggingface). No host-specific path is
+# hardcoded — this works on any machine that has the snapshot cached.
+_HF_CACHE="${HF_HOME:-$HOME/.cache/huggingface}"
+if [ -z "${MODEL_DIR:-}" ]; then
+  MODEL_DIR="$(ls -d "${_HF_CACHE}/models--opendatalab--MinerU2.5-Pro-2605-1.2B/snapshots/"*/ 2>/dev/null | head -1)"
+fi
+if [ -z "${MODEL_DIR:-}" ]; then
+  echo "[serve_vlm_vllm] MinerU2.5-Pro snapshot not found under ${_HF_CACHE}." >&2
+  echo "[serve_vlm_vllm] Set MODEL_DIR explicitly, or pre-cache the repo with:" >&2
+  echo "[serve_vlm_vllm]   huggingface-cli download opendatalab/MinerU2.5-Pro-2605-1.2B" >&2
+  exit 1
+fi
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${PORT:-8265}"
 LOG="${LOG:-/tmp/vlm-vllm.log}"

@@ -104,14 +104,23 @@ class MineruVLRunner:
     """Wraps mineru_vl_utils.MinerUClient against either a vLLM server (http-client)
     or an in-process transformers engine. Backend selected by cfg["backend"]."""
 
-    # Local snapshot of opendatalab/MinerU2.5-Pro-2605-1.2B (HF_HOME uses the flat
-    # cache layout, not hub/). This is the transformers model_path default; the HF
-    # repo id also works (slower first call). Override via cfg["vlm_model_path"].
-    _DEFAULT_VLM_MODEL_PATH = (
-        "/root/.cache/huggingface/models--opendatalab--MinerU2.5-Pro-2605-1.2B/"
-        "snapshots/bff20d4ae2bf202df9f45284b4d43681555a97ed"
-    )
+    # Pinned snapshot revision of opendatalab/MinerU2.5-Pro-2605-1.2B (matches
+    # REPRO.yaml model.vlm.hf_revision). The local snapshot path is derived from
+    # the HF cache at runtime (see _default_vlm_model_path) — no host-specific
+    # path is hardcoded. The HF repo id also works (slower first call). Override
+    # via cfg["vlm_model_path"].
     _DEFAULT_VLM_MODEL_ID = "opendatalab/MinerU2.5-Pro-2605-1.2B"
+    _DEFAULT_VLM_MODEL_REVISION = "bff20d4ae2bf202df9f45284b4d43681555a97ed"
+
+    @classmethod
+    def _default_vlm_model_path(cls):
+        """The local snapshot path derived from the HF cache ($HF_HOME, then the
+        default ~/.cache/huggingface). Portable — no hardcoded home dir."""
+        import os
+        from pathlib import Path
+
+        cache_root = Path(os.environ.get("HF_HOME", str(Path.home() / ".cache" / "huggingface")))
+        return cache_root / "models--opendatalab--MinerU2.5-Pro-2605-1.2B" / "snapshots" / cls._DEFAULT_VLM_MODEL_REVISION
 
     def __init__(self, platform: str, cfg: dict):
         self.platform = platform
@@ -131,7 +140,7 @@ class MineruVLRunner:
         override = self.cfg.get("vlm_model_path")
         if override:
             return override
-        snap = Path(self._DEFAULT_VLM_MODEL_PATH)
+        snap = Path(self._default_vlm_model_path())
         if (snap / "model.safetensors").is_file():
             return str(snap)
         return self._DEFAULT_VLM_MODEL_ID
