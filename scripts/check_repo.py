@@ -499,6 +499,164 @@ def check_no_internal_infra(repo=REPO) -> list[str]:
     return errs
 
 
+# --- upstream-readiness hardening: structural-drift gates ----------------------
+# These catch the regressions surfaced by the 2026-07-26 audit: a renamed lock
+# file with stale consumers, fabricated CLI in docs, /root hardcodes in commands,
+# a missing MinerU version boundary, and dead markdown links.
+
+_DEAD_LOCK_FILENAME = "reproducibility.lock.yaml"
+
+
+def check_lock_present(repo=REPO) -> list[str]:
+    """REPRO.yaml must exist. The lock was renamed in 6a64af5; a missing lock
+    silently disables every lock-driven check (they early-return on None)."""
+    if not (repo / LOCK_FILENAME).is_file():
+        return [f"{LOCK_FILENAME} is missing — the reproducibility lock is required (every lock-driven check is a no-op without it)"]
+    return []
+
+
+def check_no_dead_lock_filename(repo=REPO) -> list[str]:
+    """No tracked text file references the pre-rename lock filename (renamed to
+    REPRO.yaml in 6a64af5). Excludes frozen design records (docs/superpowers/)
+    and the two scripts that define scan-targets by name."""
+    errs = []
+    for p in _git_ls_text_files(repo, _LEAK_SUFFIXES):
+        try:
+            rel = p.relative_to(repo).as_posix()
+        except ValueError:
+            continue
+        if rel.startswith(".git/") or rel.startswith("docs/superpowers/") or rel.startswith("docs/audit/") or rel.startswith("tests/") or rel in _LEAK_SELF_EXEMPT:
+            continue
+        if _DEAD_LOCK_FILENAME in p.read_text(encoding="utf-8", errors="ignore"):
+            errs.append(f"{rel}: references dead lock filename '{_DEAD_LOCK_FILENAME}' (use '{LOCK_FILENAME}')")
+    return errs
+
+
+_VALID_MINERU_ROCM_SUBCOMMANDS = {"predict", "score", "doctor", "validate", "manifest", "canary"}
+_VALID_MINERU_ROCM_MODULES = {"cli", "driver"}  # the only modules with a __main__ guard
+
+
+def _doc_cli_sources(repo: Path) -> list[Path]:
+    sources = [repo / n for n in ("README.md", "README.zh-CN.md", "reproduce.md", "reproduce.pipeline.md")]
+    for md in (repo / "docs").rglob("*.md"):
+        # Exclude frozen design records, audit reports (they quote defects by name),
+        # and external-contribution staging drafts (they cite upstream paths/commands).
+        if any(part in {"superpowers", "audit"} for part in md.parts):
+            continue
+        if any(part.startswith("upstream") for part in md.parts):
+            continue
+        sources.append(md)
+    return [p for p in sources if p.is_file()]
+
+
+def check_doc_cli_commands_exist(repo=REPO) -> list[str]:
+    """Documented `mineru-rocm <sub>` / `python -m mineru_rocm.<mod| mod>` use real
+    subcommands/modules — catches fabricated CLI such as the
+    `python -m mineru_rocm runner` / `serve-vlm` that slipped into reproduce.md."""
+    errs = []
+    for p in _doc_cli_sources(repo):
+        rel = p.relative_to(repo).as_posix()
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r"mineru-rocm\s+([A-Za-z][\w-]*)", txt):
+            sub = m.group(1)
+            if sub not in _VALID_MINERU_ROCM_SUBCOMMANDS:
+                errs.append(f"{rel}: `mineru-rocm {sub}` — '{sub}' is not a known subcommand {sorted(_VALID_MINERU_ROCM_SUBCOMMANDS)}")
+        for m in re.finditer(r"python\s+-m\s+mineru_rocm[.\s]+([A-Za-z][\w-]*)", txt):
+            mod = m.group(1)
+            if mod not in _VALID_MINERU_ROCM_MODULES:
+                errs.append(f"{rel}: `python -m mineru_rocm {mod}` — module '{mod}' has no __main__ entry (valid: {sorted(_VALID_MINERU_ROCM_MODULES)})")
+    return errs
+
+
+def check_no_root_in_doc_commands(repo=REPO) -> list[str]:
+    """No `/root/` in command contexts: bash/sh code blocks in README + reproduce
+    + docs, plus shell scripts under examples/ and adapter/setup/. Prose and
+    provenance notes (spike investigation logs, the lock's cross_check_source)
+    are not command contexts and are excluded."""
+    errs = []
+    for d in ("examples", "adapter/setup"):
+        root = repo / d
+        if not root.is_dir():
+            continue
+        for p in root.rglob("*"):
+            if p.is_file() and "/root/" in p.read_text(encoding="utf-8", errors="ignore"):
+                errs.append(f"{p.relative_to(repo)}: shell script hardcodes /root/ (use env vars / $HOME / HF_HOME)")
+    md_sources = [repo / n for n in ("README.md", "README.zh-CN.md", "reproduce.md", "reproduce.pipeline.md") if (repo / n).is_file()]
+    for md in (repo / "docs").rglob("*.md"):
+        if "superpowers" not in md.parts and not md.name.startswith("spike-"):
+            md_sources.append(md)
+    for md in md_sources:
+        rel = md.relative_to(repo).as_posix()
+        txt = md.read_text(encoding="utf-8", errors="ignore")
+        for block in re.findall(r"```(?:bash|sh|shell|console)\n(.*?)```", txt, re.DOTALL):
+            if "/root/" in block:
+                errs.append(f"{rel}: bash code block hardcodes /root/ (use env vars / placeholders)")
+    return errs
+
+
+_BOUNDARY_TOKENS = ("4.x", "MinerU 4", "mineru_4", "4.0 alpha", "not been validated", "未经验证", "not_validated")
+
+
+def check_version_boundary_present(lock, repo=REPO) -> list[str]:
+    """README + docs/reproducibility.md state the validated MinerU version AND an
+    explicit MinerU-4.x boundary, so results are not silently extrapolated."""
+    if lock is None:
+        return []
+    version = (((lock.get("validated_software") or {}).get("mineru") or {}).get("version"))
+    if not version:
+        return []
+    errs = []
+    for name in ("README.md", "README.zh-CN.md", "docs/reproducibility.md"):
+        p = repo / name
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if version not in txt:
+            errs.append(f"{name}: does not state the validated MinerU version {version}")
+        if not any(tok in txt for tok in _BOUNDARY_TOKENS):
+            errs.append(f"{name}: no MinerU 4.x boundary statement (results could be extrapolated to untested releases)")
+    return errs
+
+
+_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+
+
+def check_markdown_internal_links(repo=REPO) -> list[str]:
+    """Relative markdown links resolve to a tracked file/dir — catches dead links
+    (the old reproducibility.lock.yaml refs, deleted-file refs). External
+    http(s)/mailto links and same-file anchors are not checked (network/anchor
+    checks are out of scope)."""
+    errs = []
+    md_files = [repo / n for n in ("README.md", "README.zh-CN.md") if (repo / n).is_file()]
+    for md in (repo / "docs").rglob("*.md"):
+        # Frozen design records, audit reports, and external-contribution staging
+        # drafts cite upstream/external paths that do not exist in this repo.
+        if any(part in {"superpowers", "audit"} for part in md.parts):
+            continue
+        if any(part.startswith("upstream") for part in md.parts):
+            continue
+        md_files.append(md)
+    for md in md_files:
+        base = md.parent
+        rel_doc = md.relative_to(repo).as_posix()
+        txt = md.read_text(encoding="utf-8", errors="ignore")
+        for m in _LINK_RE.finditer(txt):
+            target = m.group(1).split()[0]  # drop an optional "title"
+            if "://" in target or target.startswith(("mailto:", "#")):
+                continue
+            path_part = target.split("#")[0].split("?")[0]
+            if not path_part:
+                continue
+            resolved = (base / path_part).resolve()
+            try:
+                resolved.relative_to(repo)
+            except ValueError:
+                continue  # outside the repo (e.g. /tmp); skip
+            if not resolved.exists():
+                errs.append(f"{rel_doc}: dead relative link {target!r} (resolves to missing {path_part})")
+    return errs
+
+
 def check_install_smoke() -> list[str]:
     """`pip install -e .` succeeds (the PEP 639 / build regression guard)."""
     cp = subprocess.run([sys.executable, "-m", "pip", "install", "-e", ".", "--quiet"],
@@ -513,6 +671,7 @@ def main(argv=None) -> int:
     lock = _load_lock()
     readme = (REPO / "README.md").read_text(encoding="utf-8") if (REPO / "README.md").is_file() else ""
     findings += find_engine_imports(REPO / "src" / "mineru_rocm")
+    findings += check_lock_present()
     findings += check_lock_sections(lock)
     findings += check_spdx()
     findings += check_readme_scripts_exist(readme)
@@ -525,6 +684,11 @@ def main(argv=None) -> int:
     findings += check_release_and_run_provenance(lock)
     findings += check_score_commands_have_scorer_args()
     findings += check_no_internal_infra()
+    findings += check_no_dead_lock_filename()
+    findings += check_doc_cli_commands_exist()
+    findings += check_no_root_in_doc_commands()
+    findings += check_version_boundary_present(lock)
+    findings += check_markdown_internal_links()
     findings += check_install_smoke()
     if findings:
         print("check_repo: " + str(len(findings)) + " finding(s):", file=sys.stderr)

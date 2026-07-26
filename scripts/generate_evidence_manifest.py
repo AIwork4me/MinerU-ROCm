@@ -21,6 +21,7 @@ Usage:
   python scripts/generate_evidence_manifest.py --dir results/omnidocbench/v16 --out /tmp/m.json
   python scripts/generate_evidence_manifest.py --file REPRO.yaml --file model_card.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -64,8 +65,12 @@ SKIP_NAMES = {".gitignore", ".gitkeep"}
 
 def _git_commit(repo: Path) -> str | None:
     try:
-        cp = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
-                            capture_output=True, text=True, check=False)
+        cp = subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
     except FileNotFoundError:
         return None
     return cp.stdout.strip() if cp.returncode == 0 else None
@@ -114,11 +119,13 @@ def build_manifest(paths: list[Path], missing_ok: bool) -> tuple[dict, list[str]
                 continue
             errors.append(f"missing critical evidence file: {rel}")
             continue
-        entries.append({
-            "path": _rel(p),
-            "sha256": _sha256(p),
-            "size": p.stat().st_size,
-        })
+        entries.append(
+            {
+                "path": _rel(p),
+                "sha256": _sha256(p),
+                "size": p.stat().st_size,
+            }
+        )
     manifest = {
         "algorithm": ALGORITHM,
         "tool": TOOL,
@@ -145,20 +152,50 @@ def _serialize(manifest: dict, fmt: str) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--canonical", action="store_true", help="hash the curated canonical evidence set (default)")
-    ap.add_argument("--file", action="append", help="repo-relative file to hash (repeatable)")
-    ap.add_argument("--dir", action="append", help="directory to hash recursively (repeatable)")
-    ap.add_argument("--out", default="evidence/evidence-manifest.json", help="output path (default evidence/evidence-manifest.json)")
-    ap.add_argument("--format", choices=("json", "yaml"), default=None, help="output format (inferred from --out suffix by default)")
-    ap.add_argument("--check", action="store_true", help="compare against the existing manifest; exit 1 on drift")
-    ap.add_argument("--allow-missing", action="store_true", help="do not fail on missing files (default: fail)")
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "--canonical",
+        action="store_true",
+        help="hash the curated canonical evidence set (default)",
+    )
+    ap.add_argument(
+        "--file", action="append", help="repo-relative file to hash (repeatable)"
+    )
+    ap.add_argument(
+        "--dir", action="append", help="directory to hash recursively (repeatable)"
+    )
+    ap.add_argument(
+        "--out",
+        default="evidence/evidence-manifest.json",
+        help="output path (default evidence/evidence-manifest.json)",
+    )
+    ap.add_argument(
+        "--format",
+        choices=("json", "yaml"),
+        default=None,
+        help="output format (inferred from --out suffix by default)",
+    )
+    ap.add_argument(
+        "--check",
+        action="store_true",
+        help="compare against the existing manifest; exit 1 on drift",
+    )
+    ap.add_argument(
+        "--allow-missing",
+        action="store_true",
+        help="do not fail on missing files (default: fail)",
+    )
     args = ap.parse_args(argv)
 
     paths = collect_paths(args)
     manifest, errors = build_manifest(paths, missing_ok=args.allow_missing)
     if errors:
-        print("generate_evidence_manifest: " + str(len(errors)) + " error(s):", file=sys.stderr)
+        print(
+            "generate_evidence_manifest: " + str(len(errors)) + " error(s):",
+            file=sys.stderr,
+        )
         for e in errors:
             print("  - " + e, file=sys.stderr)
         return 1
@@ -171,10 +208,17 @@ def main(argv=None) -> int:
 
     if args.check:
         if not out.is_file():
-            print(f"generate_evidence_manifest: --check but {out} does not exist", file=sys.stderr)
+            print(
+                f"generate_evidence_manifest: --check but {out} does not exist",
+                file=sys.stderr,
+            )
             return 1
         existing_text = out.read_text(encoding="utf-8")
-        existing = yaml.safe_load(existing_text) if out.suffix.lower() in (".yaml", ".yml") else json.loads(existing_text)
+        existing = (
+            yaml.safe_load(existing_text)
+            if out.suffix.lower() in (".yaml", ".yml")
+            else json.loads(existing_text)
+        )
         cur = {e["path"]: e["sha256"] for e in manifest["entries"]}
         old = {e["path"]: e["sha256"] for e in existing.get("entries", [])}
         drift = []
@@ -187,7 +231,10 @@ def main(argv=None) -> int:
             if p not in cur:
                 drift.append(f"manifest lists {p} but it is no longer present")
         if drift:
-            print(f"generate_evidence_manifest: {len(drift)} drift finding(s):", file=sys.stderr)
+            print(
+                f"generate_evidence_manifest: {len(drift)} drift finding(s):",
+                file=sys.stderr,
+            )
             for d in drift:
                 print("  - " + d, file=sys.stderr)
             return 1
@@ -196,7 +243,9 @@ def main(argv=None) -> int:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(_serialize(manifest, fmt), encoding="utf-8")
-    print(f"generate_evidence_manifest: wrote {len(manifest['entries'])} entries to {out} ({ALGORITHM})")
+    print(
+        f"generate_evidence_manifest: wrote {len(manifest['entries'])} entries to {out} ({ALGORITHM})"
+    )
     return 0
 
 

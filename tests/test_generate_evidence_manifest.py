@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 AIwork4me
 """Tests for the evidence-manifest generator (scripts/generate_evidence_manifest.py)."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -11,7 +12,9 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def _load():
-    spec = importlib.util.spec_from_file_location("gem", REPO / "scripts" / "generate_evidence_manifest.py")
+    spec = importlib.util.spec_from_file_location(
+        "gem", REPO / "scripts" / "generate_evidence_manifest.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

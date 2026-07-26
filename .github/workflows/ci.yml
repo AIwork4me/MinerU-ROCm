@@ -16,6 +16,9 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: ruff check .
+      - run: python scripts/validate_schemas.py
+      - run: python scripts/generate_evidence_manifest.py --check
+      - run: python scripts/smoke_test.py --check-only
       - run: python scripts/check_repo.py
       - run: reuse lint
       - run: python -m build
