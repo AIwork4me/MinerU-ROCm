@@ -21,7 +21,7 @@
       "minProperties": 1,
       "additionalProperties": {
         "type": "string",
-        "enum": ["community-tested", "independently-reproduced", "experimental", "not-tested", "unsupported"]
+        "enum": ["verified", "community", "community-wanted"]
       }
     },
     "eval_date": {"type": "string"},

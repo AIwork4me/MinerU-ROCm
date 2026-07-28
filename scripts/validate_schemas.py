@@ -22,7 +22,10 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# Accept central's `sha256:<64hex>` digest form OR a bare 64-hex digest OR the
+# explicit 'not_recorded' placeholder (aligned to central artifact-schema.json
+# @ ccd466e; the bare form is kept for back-compat with legacy artifacts).
+SHA256_RE = re.compile(r"^(sha256:)?[0-9a-f]{64}$")
 KNOWN_PLATFORMS = {"linux-rocm", "windows-hip"}
 
 
@@ -102,6 +105,13 @@ def main() -> int:
             card = json.loads(cp.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             errs.append(f"{fname}: invalid JSON: {exc}")
+            continue
+        # v2 cards (schema_version 2) are validated by the central engine
+        # (omnidocbench-rocm validate_card_v2 / migrate-model-card), not this v1
+        # schema. Walk sha256 (still relevant) but skip v1 _validate_instance +
+        # the v1 badge/platform cross-checks.
+        if card.get("schema_version") == 2:
+            _walk_sha256(card, "", errs, fname)
             continue
         _validate_instance(card, card_schema, fname, errs, Validator)
         _walk_sha256(card, "", errs, fname)

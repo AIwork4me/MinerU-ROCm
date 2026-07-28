@@ -74,10 +74,13 @@ def _doctor(args) -> int:
     checks = _collect_doctor_checks()
 
     if getattr(args, "json", False):
-        print(json.dumps(checks, indent=2))
+        # Central doctor contract (cli-contract.md @ ccd466e) requires a top-level
+        # `status` in {"ready","not-ready"}; `checks` retained for diagnostics.
+        pkg = next((c for c in checks if c["label"] == "mineru_rocm"), None)
+        overall_ok = pkg is None or pkg["status"] == "ok"
+        print(json.dumps({"status": "ready" if overall_ok else "not-ready", "checks": checks}, indent=2))
         # --strict exits 1 only if the package itself is missing.
         if getattr(args, "strict", False):
-            pkg = next((c for c in checks if c["label"] == "mineru_rocm"), None)
             if pkg is not None and pkg["status"] != "ok":
                 return 1
         return 0
@@ -200,6 +203,35 @@ def _score(args) -> int:
 # --- argparse wiring ---------------------------------------------------------
 
 
+# --- standard CLI contract (version / capabilities / parse) ------------------
+
+
+def _version_cmd(args) -> int:
+    from mineru_rocm.standard_cli import cmd_version
+
+    return cmd_version()
+
+
+def _capabilities_cmd(args) -> int:
+    from mineru_rocm.standard_cli import cmd_capabilities
+
+    return cmd_capabilities()
+
+
+def _parse_cmd(args) -> int:
+    from mineru_rocm.standard_cli import cmd_parse
+
+    return cmd_parse(
+        img_dir=Path(args.img_dir),
+        out_dir=Path(args.out_dir),
+        platform=getattr(args, "platform", "linux-rocm"),
+        backend=getattr(args, "backend", None),
+        server_url=getattr(args, "server_url", None),
+        model=getattr(args, "model", None),
+        limit=getattr(args, "limit", None),
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="mineru-rocm",
@@ -207,6 +239,24 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    # --- standard CLI contract (ADR-0011) ---
+    sub.add_parser("version", help="print package + contract version as JSON").add_argument(
+        "--json", action="store_true"
+    )
+    sub.add_parser("capabilities", help="declared platforms/backends as JSON").add_argument(
+        "--json", action="store_true"
+    )
+    par = sub.add_parser("parse", help="parse an image dir -> canonical result.json (standard CLI)")
+    par.add_argument("--img-dir", required=True)
+    par.add_argument("--out-dir", required=True)
+    par.add_argument("--platform", default="linux-rocm", choices=["linux-rocm", "windows-hip"])
+    par.add_argument("--backend", help="vlm-vllm | vlm-llamacpp | openai (pipeline: use `predict`)")
+    par.add_argument("--benchmark", default="omnidocbench-v16")
+    par.add_argument("--server-url", help="OpenAI-compatible VLM server URL (or MINERU_SERVER_URL)")
+    par.add_argument("--model", default=None, help="api_model_name (default mineru-pro)")
+    par.add_argument("--limit", type=int, default=None, help="process only the first N images (debug)")
+    par.add_argument("--json", action="store_true")
 
     doc = sub.add_parser("doctor", help="minimal env probe (package + optional deps advisory)")
     doc.add_argument("--strict", action="store_true", help="exit 1 only if mineru_rocm itself is missing")
@@ -265,6 +315,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     dispatch = {
+        "version": _version_cmd,
+        "capabilities": _capabilities_cmd,
+        "parse": _parse_cmd,
         "doctor": _doctor,
         "validate": _validate,
         "manifest": lambda a: _manifest_verify(a) if a.mcmd == "verify" else 2,

@@ -1,0 +1,66 @@
+# rocmdoc.yaml — MinerU-ROCm CAPABILITY manifest (ADR-0009).
+# Declares capability, NOT a benchmark result. Validate + align:
+#   omnidocbench-rocm manifest rocmdoc.yaml --card model_card_v2.json
+schema_version: 1
+project:
+  name: MinerU-ROCm
+  repo: AIwork4me/MinerU-ROCm
+  homepage: https://github.com/AIwork4me/MinerU-ROCm
+  description: AMD ROCm port of opendatalab/MinerU (3.4 pipeline + 2.5-Pro VLM) for OmniDocBench v1.6.
+upstream:
+  name: opendatalab/MinerU
+  repo: https://github.com/opendatalab/MinerU
+  revision: 0dfc9460cd9ab693b9af60ae3fbffd7bc111b062
+  url: https://github.com/opendatalab/MinerU
+model:
+  id: mineru2.5
+  version: "2605 (VLM) / 3.4.4 (pipeline)"
+  task: document-parsing
+  arch: VLM + pipeline
+licenses:
+  # §14.5: package license (Apache-2.0) does NOT blanket-classify the pipeline/model.
+  code:
+    category: open-source-ai
+    spdx: "Apache-2.0 (packaging/tooling) AND AGPL-3.0-only (MinerU pipeline wrapping)"
+    name: "Mixed (see NOTICE): Apache-2.0 packaging + MinerU upstream terms for the pipeline path"
+    commercial_use: "Apache-2.0 portions permit; pipeline path carries upstream commercial-threshold/attribution terms"
+    geographic_restrictions: ""
+    acceptable_use_restrictions: "see upstream MinerU license for the pipeline path"
+  weights:
+    category: unknown
+    name: "MinerU2.5-Pro VLM weights license (not independently verified from NOTICE)"
+    commercial_use: "unknown — pending verification; never assumed open-source-ai (ADR-0010)"
+    geographic_restrictions: "unknown"
+    acceptable_use_restrictions: "unknown"
+interfaces:
+  - standard-cli
+  - adapter-script
+implementations:
+  - platform: linux-rocm
+    backend: vlm-vllm
+    precision: bf16
+    interface: standard-cli
+    status: supported
+    topology: managed-local-server
+    note: "PRIMARY. MinerU2.5-Pro VLM via vLLM-on-ROCm. Full 1651, Overall 95.56 (submitted)."
+  - platform: windows-hip
+    backend: vlm-llamacpp
+    precision: q8_0
+    interface: adapter-script
+    status: supported
+    topology: managed-local-server
+    note: "MinerU2.5-Pro VLM via llama.cpp HIP (Strix Halo). Full 1651, Overall 95.46 (submitted)."
+  - platform: linux-rocm
+    backend: pipeline
+    precision: bf16
+    interface: adapter-script
+    status: supported
+    topology: embedded-python
+    note: "MinerU 3.4.4 pipeline (layout+OCR+MFR), DISTINCT from the VLM. Full 1651, Overall 86.48."
+  - platform: windows-hip
+    backend: pipeline
+    precision: bf16
+    interface: adapter-script
+    status: supported
+    topology: embedded-python
+    note: "MinerU 3.4.4 pipeline on Windows-HIP (ONNX DirectML + audited CPU override). Full 1651, Overall 86.59. Windows DirectML components are NOT ROCm."

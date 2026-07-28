@@ -22,7 +22,10 @@ def test_doctor_advisory_exits_zero(capsys):
 def test_doctor_json_shape(capsys):
     assert cli.main(["doctor", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
-    assert isinstance(data, list) and any(d["label"] == "mineru_rocm" for d in data)
+    # Central doctor contract (cli-contract.md @ ccd466e): top-level `status` in
+    # {ready, not-ready}; `checks` is the diagnostic list.
+    assert isinstance(data, dict) and data["status"] in ("ready", "not-ready")
+    assert any(d["label"] == "mineru_rocm" for d in data["checks"])
 
 
 def test_manifest_verify_ok(tmp_path, capsys):
