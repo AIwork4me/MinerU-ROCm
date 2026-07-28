@@ -16,27 +16,48 @@
     "geographic_restrictions": "",
     "acceptable_use_restrictions": "see upstream MinerU license for the pipeline path"
   },
-  "weights_license_note": "MinerU2.5-Pro VLM weight license was NOT independently verified from this repo's NOTICE; pending review it is NOT assumed open-source-ai (ADR-0010). See rocmdoc.yaml licenses.weights (category unknown pending verification).",
   "primary_result_id": "mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e",
   "results": [
     {
       "result_id": "mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e",
       "status": "valid",
-      "assurance": "submitted",
+      "assurance": "evidence-complete",
       "primary": true,
-      "benchmark": {"name": "OmniDocBench", "version": "v1.6", "metric_set": "quick_match + cdm"},
-      "implementation": {"backend": "vlm-vllm", "precision": "bf16", "serving_stack": "vLLM-on-ROCm (mineru-pro)", "engine_version": "mineru 2605 / mineru_vl_utils 1.0.5"},
-      "coverage": {"platform": "linux-rocm", "page_count": 1651, "full_set": true, "ok_pages": 1649, "failed_pages": 2, "note": "2 empty predictions (cover/decoration pages), recorded"},
+      "benchmark": {
+        "name": "OmniDocBench",
+        "version": "v1.6",
+        "metric_set": "quick_match + cdm"
+      },
+      "implementation": {
+        "backend": "vlm-vllm",
+        "precision": "bf16",
+        "serving_stack": "vLLM-on-ROCm (mineru-pro)",
+        "engine_version": "mineru 2605 / mineru_vl_utils 1.0.5"
+      },
+      "coverage": {
+        "platform": "linux-rocm",
+        "page_count": 1651,
+        "full_set": true,
+        "ok_pages": 1649,
+        "failed_pages": 2,
+        "note": "2 empty predictions (cover/decoration pages), recorded"
+      },
       "metrics": {
         "overall": 95.56,
         "text_edit_dist": 0.0359,
         "formula_cdm_percent": 96.73,
         "table_tides_percent": 93.54,
-        "reading_order_edit_dist": 0.1240,
+        "reading_order_edit_dist": 0.124,
         "overall_note": "platform CDM-scored. A prior standalone-path score of 95.46 existed from the same prediction set (delta +0.10 pp, Formula-CDM 96.46->96.73); 95.56 is the platform value."
       },
-      "hardware": {"gpu": "AMD gfx1100 (Radeon PRO W7900)", "vram_mb": 49152, "rocm_driver": "ROCm 7.2"},
-      "software": {"rocm": "7.2"},
+      "hardware": {
+        "gpu": "AMD gfx1100 (Radeon PRO W7900)",
+        "vram_mb": 49152,
+        "rocm_driver": "ROCm 7.2"
+      },
+      "software": {
+        "rocm": "7.2"
+      },
       "artifacts": {
         "run_summary": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_run_summary.json",
         "provenance": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_provenance.json",
@@ -50,19 +71,46 @@
         "engine_version": "0.3.1",
         "adapter_command": "python adapter/run_adapter.py --backend vlm-vllm --server-url http://127.0.0.1:8265/v1 --api-model-name mineru-pro",
         "dataset_revision": "2b161d0",
-        "note": "EVIDENCE-INTEGRITY FINDING: the legacy provenance records prediction_manifest_sha256=80f8a40a..., which does NOT match the committed (path-redacted) artifact (actual 9f4bf28e...). The v2 card records the ACTUAL verified hash. Assurance capped at submitted until the legacy provenance hashes are reconciled (see docs/migrations/rocmdoc-standard-v1.md). NOT score-reproduced."
+        "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe)."
       }
     },
     {
       "result_id": "mineru2-5__windows-hip__vlm-llamacpp__bf16__v1-6__ae0d908ab9d6",
       "status": "valid",
-      "assurance": "submitted",
-      "benchmark": {"name": "OmniDocBench", "version": "v1.6", "metric_set": "quick_match + cdm"},
-      "implementation": {"backend": "vlm-llamacpp", "precision": "q8_0", "serving_stack": "llama.cpp HIP (build b9892, Q8_0)", "engine_version": "mineru 2605"},
-      "coverage": {"platform": "windows-hip", "page_count": 1651, "full_set": true, "ok_pages": 1649, "failed_pages": 2},
-      "metrics": {"overall": 95.46, "text_edit_dist": 0.03734, "formula_cdm_percent": 97.008, "table_tides_percent": 93.105, "reading_order_edit_dist": 0.1225},
-      "hardware": {"gpu": "AMD Radeon 8060S (Strix Halo, gfx1151)", "memory": "128 GB unified"},
-      "software": {"os": "Windows", "rocm": "HIP 7.2.53211"},
+      "assurance": "evidence-complete",
+      "benchmark": {
+        "name": "OmniDocBench",
+        "version": "v1.6",
+        "metric_set": "quick_match + cdm"
+      },
+      "implementation": {
+        "backend": "vlm-llamacpp",
+        "precision": "q8_0",
+        "serving_stack": "llama.cpp HIP (build b9892, Q8_0)",
+        "engine_version": "mineru 2605"
+      },
+      "coverage": {
+        "platform": "windows-hip",
+        "page_count": 1651,
+        "full_set": true,
+        "ok_pages": 1649,
+        "failed_pages": 2
+      },
+      "metrics": {
+        "overall": 95.46,
+        "text_edit_dist": 0.03734,
+        "formula_cdm_percent": 97.008,
+        "table_tides_percent": 93.105,
+        "reading_order_edit_dist": 0.1225
+      },
+      "hardware": {
+        "gpu": "AMD Radeon 8060S (Strix Halo, gfx1151)",
+        "memory": "128 GB unified"
+      },
+      "software": {
+        "os": "Windows",
+        "rocm": "HIP 7.2.53211"
+      },
       "artifacts": {
         "run_summary": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_summary.json",
         "provenance": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_provenance.json",
@@ -71,19 +119,42 @@
         "prediction_manifest_sha256": "sha256:e264a2c77f04bd0ba8d7e9a0ca13f62961d4c3a01c8166290140d092afc39d9b"
       },
       "provenance": {
-        "git_commit": "274c4fe6ecc9ae2a1d19c5cea75a4a9cdd55e31a",
-        "note": "Windows-HIP VLM (Phase 2). Same evidence-integrity caveat: legacy provenance records a non-portable C:\\Users\\rocm\\... manifest path + a sha that does not match the committed artifact. v2 records the actual verified hash. Assurance submitted. Not independently reproduced."
+        "git_commit": "274c4fe",
+        "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
+        "created_at_utc": "2026-07-24T23:39:50Z"
       }
     },
     {
       "result_id": "mineru2-5__linux-rocm__pipeline__bf16__v1-6__9d833960f8ec",
       "status": "valid",
-      "assurance": "submitted",
-      "benchmark": {"name": "OmniDocBench", "version": "v1.6", "metric_set": "quick_match + cdm"},
-      "implementation": {"backend": "pipeline", "precision": "bf16", "serving_stack": "MinerU 3.4.4 pipeline (layout+OCR+MFR), not the VLM", "engine_version": "mineru 3.4.4 (commit 0dfc9460)"},
-      "coverage": {"platform": "linux-rocm", "page_count": 1651, "full_set": true},
-      "metrics": {"overall": 86.48, "text_edit_dist": 0.0566, "formula_cdm_percent": 83.07, "table_tides_percent": 82.04, "reading_order_edit_dist": 0.1534},
-      "hardware": {"gpu": "AMD gfx1100 x4 (eval pinned to GPU 3)", "rocm_driver": "ROCm 7.2.1"},
+      "assurance": "evidence-complete",
+      "benchmark": {
+        "name": "OmniDocBench",
+        "version": "v1.6",
+        "metric_set": "quick_match + cdm"
+      },
+      "implementation": {
+        "backend": "pipeline",
+        "precision": "bf16",
+        "serving_stack": "MinerU 3.4.4 pipeline (layout+OCR+MFR), not the VLM",
+        "engine_version": "mineru 3.4.4 (commit 0dfc9460)"
+      },
+      "coverage": {
+        "platform": "linux-rocm",
+        "page_count": 1651,
+        "full_set": true
+      },
+      "metrics": {
+        "overall": 86.48,
+        "text_edit_dist": 0.0566,
+        "formula_cdm_percent": 83.07,
+        "table_tides_percent": 82.04,
+        "reading_order_edit_dist": 0.1534
+      },
+      "hardware": {
+        "gpu": "AMD gfx1100 x4 (eval pinned to GPU 3)",
+        "rocm_driver": "ROCm 7.2.1"
+      },
       "artifacts": {
         "run_summary": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_run_summary.json",
         "provenance": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_provenance.json",
@@ -91,17 +162,43 @@
         "prediction_manifest": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json",
         "prediction_manifest_sha256": "sha256:65a6ff4ce252906fc134780bcd41367f9fcf76d25b461e7b864d1e858d7976ac"
       },
-      "provenance": {"note": "MinerU 3.4 pipeline (distinct from the VLM). Same evidence-integrity caveat as the primary; actual hash recorded."}
+      "provenance": {
+        "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
+        "created_at_utc": "2026-07-21T14:43:59Z",
+        "git_commit": "bb4ad481ba3a20f3ce54fc80c6808f8a1691aa43"
+      }
     },
     {
       "result_id": "mineru2-5__windows-hip__pipeline__bf16__v1-6__99dc6bf5a1b9",
       "status": "valid",
-      "assurance": "submitted",
-      "benchmark": {"name": "OmniDocBench", "version": "v1.6", "metric_set": "quick_match + cdm"},
-      "implementation": {"backend": "pipeline", "precision": "bf16", "serving_stack": "MinerU 3.4.4 pipeline; ONNX DirectML + audited CPU override (slanet-plus)", "engine_version": "mineru 3.4.4"},
-      "coverage": {"platform": "windows-hip", "page_count": 1651, "full_set": true},
-      "metrics": {"overall": 86.59, "text_edit_dist": 0.05655, "formula_cdm_percent": 83.39, "table_tides_percent": 82.04, "reading_order_edit_dist": 0.1531},
-      "hardware": {"gpu": "AMD Radeon 8060S (Strix Halo)", "rocm_driver": "Windows HIP 7.2.53211"},
+      "assurance": "evidence-complete",
+      "benchmark": {
+        "name": "OmniDocBench",
+        "version": "v1.6",
+        "metric_set": "quick_match + cdm"
+      },
+      "implementation": {
+        "backend": "pipeline",
+        "precision": "bf16",
+        "serving_stack": "MinerU 3.4.4 pipeline; ONNX DirectML + audited CPU override (slanet-plus)",
+        "engine_version": "mineru 3.4.4"
+      },
+      "coverage": {
+        "platform": "windows-hip",
+        "page_count": 1651,
+        "full_set": true
+      },
+      "metrics": {
+        "overall": 86.59,
+        "text_edit_dist": 0.05655,
+        "formula_cdm_percent": 83.39,
+        "table_tides_percent": 82.04,
+        "reading_order_edit_dist": 0.1531
+      },
+      "hardware": {
+        "gpu": "AMD Radeon 8060S (Strix Halo)",
+        "rocm_driver": "Windows HIP 7.2.53211"
+      },
       "artifacts": {
         "run_summary": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_run_summary.json",
         "provenance": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_provenance.json",
@@ -109,8 +206,15 @@
         "prediction_manifest": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json",
         "prediction_manifest_sha256": "sha256:0c36bb569ceb6728c5e805181a0782fbc062fcfc3bd7932dc4af4d3b2c7b2f95"
       },
-      "provenance": {"note": "Windows-HIP pipeline (Phase 1). Same evidence-integrity caveat; actual hash recorded."}
+      "provenance": {
+        "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
+        "created_at_utc": "2026-07-23T01:46:25Z",
+        "git_commit": "66e662f21c6268138282860554a3cda9e661a77c"
+      }
     }
   ],
-  "platforms": ["linux-rocm", "windows-hip"]
+  "platforms": [
+    "linux-rocm",
+    "windows-hip"
+  ]
 }

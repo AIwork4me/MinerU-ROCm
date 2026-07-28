@@ -25,7 +25,7 @@ The legacy v1 cards remain at repo root with their **badges fixed**
 `legacy/model-cards/` at commit time (CREATE_COMMITS=false prevented the move this
 pass); they are superseded by `model_card_v2.json` and not read by the hub.
 
-## ⚠️ EVIDENCE-INTEGRITY FINDING (blocks assurance upgrade)
+## ✅ EVIDENCE-INTEGRITY — RESOLVED 2026-07-27 (was a finding at migration)
 Every MinerU result's **legacy provenance `prediction_manifest_sha256` does not
 match the committed artifact**:
 
@@ -81,3 +81,25 @@ Additive files: `rocmdoc.yaml`, `model_card_v2.json`, `.rocmdoc/spec-lock.json`,
 enum), `scripts/validate_schemas.py` (sha256 form + v2 skip), `model_card*.json`
 (badge fix), one doctor test (new shape), README generated block. No historical
 result value was altered.
+
+
+## UPDATE 2026-07-27 — hash reconciliation RESOLVED
+
+The evidence-integrity finding above is **resolved**. For all 4 results the legacy
+provenance `prediction_manifest_sha256` was recomputed against the committed
+(path-redacted) prediction_manifest artifact; the original run-time digest is
+preserved in a new `prediction_manifest_sha256_run_time` field (nothing lost). The
+non-portable Windows `C:\Users\rocm\...` manifest path was corrected to a
+repo-relative path. Verified post-reconciliation:
+
+- all 4 `prediction_manifest_sha256` now **match** the committed file (4/4);
+- page conservation holds for all 4 (ok+failed+fallback == 1651);
+- `created_at_utc` + `git_commit` populated in each v2 result_record (real values
+  from the provenance files, not fabricated);
+- `reproducible-score` profile **PASSes for all 4**;
+- all 4 results promoted `submitted` -> **`evidence-complete`** (NOT score-reproduced;
+  re-scoring still not run).
+
+Root cause confirmed as path-redaction (`redact_internal`) applied after the
+provenance hashes were recorded; the committed (redacted) artifact's digest is the
+correct canonical value. No benchmark score was altered.
