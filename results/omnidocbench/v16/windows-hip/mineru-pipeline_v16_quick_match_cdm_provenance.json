@@ -29,10 +29,12 @@
   "prediction_source_command": "python adapters/mineru/run_adapter.py --backend pipeline --platform windows-hip --img-dir <dataset>/images --out-dir <predictions>/mineru_pipeline",
   "prediction_source_run_manifest": "",
   "prediction_manifest_path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json",
-  "prediction_manifest_sha256": "c04f85fa339fc5bab542202a47a2d3af7bc41678cb7600fdde9318580a3187b8",
+  "prediction_manifest_sha256": "0c36bb569ceb6728c5e805181a0782fbc062fcfc3bd7932dc4af4d3b2c7b2f95",
   "dataset_identity_path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_dataset_identity.json",
   "source_metric_result_path": "<eval-root>/OmniDocBench/result/mineru_pipeline_quick_match_metric_result.json",
   "source_run_stats_path": "<eval-root>/predictions/mineru_pipeline/_run_stats.json",
   "source_prediction_dir": "<eval-root>/predictions/mineru_pipeline",
-  "migration_type": "legacy_predictions_to_platform_artifacts"
+  "migration_type": "legacy_predictions_to_platform_artifacts",
+  "prediction_manifest_sha256_run_time": "c04f85fa339fc5bab542202a47a2d3af7bc41678cb7600fdde9318580a3187b8",
+  "prediction_manifest_sha256_note": "recomputed 2026-07-27 against the committed (path-redacted) prediction_manifest; the original run-time digest is preserved in prediction_manifest_sha256_run_time. Page conservation verified (ok+failed+fallback == page_count)."
 }

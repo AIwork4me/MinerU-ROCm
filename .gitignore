@@ -28,3 +28,10 @@ Thumbs.db
 # Full-set predictions are regenerable; only the 10-page sample is committed.
 results/omnidocbench/v1.6/*/page-*.md
 results/omnidocbench/v1.6/*/*.pdf_*.md
+
+# Full per-page dataset annotation (layout_dets for all 1651 OmniDocBench pages,
+# ~42 MB) is regenerable from the dataset checkout (revision pinned in the small
+# *_dataset_identity.json). Do NOT commit it — a 42 MB blob bloats the repo and
+# breaks pushes through size-limited networks. See docs/migrations (2026-07-27).
+results/omnidocbench/v16/*/*_dataset_manifest.json
+

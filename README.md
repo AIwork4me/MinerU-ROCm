@@ -190,3 +190,14 @@ Not affiliated with the MinerU Team / OpenDataLab.
 - **Pipeline empty outputs:** the Linux reference has 1 empty prediction; the Windows-HIP run recovered the header-only page and finished 1651/1651.
 - **Conformance** passes all structural checks (`omnidocbench-rocm conformance .` → CONFORMANT); platform-standard artifacts are committed.
 - Full list: [`docs/known-gaps.md`](docs/known-gaps.md).
+
+<!-- BEGIN ROCMDOC GENERATED RESULTS -->
+| Backend | Platform | Pages | Overall | Assurance | Status | Result ID |
+|---|---|---|---|---|---|---|
+| pipeline | linux-rocm | 1651 | 86.48 | submitted | valid | `mineru2-5__linux-rocm__pipeline__bf16__v1-6__9d833960f8ec` |
+| vlm-vllm | linux-rocm | 1651 | 95.56 | submitted | valid | `mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e` *(primary)* |
+| pipeline | windows-hip | 1651 | 86.59 | submitted | valid | `mineru2-5__windows-hip__pipeline__bf16__v1-6__99dc6bf5a1b9` |
+| vlm-llamacpp | windows-hip | 1651 | 95.46 | submitted | valid | `mineru2-5__windows-hip__vlm-llamacpp__bf16__v1-6__ae0d908ab9d6` |
+
+> Generated from `model_card_v2.json` (single source of truth). Overall is the raw-evidence-derived value; external/experimental references live in `docs/benchmark-context.md`.
+<!-- END ROCMDOC GENERATED RESULTS -->

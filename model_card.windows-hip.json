@@ -3,7 +3,7 @@
   "model_id": "mineru2.5",
   "model_version": "2605",
   "platforms": ["windows-hip"],
-  "badge": {"windows-hip": "community-tested"},
+  "badge": {"windows-hip": "community"},
   "eval_date": "2026-07-24",
   "omnidocbench_version": "v1.6",
   "mineru_software": {"mineru": "3.4.4", "mineru_commit": "0dfc9460cd9ab693b9af60ae3fbffd7bc111b062", "mineru_vl_utils": "1.0.5", "mineru_4": "not_validated"},

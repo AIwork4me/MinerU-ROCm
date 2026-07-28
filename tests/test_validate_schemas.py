@@ -61,14 +61,16 @@ def test_model_card_rejects_undefined_status(tmp_path, monkeypatch):
         "schema_version": 1,
         "model_id": "mineru2.5",
         "platforms": ["linux-rocm"],
-        "badge": {"linux-rocm": "verified"},  # 'verified' is NOT in the enum
+        # 'community-tested' was a legacy non-central badge value; the central
+        # enum is now {verified, community, community-wanted}, so this is rejected.
+        "badge": {"linux-rocm": "community-tested"},
         "omnidocbench_version": "v1.6",
         "overall": 95.56,
         "artifacts": {"x": "y"},
     }
     errs = list(Validator(schema).iter_errors(bad_card))
-    assert errs, "undefined status 'verified' must be rejected"
-    assert "verified" in errs[0].message
+    assert errs, "legacy badge 'community-tested' must be rejected (not in central enum)"
+    assert "community-tested" in errs[0].message
 
 
 def test_repro_rejects_unknown_reproducibility_level():

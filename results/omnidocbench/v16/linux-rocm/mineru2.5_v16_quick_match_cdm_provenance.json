@@ -29,10 +29,12 @@
   "prediction_source_command": "mineru-rocm predict vlm-vllm (legacy standalone mineru-rocm CLI; see results/omnidocbench/v1.6/vlm-vllm/run_manifest.json)",
   "prediction_source_run_manifest": "results/omnidocbench/v1.6/vlm-vllm/run_manifest.json",
   "prediction_manifest_path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_prediction_manifest.json",
-  "prediction_manifest_sha256": "80f8a40a8d8a7d1270b790ecc9b52406746669ddd1f3a99684e2e5bcaff35115",
+  "prediction_manifest_sha256": "9f4bf28e81e3bd9c981c1e879eafa29bde96594303accbb44e0b871590b097eb",
   "dataset_identity_path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_dataset_identity.json",
   "source_metric_result_path": "<workspace>/OmniDocBench/result/mineru-vlm-vllm-preds_quick_match_metric_result.json",
   "source_run_stats_path": "<eval-root>/mineru-vlm-vllm-preds/_run_stats.json",
   "source_prediction_dir": "<eval-root>/mineru-vlm-vllm-preds",
-  "migration_type": "legacy_predictions_to_platform_artifacts"
+  "migration_type": "legacy_predictions_to_platform_artifacts",
+  "prediction_manifest_sha256_run_time": "80f8a40a8d8a7d1270b790ecc9b52406746669ddd1f3a99684e2e5bcaff35115",
+  "prediction_manifest_sha256_note": "recomputed 2026-07-27 against the committed (path-redacted) prediction_manifest; the original run-time digest is preserved in prediction_manifest_sha256_run_time. Page conservation verified (ok+failed+fallback == page_count)."
 }
