@@ -72,7 +72,39 @@
         "adapter_command": "python adapter/run_adapter.py --backend vlm-vllm --server-url http://127.0.0.1:8265/v1 --api-model-name mineru-pro",
         "dataset_revision": "2b161d0",
         "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe)."
-      }
+      },
+      "producer_assurance": "evidence-complete",
+      "run_spec": {
+        "model": {
+          "model_id": "mineru2.5",
+          "model_revision": "unknown",
+          "weights_sha256": "unknown"
+        },
+        "implementation": {
+          "implementation_id": "mineru2.5-vlm-vllm-linux-rocm",
+          "platform": "linux-rocm",
+          "backend": "vlm-vllm",
+          "precision": "bf16",
+          "topology": "unknown"
+        },
+        "benchmark": {
+          "benchmark_id": "omnidocbench",
+          "benchmark_version": "v1.6",
+          "dataset_subset": "full",
+          "scorer_revision": "2b161d0",
+          "scoring_protocol": "default",
+          "page_set_hash": "unknown"
+        },
+        "inference": {
+          "prompt_hash": "unknown",
+          "preprocessing_config_hash": "unknown",
+          "postprocessing_config_hash": "unknown",
+          "runtime_config_hash": "unknown"
+        }
+      },
+      "run_spec_hash": "sha256:1c46d5c3a85f856f485c1fa74aab0e57a1819e99c659b3a221466cd343f56c95",
+      "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "accelerator_family": "rocm"
     },
     {
       "result_id": "mineru2-5__windows-hip__vlm-llamacpp__bf16__v1-6__ae0d908ab9d6",
@@ -122,7 +154,39 @@
         "git_commit": "274c4fe",
         "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
         "created_at_utc": "2026-07-24T23:39:50Z"
-      }
+      },
+      "producer_assurance": "evidence-complete",
+      "run_spec": {
+        "model": {
+          "model_id": "mineru2.5",
+          "model_revision": "unknown",
+          "weights_sha256": "unknown"
+        },
+        "implementation": {
+          "implementation_id": "mineru2.5-vlm-llamacpp-windows-hip",
+          "platform": "windows-hip",
+          "backend": "vlm-llamacpp",
+          "precision": "q8_0",
+          "topology": "unknown"
+        },
+        "benchmark": {
+          "benchmark_id": "omnidocbench",
+          "benchmark_version": "v1.6",
+          "dataset_subset": "full",
+          "scorer_revision": "2b161d0",
+          "scoring_protocol": "default",
+          "page_set_hash": "unknown"
+        },
+        "inference": {
+          "prompt_hash": "unknown",
+          "preprocessing_config_hash": "unknown",
+          "postprocessing_config_hash": "unknown",
+          "runtime_config_hash": "unknown"
+        }
+      },
+      "run_spec_hash": "sha256:bb21fbc7a05c14e7266701e904cd61e329d65987de6884bf957de9b1694b1df5",
+      "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "accelerator_family": "rocm"
     },
     {
       "result_id": "mineru2-5__linux-rocm__pipeline__bf16__v1-6__9d833960f8ec",
@@ -166,7 +230,39 @@
         "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
         "created_at_utc": "2026-07-21T14:43:59Z",
         "git_commit": "bb4ad481ba3a20f3ce54fc80c6808f8a1691aa43"
-      }
+      },
+      "producer_assurance": "evidence-complete",
+      "run_spec": {
+        "model": {
+          "model_id": "mineru2.5",
+          "model_revision": "unknown",
+          "weights_sha256": "unknown"
+        },
+        "implementation": {
+          "implementation_id": "mineru2.5-pipeline-linux-rocm",
+          "platform": "linux-rocm",
+          "backend": "pipeline",
+          "precision": "bf16",
+          "topology": "unknown"
+        },
+        "benchmark": {
+          "benchmark_id": "omnidocbench",
+          "benchmark_version": "v1.6",
+          "dataset_subset": "full",
+          "scorer_revision": "2b161d0",
+          "scoring_protocol": "default",
+          "page_set_hash": "unknown"
+        },
+        "inference": {
+          "prompt_hash": "unknown",
+          "preprocessing_config_hash": "unknown",
+          "postprocessing_config_hash": "unknown",
+          "runtime_config_hash": "unknown"
+        }
+      },
+      "run_spec_hash": "sha256:fe8e35574e4f6853b1297e12e24163fbbc5b945f399d3cf1a4e7fa7548201938",
+      "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "accelerator_family": "rocm"
     },
     {
       "result_id": "mineru2-5__windows-hip__pipeline__bf16__v1-6__99dc6bf5a1b9",
@@ -210,11 +306,94 @@
         "note": "hashes reconciled 2026-07-27: prediction_manifest_sha256 recomputed against the committed (path-redacted) artifact (original run-time digest preserved in provenance.prediction_manifest_sha256_run_time). Page conservation verified (ok+failed+fallback==1651). evidence-complete; NOT score-reproduced (re-scoring not run in all-safe).",
         "created_at_utc": "2026-07-23T01:46:25Z",
         "git_commit": "66e662f21c6268138282860554a3cda9e661a77c"
-      }
+      },
+      "producer_assurance": "evidence-complete",
+      "run_spec": {
+        "model": {
+          "model_id": "mineru2.5",
+          "model_revision": "unknown",
+          "weights_sha256": "unknown"
+        },
+        "implementation": {
+          "implementation_id": "mineru2.5-pipeline-windows-hip",
+          "platform": "windows-hip",
+          "backend": "pipeline",
+          "precision": "bf16",
+          "topology": "unknown"
+        },
+        "benchmark": {
+          "benchmark_id": "omnidocbench",
+          "benchmark_version": "v1.6",
+          "dataset_subset": "full",
+          "scorer_revision": "2b161d0",
+          "scoring_protocol": "default",
+          "page_set_hash": "unknown"
+        },
+        "inference": {
+          "prompt_hash": "unknown",
+          "preprocessing_config_hash": "unknown",
+          "postprocessing_config_hash": "unknown",
+          "runtime_config_hash": "unknown"
+        }
+      },
+      "run_spec_hash": "sha256:79a59d78931b65750863659faf3c6cbe0151502149219c33d72b0b47d88e80ab",
+      "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "accelerator_family": "rocm"
     }
   ],
   "platforms": [
     "linux-rocm",
     "windows-hip"
-  ]
+  ],
+  "primary_selection": {
+    "model_id": "mineru2.5",
+    "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+    "result_id": "mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e",
+    "selected_by": "AIwork4me",
+    "selected_at": "2026-07-28T00:00:00Z",
+    "rationale": "Explicit maintainer choice (round-2); never highest-score auto-select.",
+    "policy_version": "round-2-2026-07"
+  },
+  "comparison_tracks": [
+    {
+      "track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "version": "1",
+      "benchmark": {
+        "id": "omnidocbench",
+        "version": "v1.6"
+      },
+      "dataset": {
+        "subset": "full",
+        "page_set_hash": ""
+      },
+      "scorer": {
+        "protocol": "default",
+        "revision": ""
+      },
+      "eligibility": {
+        "excluded_statuses": [
+          "superseded",
+          "retracted",
+          "invalid"
+        ]
+      }
+    }
+  ],
+  "licenses": {
+    "code": {
+      "category": "open-source-software",
+      "spdx": "Apache-2.0"
+    },
+    "model": {
+      "assessment_basis": "MinerU pipeline path wraps upstream with commercial-threshold/attribution terms (AGPL-3.0); code licenses split in NOTICE",
+      "category": "source-available",
+      "name": "Mixed code license (see NOTICE): Apache-2.0 packaging + MinerU upstream terms for the pipeline path",
+      "commercial_use": "Apache-2.0 portions permit; MinerU pipeline path carries upstream commercial-threshold/attribution terms",
+      "geographic_restrictions": [],
+      "acceptable_use_restrictions": [
+        "see upstream MinerU license for the pipeline path"
+      ],
+      "weights_license": "Apache-2.0 (packaging/tooling) AND AGPL-3.0-only (MinerU pipeline wrapping, per upstream)"
+    }
+  }
 }

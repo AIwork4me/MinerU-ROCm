@@ -45,6 +45,12 @@ def _walk_sha256(obj, path, errs, fname):
                         "(record the digest or set 'not_recorded' with a reason)"
                     )
             else:
+                if k == "run_spec":
+                    # run_spec is the Round-2 identity spec (ADR-0015); its *_sha256
+                    # sentinels (e.g. 'unknown' for unrecorded weights/prompt hashes)
+                    # are IDENTITY markers, not verifiable artifact digests — do not
+                    # evidence-check them here.
+                    continue
                 _walk_sha256(v, p, errs, fname)
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
