@@ -1,0 +1,39 @@
+# MAINTAINERS.yaml — MinerU-ROCm ownership & review scope
+# ROCmDoc Standard 1.0 §10 QS-6. Fill in real adapter-owner handles; do NOT
+# fabricate. Central platform ownership: AIwork4me/OmniDocBench-ROCm/MAINTAINERS.yaml.
+#
+# This repo carries TWO models: MinerU2.5 (VLM) and MinerU-pipeline (DirectML
+# layout + llama.cpp HIP). Per ROCmDoc Standard §7 they are distinct model_ids;
+# 95.x (VLM) and 86.x (pipeline) results are NOT mixed under one model_id.
+
+schema_version: 1
+repo: AIwork4me/MinerU-ROCm
+default_owner: "@AIwork4me"            # replace with the real adapter owner
+default_reviewers: ["@AIwork4me"]
+
+models:
+  - model_id: mineru2.5
+    backend: vlm-vllm (linux-rocm) / vlm-llamacpp (windows-hip)
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+  - model_id: mineru-pipeline
+    backend: pipeline (DirectML layout + llama.cpp HIP)
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+    notes: "Mixed topology — NOT a single-ROCm-backend result (ROCmDoc Standard §15.1)."
+
+areas:
+  - area: adapter
+    path: adapter/
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+  - area: evidence
+    path: evidence/
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+    notes: "Provenance + prediction manifest; canonical rows are importer-generated."
+
+# PAT history: this repo once had a GitHub-PAT risk in .git/config. Local config
+# is now clean (plain HTTPS, no credentials). Push hygiene: maintainers MUST keep
+# remotes credential-free; any past exposure requires owner-side revoke/rotate.
+# This repo locks the central ROCmDoc contract commit in .rocmdoc/spec-lock.json.
