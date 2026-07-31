@@ -46,7 +46,7 @@
         "overall": 95.56,
         "text_edit_dist": 0.0359,
         "formula_cdm_percent": 96.73,
-        "table_tides_percent": 93.54,
+        "table_teds_percent": 93.54,
         "reading_order_edit_dist": 0.124,
         "overall_note": "platform CDM-scored. A prior standalone-path score of 95.46 existed from the same prediction set (delta +0.10 pp, Formula-CDM 96.46->96.73); 95.56 is the platform value."
       },
@@ -132,7 +132,7 @@
         "overall": 95.46,
         "text_edit_dist": 0.03734,
         "formula_cdm_percent": 97.008,
-        "table_tides_percent": 93.105,
+        "table_teds_percent": 93.105,
         "reading_order_edit_dist": 0.1225
       },
       "hardware": {
@@ -212,7 +212,7 @@
         "overall": 86.48,
         "text_edit_dist": 0.0566,
         "formula_cdm_percent": 83.07,
-        "table_tides_percent": 82.04,
+        "table_teds_percent": 82.04,
         "reading_order_edit_dist": 0.1534
       },
       "hardware": {
@@ -288,7 +288,7 @@
         "overall": 86.59,
         "text_edit_dist": 0.05655,
         "formula_cdm_percent": 83.39,
-        "table_tides_percent": 82.04,
+        "table_teds_percent": 82.04,
         "reading_order_edit_dist": 0.1531
       },
       "hardware": {

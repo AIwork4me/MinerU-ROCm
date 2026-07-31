@@ -194,10 +194,10 @@ Not affiliated with the MinerU Team / OpenDataLab.
 <!-- BEGIN ROCMDOC GENERATED RESULTS -->
 | Backend | Platform | Pages | Overall | Assurance | Status | Result ID |
 |---|---|---|---|---|---|---|
-| pipeline | linux-rocm | 1651 | 86.48 | submitted | valid | `mineru2-5__linux-rocm__pipeline__bf16__v1-6__9d833960f8ec` |
-| vlm-vllm | linux-rocm | 1651 | 95.56 | submitted | valid | `mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e` *(primary)* |
-| pipeline | windows-hip | 1651 | 86.59 | submitted | valid | `mineru2-5__windows-hip__pipeline__bf16__v1-6__99dc6bf5a1b9` |
-| vlm-llamacpp | windows-hip | 1651 | 95.46 | submitted | valid | `mineru2-5__windows-hip__vlm-llamacpp__bf16__v1-6__ae0d908ab9d6` |
+| pipeline | linux-rocm | 1651 | 86.48 | evidence-complete | valid | `mineru2-5__linux-rocm__pipeline__bf16__v1-6__9d833960f8ec` |
+| vlm-vllm | linux-rocm | 1651 | 95.56 | evidence-complete | valid | `mineru2-5__linux-rocm__vlm-vllm__bf16__v1-6__69a85af9bd8e` *(primary)* |
+| pipeline | windows-hip | 1651 | 86.59 | evidence-complete | valid | `mineru2-5__windows-hip__pipeline__bf16__v1-6__99dc6bf5a1b9` |
+| vlm-llamacpp | windows-hip | 1651 | 95.46 | evidence-complete | valid | `mineru2-5__windows-hip__vlm-llamacpp__bf16__v1-6__ae0d908ab9d6` |
 
 > Generated from `model_card_v2.json` (single source of truth). Overall is the raw-evidence-derived value; external/experimental references live in `docs/benchmark-context.md`.
 <!-- END ROCMDOC GENERATED RESULTS -->
