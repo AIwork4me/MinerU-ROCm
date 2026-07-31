@@ -2,9 +2,9 @@
   "algorithm": "sha256",
   "tool": "scripts/generate_evidence_manifest.py",
   "tool_version": "1.0",
-  "generated_at": "2026-07-26T23:34:04Z",
-  "git_commit": "bb64b8bce782632a5e2b35c3d2a4006ab2e5662e",
-  "file_count": 44,
+  "generated_at": "2026-07-31T12:03:55Z",
+  "git_commit": "389944e4e3fb2fabbdbcc4de68842aa518682367",
+  "file_count": 45,
   "entries": [
     {
       "path": "REPRO.yaml",
@@ -18,23 +18,28 @@
     },
     {
       "path": "model_card.json",
-      "sha256": "a3da0dcee95ad275d19705a1e5d12be9feee405156dcd183fc0e63e90f653dbe",
-      "size": 1737
+      "sha256": "26701ab57f873016eeea7068c0c676665dd1ff30ea5d266168bfb2150bdbc500",
+      "size": 1723
     },
     {
       "path": "model_card.pipeline.json",
-      "sha256": "6897a0e37dc7cf5bc99ae9ec978b7f074b96e37441ecb23da46c4b78efb25b33",
-      "size": 2108
+      "sha256": "f6d1c2022027db6b57dc7386679495650e332e10ae1e46ae1797ffb4bebc6028",
+      "size": 2094
     },
     {
       "path": "model_card.pipeline.windows-hip.json",
-      "sha256": "2cede7af73adad6aa702fc50965e0b710a2a8befd59ecccb8958a028199885c0",
-      "size": 1947
+      "sha256": "ae2ead7e843ce6980790f28138cae3ae3894fe36c37b09e3741d6b5f0822f09c",
+      "size": 1940
     },
     {
       "path": "model_card.windows-hip.json",
-      "sha256": "9850bb358960b3e9f58ba6d79231543e0eb2460bdda7fb3b6b68cea204ebc1f3",
-      "size": 2543
+      "sha256": "667371e1b3c2512406f897b18e208b3e8ab8e5afacea2e1bfca0e0eca4e2e44e",
+      "size": 2536
+    },
+    {
+      "path": "model_card_v2.json",
+      "sha256": "de112d70eda758f77dd8d0dfeb696df9f82f5cca265843e2db3ce453b9ce094f",
+      "size": 16345
     },
     {
       "path": "results/omnidocbench/v1.6/pipeline/_errors.jsonl",
@@ -103,8 +108,8 @@
     },
     {
       "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_provenance.json",
-      "sha256": "5119bacf78406d64e2cb864cd68ed6296384d6ba1a2ed163b419f2b8e5ea8678",
-      "size": 2287
+      "sha256": "596db4354d28cf0f222cc72a35638e5e92b28d403c92f4f7cf68738e5708e2e8",
+      "size": 2663
     },
     {
       "path": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_run_stats.json",
@@ -138,8 +143,8 @@
     },
     {
       "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_provenance.json",
-      "sha256": "41d1390025f149cf2c53b16d7000521aaf7d9e39f139fccf90b01fea483027e8",
-      "size": 2345
+      "sha256": "acb6275e9dd3cb9170bf78e49c09b5177bd9fcc4b1049e93c20de8ff52d0f995",
+      "size": 2721
     },
     {
       "path": "results/omnidocbench/v16/linux-rocm/mineru2.5_v16_quick_match_cdm_run_stats.json",
@@ -173,8 +178,8 @@
     },
     {
       "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_provenance.json",
-      "sha256": "73ec8e27ece08d8c4a8ad1380c76a033c7421ec5a121a37cbe5b00b00f479647",
-      "size": 2322
+      "sha256": "5433be58242348f9b81a0e9e52de2ad710e237a63931515659f070949b7912b6",
+      "size": 2697
     },
     {
       "path": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_run_stats.json",
@@ -192,9 +197,9 @@
       "size": 752
     },
     {
-      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_dataset_manifest.json",
-      "sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496",
-      "size": 42208096
+      "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_dataset_identity.json",
+      "sha256": "29ccb8024cc5fbbec9bb1ee5a83b3d406a964c6379729f36fddfa753fad047ff",
+      "size": 237
     },
     {
       "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_metric_result.json",
@@ -208,8 +213,8 @@
     },
     {
       "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_provenance.json",
-      "sha256": "119ec89c53796269320572a3690f47f49cbb07faa4dda93700c299d628317ac4",
-      "size": 2453
+      "sha256": "5e0b04bc3111efd3c155c215138c4f4eaf6750e3499ab31936608a6f1c178b30",
+      "size": 2786
     },
     {
       "path": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_stats.json",
