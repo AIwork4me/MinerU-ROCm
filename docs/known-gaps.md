@@ -1,8 +1,9 @@
 # Known gaps
 
-Track the open items for `MinerU-ROCm` here. A `verified` badge requires these
-to be resolved or explicitly scoped. This list covers the pipeline path
-(MinerU 3.4); VLM-path gaps are tracked separately.
+Track the open items for `MinerU-ROCm` here. This list covers the pipeline path
+(MinerU 3.4); VLM-path gaps are tracked separately. Result trust is represented
+by producer evidence and central platform review as linked from the
+[Hardware matrix](hardware-matrix.md).
 
 - **ONNX tables run on CPU on Linux ROCm.** The RapidOCR / RapidTable ONNX
   models in the pipeline use the CPU execution provider on the tested Linux
@@ -11,9 +12,11 @@ to be resolved or explicitly scoped. This list covers the pipeline path
 - **`MINERU_FORMULA_CH_SUPPORT` must stay off.** Setting it to `true` pulls
   native PaddlePaddle-GPU, which has no ROCm wheel for this stack. Keep it
   `false` and use the fallback formula renderer.
-- **Windows-HIP VLM is now verified.** Both Phase 1 pipeline (Overall 86.59)
-  and Phase 2 VLM llama.cpp HIP (Overall 95.46, identical to the Linux vLLM
-  CDM-scored 95.56 baseline) are complete on Strix Halo with conformant CDM bundles.
+- **Windows-HIP results are published.** Phase 1 pipeline (Overall 86.59) and
+  Phase 2 VLM llama.cpp HIP (Overall 95.46) are complete on Strix Halo with
+  conformant CDM bundles. No central platform-review outcome is claimed here.
+  The VLM score matches the prior Linux standalone 95.46 score; the canonical
+  Linux platform-CDM score is 95.56 under a different scoring configuration.
 
 ## Deferred upstream-readiness backlog
 
@@ -30,4 +33,3 @@ These items do not invalidate the committed full-set result bundles:
   W7900 GPUs; `gpu_count_per_benchmark: 1` is the load-bearing fact.
 - **`gpu-smoke.yml`** is not present because a safe self-hosted gfx1100 runner
   topology has not been established.
-- **Windows-HIP VLM** is `verified` (Overall 95.46, Phase 2 complete, independently reproduced); the pipeline result is `verified` (Overall 86.59, Phase 1 complete, independently reproduced).

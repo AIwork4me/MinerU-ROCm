@@ -8,10 +8,13 @@
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)
 [![VLM full](https://img.shields.io/badge/MinerU2.5--Pro%20VLM%20(full)-95.56-green)](#evaluation评测)
 [![pipeline full](https://img.shields.io/badge/MinerU%203.4%20pipeline%20(full)-86.48-yellowgreen)](#evaluation评测)
-[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](reproducibility.lock.yaml)
+[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](REPRO.yaml)
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0%20(+MinerU%20terms)-blue)](NOTICE)
 
 > 国内用户优先使用镜像与 ModelScope 拉取模型/数据集，速度更稳定。
+
+其他 AMD 配置的社区复现按中央 ROCmDoc 的 [Producer evidence / Platform review](docs/hardware-matrix.md) 模型记录；
+提交新结果请使用[社区 benchmark 清单](docs/community-benchmarks.md)。
 
 ## Install（安装）
 
@@ -100,6 +103,7 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 | Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
 |---|---:|---:|---:|---:|
 | _official_ MinerU2.5-Pro _(上游 README vlm-engine 行；社区验证，非官方支持)_ | 95.30 | — | — | — |
+| **ours MinerU2.5-Pro（vlm-llamacpp，Windows-HIP）** | **95.46** | 0.0373 | 97.01 | 93.11 |
 | **ours MinerU2.5-Pro（vlm-vllm，ROCm）** | **95.56** | 0.0359 | 96.73 | 93.54 |
 | ours MinerU2.5-Pro（vlm-transformers，ROCm） | _仅采样_ | | | |
 
@@ -108,8 +112,9 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 7 小时；阅读顺序 EditDist 0.1240。Overall 95.56 与公开发布的上游参考区间**一致**
 （vlm-engine 95.30；delta +0.26 pp —— **非**受控 CUDA-vs-ROCm 对照）。上游锚点
 取自上游 README "Local Deployment" 表，属**社区验证、非官方支持** —— 见
-`reproducibility.lock.yaml`（`benchmark.official_reference`）。`windows-hip`
-仍为 `community-wanted`（暂无结果）。
+`REPRO.yaml`（`benchmark.official_reference`）。Windows-HIP 的 llama.cpp HIP
+结果为 95.46，并提供完整证据 bundle；其 trust 状态见 Hardware Matrix。
+该分数对应不同于 Linux 平台 CDM 95.56 的评分配置，不应据此进行硬件排名。
 
 > **历史分数说明：** 此前独立 `mineru-rocm score` 路径在同一份 1651 页预测上得分为
 > **95.46**（Formula CDM 96.46）；当前平台 CDM 得分 **95.56**（Formula CDM 96.73）。
@@ -122,15 +127,16 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 |---|---:|---:|---:|---:|
 | _official_ MinerU 3.4 pipeline | 86.47 | — | — | — |
 | **ours MinerU 3.4 pipeline（ROCm gfx1100，linux-rocm）** | **86.48** | 0.0566 | 83.07 | 82.04 |
-| windows-hip | _community-wanted_ | | | |
+| **ours MinerU 3.4 pipeline（Strix Halo，windows-hip）** | **86.59** | 0.0565 | 83.39 | 82.04 |
 
-Pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`。已知：1 个空输出页面。
+Linux pipeline 结果位于 `results/omnidocbench/v1.6/pipeline/`；Windows-HIP
+bundle 位于 `results/omnidocbench/v16/windows-hip/`。
 主 registry card 为 `mineru2.5`（VLM）；pipeline 为同仓补充 card —— 见
 `model_card.pipeline.json`。
 
 ## Reproducibility（可复现性）
 
-[`reproducibility.lock.yaml`](reproducibility.lock.yaml) 是唯一事实来源 ——
+[`REPRO.yaml`](REPRO.yaml) 是唯一事实来源 ——
 锁定的 commit、与上游 HF 仓交叉校验的逐字节权重/GT SHA256、环境版本，以及
 指标公式。已验证值来自 2026-07-19 完成的全量 1651 页重跑。
 
@@ -156,7 +162,7 @@ license —— 视为授权不明，请勿再分发。完整分解见 [NOTICE](N
 ## Known Gaps（已知限制）
 
 - `smoke` 后端输出的是占位文本，并非真实 OCR。CI/conformance 可通过 `--backend smoke` 验证适配器契约而无需 GPU。
-- **Windows-HIP** 为 `community-wanted` —— 尚无正式结果。两个 model card 的 `windows-hip` badge 均为 `community-wanted`。
+- **Windows-HIP pipeline 与 VLM** 分别发布了 Overall 86.59 与 95.46 的证据 bundle；Producer evidence 与 Platform review 状态见 Hardware Matrix。这不是 AMD、MinerU 或 OpenDataLab 的官方支持声明。
 - **环境准备脚本**（`adapter/setup/`）为桩代码，仅记录手动步骤，未完全自动化环境安装。
 - **平台标准 artifacts** 已于 2026-07-21 在 `results/omnidocbench/v16/linux-rocm/` 生成（`mineru2.5` 与 `mineru-pipeline` 的自包含 CDM bundle：`run_summary` + `provenance` + `metric_result` + `run_stats` + SHA256 `prediction_manifest` + `dataset_identity`）。`results/omnidocbench/v1.6/` 下的遗留结果保留用于历史对比与预测来源 provenance。可用 `omnidocbench-rocm validate-bundle results/omnidocbench/v16/linux-rocm` 校验任意 bundle。
 - **VLM 空输出：** 1651 个 VLM 页面中 2 个产生空预测（已记录为失败）。

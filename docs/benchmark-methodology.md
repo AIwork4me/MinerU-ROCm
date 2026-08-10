@@ -4,7 +4,7 @@
 > the upstream opendatalab/MinerU models on AMD ROCm and scores them on
 > OmniDocBench v1.6 — the same dataset + scorer the upstream uses. It does NOT
 > claim bit-identical results vs a CUDA baseline (no same-engine CUDA control
-> exists). The numbers below are reproducible from `reproducibility.lock.yaml`.
+> exists). The numbers below are reproducible from `REPRO.yaml`.
 
 ## What this repo measures
 
@@ -13,6 +13,7 @@
 | MinerU 3.4 pipeline | in-process (MinerUPipelineRunner on ROCm) | **86.48** | 0.0566 | 83.07 | 82.04 |
 | MinerU 3.4 pipeline | Windows ROCm PyTorch + DirectML ONNX | **86.59** | 0.0565 | 83.39 | 82.04 |
 | MinerU2.5-Pro VLM | vLLM-on-ROCm `0.16.1.dev0+g89a77b108.d20260317` (http-client) | **95.56** | 0.0359 | 96.73 | 93.54 |
+| MinerU2.5-Pro VLM | llama.cpp HIP Q8_0 (windows-hip) | **95.46** | 0.0373 | 97.01 | 93.11 |
 
 All rows use OmniDocBench v1.6, 1651 pages, `quick_match`, and CDM. Linux used
 AMD gfx1100 (Radeon PRO W7900, 48 GB; one GPU per benchmark), ROCm 7.2. Windows
@@ -49,7 +50,7 @@ a controlled CUDA-vs-ROCm hardware-level comparison.
 - **The official anchor is community-verified.** The upstream README "Local
   Deployment" table records vlm-engine 95.30 / pipeline 86.47; we cite these
   as the comparison anchors (aligned to that table, not as official support).
-  See `reproducibility.lock.yaml` (`benchmark.official_reference: source:
+  See `REPRO.yaml` (`benchmark.official_reference: source:
   verified`). The prior withdrawn unofficial anchor is no longer cited.
 
 ## The Overall formula
@@ -85,6 +86,6 @@ mineru-rocm score \
 mineru-rocm manifest verify --pred-dir <output/>
 ```
 
-Every input is pinned in `reproducibility.lock.yaml` (code commit, model weight
+Every input is pinned in `REPRO.yaml` (code commit, model weight
 SHAs, dataset SHA, scorer commit, environment versions). See that file for the
 exact provenance.

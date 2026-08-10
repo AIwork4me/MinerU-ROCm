@@ -16,7 +16,8 @@ VLM via llama.cpp HIP).
 | Reading-order EditDist | 0.1225 |
 
 Overall = `((1 - text_EditDist) * 100 + formula_CDM * 100 + table_TEDS * 100) / 3`.
-The VLM result is **identical** to the Linux vLLM baseline (95.46).
+The VLM result matches the prior Linux standalone score (95.46). The canonical
+Linux platform-CDM score is 95.56 under a different scoring configuration.
 
 - Backend: llama.cpp HIP Q8_0 (build `b9892`, commit `ee445f93`), context 8192,
   greedy sampling, flash attention enabled
@@ -36,7 +37,7 @@ The VLM result is **identical** to the Linux vLLM baseline (95.46).
 | Table TEDS | 82.04 |
 | Reading-order EditDist | 0.1531 |
 
-Overall = `((1 - text_EditDist) * 100 + formula_CDM + table_TEDS) / 3`.
+Overall = `((1 - text_EditDist) * 100 + formula_CDM * 100 + table_TEDS * 100) / 3`.
 The score is +0.11 pp from the linux-rocm pipeline result (86.48) and passes
 the Phase 1 tolerance of +/-1.0 pp around the 86.47 upstream reference.
 
