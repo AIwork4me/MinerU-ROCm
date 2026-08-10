@@ -19,7 +19,7 @@
     "vram": "48 GB per GPU",
     "rocm_driver": "ROCm 7.2.1"
   },
-  "note": "Supplementary model card for the MinerU 3.4 pipeline. The top-level score and hardware remain the canonical linux-rocm result recorded in reproducibility.lock.yaml; the platform-specific Windows-HIP result is in model_card.pipeline.windows-hip.json. This is not the canonical OmniDocBench-ROCm registry card — see model_card.json (mineru2.5) for the primary registry card.",
+  "note": "Supplementary model card for the MinerU 3.4 pipeline. The top-level score and hardware remain the canonical linux-rocm result recorded in REPRO.yaml; the platform-specific Windows-HIP result is in model_card.pipeline.windows-hip.json. This is not the canonical OmniDocBench-ROCm registry card — see model_card.json (mineru2.5) for the primary registry card.",
   "artifacts": {
     "provenance": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_provenance.json",
     "run_summary": "results/omnidocbench/v16/linux-rocm/mineru-pipeline_v16_quick_match_cdm_run_summary.json",

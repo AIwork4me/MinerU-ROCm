@@ -10,13 +10,14 @@
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)
 [![VLM full](https://img.shields.io/badge/MinerU2.5--Pro%20VLM%20(full)-95.56-green)](#evaluation)
 [![pipeline full](https://img.shields.io/badge/MinerU%203.4%20pipeline%20(full)-86.48-yellowgreen)](#evaluation)
-[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](reproducibility.lock.yaml)
+[![status: evaluation-backed](https://img.shields.io/badge/status-evaluation--backed-blue)](REPRO.yaml)
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0%20(+MinerU%20terms)-blue)](NOTICE)
 
 ## At a glance
 
 - **What it is.** Tooling to run opendatalab MinerU (3.4 pipeline + 2.5-Pro VLM) on AMD ROCm and score it on OmniDocBench v1.6.
-- **Where verified.** AMD **gfx1100 (RDNA3), Radeon PRO W7900 (48 GB), ROCm 7.2**, bf16. Host has 4x W7900; **each benchmark used 1 GPU (no tensor parallel).**
+- **Where benchmarked.** Linux ROCm: AMD **gfx1100 (RDNA3), Radeon PRO W7900 (48 GB), ROCm 7.2**, bf16, one GPU per run. Windows-HIP: **gfx1151, Ryzen AI MAX+ 395 / Radeon 8060S, Windows ROCm 7.2.1**.
+- **Community coverage.** Reproductions on additional AMD configurations are tracked with the central ROCmDoc [producer-evidence / platform-review model](docs/hardware-matrix.md); see the [submission checklist](docs/community-benchmarks.md).
 - **Most reliable results.** **MinerU2.5-Pro VLM (vLLM-on-ROCm) full 1651 = 95.56 Overall** (platform CDM-scored; prior standalone score 95.46 from the same prediction set — Δ +0.10 pp, entirely the Formula-CDM submetric 96.46→96.73); **MinerU 3.4 pipeline full 1651 = 86.48 Overall**.
 - **Most important limitation.** **Not precision-aligned.** No same-engine CUDA control exists; the upstream headline may be measured with a different engine. The official anchor (vlm-engine 95.30) is aligned to the upstream README "Local Deployment" table and is **community-verified, not official support**.
 - **Upstream.** This is a port OF [opendatalab/MinerU](https://github.com/opendatalab/MinerU); the [omnidocbench-rocm](https://github.com/AIwork4me/OmniDocBench-ROCm) engine is one *optional* consumer (install the `[platform]` extra), not the definition of this repo.
@@ -116,13 +117,15 @@ developer debugging — see `docs/reproducibility.md` for the full recipe.
 
 The `vlm-vllm` row is reproduced on linux-rocm (self-attested, `badge: community`):
 1651/1651 pages attempted, 1649 non-empty predictions (2 empty), no process
-crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240.
-Overall 95.56 is consistent with the published upstream reference range
-1651/1651 pages attempted, 1649 non-empty predictions (2 empty), no process
 crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240. The
-lm-llamacpp row is reproduced on windows-hip (Strix Halo): 1649/1651 ok,
-2 empty (cover/decoration pages), Overall 95.46 identical to the Linux vLLM
-standalone score. See docs/windows-vlm-phase2.md.
+`vlm-llamacpp` row records a windows-hip run on Strix Halo:
+1649/1651 non-empty predictions, 2 empty cover/decoration pages, and Overall
+95.46. See [Windows VLM Phase 2](docs/windows-vlm-phase2.md).
+
+### Results — MinerU 3.4 pipeline
+
+| Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
+|---|---:|---:|---:|---:|
 | **ours MinerU 3.4 pipeline (ROCm gfx1100, linux-rocm)** | **86.48** | 0.0566 | 83.07 | 82.04 |
 | **ours MinerU 3.4 pipeline (Strix Halo, windows-hip)** | **86.59** | 0.0565 | 83.39 | 82.04 |
 
@@ -135,7 +138,7 @@ supplementary card in the same repo — see `model_card.pipeline.json` and
 
 ## Reproducibility
 
-[`reproducibility.lock.yaml`](reproducibility.lock.yaml) is the single source of
+[`REPRO.yaml`](REPRO.yaml) is the single source of
 truth — pinned commits, byte-exact weight/GT SHA256 cross-checked against the
 upstream HF repos, environment versions, and the metric formula. Verified values
 were populated from the full 1651-page reruns completed on 2026-07-19.
@@ -169,7 +172,7 @@ Not affiliated with the MinerU Team / OpenDataLab.
 ## Known Gaps
 
 - The `smoke` backend emits placeholder text, not real OCR. CI/conformance can force `smoke` via `--backend smoke` to validate the adapter contract without a GPU.
-- **Windows-HIP pipeline Phase 1** is `verified` with a conformant 1651-page CDM bundle; **Phase 2 VLM (llama.cpp HIP)** is `verified` with Overall 95.46, identical to the Linux vLLM baseline (independently reproduced).
+- **Windows-HIP pipeline Phase 1** has a conformant 1651-page CDM bundle and Overall 86.59; **Phase 2 VLM (llama.cpp HIP)** has Overall 95.46. See the Hardware Matrix for producer evidence and platform review; legacy badges are not the trust source.
 - **Provisioning scripts** (`adapter/setup/`) are stubs that document the steps; they do not automate full environment setup.
 - **Platform-standard artifacts** for `results/omnidocbench/v16/linux-rocm/` were generated on 2026-07-21 (self-contained CDM bundles for `mineru2.5` and `mineru-pipeline`: `run_summary` + `provenance` + `metric_result` + `run_stats` + a SHA256 `prediction_manifest` + `dataset_identity`). The legacy results under `results/omnidocbench/v1.6/` are retained for historical comparison and prediction-source provenance. Validate any bundle with `omnidocbench-rocm validate-bundle results/omnidocbench/v16/linux-rocm`.
 - **VLM empty outputs:** 2 of 1651 VLM pages produced empty predictions (recorded as failures + listed in the prediction manifest).

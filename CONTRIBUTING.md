@@ -24,12 +24,16 @@ The `smoke` backend (no GPU) should always pass — keep it working.
 
 - `make smoke-test` is green.
 - `make publish` reports `CONFORMANT`.
-- `model_card.json` reflects reality (hardware, badge, artifacts) — don't claim `verified` without committed, reproducible results.
+- Model cards reflect reality (hardware, legacy badge, artifacts); result submissions must not assign central platform review or promote legacy badges.
 - Update `docs/known-gaps.md` — close resolved bullets, add new ones.
 
 ## Reporting results
 
-Commit the engine-produced `run_summary.json` + `provenance.json` under `results/omnidocbench/v1.6/<platform>/` and update `model_card.json.artifacts` to point at them. A maintainer will review for the `verified` badge per the policy in `omnidocbench-rocm/contracts/badge-policy.md`.
+For a result produced in this repository, commit the engine-produced evidence
+bundle under `results/omnidocbench/v16/<platform>/` and point the applicable
+model card at it. For an independent result, follow the short
+[community benchmark checklist](docs/community-benchmarks.md) and provide an
+immutable evidence permalink. Raw predictions are useful but optional.
 
 ## Code of conduct
 
