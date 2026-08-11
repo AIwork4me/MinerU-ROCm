@@ -1,0 +1,206 @@
+name: Community benchmark result
+description: Submit an independent AMD GPU / ROCm benchmark result with reproducible evidence.
+title: "[Community benchmark] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing an independent AMD GPU / ROCm result.
+
+        This form collects the minimum information needed to review a tested hardware/software configuration for possible inclusion in the [Hardware Matrix](https://github.com/AIwork4me/MinerU-ROCm/blob/main/docs/hardware-matrix.md). See [Community benchmarks](https://github.com/AIwork4me/MinerU-ROCm/blob/main/docs/community-benchmarks.md) for the evidence workflow and [Issue #21](https://github.com/AIwork4me/MinerU-ROCm/issues/21) for an example submission.
+
+        Listing a result does not imply AMD, MinerU, OpenDataLab, or repository-maintainer official support, and does not create a controlled hardware ranking.
+
+  - type: input
+    id: hardware
+    attributes:
+      label: GPU / APU
+      description: Provide the full hardware name.
+      placeholder: AMD Ryzen AI MAX+ 395 / Radeon 8060S
+    validations:
+      required: true
+
+  - type: input
+    id: architecture
+    attributes:
+      label: GPU architecture
+      description: Provide the architecture reported by the runtime.
+      placeholder: gfx1151
+    validations:
+      required: true
+
+  - type: textarea
+    id: platform
+    attributes:
+      label: Platform details
+      description: Report the operating system, kernel or Windows build, ROCm version, and HIP version. Memory details are optional.
+      placeholder: |
+        Operating system:
+        Kernel / Windows build:
+        ROCm version:
+        HIP version:
+        VRAM / shared memory (optional):
+    validations:
+      required: true
+
+  - type: textarea
+    id: workload
+    attributes:
+      label: MinerU and model
+      description: Report the MinerU version, model ID, and exact model revision or commit. If this result used MinerU-ROCm, also provide its exact repository commit.
+      placeholder: |
+        MinerU version:
+        Model ID: opendatalab/MinerU2.5-Pro-2605-1.2B
+        Model revision / commit:
+        MinerU-ROCm adapter commit (if used):
+    validations:
+      required: true
+
+  - type: textarea
+    id: backend
+    attributes:
+      label: Backend and runtime
+      description: Report the backend, package version, source commit (or N/A when the package version is sufficient), runtime or precision, and only parameters that may affect output or reproducibility.
+      placeholder: |
+        Backend: vLLM
+        Backend version:
+        Backend source commit: N/A
+        Runtime / precision: bf16
+        Relevant runtime parameters:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mineru_patched
+    attributes:
+      label: Was MinerU patched?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime_patched
+    attributes:
+      label: Was ROCm, the backend, or the runtime patched?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architecture_override
+    attributes:
+      label: Was a GPU architecture override used?
+      description: Select Yes for HSA_OVERRIDE_GFX_VERSION or another architecture override.
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: patch_details
+    attributes:
+      label: Patch / override details
+      description: If any answer above is Yes, describe the patch or override and link its source when possible. Patches do not automatically disqualify a result.
+
+  - type: textarea
+    id: benchmark
+    attributes:
+      label: Benchmark identity
+      description: Report the benchmark name/version, dataset revision, scorer revision or commit, and page counts.
+      placeholder: |
+        Benchmark name/version: OmniDocBench v1.6
+        Dataset revision:
+        Scorer revision / commit:
+        Pages attempted:
+        Pages succeeded:
+        Pages failed:
+    validations:
+      required: true
+
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics
+      description: Overall is required. Report available submetrics and use N/A for metrics the backend does not produce.
+      placeholder: |
+        Overall (required):
+        Text Edit Distance:
+        Formula CDM:
+        Table TEDS:
+        Reading-order Edit Distance:
+    validations:
+      required: true
+
+  - type: textarea
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Inference wall time is required. Throughput and peak-memory observations are optional and are not an inclusion gate.
+      placeholder: |
+        Inference wall time (required): 15843.49 seconds
+        Throughput / pages per minute (optional):
+        Peak memory observations (optional):
+    validations:
+      required: true
+
+  - type: input
+    id: integrity
+    attributes:
+      label: Prediction manifest SHA-256 or equivalent integrity record
+      description: Provide a stable integrity record that associates the published result with the evaluated outputs.
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Immutable evidence URL
+      description: Use a public release/tag URL or commit-SHA-pinned permalink to the result summary and provenance. Do not use a floating main, master, or latest URL.
+      placeholder: https://github.com/owner/repo/blob/COMMIT_SHA/results/.../README.md
+    validations:
+      required: true
+
+  - type: input
+    id: provenance_url
+    attributes:
+      label: Manifest / provenance URL
+      description: Recommended when the immutable summary does not already link the manifest or provenance.
+      placeholder: https://github.com/owner/repo/blob/COMMIT_SHA/results/.../manifest.yaml
+
+  - type: dropdown
+    id: raw_predictions
+    attributes:
+      label: Are raw predictions publicly available?
+      description: Raw predictions are welcome for deeper auditing but are not required for a community Hardware Matrix submission.
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: completed_run
+    attributes:
+      label: Completed-run attestation
+      options:
+        - label: I confirm that the information above describes a real completed run and that the linked evidence does not intentionally contain private credentials, private document inputs, or other sensitive data.
+          required: true
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope_attestation
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: I understand that inclusion records one tested configuration and does not imply official hardware support or a controlled cross-hardware ranking.
+          required: true
+    validations:
+      required: true
