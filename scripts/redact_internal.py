@@ -7,6 +7,7 @@ Replaces the internal HF mirror IP, the host eval-root, and the host venv path w
 neutral placeholders. Idempotent. Usage: python scripts/redact_internal.py
 """
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 

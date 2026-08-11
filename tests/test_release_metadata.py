@@ -1,10 +1,9 @@
-from pathlib import Path
 import tomllib
+from pathlib import Path
 
 import yaml
 
 import mineru_rocm
-
 
 ROOT = Path(__file__).resolve().parents[1]
 

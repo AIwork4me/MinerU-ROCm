@@ -8,8 +8,9 @@ field order and the same 8-key _run_stats.json shape the engine and the
 existing tests expect. Stdlib-only.
 """
 from __future__ import annotations
+
 import json
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 SCHEMA_VERSION = 1
@@ -53,7 +54,7 @@ class RunSummary:
         return path
 
     @classmethod
-    def from_run_stats(cls, path: Path) -> "RunSummary":
+    def from_run_stats(cls, path: Path) -> RunSummary:
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls(
             count=d["count"], ok=d["ok"], fail=d["fail"], fallback=d["fallback"],

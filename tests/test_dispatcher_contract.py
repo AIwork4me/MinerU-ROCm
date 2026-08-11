@@ -3,10 +3,13 @@
 """Dispatcher contract tests: empty prediction, skip-existing, conservation,
 CLI backend selection, and platform integration."""
 from __future__ import annotations
+
 import json
 from pathlib import Path
 from types import SimpleNamespace
+
 import pytest
+
 from mineru_rocm import dispatcher
 
 
@@ -390,7 +393,7 @@ def test_unknown_backend_exits_with_actionable_error(tmp_path):
     try:
         dispatcher.run_adapter(tmp_path, tmp_path / "o", platform="linux-rocm",
                                config={"backend": "unknown-backend"})
-        assert False, "expected ValueError"
+        raise AssertionError("expected ValueError")
     except ValueError as e:
         msg = str(e)
         assert "unknown backend" in msg.lower()

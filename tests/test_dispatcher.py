@@ -1,8 +1,10 @@
 # tests/test_dispatcher.py
-from pathlib import Path
 import json
+from pathlib import Path
+
 from mineru_rocm import dispatcher
 from mineru_rocm.backends import pipeline, vlm
+
 
 def _write_img(d, name="p1.jpg"):
     p = Path(d) / name; p.write_bytes(b"\xff\xd8\xff"); return p
@@ -38,7 +40,7 @@ def test_unknown_backend_raises_value_error(tmp_path):
     _write_img(tmp_path)
     try:
         dispatcher.run_adapter(tmp_path, tmp_path / "o", platform="linux-rocm", config={"backend": "wat"})
-        assert False, "expected ValueError"
+        raise AssertionError("expected ValueError")
     except ValueError:
         pass
 

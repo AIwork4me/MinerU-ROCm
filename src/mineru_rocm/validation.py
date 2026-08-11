@@ -91,7 +91,7 @@ def validate_predictions(gt_json, pred_dir, *, strict: bool = True) -> Report:
             if out.stat().st_size == 0:
                 problems.append(Problem("error", "empty", f"'{stem}.md' is empty", {"stem": stem}))
                 continue
-            with open(out, "r", encoding="utf-8") as f:
+            with open(out, encoding="utf-8") as f:
                 head = f.read(len(ERROR_PREFIX) + 32)
         except OSError:
             problems.append(Problem("error", "empty", f"'{stem}.md' unreadable", {"stem": stem}))

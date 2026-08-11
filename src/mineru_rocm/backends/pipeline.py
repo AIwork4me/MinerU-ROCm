@@ -12,6 +12,7 @@ Contract R4 is enforced by `normalize_markdown`, run on every page's output
 before it is handed back to the dispatcher.
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import os

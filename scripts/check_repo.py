@@ -3,6 +3,7 @@
 # Copyright 2026 AIwork4me
 """Repo-consistency gate. Exits 0 clean, 1 on any finding. Run in CI + locally."""
 from __future__ import annotations
+
 import ast
 import re
 import subprocess
@@ -365,7 +366,7 @@ def check_release_and_run_provenance(lock, repo=REPO) -> list[str]:
         if rc == 0 and release.get("commit") and peeled != release["commit"]:
             findings.append(f"lock mineru_rocm.release.commit {release['commit']} != git rev-parse '{tag}^{{commit}}' = {peeled}")
         # 2. annotated tag: tag_object_sha == git rev-parse <tag>; cat-file -t must be 'tag'
-        rc2, obj = _git(repo, "rev-parse", tag)
+        _, obj = _git(repo, "rev-parse", tag)
         rc3, typ = _git(repo, "cat-file", "-t", tag)
         if rc3 == 0:  # only judge the tag type when git actually ran
             if typ == "tag":

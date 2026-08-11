@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+
 from mineru_rocm.runner import RunLock, RunLockHeld, acquire_run_lock
 
 

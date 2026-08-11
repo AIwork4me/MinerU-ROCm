@@ -1,7 +1,6 @@
 import importlib.util
 from pathlib import Path
 
-
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "create_windows_vlm_canary.py"
 SPEC = importlib.util.spec_from_file_location("create_windows_vlm_canary", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)

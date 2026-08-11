@@ -1,11 +1,17 @@
 import json
 import subprocess
 from pathlib import Path
+
 import pytest
+
 from mineru_rocm import scoring
 from mineru_rocm.scoring import (
-    ScoringError, overall_score, write_eval_config, parse_run_summary,
-    score_directory, format_score_table,
+    ScoringError,
+    format_score_table,
+    overall_score,
+    parse_run_summary,
+    score_directory,
+    write_eval_config,
 )
 
 

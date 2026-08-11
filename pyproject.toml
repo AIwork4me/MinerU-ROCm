@@ -40,7 +40,7 @@ windows-pipeline = [
   "mineru[pipeline]==3.4.4; platform_system == 'Windows'",
   "onnxruntime-directml==1.24.4; platform_system == 'Windows'",
 ]
-dev = ["pytest>=8", "ruff>=0.6", "reuse>=1.3", "build", "numpy>=1.26"]
+dev = ["pytest>=8", "ruff==0.16.2", "reuse>=1.3", "build", "numpy>=1.26"]
 
 [project.urls]
 Homepage = "https://github.com/AIwork4me/MinerU-ROCm"
@@ -58,8 +58,12 @@ where = ["src"]
 mineru_rocm = ["data/*.yaml"]
 
 [tool.ruff]
-# Production code (src/ + scripts/) is fully ruff-clean. Tests use a legacy
-# compact style (semicolons, single-letter locals, unused context-manager
-# bindings) that is tolerated via per-file-ignores rather than churned.
+# Ruff is pinned and the selected rule set is an explicit repository gate.
+# Behavior-sensitive rule families are adopted only after deliberate review.
+required-version = "==0.16.2"
+target-version = "py311"
+preview = false
+
 [tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "RUF"]
 per-file-ignores."tests/**" = ["E701", "E702", "E741", "F841"]
