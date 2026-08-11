@@ -1,10 +1,10 @@
 # MinerU-ROCm
 
 > Evaluation-backed AMD ROCm port of [MinerU](https://github.com/opendatalab/MinerU)
-> — runs the **MinerU 3.4 pipeline** and the **MinerU2.5-Pro** VLM on AMD
-> **gfx1100 (RDNA3)** and reports **OmniDocBench v1.6** results across multiple
-> inference backends. **Not** a precision-aligned port: no same-page-set CUDA
-> control exists, and the upstream headline may use a different engine. See
+> — records tested **MinerU 3.4 pipeline** and **MinerU2.5-Pro** VLM results
+> across AMD `gfx1100` and `gfx1151` configurations and multiple inference
+> backends. **Not** a precision-aligned port: no same-page-set / same-engine
+> CUDA control exists, and the upstream headline may use a different engine. See
 > [Benchmark methodology](docs/benchmark-methodology.md).
 
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)

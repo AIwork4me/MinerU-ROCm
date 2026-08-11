@@ -1,9 +1,10 @@
 # MinerU-ROCm
 
-> [opendatalab/MinerU](https://github.com/opendatalab/MinerU) 的**评估背书 AMD ROCm 移植** ——
-> 在 AMD **gfx1100 (RDNA3)** 上运行 **MinerU 3.4 pipeline** 与 **MinerU2.5-Pro** VLM，
-> 跨多个推理后端报告 **OmniDocBench v1.6** 结果。**非**精度对齐移植：不存在同页集 CUDA 对照，
-> 且上游 headline 可能用不同引擎。
+> [opendatalab/MinerU](https://github.com/opendatalab/MinerU) 的**评估驱动 AMD ROCm 移植** ——
+> 已在 AMD `gfx1100` 与 `gfx1151` 配置上记录 **MinerU 3.4 pipeline** 和
+> **MinerU2.5-Pro** VLM 的实测结果，并覆盖多个推理后端。**非**精度对齐移植：
+> 没有同页集、同引擎的 CUDA 对照，且上游 headline 可能使用不同引擎。详见
+> [Benchmark methodology](docs/benchmark-methodology.md)。
 
 [![OmniDocBench v1.6](https://img.shields.io/badge/OmniDocBench-v1.6-blue)](https://github.com/opendatalab/OmniDocBench)
 [![VLM full](https://img.shields.io/badge/MinerU2.5--Pro%20VLM%20(full)-95.56-green)](#evaluation评测)
