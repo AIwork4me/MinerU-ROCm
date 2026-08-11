@@ -13,8 +13,9 @@
 
 > 国内用户优先使用镜像与 ModelScope 拉取模型/数据集，速度更稳定。
 
-其他 AMD 配置的社区复现按中央 ROCmDoc 的 [Producer evidence / Platform review](docs/hardware-matrix.md) 模型记录；
-提交新结果请使用[社区 benchmark 清单](docs/community-benchmarks.md)。
+其他 AMD 配置的独立社区复现记录在 [Hardware Matrix](docs/hardware-matrix.md) 中。
+其中 Ryzen AI MAX+ 395 的 Linux `gfx1151` 运行使用 ROCm 7.14 + vLLM 0.21.0，
+现已收录外部不可变证据；提交新结果请使用[社区 benchmark 清单](docs/community-benchmarks.md)。
 
 ## Install（安装）
 
@@ -121,6 +122,16 @@ omnidocbench-rocm publish --predictions-dir <真实预测目录> ...
 > 两者使用同一预测集（commit `b75f788`）与同一评分器（revision `2b161d0`），Δ +0.10 pp
 > 完全来自 Formula-CDM 子指标（CDM 评分配置差异），并非重新推理。
 
+### 社区独立复现
+
+| 平台 | 硬件 | 软件路径 | OmniDocBench v1.6 Overall | 证据 |
+|---|---|---|---:|---|
+| `linux-rocm` | Ryzen AI MAX+ 395 / Radeon 8060S (`gfx1151`) | ROCm 7.14 + vLLM 0.21.0，bf16 | **95.59** | [外部不可变证据](docs/hardware-matrix.md) |
+
+该结果由社区贡献者在本仓库之外独立完成，用于提供额外 AMD 架构和软件路径的
+兼容性证据；它不代表维护者独立重跑、AMD/MinerU/OpenDataLab 官方支持，也不构成
+受控硬件排名。完整 provenance 与不可变证据链接见 Hardware Matrix。
+
 ### 结果 —— MinerU 3.4 pipeline（补充 model card，`mineru-pipeline`）
 
 | Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
@@ -169,3 +180,13 @@ license —— 视为授权不明，请勿再分发。完整分解见 [NOTICE](N
 - **Pipeline 空输出：** 1651 个 pipeline 页面中 1 个产生空预测。
 - **Conformance** 通过所有结构性检查；完整 `CONFORMANT` 状态需通过 `omnidocbench-rocm publish` 生成平台标准 artifacts。
 - 完整列表见 [`docs/known-gaps.md`](docs/known-gaps.md)。
+
+## 社区
+
+感谢 [Ting-Ruei](https://github.com/Ting-Ruei) 和
+[ryzen-ai-max-395-test-lab](https://github.com/Ting-Ruei/ryzen-ai-max-395-test-lab)
+在 Ryzen AI MAX+ 395 上完成 Linux `gfx1151` 独立复现，并公开不可变 benchmark
+证据。
+
+完整证据链见 [Issue #21](https://github.com/AIwork4me/MinerU-ROCm/issues/21)
+与 [Hardware Matrix](docs/hardware-matrix.md)。

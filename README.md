@@ -17,7 +17,7 @@
 
 - **What it is.** Tooling to run opendatalab MinerU (3.4 pipeline + 2.5-Pro VLM) on AMD ROCm and score it on OmniDocBench v1.6.
 - **Where benchmarked.** Linux ROCm: AMD **gfx1100 (RDNA3), Radeon PRO W7900 (48 GB), ROCm 7.2**, bf16, one GPU per run. Windows-HIP: **gfx1151, Ryzen AI MAX+ 395 / Radeon 8060S, Windows ROCm 7.2.1**.
-- **Community coverage.** Reproductions on additional AMD configurations are tracked with the central ROCmDoc [producer-evidence / platform-review model](docs/hardware-matrix.md); see the [submission checklist](docs/community-benchmarks.md).
+- **Community coverage.** Independent community reproductions on additional AMD configurations are tracked in the [Hardware Matrix](docs/hardware-matrix.md). An external Linux `gfx1151` run on Ryzen AI MAX+ 395 with ROCm 7.14 + vLLM 0.21.0 is included with immutable evidence; see the [submission checklist](docs/community-benchmarks.md).
 - **Most reliable results.** **MinerU2.5-Pro VLM (vLLM-on-ROCm) full 1651 = 95.56 Overall** (platform CDM-scored; prior standalone score 95.46 from the same prediction set — Δ +0.10 pp, entirely the Formula-CDM submetric 96.46→96.73); **MinerU 3.4 pipeline full 1651 = 86.48 Overall**.
 - **Most important limitation.** **Not precision-aligned.** No same-engine CUDA control exists; the upstream headline may be measured with a different engine. The official anchor (vlm-engine 95.30) is aligned to the upstream README "Local Deployment" table and is **community-verified, not official support**.
 - **Upstream.** This is a port OF [opendatalab/MinerU](https://github.com/opendatalab/MinerU); the [omnidocbench-rocm](https://github.com/AIwork4me/OmniDocBench-ROCm) engine is one *optional* consumer (install the `[platform]` extra), not the definition of this repo.
@@ -122,6 +122,17 @@ crashes; ~7 h on a single GPU (gfx1100); read-order EditDist 0.1240. The
 1649/1651 non-empty predictions, 2 empty cover/decoration pages, and Overall
 95.46. See [Windows VLM Phase 2](docs/windows-vlm-phase2.md).
 
+### Community reproductions
+
+| Platform | Hardware | Software path | OmniDocBench v1.6 Overall | Evidence |
+|---|---|---|---:|---|
+| `linux-rocm` | Ryzen AI MAX+ 395 / Radeon 8060S (`gfx1151`) | ROCm 7.14 + vLLM 0.21.0, bf16 | **95.59** | [external immutable evidence](docs/hardware-matrix.md) |
+
+The community result above was independently produced outside this repository.
+It is compatibility evidence for an additional AMD architecture and software
+path, not a maintainer re-run, official support claim, or controlled hardware
+ranking. See the Hardware Matrix for provenance and immutable evidence links.
+
 ### Results — MinerU 3.4 pipeline
 
 | Model / Backend | Overall | Text Edit | Formula CDM | Table TEDS |
@@ -179,3 +190,13 @@ Not affiliated with the MinerU Team / OpenDataLab.
 - **Pipeline empty outputs:** the Linux reference has 1 empty prediction; the Windows-HIP run recovered the header-only page and finished 1651/1651.
 - **Conformance** passes all structural checks (`omnidocbench-rocm conformance .` → CONFORMANT); platform-standard artifacts are committed.
 - Full list: [`docs/known-gaps.md`](docs/known-gaps.md).
+
+## Community
+
+Thanks to [Ting-Ruei](https://github.com/Ting-Ruei) and
+[ryzen-ai-max-395-test-lab](https://github.com/Ting-Ruei/ryzen-ai-max-395-test-lab)
+for contributing an independent Linux `gfx1151` reproduction on Ryzen AI MAX+
+395 and publishing immutable benchmark evidence.
+
+See [Issue #21](https://github.com/AIwork4me/MinerU-ROCm/issues/21) and the
+[Hardware Matrix](docs/hardware-matrix.md) for the evidence trail.
