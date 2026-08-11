@@ -22,8 +22,11 @@ import threading
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import ClassVar
 
-from mineru_rocm.validation import ERROR_PREFIX  # localized in P1b; runner uses it in is_complete()
+from mineru_rocm.validation import (
+    ERROR_PREFIX,  # localized in P1b; runner uses it in is_complete()
+)
 
 
 def _partial_of(path: Path) -> Path:
@@ -127,7 +130,7 @@ def is_complete(pred_dir, stem: str, ext: str = ".md") -> bool:
     try:
         if out.stat().st_size == 0:
             return False
-        with open(out, "r", encoding="utf-8") as f:
+        with open(out, encoding="utf-8") as f:
             head = f.read(len(ERROR_PREFIX) + 32)
     except OSError:
         return False
@@ -328,7 +331,7 @@ def iso_utc(epoch=None) -> str:
     import datetime
 
     epoch = time.time() if epoch is None else epoch
-    return datetime.datetime.fromtimestamp(epoch, tz=datetime.timezone.utc).isoformat()
+    return datetime.datetime.fromtimestamp(epoch, tz=datetime.UTC).isoformat()
 
 
 def _platform_info() -> dict:
@@ -595,7 +598,7 @@ class RunLock:
     """
 
     LOCK_NAME = ".run.lock"
-    _windows_mutex_names: set[str] = set()
+    _windows_mutex_names: ClassVar[set[str]] = set()
     _windows_mutex_names_lock = threading.Lock()
 
     def __init__(self, pred_dir, command=None) -> None:
@@ -697,7 +700,7 @@ class RunLock:
             f"refusing to write concurrently. {advice}"
         ) from exc
 
-    def acquire(self) -> "RunLock":
+    def acquire(self) -> RunLock:
         self.pred_dir.mkdir(parents=True, exist_ok=True)
         if os.name == "nt":
             try:
@@ -750,7 +753,7 @@ class RunLock:
             os.close(self._fd)
             self._fd = None
 
-    def __enter__(self) -> "RunLock":
+    def __enter__(self) -> RunLock:
         return self.acquire()
 
     def __exit__(self, *exc) -> None:

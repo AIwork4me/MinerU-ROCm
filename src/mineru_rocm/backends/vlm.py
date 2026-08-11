@@ -19,6 +19,7 @@ MinerUSamplingParams(no_repeat_ngram_size=100, ...) the transformers backend map
 to HF generate(no_repeat_ngram_size=100) (verified Task 6 Step 1 — see load()).
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import re
@@ -139,7 +140,7 @@ class MineruVLRunner:
     def load(self):
         # Lazy: mineru_vl_utils + transformers only import when this backend runs
         # (keeps the unit-test/CI env — which has neither installed — clean).
-        from mineru_vl_utils import MinerUClient  # noqa: F401 (re-exported symbol)
+        from mineru_vl_utils import MinerUClient
 
         if self.backend == "vlm-transformers":
             # transformers path loads Qwen2VLForConditionalGeneration in-process on
@@ -284,6 +285,7 @@ class MineruVLRunner:
         template (the snapshot ships none). Returns the processor; raises a clear
         error if the vendored template file is missing."""
         from pathlib import Path
+
         from transformers import AutoProcessor
         processor = AutoProcessor.from_pretrained(model_path, use_fast=True)
         template_path = Path(__file__).resolve().parent / "qwen2vl_chat_template.jinja"
@@ -296,12 +298,12 @@ class MineruVLRunner:
         return processor
 
     def extract(self, img: Path) -> str:
-        from PIL import Image
         # json2md lives in the post_process submodule, NOT at mineru_vl_utils top-level
         # (verified Task 2 Step 1: top-level __all__ = MinerUClient, MinerUSamplingParams,
         #  MinerULogitsProcessor, __version__; the spike harness test_twostep.py uses
         #  `from mineru_vl_utils.post_process.json2markdown import json2md`).
         from mineru_vl_utils.post_process.json2markdown import json2md
+        from PIL import Image
         pil = Image.open(img).convert("RGB")
         result = self._client.two_step_extract(pil)
         return json2md(result)

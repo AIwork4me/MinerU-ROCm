@@ -7,13 +7,15 @@ contract signature and the out_dir/<image_stem>.md + _run_stats.json output
 convention. Per-page failures are caught and recorded (R2) 鈥?never raised.
 """
 from __future__ import annotations
+
 import argparse
 import importlib
-import time
 import os
+import time
 from pathlib import Path
-from mineru_rocm.types import RunSummary, PageStatus
+
 from mineru_rocm import config as adapter_config
+from mineru_rocm.types import PageStatus, RunSummary
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 PLATFORMS = ("linux-rocm", "windows-hip")
@@ -64,7 +66,7 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
     except KeyError:
         raise ValueError(
             f"unknown backend: {backend!r} (expected {'|'.join(BACKENDS)})"
-        )
+        ) from None
 
     for img in imgs:
         out_md = out_dir / f"{img.stem}.md"
@@ -72,7 +74,7 @@ def run_adapter(img_dir: Path, out_dir: Path, *, platform: str, config: dict,
 
         if skip_existing and out_md.exists():
             try:
-                existing = out_md.read_text(encoding="utf-8")
+                out_md.read_text(encoding="utf-8")
             except (OSError, UnicodeDecodeError) as e:
                 stats.append(PageStatus(img.name, f"failed: existing file unreadable: {e}",
                                         error=str(e), seconds=0.0))

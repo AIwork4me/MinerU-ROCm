@@ -5,7 +5,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 def test_no_engine_imports_in_core_uses_ast():
     """The no-engine scan is AST-based (catches 'import omnidocbench_rocm' anywhere in src/mineru_rocm)."""
-    import scripts.check_repo as cr  # noqa
+    import scripts.check_repo as cr
     leaks = cr.find_engine_imports(REPO / "src" / "mineru_rocm")
     assert leaks == [], f"engine imports leaked into core: {leaks}"
 
@@ -93,6 +93,7 @@ def test_official_reference_verified():
 def test_modelcard_lock_agreement():
     """Linux/VLM root cards and the Windows pipeline card match their lock entries."""
     import json
+
     import scripts.check_repo as cr
     lock = cr._load_lock()
     full = (lock.get("benchmark") or {}).get("full_1651") or {}
@@ -118,6 +119,7 @@ def test_modelcard_dangling_artefref_flagged(tmp_path, monkeypatch):
     under the repo (e.g. predict.log when only predict.log.tail is tracked), while
     leaving URLs + <placeholder> values alone."""
     import json
+
     import scripts.check_repo as cr
     # Build a minimal repo tree: model_card.json with one good ref, one dangling
     # repo-relative path, one URL, and one <placeholder>.
@@ -170,6 +172,7 @@ def test_prior_overall_contextual_clean_on_repo():
 def test_prior_overall_contextual_flags_orphan(tmp_path, monkeypatch):
     """A doc citing the prior without the current is flagged; one with both passes."""
     import json
+
     import scripts.check_repo as cr
     # legacy v1.6 metric carries the prior Overall (overall_notebook)
     legacy = tmp_path / "results" / "omnidocbench" / "v1.6" / "vlm-vllm" / "metric_result.json"

@@ -89,8 +89,8 @@ def _split_ids(s, *, name) -> list[int]:
         raise PreflightError([f"{name} is empty"])
     try:
         ids = [int(x) for x in str(s).split(",") if x.strip() != ""]
-    except ValueError:
-        raise PreflightError([f"{name} has non-integer entries: {s!r}"])
+    except ValueError as exc:
+        raise PreflightError([f"{name} has non-integer entries: {s!r}"]) from exc
     if not ids:
         raise PreflightError([f"{name} is empty"])
     if len(set(ids)) != len(ids):

@@ -1,8 +1,14 @@
 import json
+
 import pytest
+
 from mineru_rocm.preflight import (
-    PreflightError, load_gt, pages_with_images, shard,
-    check_prediction_inputs, assert_ok,
+    PreflightError,
+    assert_ok,
+    check_prediction_inputs,
+    load_gt,
+    pages_with_images,
+    shard,
 )
 
 

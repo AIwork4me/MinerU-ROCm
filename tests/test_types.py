@@ -1,6 +1,8 @@
 import json
+
 import pytest
-from mineru_rocm.types import RunSummary, PageStatus
+
+from mineru_rocm.types import PageStatus, RunSummary
 
 
 def test_page_status_positional_and_kwargs():

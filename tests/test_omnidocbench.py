@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from mineru_rocm.omnidocbench import derive_prediction_filename, iter_page_images
 
 

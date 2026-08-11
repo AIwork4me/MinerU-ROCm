@@ -8,6 +8,7 @@ Writes sample_predictions/<stem>.md (copied) + sample_predictions/manifest.json.
 Usage: python scripts/sample_predictions.py <pred_dir>
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import shutil

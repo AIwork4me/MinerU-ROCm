@@ -1,6 +1,8 @@
 import hashlib
 import json
+
 import pytest
+
 from mineru_rocm.canary import CanaryError, materialize
 
 

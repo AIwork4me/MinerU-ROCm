@@ -2,6 +2,7 @@
 """Manifest section tests (run-manifest + validate_manifest)."""
 
 import json
+
 import pytest
 
 from mineru_rocm import runner

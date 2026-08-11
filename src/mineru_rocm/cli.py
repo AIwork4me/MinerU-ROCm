@@ -27,9 +27,10 @@ import json
 import sys
 from pathlib import Path
 
+from mineru_rocm import (
+    config as _config,
+)
 from mineru_rocm import runner
-from mineru_rocm import config as _config  # noqa: F401 — config is stdlib-only; used for BACKEND info
-
 
 # --- doctor ------------------------------------------------------------------
 
@@ -38,7 +39,7 @@ def _try_version(modname: str):
     """Return ``__version__`` of ``modname`` if importable, else None."""
     try:
         m = importlib.import_module(modname)
-    except Exception:  # noqa: BLE001 — advisory probe; any import failure is "miss"
+    except Exception:
         return None
     return getattr(m, "__version__", None) or "(importable, no __version__)"
 
@@ -57,7 +58,7 @@ def _collect_doctor_checks() -> list[dict]:
         import mineru_rocm  # noqa: F401 — local import for the probe
         from mineru_rocm import __version__ as _mv
         checks.append({"label": "mineru_rocm", "status": "ok", "detail": _mv})
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         checks.append({"label": "mineru_rocm", "status": "miss", "detail": f"import failed: {exc}"})
 
     # Advisory optional deps.
