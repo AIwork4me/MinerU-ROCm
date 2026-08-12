@@ -1,5 +1,7 @@
 # MinerU-ROCm
 
+![MinerU on AMD workflow: run, evaluate, and reproduce document intelligence results](docs/Hero.jpg)
+
 > Evaluation-backed AMD ROCm port of [MinerU](https://github.com/opendatalab/MinerU)
 > — records tested **MinerU 3.4 pipeline** and **MinerU2.5-Pro** VLM results
 > across AMD `gfx1100` and `gfx1151` configurations and multiple inference

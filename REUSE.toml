@@ -34,7 +34,7 @@ SPDX-FileCopyrightText = "2026 AIwork4me"
 SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-MinerU-Open-Source-License"
 
 [[annotations]]
-path = ["examples/*.png", "docs/assets/*"]
+path = ["examples/*.png", "docs/assets/*", "docs/Hero.jpg"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 AIwork4me"
 SPDX-License-Identifier = "Apache-2.0"
