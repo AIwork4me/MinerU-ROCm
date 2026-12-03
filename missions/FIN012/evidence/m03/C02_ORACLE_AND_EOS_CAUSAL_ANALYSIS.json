@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_C02_ORACLE_AND_EOS_CAUSAL_ANALYSIS",
+ "generated_utc": "2026-12-03T15:05:00Z",
+ "mission_gate": "Priority 1 / C02 (order v1.1); phase 1 = CPU analysis of captured M03 evidence; phase 2 = oracle-instrumented re-run on the new platform (post P0.04)",
+ "inputs": [
+  "missions/FIN012/evidence/m03/M03_VLM_VERIFICATION.json (13/13 roster, boundary observations)",
+  "scripts (IJB): fin001/vlm_content_oracle.py + tests/fin001/test_vlm_content_oracle.py (15 tests)",
+  "scripts (IJB): fin001/vlm_telemetry.py (C03 fix; finish_reason capture lands with the re-run)"
+ ],
+
+ "historical_roster_reclassification": {
+  "method": "completion_tokens vs scenario max_tokens from the captured evidence (finish_reason was NOT recorded by the old collector — added for the re-run)",
+  "cases": [
+   {"scenarios": ["normal_text", "complex_table", "low_quality", "multi_page"], "completion_tokens": 800, "classification": "MAX_TOKENS_INFERRED (request-parameter cap; default max_tokens=800)", "consequence": "old 13/13 PASS was keyword-containment inside possibly-truncated outputs; completeness NOT certified"},
+   {"scenario": "max_context", "completion_tokens": 1500, "classification": "MAX_TOKENS_INFERRED (cap 1500)", "consequence": "same as above"},
+   {"scenario": "long_output", "completion_tokens": 190, "classification": "EOS_NORMAL at 190 tokens; the recorded gen_tok_s=190000000.0 was the C03 telemetry artifact (prompt-cache hit + clamped denominator), not real throughput"},
+   {"scenario": "distractor probes (run 2)", "completion_tokens": 1, "classification": "EARLY_STOP (immediate <|im_end|>) — see causal analysis"}
+  ],
+  "re_run_requirements": [
+   "capture finish_reason per request (vlm_telemetry + collector patch)",
+   "raise max_tokens for completeness-assessable scenarios (e.g. 4096, within c=8192) OR verdict them NOT_ASSESSABLE_TRUNCATED per the oracle",
+   "apply vlm_content_oracle.scenario_verdict with per-scenario expected_fields/amounts/cells ground truth"
+  ]
+ },
+
+ "distractor_immediate_eos_causal_analysis": {
+  "phenomenon": "image + ~4.6k unrelated filler text tokens (6217 prompt tokens total): engine processes the prompt, model emits completion_tokens=1 (<|im_end|>)",
+  "factor_elimination": {
+   "inference_engine": "ELIMINATED — prompt accepted and evaluated at ~17.9k tok/s with no error and no truncation (boundary observation, captured)",
+   "runtime_backend": "ELIMINATED — same HIP backend completed all 12 other scenarios normally; generation choice, not a runtime fault",
+   "context_budget": "ELIMINATED — c=8192 with 6217 prompt tokens left ~1975 for generation; EOS at token 1 is not budget exhaustion (server would report length-finish otherwise)",
+   "vision_token_allocation": "ELIMINATED as primary — --image-min-tokens 1024 / --image-max-tokens 1600 allocated within the prompt; no allocation-failure signal; image-only scenarios succeed",
+   "prompt_template": "SECONDARY/UNLIKELY — server uses the GGUF-embedded chat template for all scenarios; a template fault would degrade the whole roster, not only the distractor case",
+   "model_capability_boundary": "PRIMARY ATTRIBUTION — 1.2B VLM instruction-following degrades under long irrelevant in-context filler; consistent with small-VLM behavior class"
+  },
+  "status": "Attribution stands as recorded in M03 boundary_observations; phase-2 re-run on the new platform must reproduce or refute it under the hardened oracle"
+ },
+
+ "oracle_capability_now_available": {
+  "module": "IJB scripts/fin001/vlm_content_oracle.py",
+  "axes": ["finish classification (6 classes incl. cut-table-row serialization suspect)", "CJK-tolerant field completeness", "digits-canonical amount integrity (ALL amounts required, grouping/decimal-format tolerant)", "markdown table structure + required-cell coverage", "truncation-aware verdicts (NOT_ASSESSABLE_TRUNCATED)", "repeat determinism"],
+  "tests": "15/15 passing (tests/fin001/test_vlm_content_oracle.py)",
+  "limitation": "ground-truth field sets per scenario are defined at phase-2 integration (they reference the synthetic document generators used by the roster)"
+ }
+}
