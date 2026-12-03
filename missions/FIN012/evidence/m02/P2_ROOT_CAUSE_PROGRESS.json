@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_P2_ROOT_CAUSE_PROGRESS",
+ "generated_utc": "2026-12-03T11:15:00Z",
+ "mission_gate": "v1.1 §P2 (M02.2 source-level root cause closure) + v1.2 §A06 disposition (failures persist on new driver)",
+
+ "ROOT-03_slanet_dynamic_tile": {
+  "status": "ATTRIBUTED + MINIMAL REPRODUCER CONFIRMED (items 1-5 of the 12-item protocol)",
+  "chain": [
+   "1 historical failure: 'PARSE_TILE: dynamic shape is not supported' (FIN011 B03 + FIN012 battery, both drivers)",
+   "2 fresh reproduction: battery re-run on 32.0.32029.2010 — identical",
+   "3 MINIMAL REPRODUCER: 20-line ONNX (Loop body: iter->Unsqueeze->Cast->Add->Cast->Concat->Tile) reproduces the EXACT production error through the production AMDGPU EP direct-registration route: 'C:\\j\\AMDMIGraphX\\src\\onnx\\checks.cpp:35: check_arg_empty: PARSE_TILE: dynamic shape is not supported' — file root03_minrepro_dynamic_tile_in_loop.onnx; CPU semantics verified (tile growth per iteration, output (6,6,2,2))",
+   "4 source-level attribution: AMDMIGraphX src/onnx/parse_tile.cpp — parse_tile::parse() does args[1]->eval() (compile-time constant evaluation of repeats); inside a Loop body with shape-derived repeats eval() yields empty -> checks.cpp:35 throws. The EP-embedded build path C:\\j\\AMDMIGraphX confirms the shipping MIGraphX source tree. slanet-plus graph: exactly 3 Tile nodes, all inside Loop.0 body (repeats from helper.concat.11/12/13), 830 nodes total, 1 Loop + 1 If",
+   "5 proposed fix (two routes): (a) UPSTREAM: support dynamic repeats in parse_tile (lower to runtime broadcast/gather) — issue/PR candidate for AMD maintainers with the 20-line repro attached; (b) LOCAL graph transform: replace the Loop-implemented resize with static-computable equivalents (per fixed input bucket), subject to the full equivalence protocol (original/transformed graph, rules, numeric parity, real table-structure equality, boundary tests) — NOT attempted in this pass"
+  ],
+  "next": "items 6-11: red/green transform test, parity, full-model execution, real-document regression, perf impact, upstream submission",
+  "source_refs": ["migraphx_parse_tile.cpp (fetched, MIT-licensed, committed)", "AMDMIGraphX repo @ src/onnx/parse_tile.cpp"]
+ },
+
+ "ROOT-02_mfr_loop_layout": {
+  "status": "SOURCE LOCATED, MECHANISM IDENTIFIED (attribution pending loop-body tensor trace)",
+  "chain": [
+   "failure: check_shapes.hpp:254 (EP build; main = :278) 'standard: loop: Shapes are not in standard layout'",
+   "source: AMDMIGraphX src/include/migraphx/check_shapes.hpp standard-layout validator (MIGRAPHX_THROW at :278 current main); triggered when the ONNX Loop parser applies ops requiring contiguous row-major layout to loop-carried tensors whose MIGraphX instructions carry non-standard layouts (transpose/broadcast views)",
+   "next: trace which mfr loop-carried instruction carries the non-standard layout (onnx graph walk of PP-FormulaNet_plus-M Loop bodies), then either an upstream layout-propagation fix candidate or a graph-local layout normalization (Insert Contiguous/Reshape) under the equivalence protocol"
+  ],
+  "source_refs": ["migraphx_check_shapes.hpp (fetched, committed)"]
+ },
+
+ "ROOT-01_layout_access_violation": {
+  "status": "QUEUED (next deep-dive)",
+  "known": "0xC0000005 native AV inside the EP while executing PP-DocLayoutV2; persists across drivers (A06); predecessor F04 froze disable-all attribution",
+  "planned": "graph-reduction minimizer to the smallest crashing subgraph (python/onnx route, no debugger needed for reduction); then map the minimal graph's op set against MIGraphX compile paths; VS Debugging Tools absent from current WinSDK (recorded — cdb not available; may add SDK Debuggers component later if native-stack capture becomes necessary)"
+ },
+
+ "tooling_state": {
+  "hip_source_build": "BLOCKED on official HIP SDK (rocm102 wheels are runtime-only: no hipblas/rocblas headers/import libs/cmake configs; llama.cpp ggml-hip needs find_package(hip/hipblas/rocblas) >= 6.1). HIP SDK is within MB-005 authorization (official dev tools). Installer hub page is license-gated + Cloudflare for automation; documented switches -install / -install -log <path> per rocm install-on-windows docs. TODO: owner-assisted or retried download, then UAC install, then resume build_llamacpp_b9892_hip.ps1.",
+  "onnx_tooling": "winml venv (onnx + onnxruntime-windowsml + EP direct registration) — proven sufficient for minimizers/reproducers"
+ }
+}
