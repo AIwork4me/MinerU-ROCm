@@ -35,6 +35,11 @@ def main() -> int:
     now = dt.datetime.now().strftime("%Y-%m-%d %H:%M +0800")
 
     # ---------- gather (missing artifacts => explicit dashes) ----------
+    manifest_pages = {}
+    mp = IJB / "datasets/FIN001/fin012/W02_WORKLOAD_MANIFEST.json"
+    if mp.exists():
+        for d in jload(mp).get("documents", []):
+            manifest_pages[d["doc_id"]] = d["pages"]
     seg = {}
     segp = W02 / "W02_SEGMENTATION_RESULT.json"
     if segp.exists():
@@ -146,7 +151,7 @@ def main() -> int:
     for (doc, armk), s in sorted(seg.items()):
         if armk == "A":
             row = [doc]
-            row.append(s.get("doc_pages") or "")
+            row.append(manifest_pages.get(doc, ""))
             for k in ("A", "B", "C2", "C3"):
                 row.append(pct(seg.get((doc, k), {}).get("page_coverage"), 3))
             row.append(pct(seg.get((doc, "C3"), {}).get(
