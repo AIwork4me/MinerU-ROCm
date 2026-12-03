@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_EVALUATOR_IDENTITY",
+ "generated_utc": "2026-12-03",
+ "mission_gate": "M05.1b",
+ "engine": {
+  "package": "omnidocbench-rocm 0.3.2",
+  "wheel_sha256": "a6e1d97dfe3d75c54bf148f178ab5a42c48760516c1ea81d687bc3fb730a02ad",
+  "install": "MinerU-ROCm/.venv (sha-pinned pip URL, same pin as repo CI)",
+  "role": "dataset download + adapter orchestration + scorer invocation (runs the official evaluator inside its evalenv; never replaces its metrics)"
+ },
+ "official_evaluator": {
+  "repo": "github.com/opendatalab/OmniDocBench",
+  "commit": "2b161d010d2e3aff77a0edef359ea3a6411d23cd",
+  "commit_date": "2026-06-26",
+  "commit_subject": "Merge pull request #244 (fix readme)",
+  "pin_source": "engine _refs.py OMNIDOCBENCH_V16_REF (short ref 2b161d0; full sha verified via GitHub API 2026-12-03)",
+  "repo_content": "evaluator CODE only (metrics/, src/, configs/, tools/, pdf_validation.py) — no dataset files at this ref",
+  "scoring_entry": "pdf_validation.py executed inside the backend eval-venv (engine stages.stage_score)"
+ },
+ "dataset_evaluator_alignment": {
+  "dataset": "HF opendatalab/OmniDocBench @ d386947f7fc3bafdcd756c8485845a2f43a19875 (see DATASET_IDENTITY.json; GT sha256 a45cd84b…, 1651 pages)",
+  "alignment_basis": "engine pins OMNIDOCBENCH_V16_REF as 'matching the v1.6 dataset'; dataset README@revision declares the 1651-page v1.6 roster which the GT reproduces exactly; no shared byte-comparable file exists between the two repos at these refs (GitHub ref carries code only) — alignment is by version declaration + engine pin, recorded as such",
+  "historical_note": "predecessor provenance recorded dataset_revision '2b161d0' — now reconciled: 2b161d0 is the EVALUATOR GitHub commit (engine pin), while the dataset HF commit is d386947f; both recorded, no conflation"
+ },
+ "metrics_frozen": {
+  "config": "MinerU-ROCm eval/configs/omnidocbench_v16.yaml",
+  "text_block": ["Edit_dist"],
+  "reading_order": ["Edit_dist"],
+  "table": ["TEDS"],
+  "display_formula": ["CDM"],
+  "overall": "official aggregator implemented by the pinned evaluator — never re-derived locally (order M05.4)"
+ },
+ "missing_prediction_policy": {
+  "engine_record": "artifact_utils.py records failed_pages with reason 'missing/empty prediction' — never silently skipped",
+  "official_rule": "scoring of missing/blank predictions follows the pinned evaluator's pdf_validation.py at 2b161d0; no local invention"
+ },
+ "authorization": "IJB registry decisions[OmniDocBench-v1.6] EFFECTIVE_SCOPE_LIMITED"
+}
