@@ -3,8 +3,8 @@
  "mission": "FIN01.2",
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
- "updated_utc": "2026-12-03",
- "current_phase": "P0.04 requalification under FIN012_PLATFORM_REVISION_2 (post driver 32.0.32029.2010 + toolchain); v1.2 amendment A01-A06 in progress",
+ "updated_utc": "2026-12-04",
+ "current_phase": "OVERNIGHT MISSION v1.0 (MISSION_ORDER_OVERNIGHT_V1_0.md, received in chat 2026-12-03 21:32 +0800): W00 done; FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION per real gate DENIED (OVERNIGHT_AUTH_PREFLIGHT.json, IJB); synthetic engineering lane active (W02/W03/W04-L1/W05/W06 per OVERNIGHT_TASK_DAG.json)",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -74,7 +74,7 @@
     "independent_review_status": "REVIEW_PENDING",
     "qualification_status": "NOT_GRANTED"
    },
-   "note": "re-admission in flight under V2 with C02 oracle + C03 telemetry"
+   "note": "A12 complete (IJB ca0b5dff): functional requalification 11/12 + 5/5 negative controls under frozen OFFICIAL_GENERATION_CONTRACT; max_context = real 4-dense-page capacity boundary with product-contract disposition (<=2 dense pages + W02 segmentation); formal M05 predictions BLOCKED on data-use authorization (gate DENIED at overnight preflight)"
   },
   "G05": "NOT_RUN",
   "G06": "NOT_RUN",
@@ -107,10 +107,8 @@
   "MB-R04 layout EP AV (upstream EP-side; F04 causal map)",
   "MB-R05 mfr MIGraphX non-standard-layout (upstream EP-side)",
   "MB-R06 slanet PARSE_TILE dynamic-shape (upstream EP-side)",
-  "MB-A01 data-use authorization: 6 registry decisions PENDING_REVIEW, reviewer NOT_ASSIGNED; OmniDocBench v1.6 dataset license re-verification pending at M05.1",
-  "MB-011 informational (26H2 vs listed 25H2) — unchanged",
-  "A03 strict HIP residency evidence outstanding (v1.2 amendment)",
-  "independent reviewer NOT_ASSIGNED (A04 package prepared)"
+  "MB-A01 data-use authorization: OmniDocBench-v1.6 gate DENIED at overnight preflight (registry DRAFT_READY / no admission record / EFFECTIVE_SCOPE_LIMITED != APPROVED) => FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION; 6 FIN011-roster decisions PENDING_REVIEW; reviewer NOT_ASSIGNED",
+  "A03 CLOSED for prebuilt engine (IJB ca0b5dff/90a2e818: strict residency R1-R6, FULL_GPU_RESIDENCY=TRUE, 2% CPU input-staging disclosed per A09 adjudication); source-built engine residency re-adjudication deferred to its own qualification"
  ],
  "independent_review": "NOT_ASSIGNED",
  "status_axes_convention": "C04 disambiguation (order v1.1): status = terse execution summary; status_axes separates execution/evidence/independent_review/qualification. \"PASS\" NEVER means qualified: all qualifications remain NOT_GRANTED until independent review approves.",

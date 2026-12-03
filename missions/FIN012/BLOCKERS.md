@@ -86,6 +86,16 @@ slanet-plus dynamic Tile repeats. M02.2 ROOT-03.
 - Status: OPEN
 - Owner: independent data reviewer (NOT_ASSIGNED)
 
+**2026-12-03/04 overnight update (order W00.2)**: the REAL loader
+(`src/fin01/authorization.py::gate_use`) was invoked for OmniDocBench-v1.6 /
+`internal_research_evaluation` / both bound digests — **DENIED fail-closed on
+three axes** (registry `review_status=DRAFT_READY`; dataset missing from
+admission registry; decision `EFFECTIVE_SCOPE_LIMITED` != APPROVED). Marker
+`FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION` set; no formal-data inference ran
+tonight; owner/reviewer actions + exact digests + resume commands recorded in
+`OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md`. Evidence:
+IJB `evidence/FIN001/FIN012_FULL/OVERNIGHT_AUTH_PREFLIGHT.json`.
+
 IJB contracts/FIN001/authorization registry: 6 decisions PENDING_REVIEW; F02
 governance exception recorded for FIN01.1 B07. OmniDocBench v1.6 license and
 per-artifact use terms must be re-verified at M05.1 before formal evaluation

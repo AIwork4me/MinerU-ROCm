@@ -86,3 +86,19 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 
 None issued. All gates NOT_RUN except G00 IN_PROGRESS. Predecessor evidence is
 context, not credit.
+
+## W — Overnight Mission v1.0 (order received in chat 2026-12-03 21:32 +0800)
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| W00.0 | Order recorded verbatim + OVERNIGHT_TASK_DAG.json | done | PASS | MISSION_ORDER_OVERNIGHT_V1_0.md (sha d5ad384b…), OVERNIGHT_TASK_DAG.json |
+| W00.1 | State reconciliation (6 items: A12-matrix sync, dataset-vs-evaluator revision disambiguation, source-build equivalence scope, segmentation designed-not-implemented, profile separation, independent-review sync incl. stale-A03 removal) | done | PASS | W00_STATE_RECONCILIATION.json; MISSION_STATE.json/BLOCKERS.md updated |
+| W00.2 | Authorization preflight via REAL loader | done | BLOCKED-VERIFIED (gate DENIED fail-closed on 3 axes; FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION; no formal-data inference) | IJB evidence/FIN001/FIN012_FULL/OVERNIGHT_AUTH_PREFLIGHT.json; OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md |
+| W00.3 | PROFILE-A/B/C freeze | done | FROZEN | EXECUTION_PROFILES.json |
+| W01 | Full OmniDocBench v1.6 (Q3c 1651 pages + matrix) | blocked | BLOCKED (authorization; resume entry in OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md) | — |
+| W02 | Deterministic token-budget segmentation (v1.4 A17) | in_progress | RUNNING | see DAG |
+| W03 | Four-tier execution map FINAL (A18/A19) | pending | NOT_RUN | — |
+| W04L1 | Agent-first 300-task Layer-1 deterministic qualification | pending | NOT_RUN | — |
+| W04L2 | Real 2B SLM consumer experiment | blocked | BLOCKED (SLM GPU physical-experiment authorization + admission) | — |
+| W05 | MinerU RC (PROFILE-B engineering candidate) | pending | NOT_RUN | — |
+| W06 | ROOT-01/02/03/04 bounded | pending | NOT_RUN | — |

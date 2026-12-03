@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_W00_STATE_RECONCILIATION",
+ "generated_utc_local": "2026-12-03 21:55 +0800",
+ "order_ref": "MISSION_ORDER_OVERNIGHT_V1_0.md §4 W00.1 (v1.4 A15/A16 closure)",
+ "repositories_at_start": {
+  "AIwork4me/MinerU-ROCm": "branch mission/mineru-windows-gfx1100-rocm102-production-rc, HEAD 55bd29f57d930ca2020fbee3acf81025e8bd8191 == remote, clean",
+  "AIwork4me/Inclusive-JobBot": "branch mission/fin012-mineru-production-qualified-integration, HEAD ca0b5dff0a99915eaa7d72abba8c8645ef172b90 == remote, clean"
+ },
+ "reconciliation_items": [
+  {
+   "item": "A12 completed but Readiness Matrix still BLOCKED",
+   "finding": "BENCHMARK_READINESS_MATRIX.json row 'Final Generation Contract' said 'BLOCKED ON A12.2-A12.4' while A12.2 (causal study), A12.3/A12.4 (functional requalification 11/12 + 5/5 negatives) are COMPLETE at IJB ca0b5dff",
+   "disposition": "row updated to CLOSED-WITH-SCOPE: contract closure done; remaining readiness blocker is data-use authorization only (fail-closed DENIED at tonight's preflight)"
+  },
+  {
+   "item": "Dataset revision vs Evaluator revision confusion",
+   "finding": "Readiness matrix header carried '1651-page frozen roster (rev 2b161d0 per A04 reviewer package)'. 2b161d010d2e3aff77a0edef359ea3a6411d23cd is the OFFICIAL EVALUATOR GitHub commit; the DATASET HF revision is d386947f7fc3bafdcd756c8485845a2f43a19875 ('add v1.6'). Historical runs recorded dataset_revision=2b161d0 matching no dataset commit (58 checked)",
+   "disposition": "FROZEN disambiguated pair: dataset_hf_revision=d386947f7fc3bafdcd756c8485845a2f43a19875; evaluator_commit=2b161d010d2e3aff77a0edef359ea3a6411d23cd. Matrix header corrected; the two values must never appear interchangeably again"
+  },
+  {
+   "item": "Source-build equivalence scope",
+   "finding": "A08 source-built llama-server 38582d16 passed G1-G5 A/B vs prebuilt aaf567c3 (boot on ROCm0, EXACT output string on the fixed synthetic statement, per-engine determinism, 25/25+KV residency, identical buffer layout 943.60/19.11/267.08 MiB, single-sample decode 374.8 vs 366.0 tok/s)",
+   "disposition": "equivalence scope = that A/B protocol ONLY. It is not a full quality/benchmark equivalence and carries no production-pin displacement. Production engine remains the official prebuilt b9892 (aaf567c3...) until a future order explicitly re-qualifies 38582d16"
+  },
+  {
+   "item": "Segmentation designed but not implemented",
+   "finding": "v1.4 A17 designed token-budget-aware deterministic segmentation (product-contract disposition of the 4-dense-page capacity boundary: <=2 dense pages/request + segmentation); no controller exists",
+   "disposition": "confirmed accurate; W02 implements (CPU controller + synthetic workload + A/B/C experiment incl. re-execution of the max_context failure scenario)"
+  },
+  {
+   "item": "Full GPU vs Hybrid Profile confusion",
+   "finding": "ONNX admission 5/8 + CPU-explicit routing (layout/mfr/slanet) coexists with 'Full GPU' aspirations in older notes; G03 PARTIAL governs FULL_GPU_GO as NOT_GRANTED",
+   "disposition": "EXECUTION_PROFILES.json (this commit) freezes PROFILE-A/B/C with per-component truth; candidates may only carry labels from the order §16 vocabulary"
+  },
+  {
+   "item": "Independent review status not synchronized",
+   "finding": "MISSION_STATE.json open_blockers still listed 'A03 strict HIP residency evidence outstanding (v1.2 amendment)' although A03-2 completed at IJB ca0b5dff/90a2e818 (strict residency on PREBUILT under V2: R1-R6, FULL_GPU_RESIDENCY=TRUE with the 2% CPU input-staging nuance disclosed; A09 adjudication attributes it to upstream ggml-backend.cpp:905 input->last-backend rule)",
+   "disposition": "stale A03 line removed from open_blockers (A03 CLOSED for the prebuilt engine; source-built engine residency re-adjudication note retained in A09 record). Reviewer remains NOT_ASSIGNED; A04 review package stands; overnight auth preflight = DENIED (fail-closed honored)"
+  }
+ ],
+ "state_file_updates": [
+  "MISSION_STATE.json: current_phase -> overnight mission; open_blockers stale-A03 removed; G04 note finalized (A12 complete)",
+  "BLOCKERS.md: MB-A01 annotated with tonight's DENIED gate probe evidence",
+  "TASK_LEDGER.md: overnight W-tasks section added"
+ ]
+}

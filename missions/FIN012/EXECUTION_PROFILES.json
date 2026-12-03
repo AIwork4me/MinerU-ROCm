@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_EXECUTION_PROFILES",
+ "generated_utc_local": "2026-12-03 21:58 +0800",
+ "order_ref": "MISSION_ORDER_OVERNIGHT_V1_0.md §4 W00.3 (v1.4 A15/A16)",
+ "rule": "Results from different profiles are NEVER mixed. Each run states its profile. Profile change => re-freeze + re-qualification of affected measurements.",
+
+ "PROFILE-A": {
+  "name": "Standalone HIP VLM",
+  "purpose": "Independent VLM quality + runtime capability verification (the W01 Q3c arm)",
+  "vlm_engine": "official llama.cpp b9892 win-hip PREBUILT llama-server (sha256 aaf567c3..., MODEL_LOCK-pinned; source-built 38582d16 explicitly NOT used here)",
+  "vlm_model": "MinerU2.5-Pro-2605-1.2B Q8_0 GGUF pair (3f352342... model / b6c08ab5... mmproj)",
+  "generation_contract": "OFFICIAL_GENERATION_CONTRACT.json frozen A12.1 (Qwen2-VL ChatML, per-block prompts, greedy + presence 1.0 + freq 0.05/0.005 + no_repeat_ngram 100, stop policy, OTSL->HTML, capacity boundary <=2 dense pages/request)",
+  "onnx_pipeline": "NOT PART OF THIS PROFILE (standalone VLM harness; any preprocessing declared separately)",
+  "cpu_usage_disclosure": "19.11 MiB input-staging CPU buffer per A09 adjudication (upstream ggml-backend.cpp:905 rule); zero learned compute on CPU; splits=1",
+  "quality_status": "functional requalification 11/12 PASS + 5/5 negative controls (IJB ca0b5dff); formal benchmark BLOCKED on data-use authorization"
+ },
+
+ "PROFILE-B": {
+  "name": "Explicit Hybrid Production Candidate",
+  "purpose": "Four-tier product integration (flash/basic/standard/advanced) for W03/W05/W07/W08; the Finance JobBot consumable",
+  "vlm_engine": "identical to PROFILE-A (prebuilt b9892 via MinerU http-client route R10)",
+  "onnx_pipeline_routing": {
+   "gpu_amdgraph_ep": ["ocr_det (PP-OCRv5 det, 7.4e-4)", "ocr_rec (5.9e-6)", "seal_det (1.4e-7)", "table_cls (1.5e-8)", "table_unet (bitwise)"],
+   "cpu_explicit_no_silent_fallback": ["layout PP-DocLayoutV2 (ROOT-01 MB-R04)", "mfr PP-FormulaNet_plus-M (ROOT-02 MB-R05)", "slanet-plus table struct (ROOT-03 MB-R06)"]
+  },
+  "cpu_usage_disclosure": "three ONNX components CPU-routed EXPLICITLY and disclosed on every artifact; AMDGPU EP direct-registration + persistent MIGraphX cache_dir (predecessor F03) on the GPU five",
+  "segmentation_policy": "W02 token-budget-aware deterministic controller (supported range <=2 dense pages/request for the raw VLM path)",
+  "quality_status": "HYBRID_ENGINEERING_CANDIDATE (at most); HYBRID_PROFILE_QUALIFIED requires the M04-M08 battery + independent review"
+ },
+
+ "PROFILE-C": {
+  "name": "Full GPU Research Candidate",
+  "purpose": "ROOT-01/02/03/04 upstream fixes and eventual FULL_GPU_PROFILE_QUALIFIED",
+  "vlm_engine": "source-built b9892 gfx1100 HIP (38582d16) available for research parity A/B; production pin unchanged",
+  "onnx_pipeline_routing": "aspirational 8/8 AMDGPU EP; currently 5/8 admitted; ROOT fixes applied only in isolated research trees, never in the frozen product RC without full re-qualification",
+  "quality_status": "FULL_GPU_RESEARCH_CANDIDATE; FULL_GPU_GO remains NOT_GRANTED (G03 PARTIAL)"
+ },
+
+ "mixing_prohibitions": [
+  "PROFILE-A benchmark numbers never quoted as PROFILE-B product quality",
+  "PROFILE-C research fixes never silently present in PROFILE-B artifacts",
+  "same predictions reused across profiles only with proven identical execution path + prediction identity (order W01.3)"
+ ]
+}
