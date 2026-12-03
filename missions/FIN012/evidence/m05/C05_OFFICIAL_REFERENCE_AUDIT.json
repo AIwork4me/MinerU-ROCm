@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_C05_OFFICIAL_REFERENCE_AUDIT",
+ "generated_utc": "2026-12-03T13:35:00Z",
+ "mission_gate": "Priority 1 / C05 (order v1.1); feeds G07 (official quality alignment)",
+ "audit_method": "live re-verification of official sources on 2026-12-03; leaderboard checked at BOTH repo main HEAD and the frozen evaluator commit 2b161d010d2e3aff77a0edef359ea3a6411d23cd (identical rows)",
+
+ "official_leaderboard_reference": {
+  "source": "opendatalab/OmniDocBench README.md, End-to-End Evaluation leaderboard table",
+  "verified_at_commits": ["2b161d010d2e3aff77a0edef359ea3a6411d23cd (frozen evaluator pin)", "main HEAD 2026-12-03"],
+  "table_caption": "Comprehensive evaluation of document parsing on OmniDocBench (v1.6_full)",
+  "row": {
+   "model": "MinerU2.5-Pro",
+   "methods": "Specialized VLMs",
+   "size": "1.2B",
+   "overall": 95.75,
+   "text_edit_dist": 0.036,
+   "formula_cdm": 97.45,
+   "table_teds": 93.42,
+   "table_teds_s": 95.92,
+   "read_order_edit": 0.120
+  },
+  "column_semantics": {
+   "overall_formula": "Overall = ((1 - TextEditDistance) * 100 + TableTEDS + FormulaCDM) / 3",
+   "numeric_check": "(96.4 + 93.42 + 97.45) / 3 = 287.27/3 = 95.7567 -> published 95.75 (rounding consistent) => row internally consistent with caption formula",
+   "read_order_column": "reported but NOT part of Overall",
+   "dataset_version_note": "table caption pins v1.6_full even though repo later moved to v1.7 (2026/04/30 news); our mission evaluates v1.6 => version basis matches the captioned table"
+  },
+  "model_identity": {
+   "leaderboard_link": "opendatalab/MinerU2.5-Pro-2605-1.2B (HuggingFace) via opendatalab/MinerU",
+   "mission_vlm_lane": "same weight family pinned in MODEL_LOCK; served as Q8_0 GGUF via llama.cpp b9892 win-hip (weights sha 3f352342…, mmproj b6c08ab5…)"
+  },
+  "engine_precision_attribution": {
+   "status": "PARTIAL — README row does not state engine/serving config",
+   "recorded_candidate": "full-precision (fp16/bf16-class) vLLM serving with model-default decoding (community standard for this leaderboard tier)",
+   "pending": "model card README at huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B unreachable on 2026-12-03 (connect timeout, two routes); retry and pin exact serving/decoding config before any strict-comparability claim"
+  }
+ },
+
+ "reference_disambiguation": {
+  "rule": "these four numbers are NOT interchangeable; each has distinct model-revision/engine/precision/platform identity",
+  "references": [
+   {
+    "label": "95.75 Leaderboard Reference",
+    "identity": "MinerU2.5-Pro-2605-1.2B, OmniDocBench v1.6_full official leaderboard row; engine per attribution above; official evaluator",
+    "source": "opendatalab/OmniDocBench README (verified at pinned + HEAD commits)",
+    "use": "candidate official quality challenge target (order v1.1 §C05)"
+   },
+   {
+    "label": "95.30 Historical Local Deployment Reference",
+    "identity": "upstream MinerU README 'Local Deployment' table, vlm-engine row",
+    "source": "docs/reproducibility.md + docs/benchmark-methodology.md (upstream table citation); NOT a controlled comparison",
+    "use": "context only"
+   },
+   {
+    "label": "95.56 Linux W7900 Historical",
+    "identity": "MinerU2.5-Pro VLM via vLLM-on-ROCm, Linux W7900, our predecessor full run (1651 pages)",
+    "source": "results/omnidocbench/v16/linux-rocm/README.md (predecessor evidence)",
+    "use": "historical reference; superseded for current platform by P0.03 impact matrix"
+   },
+   {
+    "label": "95.46 Windows gfx1151 Historical",
+    "identity": "MinerU2.5-Pro VLM via llama.cpp HIP on Windows gfx1151 (different GPU from current gfx1100 lane), predecessor full run",
+    "source": "results/omnidocbench/v1.6/vlm-vllm/metric_result.json (95.4636) + linux-rocm README cross-note",
+    "use": "historical reference; gfx1151 != gfx1100 => platform comparability limited"
+   }
+  ]
+ },
+
+ "comparability_verdict": {
+  "strict_precision_alignment": "NOT_ESTABLISHED — quantization (Q8_0 GGUF vs full-precision), inference engine (llama.cpp HIP vs vLLM-class), serving/decoding config (unconfirmed at row level), and hardware (gfx1100 Windows vs unstated official hardware) all differ",
+  "permitted_claim_class": "Cross-engine Quality Comparison only",
+  "challenge_target": {
+   "leaderboard": 95.75,
+   "candidate_floor_per_order": 95.25,
+   "floor_status": "PROPOSED — requires preregistered independent approval before formal confirmation experiments (order v1.1 §P4 Official alignment); model/engine/precision comparability conditions unmet as of this audit"
+  }
+ },
+
+ "next_actions": [
+  "retry MinerU2.5-Pro model card fetch (HF was unreachable 2026-12-03) and pin serving/decoding/precision",
+  "M05.2 experiment matrix consumes this audit as the Q0 basis",
+  "after P0.02 driver upgrade: all predecessor scores above become HISTORICAL_REFERENCE only (PLATFORM_CHANGE_IMPACT_MATRIX governs)"
+ ]
+}
