@@ -1,0 +1,34 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_GPU_MAINTENANCE_LEASE",
+ "generated_utc": "2026-12-03T12:45:00Z",
+ "lease_scope": "host-level GPU maintenance window covering MB-005 toolchain install (no GPU state change) and MB-010 driver upgrade + reboot (order v1.1 §0.1 explicit owner authorization; §13 start execution)",
+ "authorization": {
+  "source": "missions/FIN012/MISSION_ORDER_V1_1_CONTINUATION.md §0.1 (Explicit Machine Owner Authorization)",
+  "covers": ["C++ toolchain install incl. admin-level operations", "official AMD driver upgrade incl. necessary reboot", "post-install verification and app-level compatibility repair"],
+  "does_not_cover": ["Windows OS upgrade/downgrade/reinstall", "BIOS/GPU firmware flash", "disabling Windows security mechanisms", "unsigned/unknown-origin drivers", "killing other missions' processes without their own stop discipline"]
+ },
+ "gpu_state_at_lease": {
+  "verified_utc": "2026-12-03T12:20:00Z",
+  "mission_gpu_processes": "NONE — tasklist sweep for llama|python|mineru|onnx|hip|migraphx matched only amdfendrsr.exe (AMD system service)",
+  "other_lanes": "IJNANO 14A / IJEVAL / IJ-SLM / IJ-H2 / FIN01.2: no GPU processes running; lanes CPU/idle at check time",
+  "mineru_doclib": "no managed workers running (no doclib service processes)",
+  "recheck_rule": "foreign GPU process appearing before a system change => hold the change, re-verify, yield if an active experiment lease exists"
+ },
+ "maintenance_window": {
+  "opens": "2026-12-03T12:45:00Z",
+  "planned_operations": [
+   "P0.01 VS 2022 Build Tools + MSVC v143 + Win SDK + CMake/Ninja/LLVM install (elevation required)",
+   "P0.01 TC01-TC05 compilation qualification (TC05 final re-check after driver)",
+   "P0.02 Adrenalin 26.11.2 official driver install + controlled reboot",
+   "P0.02 post-reboot verification + P0.03 platform identity freeze"
+  ],
+  "closes": "on FIN012_PLATFORM_REMEDIATION_COMPLETE or documented rollback",
+  "gpu_experiment_paused": "all FIN012 GPU arms (P1-P7) paused until new platform identity frozen; CPU-only work may proceed in parallel"
+ },
+ "stop_conditions": [
+  "any other mission starts GPU work => finish current atomic step, save state, defer remaining system changes",
+  "driver install failure => HOST_ROLLBACK_PLAN.md executes",
+  "owner interaction required (UAC/consent) => record exact blocker + instructions in HOST_REMEDIATION_STATE.json"
+ ]
+}

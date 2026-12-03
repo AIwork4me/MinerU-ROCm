@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_HOST_REMEDIATION_STATE",
+ "updated_utc": "2026-12-03T12:50:00Z",
+ "phase": "P0.00_COMPLETE__P0.01_TOOLCHAIN_DISCOVERY",
+ "current_git": {
+  "mineru_rocm": "a725fb966d3894f5e2947fc56d6c1f86ea0f1b32 (+P0.00 artifacts staged for next commit)",
+  "inclusive_jobbot": "47c5c69e1487b0d05e91d9b4f28d5834fc9a05dc (pushed)"
+ },
+ "completed": [
+  "both repos verified at order baselines; no newer remote commits",
+  "IJB pre-remediation checkpoint 47c5c69e pushed (1.1GB raw mfr trace excluded, preserved at Job/evidence/b03_raw_traces/)",
+  "v1.1 continuation order recorded verbatim (MISSION_ORDER_V1_1_CONTINUATION.md, sha256 f58dfe392692fdce1a96a1f7f1234f00c5d68d273cd2b2919f4402daff2b803d)",
+  "GPU occupancy sweep: no mission GPU processes; lease opened (GPU_MAINTENANCE_LEASE.json)",
+  "HOST_PRE_CHANGE_SNAPSHOT.json collected fresh (OS 26300.9974/26H2, driver 32.0.21030.2001, EP 2.2611.67.0, DLL sha map, toolchain absent, not-elevated, 0 restore points, 317.7GB free)",
+  "official ROCm 10.2 matrix live-verified: RX 7900 XTX requires Adrenalin 26.11.2; Windows 11 25H2 listed (host 26H2 => MB-011 stays open)",
+  "HOST_REMEDIATION_PLAN.md + HOST_ROLLBACK_PLAN.md written"
+ ],
+ "next_command": "winget show --id Microsoft.VisualStudio.2022.BuildTools --exact   # then install VCTools workload per HOST_REMEDIATION_PLAN.md Phase A.2",
+ "pending_acceptance": [
+  "P0.01: winget package identity + installer provenance",
+  "P0.01: TC01-TC04 compilation qualification (TC05 after driver)",
+  "P0.02: driver 26.11.2 acquisition + provenance + install + reboot + post-verify",
+  "P0.03: ENVIRONMENT_LOCK_V2 freeze",
+  "P0.04: physical requalification suite"
+ ],
+ "known_blockers": [
+  "shell not elevated: VS Build Tools/driver installs and restore-point creation need UAC consent; if unattended, record exact owner instructions - never fake completion"
+ ],
+ "rollback_path": "HOST_ROLLBACK_PLAN.md (R1 driver / R2 toolchain / R3 lost session)",
+ "resume_entry": "HOST_REMEDIATION_RESUME.md"
+}
