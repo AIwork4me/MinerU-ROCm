@@ -2,7 +2,7 @@
  "schema_version": 1,
  "artifact_id": "FIN012_HOST_REMEDIATION_STATE",
  "updated_utc": "2026-12-03T12:50:00Z",
- "phase": "P0.01_BLOCKED_ON_UAC__OWNER_INTERACTION_REQUIRED",
+ "phase": "P0.02_DRIVER_INSTALL_IN_FLIGHT",
  "current_git": {
   "mineru_rocm": "4b98ab0 (pushed)",
   "inclusive_jobbot": "47c5c69e1487b0d05e91d9b4f28d5834fc9a05dc (pushed)"
@@ -18,9 +18,10 @@
   "winget package identity verified: VS BuildTools 2022 17.14.45, installer vs_BuildTools.exe sha256 310c13b8… (official download.visualstudio.microsoft.com), hash verified by winget",
   "driver 26.11.2 WHQL package downloaded from drivers.amd.com (exact content-length match) + provenance VERIFIED (sha256 ffc3d36c…, Authenticode Valid, signer CN=Advanced Micro Devices, file version 26.11.2.0) => install-eligible",
   "TC01-TC05 qualification suite + vsdev/setup/verify scripts written",
-  "discovery: rocm102 wheels bundle full hipcc 7.17.26434 + AMD clang 24.0.0git targeting x86_64-pc-windows-msvc (MSVC host linker is the only missing compiler piece)"
+  "discovery: rocm102 wheels bundle full hipcc 7.17.26434 + AMD clang 24.0.0git targeting x86_64-pc-windows-msvc (MSVC host linker is the only missing compiler piece)",
+  "P0.01 COMPLETE: VS BuildTools 17.14.45 + MSVC v143 + TC01-TC05 ALL PASS (HIP kernel gfx1100 bitwise); MB-005 CLOSED (commit 3b9c6ea)"
  ],
- "next_command": "OWNER ACTION REQUIRED (see owner_interaction below); then: missions/FIN012/host_remediation/verify-build-toolchain.ps1",
+ "next_command": "python missions/FIN012/host_remediation/driver_install_and_verify.py  (UAC consent expected)",
  "owner_interaction": {
   "blocker": "VS Build Tools install failed twice with exit 1602 (user cancelled / UAC consent not granted). Host has UAC fully enforced (EnableLUA=1, ConsentPromptBehaviorAdmin=5, PromptOnSecureDesktop=1) and this agent session runs with a filtered (non-elevated) token. Windows requires an interactive click on the secure desktop; this cannot and must not be bypassed (order forbids disabling security mechanisms).",
   "owner_options": [
