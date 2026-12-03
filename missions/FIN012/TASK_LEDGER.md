@@ -10,11 +10,15 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 | --- | --- | --- | --- | --- |
 | P0.00 | Pre-change safety: GPU lease, environment snapshot, recovery prep, resume files | done | PASS | GPU_MAINTENANCE_LEASE.json, HOST_PRE_CHANGE_SNAPSHOT.json, HOST_REMEDIATION_PLAN.md, HOST_ROLLBACK_PLAN.md, HOST_REMEDIATION_STATE.json, HOST_REMEDIATION_RESUME.md |
 | P0.01a | Toolchain discovery + winget package identity + provenance | done | PASS | snapshot cpp_toolchain section; winget log (17.14.45, installer sha 310c13b8…) |
-| P0.01b | Install VS2022 BuildTools + VCTools workload | blocked | BLOCKED (UAC consent not granted; owner instructions in HOST_REMEDIATION_STATE.json owner_interaction) | logs/winget_vs_buildtools_install*.log (2x exit 1602) |
-| P0.01c | TC01-TC05 qualification suite + vsdev/setup/verify scripts | done (suite staged) | NOT_RUN (awaiting toolchain) | host_remediation/toolchain_qual/*, vsdev.ps1, setup/verify-build-toolchain.ps1 |
+| P0.01b | Install VS2022 BuildTools + VCTools workload | done | PASS (attempt 3, owner UAC consent; TC01-TC05 all PASS; MB-005 CLOSED) | CPP_TOOLCHAIN_INSTALLATION.json, CPP_TOOLCHAIN_LOCK.json, HIP_COMPILER_QUALIFICATION.json |
+| P0.01c | TC01-TC05 qualification | done | PASS (5/5; TC05 HIP kernel gfx1100 bitwise vs CPU; final TC05 recheck rides P0.04) | toolchain_qual/results/CPP_TOOLCHAIN_QUALIFICATION.json |
 | P0.02a | Driver 26.11.2 official requirements re-verified live + package acquired + provenance | done | PASS | AMD_DRIVER_OFFICIAL_REQUIREMENTS.json, AMD_DRIVER_PACKAGE_PROVENANCE.json (sha ffc3d36c…, Authenticode Valid AMD, 26.11.2.0) |
-| P0.02b | Driver install + controlled reboot + post-verify | pending | NOT_RUN (awaits elevation window after toolchain phase) | plan: HOST_REMEDIATION_PLAN.md Phase B |
-| P0.03/P0.04 | ENVIRONMENT_LOCK_V2 freeze + impact matrix + requalification | pending | NOT_RUN | plan: HOST_REMEDIATION_PLAN.md Phase C |
+| P0.02b | Driver install + controlled reboot + post-verify | done | PASS (installed w/ documented switches; persisted across reboot; multi-source verify; MB-010 CLOSED) | AMD_DRIVER_INSTALLATION_LOG.json, AMD_DRIVER_POST_REBOOT_VERIFICATION.json |
+| P0.03 | ENVIRONMENT_LOCK_V2 freeze + impact matrix | done | PASS (rev 2 frozen, redaction re-freeze per A05; 9 areas dispositioned) | ENVIRONMENT_LOCK_V2.json, PLATFORM_CHANGE_IMPACT_MATRIX.json |
+| P0.04a | ROCm requalification | done | PASS (sanity all-PASS + 600s sustained 813.47 it/s bitwise, 0 err) | M01_PLATFORM_PREFLIGHT.json + M01_ROCM102_SANITY.json (V2 run) |
+| P0.04b | EP 8-point requalification | done | PASS (8/8) | M01_AMDGPU_EP_VERIFICATION.json (V2 run) |
+| P0.04c | ONNX admission re-run + A06 driver-delta | done | PARTIAL 5/8 (3 failures persist identically; driver exonerated; P2 disposition) | M02_COMPONENT_ADMISSION.json, A06_DRIVER_DELTA_CONTROLLED_COMPARISON.json |
+| P0.04d | VLM re-admission (oracle + telemetry) | in_progress | NOT_RUN (in flight) | M03_VLM_VERIFICATION.json |
 
 ## M00 — Historical Audit & Scientific Preregistration
 

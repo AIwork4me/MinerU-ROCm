@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-03",
- "current_phase": "M05.1 dataset identity frozen (1651/1651, GT sha a45cd84b…) -> M05.2 experiment matrix",
+ "current_phase": "P0.04 requalification under FIN012_PLATFORM_REVISION_2 (post driver 32.0.32029.2010 + toolchain); v1.2 amendment A01-A06 in progress",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -44,7 +44,7 @@
     "independent_review_status": "REVIEW_PENDING",
     "qualification_status": "NOT_GRANTED"
    },
-   "note": "author-executed 2026-12-03 run FIN012-M01: sanity 11/11 fresh, 10-min sustained 493184 iters / 822 it/s / 0 errors / bitwise-repeatable, DLL SHA256 map; official matrix verified live (Adrenalin 26.11.2 requirement; MB-010 driver gap disclosed); REVIEW_PENDING"
+   "note": "re-verified 2026-12-03 under PLATFORM_REVISION_2: sanity all-PASS, 600s sustained 488081 iters 813.47 it/s 0 errors bitwise; driver 32.0.32029.2010 = ROCm 10.2 matrix Adrenalin 26.11.2 satisfied; MB-010 CLOSED; REVIEW_PENDING"
   },
   "G02": {
    "status": "PASS",
@@ -54,7 +54,7 @@
     "independent_review_status": "REVIEW_PENDING",
     "qualification_status": "NOT_GRANTED"
    },
-   "note": "8/8 points 2026-12-03: catalog separately-reported (empty by design), direct registration, DXGI DID 0x744c + LUID dedupe, node-attributed execution, CPU parity bitwise 0.0, 4-session in-process, 5x restart identical digests, structured negative rejection; EP dll sha 7045ac18…; EP-internal MIGraphX 7.15.2611.126; REVIEW_PENDING"
+   "note": "re-verified 2026-12-03 under PLATFORM_REVISION_2: 8/8 points PASS (direct registration, DXGI identity, node attribution, parity, 4-session, 5x restart, structured negative); REVIEW_PENDING"
   },
   "G03": {
    "status": "PARTIAL",
@@ -64,7 +64,7 @@
     "independent_review_status": "REVIEW_PENDING",
     "qualification_status": "NOT_GRANTED (FULL_GPU_GO withheld)"
    },
-   "note": "5/8 components PASS on AMDGPU EP with node attribution + numeric parity (ocr_det/ocr_rec/seal_det/table_cls/table_unet; max_err 7.4e-4..bitwise-0.0); layout/mfr/slanet BLOCKED upstream EP-side (ROOT-01 0xC0000005 reproduced fresh; mfr/slanet EP-rejected to CPU, recorded) => FULL_GPU_GO not granted; CPU-explicit interim disclosed; REVIEW_PENDING"
+   "note": "re-established 5/8 on new driver; A06 controlled comparison: layout 0xC0000005 / mfr loop-layout / slanet PARSE_TILE persist IDENTICALLY => upstream EP-side, driver exonerated; P2 source-level attack is the path to FULL_GPU_GO; REVIEW_PENDING"
   },
   "G04": {
    "status": "PASS",
@@ -74,7 +74,7 @@
     "independent_review_status": "REVIEW_PENDING",
     "qualification_status": "NOT_GRANTED"
    },
-   "note": "M03.2/3.3/3.4 all gates 2026-12-03: engine+weights+mmproj sha-pinned to MODEL_LOCK; ROCm0 RX 7900 XTX device probe; ggml-hip@b9892-asset + amdhip64@rocm102-wheels DLL map; VRAM peak 2.25GB; 13/13 functional scenarios (multi-image context incl.); 3x greedy determinism; boundary recorded (engine 6217-tok prompt OK at 17.9k tok/s, 1.2B model EOS on long distractor filler); REVIEW_PENDING"
+   "note": "re-admission in flight under V2 with C02 oracle + C03 telemetry"
   },
   "G05": "NOT_RUN",
   "G06": "NOT_RUN",
@@ -103,14 +103,16 @@
   "FIN012_MINERU_PRODUCTION_QUALIFIED_GO": "NOT_GRANTED"
  },
  "open_blockers": [
-  "MB-010 driver (inherited B-010): host driver 32.0.21030.2001 vs ROCm 10.2 matrix Adrenalin 26.11.2 (32.0.32029.2010) - owner decision 1 pending",
-  "MB-005 toolchain (inherited B-005): no VS Build Tools; VLM lane unblocked via official b9892 prebuilt; still blocks from-source builds/debug/minimizers",
   "MB-011 OS build (inherited B-011): 26300.9974 newer than ROCm 10.2 listed Windows versions - informational",
   "MB-R04 layout EP AV (upstream EP-side; F04 causal map)",
   "MB-R05 mfr MIGraphX non-standard-layout (upstream EP-side)",
   "MB-R06 slanet PARSE_TILE dynamic-shape (upstream EP-side)",
-  "MB-A01 data-use authorization: 6 registry decisions PENDING_REVIEW, reviewer NOT_ASSIGNED; OmniDocBench v1.6 dataset license re-verification pending at M05.1"
+  "MB-A01 data-use authorization: 6 registry decisions PENDING_REVIEW, reviewer NOT_ASSIGNED; OmniDocBench v1.6 dataset license re-verification pending at M05.1",
+  "MB-011 informational (26H2 vs listed 25H2) — unchanged",
+  "A03 strict HIP residency evidence outstanding (v1.2 amendment)",
+  "independent reviewer NOT_ASSIGNED (A04 package prepared)"
  ],
  "independent_review": "NOT_ASSIGNED",
- "status_axes_convention": "C04 disambiguation (order v1.1): status = terse execution summary; status_axes separates execution/evidence/independent_review/qualification. \"PASS\" NEVER means qualified: all qualifications remain NOT_GRANTED until independent review approves."
+ "status_axes_convention": "C04 disambiguation (order v1.1): status = terse execution summary; status_axes separates execution/evidence/independent_review/qualification. \"PASS\" NEVER means qualified: all qualifications remain NOT_GRANTED until independent review approves.",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2 (ENVIRONMENT_LOCK_V2)"
 }

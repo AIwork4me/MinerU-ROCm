@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "artifact_id": "FIN012_HOST_REMEDIATION_STATE",
- "updated_utc": "2026-12-03T12:50:00Z",
- "phase": "P0.02_REBOOT_PENDING",
+ "updated_utc": "2026-12-03",
+ "phase": "P0.04_REQUALIFICATION_IN_FLIGHT",
  "current_git": {
   "mineru_rocm": "4b98ab0 (pushed)",
   "inclusive_jobbot": "47c5c69e1487b0d05e91d9b4f28d5834fc9a05dc (pushed)"
@@ -20,9 +20,16 @@
   "TC01-TC05 qualification suite + vsdev/setup/verify scripts written",
   "discovery: rocm102 wheels bundle full hipcc 7.17.26434 + AMD clang 24.0.0git targeting x86_64-pc-windows-msvc (MSVC host linker is the only missing compiler piece)",
   "P0.01 COMPLETE: VS BuildTools 17.14.45 + MSVC v143 + TC01-TC05 ALL PASS (HIP kernel gfx1100 bitwise); MB-005 CLOSED (commit 3b9c6ea)",
-  "P0.02 install COMPLETE: Adrenalin 26.11.2 -> driver 32.0.32029.2010 ACTIVE without reboot (Status OK); installation evidence committed a2a167b"
+  "P0.02 install COMPLETE: Adrenalin 26.11.2 -> driver 32.0.32029.2010 ACTIVE without reboot (Status OK); installation evidence committed a2a167b",
+  "P0.02 COMPLETE: driver 26.11.2 (32.0.32029.2010) installed w/ owner UAC, persisted across controlled reboot, post-verify multi-source PASS",
+  "P0.03 COMPLETE: ENVIRONMENT_LOCK_V2 frozen (redaction re-freeze per A05) + PLATFORM_CHANGE_IMPACT_MATRIX (9 areas)",
+  "P0.04a ROCm: sanity all-PASS + 600s sustained 813.47 it/s 0-err bitwise on new driver",
+  "P0.04b EP: 8-point ALL PASS on new driver",
+  "P0.04c ONNX battery: 5/8 same-PASS; A06 controlled comparison — 3 failures persist identically => driver exonerated, P2 disposition",
+  "A01/A02 oracle v2 complete (23/23 tests, 7 negative amount regressions, 6 mutation tests)",
+  "A05 hygiene: build outputs untracked+ignored, identity redactions applied, tree = 12 historical findings only"
  ],
- "next_command": "REBOOT (authorized order v1.1 section 0.1); after reboot: python missions/FIN012/host_remediation/driver_install_and_verify.py --post-reboot",
+ "next_command": "VLM re-admission (in flight, mineru venv) -> TC05 recheck -> FIN012_PLATFORM_REMEDIATION_COMPLETE; then A03 HIP residency + source build; A04 review package consumed by reviewer",
  "owner_interaction": {
   "blocker": "VS Build Tools install failed twice with exit 1602 (user cancelled / UAC consent not granted). Host has UAC fully enforced (EnableLUA=1, ConsentPromptBehaviorAdmin=5, PromptOnSecureDesktop=1) and this agent session runs with a filtered (non-elevated) token. Windows requires an interactive click on the secure desktop; this cannot and must not be bypassed (order forbids disabling security mechanisms).",
   "owner_options": [
@@ -39,7 +46,7 @@
   "P0.04: physical requalification suite"
  ],
  "known_blockers": [
-  "UAC consent required for VS Build Tools + driver install + restore point creation; owner instructions recorded above; never fake completion"
+  "independent data reviewer still NOT_ASSIGNED (A04 package prepared)"
  ],
  "rollback_path": "HOST_ROLLBACK_PLAN.md (R1 driver / R2 toolchain / R3 lost session)",
  "resume_entry": "HOST_REMEDIATION_RESUME.md"

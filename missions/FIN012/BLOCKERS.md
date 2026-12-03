@@ -6,8 +6,10 @@ MISSION_STATE.json `open_blockers`.
 
 ## MB-005 (inherits B-005) — No C++ toolchain on host
 
-- Status: OPEN (install authorized by order v1.1 §0.1; currently BLOCKED on UAC consent)
-- Owner: machine owner (authorization granted 2026-12-03; Windows UAC click required)
+- Status: **CLOSED 2026-12-03** (order v1.1 §0.1 authorization; owner UAC consent)
+- Evidence: VS2022 BuildTools 17.14.45 + MSVC 19.44.35230 v143 + WinSDK + CMake 3.31.6
+  + Ninja 1.12.1 + AMD clang 24.0/hipcc 7.17.26434 (rocm102 wheels); TC01–TC05 ALL PASS
+  incl. real HIP kernel on gfx1100 bitwise vs CPU; identity frozen in CPP_TOOLCHAIN_LOCK.json
 
 No VS 2022 Build Tools / cmake / ninja / clang. The VLM lane is unblocked via
 the official llama.cpp b9892 win-hip prebuilt (predecessor R08: bit-identical to
@@ -25,8 +27,12 @@ verified and waits on the same elevation. Owner instructions:
 
 ## MB-010 (inherits B-010) — Driver outside official ROCm 10.2 matrix
 
-- Status: OPEN
-- Owner: machine owner (F00 Owner Decision 1)
+- Status: **CLOSED 2026-12-03** (order v1.1 §0.1 authorization; owner UAC consent)
+- Evidence: Adrenalin 26.11.2 WHQL installed from official CDN (package sha ffc3d36c…,
+  Authenticode Valid/AMD), driver 32.0.32029.2010 ACTIVE and PERSISTED across controlled
+  reboot; GPU Status OK; ROCm 10.2 physical re-verification PASS (sanity + 600s sustained);
+  EP 8-point re-verification PASS; identity frozen in ENVIRONMENT_LOCK_V2 (rev 2).
+  Rollback path not needed; rollback plan retained.
 
 Host driver 32.0.21030.2001 (2025-09-25 WU WHQL). ROCm 10.2 matrix names
 Adrenalin 26.11.2 (32.0.32029.2010). EP min driver (24.12.1) is satisfied; the
