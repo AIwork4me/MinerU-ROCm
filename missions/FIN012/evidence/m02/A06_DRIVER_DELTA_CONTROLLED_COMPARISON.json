@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_A06_DRIVER_DELTA_CONTROLLED_COMPARISON",
+ "generated_utc": "2026-12-03T08:30:00Z",
+ "mission_gate": "v1.2 amendment §A06 (new-platform root cause closure)",
+ "comparison": {
+  "method": "same admission battery (one subprocess per component, MODEL_LOCK-pinned weights, EP direct registration) executed on driver 32.0.21030.2001 (pre-change, evidence M02_COMPONENT_ADMISSION @ e2b16ae2 era) and re-executed on 32.0.32029.2010 (PLATFORM_REVISION_2, this run under ENVIRONMENT_LOCK_V2)",
+  "result": "ALL THREE FAILURES PERSIST IDENTICALLY",
+  "failures": [
+   {"component": "mineru.onnx.layout (PP-DocLayoutV2)",
+    "old_driver": "native access violation 0xC0000005 inside the EP during graph execution",
+    "new_driver": "native access violation 0xC0000005 inside the EP — SAME failure class and site",
+    "delta": "NONE"},
+   {"component": "mineru.onnx.mfr (PP-FormulaNet_plus-M)",
+    "old_driver": "MIGraphX check_shapes.hpp:254 'standard: loop: Shapes are not in standard layout'",
+    "new_driver": "SAME rejection (loop subgraph layout propagation)",
+    "delta": "NONE"},
+   {"component": "mineru.onnx.table_slanet (slanet-plus)",
+    "old_driver": "MIGraphX checks.cpp:35 'PARSE_TILE: dynamic shape is not supported'",
+    "new_driver": "SAME rejection (dynamic Tile)",
+    "delta": "NONE"}
+  ],
+  "passing_5": ["ocr_det", "ocr_rec", "seal_det", "table_cls", "table_unet (re-PASS on new driver, parity recorded in M02_COMPONENT_ADMISSION.json)"],
+  "combined_verdict": "FIN01_HW_MINERU_AMDGPU_EP_PARTIAL_5OF8_PASS (unchanged)"
+ },
+ "causal_conclusion": "the driver upgrade did NOT cause and did NOT fix the three upstream failures; they are EP/MIGraphX compilation-path defects independent of the kernel-mode driver version. Driver variable controlled out.",
+ "per_a06_disposition": "failures persist => PROCEED to P2 source-level root-cause attack (ROOT-01 layout AV, ROOT-02 FormulaNet loop layout, ROOT-03 SLANet dynamic Tile) with the now-installed C++ toolchain and pinned sources",
+ "evidence_refs": [
+  "evidence/FIN001/FIN012_FULL/M02_COMPONENT_ADMISSION.json (new-driver run, this commit)",
+  "pre-change 5/8 record: IJB commit e2b16ae2 + MinerU-ROCm MISSION_STATE G03 note",
+  "platform basis: ENVIRONMENT_LOCK_V2 (digest 2d70e95b…)"
+ ]
+}
