@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_PLATFORM_CHANGE_IMPACT_MATRIX",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2",
+ "change": "AMD driver 32.0.21030.2001 -> 32.0.32029.2010 (Adrenalin 26.11.2) + VS2022 toolchain install (additive) + reboot",
+ "rule": "driver-era physical evidence is HISTORICAL_REFERENCE for the new platform until re-executed under ENVIRONMENT_LOCK_V2 (order §P0.03); old artifacts are NOT modified",
+ "items": [
+  {
+   "area": "ROCm physical sanity (G01: 11/11, 10-min sustained, bitwise)",
+   "old_status": "PASS REVIEW_PENDING (v1 platform)",
+   "new_status": "INVALIDATED_AS_FORMAL -> re-run in P0.04"
+  },
+  {
+   "area": "AMDGPU EP 8-point verification (G02)",
+   "old_status": "PASS REVIEW_PENDING (v1 platform)",
+   "new_status": "INVALIDATED_AS_FORMAL -> re-run in P0.04 (driver-version sensitivity explicit)"
+  },
+  {
+   "area": "ONNX component admission (G03 5/8: ocr_det/rec, seal_det, table_cls/unet; layout/mfr/slanet upstream-blocked)",
+   "old_status": "PARTIAL REVIEW_PENDING (v1 platform)",
+   "new_status": "INVALIDATED_AS_FORMAL -> re-run in P0.04 with driver-delta causal checks (did 26.11.2 change layout AV / FormulaNet layout rejection / SLANet tile?)"
+  },
+  {
+   "area": "HIP VLM admission (G04: 13/13 roster, determinism, boundary)",
+   "old_status": "PASS REVIEW_PENDING (v1 platform)",
+   "new_status": "INVALIDATED_AS_FORMAL -> re-run in P0.04 with C02 oracle + C03 telemetry (finish_reason capture)"
+  },
+  {
+   "area": "OmniDocBench historical scores (95.56 Linux W7900 / 95.46 gfx1151)",
+   "old_status": "historical predecessor evidence",
+   "new_status": "HISTORICAL_REFERENCE (different platforms anyway)"
+  },
+  {
+   "area": "Dataset/evaluator identity freezes (M05.1/M05.1b)",
+   "old_status": "FROZEN",
+   "new_status": "UNAFFECTED (data/code identity, not driver-bound)"
+  },
+  {
+   "area": "Authorization registry decisions",
+   "old_status": "EFFECTIVE_SCOPE_LIMITED (order basis)",
+   "new_status": "UNAFFECTED"
+  },
+  {
+   "area": "C++ toolchain qualification (TC01-TC05)",
+   "old_status": "PASS on pre-reboot platform",
+   "new_status": "TC01-TC04 UNAFFECTED (compiler identity frozen); TC05 re-check scheduled in P0.04 (driver-bound runtime)"
+  },
+  {
+   "area": "llama.cpp b9892 prebuilt binaries",
+   "old_status": "HIP_PREBUILT_REFERENCE (sha-pinned)",
+   "new_status": "BINARIES UNCHANGED (sha re-verified in this lock); runtime behaviour re-verified in P0.04 VLM re-admission"
+  }
+ ]
+}

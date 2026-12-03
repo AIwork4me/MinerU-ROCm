@@ -1,0 +1,250 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ENVIRONMENT_LOCK_V2",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2",
+ "generated_utc": "2026-12-03T05:32:11Z",
+ "basis": "post MB-005 toolchain install + MB-010 Adrenalin 26.11.2 (32.0.21030.2001 -> 32.0.32029.2010) + controlled reboot; all formal experiments from now on MUST reference this revision",
+ "predecessor_lock": "ENVIRONMENT_LOCK.json (v1, immutable, driver 32.0.21030.2001 era)",
+ "host": {
+  "os": "Windows 11, build 26300 (UBR per fresh registry query; DisplayVersion 26H2; ProductName stale 'Windows 10 Pro' known)",
+  "gpu": "AMD Radeon RX 7900 XTX, gfx1100, PCI 0x1002:0x744c, 24 GB",
+  "driver": "32.0.32029.2010 (Adrenalin 26.11.2 WHQL, ROCm 10.2 matrix requirement satisfied; package sha256 ffc3d36c…)",
+  "dxgi_luid_authority": "fresh collection in this JSON's video_controllers/EP DXGI fields; LUIDs are boot-scoped",
+  "storage_free_bytes": null
+ },
+ "software": {
+  "rocm_user_mode": "ROCm 10.2.0 wheels (unchanged by driver swap)",
+  "hip_runtime": {
+   "amdhip64_7.dll@rocm102_wheels": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\amdhip64_7.dll",
+    "sha256": "1742ada70fb013062b062f03d7720e7bddcf42c548388d1bb07c32f9ad5f7b16",
+    "size_bytes": 17352192
+   }
+  },
+  "winml_amdgpu_ep": {
+   "msix": {
+    "returncode": 0,
+    "stdout": "{\"Name\":\"Microsoft.WinML.AMD.GPU.EP.Framework.2\",\"Version\":\"2.2611.67.0\",\"InstallLocation\":\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\",\"PackageFamilyName\":\"Microsoft.WinML.AMD.GPU.EP.Framework.2_8wekyb3d8bbwe\"}",
+    "stderr": ""
+   },
+   "amdgpu_ep_dll_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640"
+  },
+  "onnxruntime": "directml 1.24.4 (MinerU venv) / windowsml 1.25.2 (radeon-ort)",
+  "pytorch": "2.15.0+rocm10.2.0 — GPU-visible; DANGER: small_backend=auto resolves to torch and PytorchPaddleOCR fp16 crashes with hipErrorInvalidDeviceFunction; pin MINERU_MODEL_SMALL_BACKEND=onnx + MINERU_MODEL_SOURCE=auto at every launcher",
+  "mineru": "4.2.3 (managed doclib server; readiness gate = GET /v1/tiers 200; 4 basic-tier ONNX kinds load at boot)",
+  "python_environments": {
+   "ijb_rocm102": {
+    "python": "3.12.10"
+   },
+   "ijb_mineru": {
+    "python": "3.12.10",
+    "torch": "2.15.0+rocm10.2.0",
+    "onnxruntime": "1.24.4",
+    "magic_pdf": null
+   }
+  },
+  "compiler_toolchain": {
+   "schema_version": 1,
+   "artifact_id": "FIN012_CPP_TOOLCHAIN_LOCK",
+   "frozen_utc": "2026-12-03T15:55:00Z",
+   "msvc": {
+    "version": "19.44.35230 (toolset 14.44.35207, v143)",
+    "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+    "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226"
+   },
+   "windows_sdk": "10.0.26100.0 (VCTools recommended; INCLUDE/LIB captured in qualification developer_env)",
+   "cmake": {
+    "version": "3.31.6-msvc6",
+    "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+    "sha256": "6fe2e6431b45cf32b9b2f3e50a8efae046a2366eb34d0fb36da027cf56102aec"
+   },
+   "ninja": {
+    "version": "1.12.1",
+    "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe",
+    "sha256": "ff29bcb5f547174bae6b73c84278cce9b674e8ebc2f3c3926ab21030b33f34b8"
+   },
+   "clang_hip_lane": {
+    "version": "AMD clang 24.0.0git (ROCm llvm-project bdc35841)",
+    "exe": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\lib\\llvm\\bin\\clang.exe",
+    "sha256": "32a72776f01c1b23f28863b05cf714c7fdda30c5a88793b90ffe4077516d2f17",
+    "source": "rocm102 wheels _rocm_sdk_core (hipcc 7.17.26434-2a0e6e6771)"
+   },
+   "hipcc": {
+    "version": "HIP 7.17.26434-2a0e6e6771",
+    "bat": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\hipcc.bat"
+   },
+   "msbuild": {
+    "version": "17.14",
+    "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\MSBuild\\Current\\Bin\\amd64\\MSBuild.exe"
+   },
+   "notes": [
+    "standalone LLVM/Clang not installed system-wide; the HIP-lane AMD clang serves TC04 and all HIP builds (representative of the actual build route)",
+    "environment bring-up: missions/FIN012/host_remediation/vsdev.ps1 (vcvars64 import)",
+    "final TC05 re-verification on the post-driver platform happens in P0.04 requalification"
+   ]
+  },
+  "llama_cpp": {
+   "HIP_PREBUILT_REFERENCE": {
+    "llama-server.exe": {
+     "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\llama-server.exe",
+     "sha256": "aaf567c3f717614370e013e3e28e0a668c9c77a00b11f65932c273f98f121c68",
+     "size_bytes": 9216
+    },
+    "ggml-hip.dll": {
+     "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml-hip.dll",
+     "sha256": "6c3685187c8fa6c938bc0cce5c44aa4e4e49879c5a76af4dfc6845846ffbc958",
+     "size_bytes": 567579136
+    },
+    "ggml.dll": {
+     "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml.dll",
+     "sha256": "1208d50d7fe661e75f942acf86c0f1fc2b023bf5987c7f541db8ef2f57dad0c6",
+     "size_bytes": 86016
+    },
+    "ggml-base.dll": {
+     "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml-base.dll",
+     "sha256": "f968870b51d97b73efe0fd1b73045c225f208025c1234dbc615b3b7a7093a221",
+     "size_bytes": 763904
+    },
+    "rocblas.dll": {
+     "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\rocblas.dll",
+     "sha256": "5c001a3a4693f344899d36bc31c6202681fa467e9e25b127a42067c6732b3fc5",
+     "size_bytes": 41072536
+    }
+   },
+   "HIP_SOURCE_BUILD_CANDIDATE": "pending P0.01.F build (source pinned ee445f9 tag b9892)"
+  }
+ },
+ "model_identity": {
+  "MODEL_LOCK_sha256": "d7f87de69bf566207aecf7aa92968bc439981c0ecc062e6c527ba696aa39d062",
+  "note": "weights/mmproj/engine pins unchanged; driver change does not alter model files"
+ },
+ "source_commit": "19b24646e4c6191801e93d4c9cc6a116d8b404ec",
+ "fresh_collection": {
+  "windows": {
+   "python_platform": "Windows-11-10.0.26300-SP0",
+   "python_version": "3.12.10",
+   "reg_CurrentBuild_raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\n    CurrentBuild    REG_SZ    26300",
+   "current_version": {
+    "ProductName": "Windows 10 Pro",
+    "EditionID": "Professional",
+    "CurrentBuild": "26300",
+    "UBR": "0x26f6",
+    "DisplayVersion": "26H2",
+    "BuildLabEx": "26100.1.amd64fre.ge_release.240331-1435"
+   },
+   "cim_os": {
+    "returncode": 0,
+    "stdout": "{\"Caption\":\"Microsoft Windows 11 רҵ��\",\"Version\":\"10.0.26300\",\"BuildNumber\":\"26300\",\"OSArchitecture\":\"64 λ\",\"LastBootUpTime\":\"\\/Date(1796275756500)\\/\"}",
+    "stderr": ""
+   }
+  },
+  "video_controllers": {
+   "returncode": 0,
+   "stdout": "[{\"Name\":\"GameViewer Virtual Display Adapter\",\"DriverVersion\":\"15.6.5.199\",\"DriverDate\":\"\\/Date(1772236800000)\\/\",\"PNPDeviceID\":\"ROOT\\\\DISPLAY\\\\0000\",\"AdapterRAM\":null,\"VideoProcessor\":null,\"Status\":\"OK\"},{\"Name\":\"AMD Radeon RX 7900 XTX\",\"DriverVersion\":\"32.0.32029.2010\",\"DriverDate\":\"\\/Date(1794960000000)\\/\",\"PNPDeviceID\":\"PCI\\\\VEN_1002\\u0026DEV_744C\\u0026SUBSYS_0E3B1002\\u0026REV_C8\\\\6\\u002613FD3BF3\\u00260\\u002600000008\",\"AdapterRAM\":4293918720,\"VideoProcessor\":\"AMD Radeon Graphics Processor (0x744C)\",\"Status\":\"OK\"},{\"Name\":\"Intel(R) UHD Graphics 770\",\"DriverVersion\":\"32.0.101.6129\",\"DriverDate\":\"\\/Date(1729209600000)\\/\",\"PNPDeviceID\":\"PCI\\\\VEN_8086\\u0026DEV_A780\\u0026SUBSYS_D0001458\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\",\"AdapterRAM\":2147479552,\"VideoProcessor\":\"Intel(R) UHD Graphics Family\",\"Status\":\"OK\"}]",
+   "stderr": ""
+  },
+  "winml_amdgpu_ep": {
+   "msix": {
+    "returncode": 0,
+    "stdout": "{\"Name\":\"Microsoft.WinML.AMD.GPU.EP.Framework.2\",\"Version\":\"2.2611.67.0\",\"InstallLocation\":\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\",\"PackageFamilyName\":\"Microsoft.WinML.AMD.GPU.EP.Framework.2_8wekyb3d8bbwe\"}",
+    "stderr": ""
+   },
+   "amdgpu_ep_dll": {
+    "path": "C:\\Program Files\\WindowsApps\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\ExecutionProvider\\amdgpu-ep.dll",
+    "sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+    "size_bytes": 553936
+   }
+  },
+  "rocm_user_mode_dlls": {
+   "amdhip64_7.dll@rocm102_wheels": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\amdhip64_7.dll",
+    "sha256": "1742ada70fb013062b062f03d7720e7bddcf42c548388d1bb07c32f9ad5f7b16",
+    "size_bytes": 17352192
+   }
+  },
+  "llama_vlm_lane_dlls": {
+   "llama-server.exe": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\llama-server.exe",
+    "sha256": "aaf567c3f717614370e013e3e28e0a668c9c77a00b11f65932c273f98f121c68",
+    "size_bytes": 9216
+   },
+   "ggml-hip.dll": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml-hip.dll",
+    "sha256": "6c3685187c8fa6c938bc0cce5c44aa4e4e49879c5a76af4dfc6845846ffbc958",
+    "size_bytes": 567579136
+   },
+   "ggml.dll": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml.dll",
+    "sha256": "1208d50d7fe661e75f942acf86c0f1fc2b023bf5987c7f541db8ef2f57dad0c6",
+    "size_bytes": 86016
+   },
+   "ggml-base.dll": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\ggml-base.dll",
+    "sha256": "f968870b51d97b73efe0fd1b73045c225f208025c1234dbc615b3b7a7093a221",
+    "size_bytes": 763904
+   },
+   "rocblas.dll": {
+    "path": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\upstream\\llamacpp-b9892-win-hip\\extracted\\rocblas.dll",
+    "sha256": "5c001a3a4693f344899d36bc31c6202681fa467e9e25b127a42067c6732b3fc5",
+    "size_bytes": 41072536
+   }
+  },
+  "python_environments": {
+   "ijb_rocm102": {
+    "python": "3.12.10"
+   },
+   "ijb_mineru": {
+    "python": "3.12.10",
+    "torch": "2.15.0+rocm10.2.0",
+    "onnxruntime": "1.24.4",
+    "magic_pdf": null
+   }
+  },
+  "cpp_toolchain": {
+   "cl": {
+    "found": false,
+    "paths": []
+   },
+   "link": {
+    "found": true,
+    "paths": [
+     "C:\\Program Files\\Git\\usr\\bin\\link.exe"
+    ]
+   },
+   "msbuild": {
+    "found": false,
+    "paths": []
+   },
+   "cmake": {
+    "found": false,
+    "paths": []
+   },
+   "ninja": {
+    "found": false,
+    "paths": []
+   },
+   "clang": {
+    "found": false,
+    "paths": []
+   },
+   "clang-cl": {
+    "found": false,
+    "paths": []
+   },
+   "hipcc": {
+    "found": false,
+    "paths": []
+   },
+   "vswhere": {
+    "found": false,
+    "paths": []
+   },
+   "vswhere_standard_path": true,
+   "vswhere_json": "[\n  {\n    \"instanceId\": \"b187e4ba\",\n    \"installDate\": \"2026-12-03T05:13:38Z\",\n    \"installationName\": \"VisualStudio/17.14.45+37906.3\",\n    \"installationPath\": \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\",\n    \"installationVersion\": \"17.14.37906.3\",\n    \"productId\": \"Microsoft.VisualStudio.Product.BuildTools\",\n    \"productPath\": \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\\\\Common7\\\\Tools\\\\LaunchDevCmd.bat\",\n    \"state\": 4294967295,\n    \"isComplete\": true,\n    \"isLaunchable\": true,\n    \"isPrerelease\": false,\n    \"isRebootRequired\": false,\n    \"displayName\": \"Visual Studio ���ɹ��� 2022\",\n    \"description\": \"Visual Studio ���ɹ����������ɱ����ͻ��� MSBuild ���й� .NET Ӧ�ó��򣬶�����Ҫ Visual Studio IDE��������ѡ��װ Visual C++ �������Ϳ⡢MFC��ALT �� C++/CLI ֧�֡�\",\n    \"channelId\": \"VisualStudio.17.Release\",\n    \"channelUri\": \"https://aka.ms/vs/17/release/channel\",\n    \"enginePath\": \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\Installer\\\\resources\\\\app\\\\ServiceHub\\\\Services\\\\Microsoft.VisualStudio.Setup.Service\",\n    \"installChannelUri\": \"https://aka.ms/vs/17/release/106028994_582560814/channel\",\n    \"installedChannelId\": \"VisualStudio.17.Release\",\n    \"installedChannelUri\": \"https://aka.ms/vs/17/release/channel\",\n    \"releaseNotes\": \"https://docs.microsoft.com/en-us/visualstudio/releases/2022/release-notes-v17.14#17.14.45\",\n    \"resolvedInstallationPath\": \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\",\n    \"thirdPartyNotices\": \"https://go.microsoft.com/fwlink/?LinkId=661288\",\n    \"updateDate\": \"2026-12-03T05:13:38.577786Z\",\n    \"catalog\": {\n      \"buildBranch\": \"d17.14\",\n      \"buildVersion\": \"17.14.37906.3\",\n      \"id\": \"VisualStudio/17.14.45+37906.3\",\n      \"localBuild\": \"build-lab\",\n      \"manifestName\": \"VisualStudio\",\n      \"manifestType\": \"installer\",\n      \"productDisplayVersion\": \"17.14.45\",\n      \"productLine\": \"Dev17\",\n      \"productLineVersion\": \"2022\",\n      \"productMilestone\": \"RTW\",\n      \"productMilestoneIsPreRelease\": \"False\",\n      \"productName\": \"Visual Studio\",\n      \"productPatchVersion\": \"45\",\n      \"productPreReleaseMilestoneSuffix\": \"1.0\",\n      \"productSemanticVersion\": \"17.14.45+37906.3\",\n      \"requiredEngineVersion\": \"3.14.2094.42856\"\n    },\n    \"properties\": {\n      \"campaignId\": \"\",\n      \"channelManifestId\": \"VisualStudio.17.Release/17.14.45+37906.3\",\n      \"includeRecommended\": \"0\",\n      \"nickname\": \"\",\n      \"setupEngineFilePath\": \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\Installer\\\\setup.exe\"\n    }\n  }\n]"
+  },
+  "env_var_subset": {
+   "note": "no ROCm/MinerU/ORT-relevant env vars set at snapshot time"
+  }
+ },
+ "configuration_digest": "2d70e95b5527090e7e9555791ecbeb9e12f2012f36cc329997a89cfe92192b65"
+}
