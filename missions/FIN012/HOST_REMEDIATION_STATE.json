@@ -2,30 +2,42 @@
  "schema_version": 1,
  "artifact_id": "FIN012_HOST_REMEDIATION_STATE",
  "updated_utc": "2026-12-03T12:50:00Z",
- "phase": "P0.00_COMPLETE__P0.01_TOOLCHAIN_DISCOVERY",
+ "phase": "P0.01_BLOCKED_ON_UAC__OWNER_INTERACTION_REQUIRED",
  "current_git": {
-  "mineru_rocm": "a725fb966d3894f5e2947fc56d6c1f86ea0f1b32 (+P0.00 artifacts staged for next commit)",
+  "mineru_rocm": "4b98ab0 (pushed)",
   "inclusive_jobbot": "47c5c69e1487b0d05e91d9b4f28d5834fc9a05dc (pushed)"
  },
  "completed": [
   "both repos verified at order baselines; no newer remote commits",
   "IJB pre-remediation checkpoint 47c5c69e pushed (1.1GB raw mfr trace excluded, preserved at Job/evidence/b03_raw_traces/)",
-  "v1.1 continuation order recorded verbatim (MISSION_ORDER_V1_1_CONTINUATION.md, sha256 f58dfe392692fdce1a96a1f7f1234f00c5d68d273cd2b2919f4402daff2b803d)",
+  "v1.1 continuation order recorded verbatim (MISSION_ORDER_V1_1_CONTINUATION.md, sha256 f58dfe39…)",
   "GPU occupancy sweep: no mission GPU processes; lease opened (GPU_MAINTENANCE_LEASE.json)",
   "HOST_PRE_CHANGE_SNAPSHOT.json collected fresh (OS 26300.9974/26H2, driver 32.0.21030.2001, EP 2.2611.67.0, DLL sha map, toolchain absent, not-elevated, 0 restore points, 317.7GB free)",
   "official ROCm 10.2 matrix live-verified: RX 7900 XTX requires Adrenalin 26.11.2; Windows 11 25H2 listed (host 26H2 => MB-011 stays open)",
-  "HOST_REMEDIATION_PLAN.md + HOST_ROLLBACK_PLAN.md written"
+  "HOST_REMEDIATION_PLAN.md + HOST_ROLLBACK_PLAN.md written",
+  "winget package identity verified: VS BuildTools 2022 17.14.45, installer vs_BuildTools.exe sha256 310c13b8… (official download.visualstudio.microsoft.com), hash verified by winget",
+  "driver 26.11.2 WHQL package downloaded from drivers.amd.com (exact content-length match) + provenance VERIFIED (sha256 ffc3d36c…, Authenticode Valid, signer CN=Advanced Micro Devices, file version 26.11.2.0) => install-eligible",
+  "TC01-TC05 qualification suite + vsdev/setup/verify scripts written",
+  "discovery: rocm102 wheels bundle full hipcc 7.17.26434 + AMD clang 24.0.0git targeting x86_64-pc-windows-msvc (MSVC host linker is the only missing compiler piece)"
  ],
- "next_command": "winget show --id Microsoft.VisualStudio.2022.BuildTools --exact   # then install VCTools workload per HOST_REMEDIATION_PLAN.md Phase A.2",
+ "next_command": "OWNER ACTION REQUIRED (see owner_interaction below); then: missions/FIN012/host_remediation/verify-build-toolchain.ps1",
+ "owner_interaction": {
+  "blocker": "VS Build Tools install failed twice with exit 1602 (user cancelled / UAC consent not granted). Host has UAC fully enforced (EnableLUA=1, ConsentPromptBehaviorAdmin=5, PromptOnSecureDesktop=1) and this agent session runs with a filtered (non-elevated) token. Windows requires an interactive click on the secure desktop; this cannot and must not be bypassed (order forbids disabling security mechanisms).",
+  "owner_options": [
+   "OPTION A (preferred): tell the agent to retrigger the install while you are watching the RDP session, then click 'Yes' on the UAC prompt for 'Visual Studio Installer'.",
+   "OPTION B: open an elevated terminal yourself (Win+X -> Terminal (Admin)) and run: winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --source winget --accept-package-agreements --accept-source-agreements --override \"--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended\"",
+   "the same one approval window will later be needed for the AMD driver installer (26.11.2, package already verified on disk)"
+  ]
+ },
  "pending_acceptance": [
-  "P0.01: winget package identity + installer provenance",
-  "P0.01: TC01-TC04 compilation qualification (TC05 after driver)",
-  "P0.02: driver 26.11.2 acquisition + provenance + install + reboot + post-verify",
+  "P0.01: VS Build Tools actual install (BLOCKED on UAC)",
+  "P0.01: TC01-TC04 compilation qualification (suite ready; TC05 hipcc route identified)",
+  "P0.02: driver install (package ready + verified; install BLOCKED on elevation until toolchain phase done)",
   "P0.03: ENVIRONMENT_LOCK_V2 freeze",
   "P0.04: physical requalification suite"
  ],
  "known_blockers": [
-  "shell not elevated: VS Build Tools/driver installs and restore-point creation need UAC consent; if unattended, record exact owner instructions - never fake completion"
+  "UAC consent required for VS Build Tools + driver install + restore point creation; owner instructions recorded above; never fake completion"
  ],
  "rollback_path": "HOST_ROLLBACK_PLAN.md (R1 driver / R2 toolchain / R3 lost session)",
  "resume_entry": "HOST_REMEDIATION_RESUME.md"

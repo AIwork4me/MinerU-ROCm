@@ -6,14 +6,22 @@ MISSION_STATE.json `open_blockers`.
 
 ## MB-005 (inherits B-005) — No C++ toolchain on host
 
-- Status: OPEN (impact reduced)
-- Owner: machine owner (F00 Owner Decision 2)
+- Status: OPEN (install authorized by order v1.1 §0.1; currently BLOCKED on UAC consent)
+- Owner: machine owner (authorization granted 2026-12-03; Windows UAC click required)
 
 No VS 2022 Build Tools / cmake / ninja / clang. The VLM lane is unblocked via
 the official llama.cpp b9892 win-hip prebuilt (predecessor R08: bit-identical to
 pinned binary). Still blocks: from-source llama.cpp builds, debug builds,
 minimal reproducers for upstream EP issues (M02.3 candidates), any
 source-modified engine verification.
+
+**2026-12-03 update (order v1.1 continuation)**: owner authorized the install;
+winget package identity verified (BuildTools 17.14.45, installer sha 310c13b8…);
+two install attempts failed with exit 1602 — UAC secure-desktop consent not
+granted (agent session token is filtered; UAC is fully enforced on this host
+and must not be bypassed). Driver 26.11.2 package is downloaded + provenance-
+verified and waits on the same elevation. Owner instructions:
+`missions/FIN012/HOST_REMEDIATION_STATE.json` → `owner_interaction`.
 
 ## MB-010 (inherits B-010) — Driver outside official ROCm 10.2 matrix
 
