@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_MINERU_EXECUTION_MAP",
+ "generated_utc": "2026-12-03",
+ "status": "SOURCE-DERIVED PART 1 frozen (installed MinerU 4.2.3 source). Runtime per-tier verification (live parse of each tier across CLI/API/service/doclib/gateway) completes in M04 part 2 and appends a runtime_verification block; tier names/semantics/routing below are quoted from source, not invented.",
+
+ "tier_semantics_source": {
+  "types.py": "Tier = flash|basic|standard|advanced; TIER_ORDER 0..3; ServerStartupTier adds 'auto'",
+  "parser/tier.py": "_EFFORT_BY_TIER: flash->flash, basic->medium, standard->high, advanced->xhigh; resolve_runtime_options derives effort from tier",
+  "parser/server_tiers.py": "model_tier_for_server_tiers: standard-or-advanced -> standard model set; basic -> basic; flash -> None; docstring: advanced reuses Standard configuration without adding a deployment tier",
+  "required_modules_for_tier": "onnxruntime always; torch modules only if resolve_model_backend()=='torch' (host pins onnx); VLM engine modules required for standard when no server_url"
+ },
+
+ "tiers": {
+  "flash": {
+   "effort": "flash",
+   "learned_models_local": "none (no local models; no OCR)",
+   "use": "fast text-native extraction path",
+   "gpu": "none"
+  },
+  "basic": {
+   "effort": "medium",
+   "learned_models": ["layout", "ocr_det", "ocr_rec", "seal_det", "table_cls", "slanet", "table_unet", "mfr (on demand)"],
+   "backend": "onnx small models (host pin: MINERU_MODEL_SMALL_BACKEND=onnx)",
+   "gpu_routing_plan": {"ep": ["ocr_det", "ocr_rec", "seal_det", "table_cls", "table_unet"], "cpu_explicit": ["layout", "mfr", "slanet"], "basis": "M02.3 admission battery + predecessor F03/F04 causal maps"},
+   "gpu": "AMDGPU EP with per-model persistent MIGraphX cache_dir; det /128 shape-snap"
+  },
+  "standard": {
+   "effort": "high",
+   "learned_models": "basic set + VLM (MinerU2.5-Pro-2605-1.2B Q8_0 GGUF + mmproj via llama.cpp engine)",
+   "vlm_engine": "llama-cpp (server_url route to pinned b9892 win-hip llama-server on this host)",
+   "gpu_routing_plan": {"small_models": "as basic", "vlm": "ROCm 10.2 HIP via official prebuilt llama-server (http-client route; in-process ABI route forensically closed in predecessor R10)"},
+   "native_async": "aio_doc_analyze uses native async orchestration for pdf @ effort high/xhigh when the VLM client supports it"
+  },
+  "advanced": {
+   "effort": "xhigh",
+   "learned_models": "identical model set to standard (source-quoted)",
+   "distinct_from_standard": "effort parameter differs (high vs xhigh) => NOT an alias; predictions may differ; M05.2 evaluates both arms separately unless an identity proof emerges",
+   "gpu_routing_plan": "same as standard"
+  }
+ },
+
+ "interfaces_source_verified": {
+  "cli": "mineru (typer): parse, read, search, scan, watch, list, show, telemetry, server, config, cleanup, forget, invalidate, usage",
+  "python_api": "mineru.parser (doc_analyze / aio_doc_analyze), mineru.doclib.DoclibClient (ensure_parse/list_docs/find/search/get_doc_content/read_content; locators doclib/locators.py)",
+  "service": "mineru server (FastAPI 127.0.0.1:15980 bearer auth; SQLite+FTS doclib.db; managed parse mode)",
+  "agent_gateway": "IJB typed document gateway (finance.documents.* tools) - M06 formalizes",
+  "runtime_verification": "PENDING_M04_PART2"
+ },
+
+ "execution_limits_source": {
+  "default_task_timeout_s": 3600,
+  "protocol": "ExecutionLease (execution_id, file_id, deadline) + ExecutionReporter started/finished/timed_out; monotonic clock shared parent<->child",
+  "readiness_gate": "GET /v1/tiers -> 200 (NOT /health; 4 basic-tier ONNX kinds load at boot: ocr_det/ocr_rec/layout/seal_det; table/unet/mfr/slanet lazy per-document)",
+  "queue": "managed parse-worker concurrency 2; parses table (sha256+tier) status done/failed; stale 'parsing' rows freeze queue (f09_server_ctl requeues)"
+ },
+
+ "unsupported_or_disclosed": {
+  "in_process_hip_vlm": "unsupported upstream (no HIP wheel; ABI-locked pyd backend); http-client route is the supported integration",
+  "ep_rejected_components": "layout/mfr/slanet on AMDGPU EP blocked upstream-side (MB-R04/05/06); CPU-explicit interim with full disclosure; no FULL_GPU_GO until resolved",
+  "torch_small_backend": "host-fenced (fp16 hipErrorInvalidDeviceFunction); pinned to onnx",
+  "flash_and_native_xml": "applicability/functional verification only; never mixed into official OCR accuracy comparison (order M05.2)"
+ }
+}

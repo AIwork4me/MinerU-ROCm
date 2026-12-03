@@ -9,9 +9,10 @@
  "datasets": {
   "omnidocbench_v16": {
    "planned_use": "M05 formal quality evaluation (all arms)",
-   "authorization_status": "NOT_YET_VERIFIED",
-   "m05_1_gate": "Before the first formal prediction: acquire from official source at frozen revision; record license terms, per-artifact use restrictions, GT SHA256; register decision in the IJB registry; effective use requires an effective decision. If any artifact's terms exclude our use, that artifact follows the official missing-prediction policy with the cause recorded — never quietly dropped.",
-   "historical_note": "Predecessor full runs used this dataset on Linux/gfx1151 under MinerU-ROCm governance; their authorization trail is inherited only if the registry decision covers this mission's use — verify, do not assume."
+   "authorization_status": "REGISTERED EFFECTIVE_SCOPE_LIMITED (2026-12-03): authority = FIN01.2 mission order mandating v1.6 FULL as official benchmark + Apache-2.0 upstream license (verified via GitHub API); evaluation-only at pinned revision d386947f7fc3bafdcd756c8485845a2f43a19875; no redistribution; independent reviewer confirmation remains open (reviewer NOT_ASSIGNED)",
+   "registry_record": "IJB contracts/FIN001/authorization/DATA_USE_AUTHORIZATION_REGISTRY.json decisions[OmniDocBench-v1.6]",
+   "m05_1_gate": "Dataset acquired from official HF repo at the pinned commit; DATASET_IDENTITY.json freezes revision + GT SHA256 + per-page roster (README at revision: 1651 pages, matching the historical denominator); HF card has no explicit license tag (upstream GitHub repo = Apache-2.0, recorded); license-tag absence disclosed.",
+   "historical_revision_note": "Historical runs recorded dataset_revision 2b161d0 which matches NO commit in the HF dataset repo history (58 commits checked 2026-12-03); the official 'add v1.6' commit d386947f7fc3… is the frozen basis. Historical identity trail kept for audit."
   },
   "fin011_roster_60_ocr_plus_6_xml": {
    "planned_use": "M11.3 consumer acceptance re-run (new experiment version, historical 63/66 preserved)",
