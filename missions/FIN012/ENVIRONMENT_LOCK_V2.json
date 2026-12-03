@@ -65,13 +65,13 @@
    },
    "clang_hip_lane": {
     "version": "AMD clang 24.0.0git (ROCm llvm-project bdc35841)",
-    "exe": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\lib\\llvm\\bin\\clang.exe",
+    "exe": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\lib\\llvm\\bin\\clang.exe",
     "sha256": "32a72776f01c1b23f28863b05cf714c7fdda30c5a88793b90ffe4077516d2f17",
     "source": "rocm102 wheels _rocm_sdk_core (hipcc 7.17.26434-2a0e6e6771)"
    },
    "hipcc": {
     "version": "HIP 7.17.26434-2a0e6e6771",
-    "bat": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\hipcc.bat"
+    "bat": "<USERDIR>\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\hipcc.bat"
    },
    "msbuild": {
     "version": "17.14",
@@ -246,5 +246,6 @@
    "note": "no ROCm/MinerU/ORT-relevant env vars set at snapshot time"
   }
  },
- "configuration_digest": "2d70e95b5527090e7e9555791ecbeb9e12f2012f36cc329997a89cfe92192b65"
+ "redaction_note": "identity paths redacted per A05; supersedes digest 2d70e95b5527090e (pre-redaction content)",
+ "configuration_digest": "fa10952e6371aaa63d83f16eb79fd68a2c7af198506f637e00b440e2b66575d2"
 }

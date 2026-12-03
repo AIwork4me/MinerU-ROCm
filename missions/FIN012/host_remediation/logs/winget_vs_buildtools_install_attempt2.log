@@ -1,7 +1,7 @@
-已找到 Visual Studio BuildTools 2022 [Microsoft.VisualStudio.2022.BuildTools] 版本 17.14.45
-此应用程序由其所有者授权给你。
-Microsoft 对第三方程序包概不负责，也不向第三方程序包授予任何许可证。
-已成功验证安装程序哈希
-正在启动程序包安装...
-安装程序失败，退出代码为: 1602
+已找到 Visual Studio BuildTools 2022 [Microsoft.VisualStudio.2022.BuildTools] 版本 17.14.45
+此应用程序由其所有者授权给你。
+Microsoft 对第三方程序包概不负责，也不向第三方程序包授予任何许可证。
+已成功验证安装程序哈希
+正在启动程序包安装...
+安装程序失败，退出代码为: 1602
 WINGET_EXIT=6
