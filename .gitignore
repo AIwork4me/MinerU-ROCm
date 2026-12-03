@@ -29,3 +29,9 @@ Thumbs.db
 results/omnidocbench/v1.6/*/page-*.md
 results/omnidocbench/v1.6/*/*.pdf_*.md
 .data/
+
+# A05: build outputs are regenerable; keep qualification JSON + logs only
+missions/FIN012/host_remediation/toolchain_qual/results/tc03_build/
+missions/FIN012/host_remediation/toolchain_qual/results/*.exe
+missions/FIN012/host_remediation/toolchain_qual/results/*.obj
+missions/FIN012/host_remediation/logs/amd_setup_result*.log
