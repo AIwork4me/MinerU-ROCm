@@ -87,9 +87,15 @@ def main() -> int:
         # -OUTPUT detail (console). NO factory reset / cleanup flags; reboot
         # is NOT passed (-boot omitted): the order requires a CONTROLLED
         # reboot after state sync (P0.02.E), not an installer-triggered one.
+        # The package manifest requires elevation (CreateProcess -> WinError
+        # 740), so launch via ShellExecute runas: UAC consent + elevated run.
         log_path = M012 / "host_remediation" / "logs" / "amd_setup_result.log"
-        install = run([str(PKG), "-INSTALL", "-OUTPUT", "detail",
-                       "-LOG", str(log_path)], timeout=7200)
+        ps_cmd = (f"Start-Process -FilePath '{PKG}' "
+                  f"-ArgumentList '-INSTALL','-OUTPUT','detail',"
+                  f"'-LOG','{log_path}' -Verb RunAs -Wait -PassThru | "
+                  f"Select-Object -ExpandProperty ExitCode")
+        install = run(["powershell", "-NoProfile", "-Command", ps_cmd],
+                      timeout=7200)
         post = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ"), **driver_state()}
         doc = {"schema_version": 1,
                "artifact_id": "FIN012_AMD_DRIVER_INSTALLATION_LOG",

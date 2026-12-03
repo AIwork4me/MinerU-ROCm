@@ -1,0 +1,475 @@
+2026-12-03::13:25:28::884	InstallMan::InstallMan                            :7378		addl init happened
+
+2026-12-03::13:25:28::884	InstallMan::InstallMan                            :7379		Starting install: "C:\AMD\AMD-Software-Installer\BIN64\AtiSetup.exe" -INSTALL -OUTPUT DETAIL -LOG C:\USERS\ROCM\DESKTOP\JOB\MINERU-ROCM\MISSIONS\FIN012\HOST_REMEDIATION\LOGS\AMD_SETUP_RESULT.LOG -CLEANAFTERINSTALL -LAUNCHEDFROMNSIS 
+
+2026-12-03::13:25:28::886	InstallMan::fetchPreviouBuildBrandingText         :9469		ProductionASICBrandingText :PRO - LegacyASICBrandingText : 
+
+2026-12-03::13:25:28::887	InstallMan::performedSilentOpeartion              :8342		performedSilentOpeartion  ---> 1
+
+2026-12-03::13:25:28::887	InstallMan::performMyState                        :6619		performMyState: IM_DETECTION
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :244 		--InfoParser -> parseBulidHighletXML CNVersions Whitelist: 
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 19.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 19.30
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 19.40
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 19.50
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.10
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.30
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.40
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.45
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 20.50
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.10
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.08
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.09
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.30
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.40
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 21.50
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 22.10
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 22.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 22.30
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 22.40
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 23.10
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 23.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 23.30
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 23.40
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 24.10
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 24.20
+
+2026-12-03::13:25:28::941	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 24.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 25.10
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 25.20
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 25.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :257 		--InfoParser -> parseBulidHighletXML : 26.10
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 17.10,17.20,17.30,17.40,17.50
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 18.10,18.20,18.30,18.40,18.50
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 19.10,19.20,19.30,19.40,19.50
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 20.10,20.20,20.30,20.40,20.45,20.50
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 21.10,21.20,21.30,21.40,21.50
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 22.10,22.20,22.40
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 23.10,23.20,23.30,23.40
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 24.10,24.20,24.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 25.10,25.20,25.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :310 		--InfoParser -> parseBulidHighletXML Release: 26.10
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :368 		--InfoParser -> parseBulidHighletXML Release: 24.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :368 		--InfoParser -> parseBulidHighletXML Release: 25.10
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :368 		--InfoParser -> parseBulidHighletXML Release: 25.20
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :368 		--InfoParser -> parseBulidHighletXML Release: 25.30
+
+2026-12-03::13:25:28::942	CParsePackageData::parseBulidHighletXML           :368 		--InfoParser -> parseBulidHighletXML Release: 26.10
+
+2026-12-03::13:25:28::943	CDetectionMgr::parseBuildHighletsXML              :2817		--CDetectionMgr ->BuildHighlight JSON parsed successfully
+
+2026-12-03::13:25:28::946	CDetectionMgr::performJsonParsing::<lambda_28b24df:728 		----CDetectionMgr -> Found ccc2_install.exe in C:\AMD\AMD-Software-Installer\BIN64\..\Packages\Drivers\Display\WT6A_INF\B026806
+
+2026-12-03::13:25:29::051	downloadFileFromInternetIMPL                      :3106		Filesize for C:\Users\Rocm\AppData\Local\Temp\error_codes.json 195668 bytes
+
+2026-12-03::13:25:33::038	InstallMan::performDetection                      :1968		checking all tools with ADDL_ForceOnlineCheck
+
+2026-12-03::13:25:33::084	InstallMan::getIsSmartBlurAvailable               :427 		Privacy View Version: 1.02.0001
+
+2026-12-03::13:25:33::084	InstallMan::getIsSmartBlurAvailable               :428 		Privacy View release date:09/06/2024
+
+2026-12-03::13:25:33::084	InstallMan::getIsSmartBlurAvailable               :429 		Privacy view tool size: 392
+
+2026-12-03::13:25:33::124	InstallMan::performDetection                      :2062		Graphics card 744C-C8 is currently using driver Version 25.10.30.02 - 25.10.30.02-250925a-420529C
+
+2026-12-03::13:25:33::124	IsSnapSettingEligible                             :6363		Radeon setting is not running. System is not eligible for snap settings.
+
+2026-12-03::13:25:33::124	InstallMan::checkAthenaAgreementChangeStatus      :8135		checkAthenaAgreementChangeStatus: m_bShowAthenaAgreementChangeMessage = 0
+
+2026-12-03::13:25:33::124	InstallMan::isDisplayDriverEligibleToInstall      :8324		Display driver Eligible to Install
+
+2026-12-03::13:25:33::124	isWindowsServiceStopped                           :4495		Queried Windows Update Status: 1
+
+2026-12-03::13:25:33::124	InstallMan::performDetection                      :2342		Found Graphics Device: AMD Radeon RX 7900 XTX 744C C8
+
+2026-12-03::13:25:33::124	InstallMan::performDetection                      :2356		Corresponding driver to install for AMD Radeon RX 7900 XTX: AMD Radeon RX 7900 XTX 744C C8 is AMD Display Driver - 26.20.29.02-261116a-206168C-AMD-Software-Adrenalin-Edition
+
+2026-12-03::13:25:33::124	getLanguageCodeValue                              :7704		Before split Language Code - ZH-CN
+
+2026-12-03::13:25:33::124	InstallMan::getUIInfo                             :3289		Laguage code is : ZH-CN  
+
+2026-12-03::13:25:33::124	InstallMan::getUIInfo                             :3317		driver release date 11/18/2026
+
+2026-12-03::13:25:33::124	InstallMan::getUIInfo                             :3397		Install scenario 1
+
+2026-12-03::13:25:33::124	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install AMD Privacy View 2 - 1
+
+2026-12-03::13:25:33::124	InstallMan::getIsImageInspectorAvailable          :205 		Image Inspector Version: 2.00.0001
+
+2026-12-03::13:25:33::124	InstallMan::getIsImageInspectorAvailable          :206 		Image Inspector release date:
+
+2026-12-03::13:25:33::124	InstallMan::getIsImageInspectorAvailable          :207 		Image Inspector size:0
+
+2026-12-03::13:25:33::750	InstallMan::getToolInfoFromADDL                   :338 		LMStudio Version: 0.4.27+2
+
+2026-12-03::13:25:33::750	InstallMan::getToolInfoFromADDL                   :339 		LMStudio release date:2026-10-29
+
+2026-12-03::13:25:33::750	InstallMan::getToolInfoFromADDL                   :340 		LMStudio size:523
+
+2026-12-03::13:25:33::750	InstallMan::getToolInfoFromADDL                   :341 		LMStudio install size:1690
+
+2026-12-03::13:25:33::750	InstallMan::getToolInfoFromADDL                   :342 		LMStudio MoreInfoURL:https://lmstudio.ai/
+
+2026-12-03::13:25:33::750	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install LMStudio 2 - 2
+
+2026-12-03::13:25:34::470	InstallMan::getToolInfoFromADDL                   :338 		PyTorch Version: 2.15.0
+
+2026-12-03::13:25:34::470	InstallMan::getToolInfoFromADDL                   :339 		PyTorch release date:2026-06-30
+
+2026-12-03::13:25:34::470	InstallMan::getToolInfoFromADDL                   :340 		PyTorch size:4122
+
+2026-12-03::13:25:34::470	InstallMan::getToolInfoFromADDL                   :341 		PyTorch install size:13000
+
+2026-12-03::13:25:34::470	InstallMan::getToolInfoFromADDL                   :342 		PyTorch MoreInfoURL:https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/windows/install-pytorch.html
+
+2026-12-03::13:25:34::470	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install PyTorch 2 - 2
+
+2026-12-03::13:25:34::718	InstallMan::getToolInfoFromADDL                   :338 		Python Version: 3.12.10
+
+2026-12-03::13:25:34::718	InstallMan::getToolInfoFromADDL                   :339 		Python release date:
+
+2026-12-03::13:25:34::718	InstallMan::getToolInfoFromADDL                   :340 		Python size:100
+
+2026-12-03::13:25:34::718	InstallMan::getToolInfoFromADDL                   :341 		Python install size:400
+
+2026-12-03::13:25:34::718	InstallMan::getToolInfoFromADDL                   :342 		Python MoreInfoURL:https://www.python.org/downloads/release/python-31210/
+
+2026-12-03::13:25:34::718	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install Python 4 - 3
+
+2026-12-03::13:25:34::904	InstallMan::getToolInfoFromADDL                   :338 		ComfyDesktop Version: 1.1.8
+
+2026-12-03::13:25:34::904	InstallMan::getToolInfoFromADDL                   :339 		ComfyDesktop release date:2026-10-22
+
+2026-12-03::13:25:34::904	InstallMan::getToolInfoFromADDL                   :340 		ComfyDesktop size:1500
+
+2026-12-03::13:25:34::904	InstallMan::getToolInfoFromADDL                   :341 		ComfyDesktop install size:1500
+
+2026-12-03::13:25:34::904	InstallMan::getToolInfoFromADDL                   :342 		ComfyDesktop MoreInfoURL:https://github.com/Comfy-Org/Comfy-Desktop/releases/
+
+2026-12-03::13:25:34::904	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install ComfyDesktop 2 - 2
+
+2026-12-03::13:25:35::091	InstallMan::getToolInfoFromADDL                   :338 		PythonEmbed Version: 3.12.10
+
+2026-12-03::13:25:35::091	InstallMan::getToolInfoFromADDL                   :339 		PythonEmbed release date:
+
+2026-12-03::13:25:35::091	InstallMan::getToolInfoFromADDL                   :340 		PythonEmbed size:30
+
+2026-12-03::13:25:35::091	InstallMan::getToolInfoFromADDL                   :341 		PythonEmbed install size:40
+
+2026-12-03::13:25:35::091	InstallMan::getToolInfoFromADDL                   :342 		PythonEmbed MoreInfoURL:
+
+2026-12-03::13:25:35::091	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install PythonEmbed 2 - 2
+
+2026-12-03::13:25:35::388	InstallMan::getToolInfoFromADDL                   :338 		Ollama Version: 0.40.13
+
+2026-12-03::13:25:35::388	InstallMan::getToolInfoFromADDL                   :339 		Ollama release date:2026-10-28
+
+2026-12-03::13:25:35::388	InstallMan::getToolInfoFromADDL                   :340 		Ollama size:1126
+
+2026-12-03::13:25:35::388	InstallMan::getToolInfoFromADDL                   :341 		Ollama install size:4610
+
+2026-12-03::13:25:35::388	InstallMan::getToolInfoFromADDL                   :342 		Ollama MoreInfoURL:https://ollama.com/
+
+2026-12-03::13:25:35::388	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install Ollama 2 - 2
+
+2026-12-03::13:25:35::572	InstallMan::getToolInfoFromADDL                   :338 		Git Version: 2.51.2
+
+2026-12-03::13:25:35::572	InstallMan::getToolInfoFromADDL                   :339 		Git release date:
+
+2026-12-03::13:25:35::572	InstallMan::getToolInfoFromADDL                   :340 		Git size:100
+
+2026-12-03::13:25:35::572	InstallMan::getToolInfoFromADDL                   :341 		Git install size:400
+
+2026-12-03::13:25:35::572	InstallMan::getToolInfoFromADDL                   :342 		Git MoreInfoURL:
+
+2026-12-03::13:25:35::572	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install Git 2 - 2
+
+2026-12-03::13:25:35::920	InstallMan::getToolInfoFromADDL                   :338 		VisualStudioCode Version: 1.143.1
+
+2026-12-03::13:25:35::920	InstallMan::getToolInfoFromADDL                   :339 		VisualStudioCode release date:2026-10-22
+
+2026-12-03::13:25:35::920	InstallMan::getToolInfoFromADDL                   :340 		VisualStudioCode size:450
+
+2026-12-03::13:25:35::920	InstallMan::getToolInfoFromADDL                   :341 		VisualStudioCode install size:400
+
+2026-12-03::13:25:35::920	InstallMan::getToolInfoFromADDL                   :342 		VisualStudioCode MoreInfoURL:https://code.visualstudio.com/
+
+2026-12-03::13:25:35::920	calculate3rdPartyToolCheckboxDefaultState         :5860		--- InstallMan -> System can install VisualStudioCode 2 - 2
+
+2026-12-03::13:25:35::920	InstallMan::isDisplayDriverEligibleToInstall      :8324		Display driver Eligible to Install
+
+2026-12-03::13:25:35::920	InstallMan::performDetection                      :2415		IsChipsetEnabled = 0
+
+2026-12-03::13:25:35::920	InstallMan::downloadExtractChipset                :831 		downloadExtractChipset:-useSmartInstall:0 - checkOnlyChipsetDriverEligibility:1 - silentInstall:0
+
+2026-12-03::13:25:35::920	InstallMan::downloadExtractChipset::<lambda_1>::op:875 		downloadExtractChipset:- pointing to AMD Production Server =https://drivers.amd.com/drivers/installer/chipset/chipset2530.txt
+
+2026-12-03::13:25:35::920	InstallMan::downloadExtractChipset::<lambda_2>::op:911 		downloadExtractChipset:- pointing to AMD Production Test Server =https://drivers.amd.com/drivers/installer/chipset/version.txt
+
+2026-12-03::13:25:35::920	InstallMan::downloadExtractChipset                :952 		downloadExtractChipset:- chipsetZipDestPath=C:\Users\Rocm\AppData\Local\Temp\AMDAutodetect\Chipset25.30.zip installer path:
+
+2026-12-03::13:25:35::922	InstallMan::downloadExtractChipset                :958 		downloadExtractChipset:- downloadFileFromInternet from=https://drivers.amd.com/drivers/installer/chipset/chipset2530.txt
+
+2026-12-03::13:25:35::970	InstallMan::downloadExtractChipset                :978 		 start to extract chipset.zip
+
+2026-12-03::13:25:36::031	InstallMan::downloadExtractChipset                :982 		  extraction chipset.zip completed
+
+2026-12-03::13:25:36::031	InstallMan::downloadExtractChipset                :1070		downloadExtractChipset:- LoadLibrary=C:\Users\Rocm\AppData\Local\Temp\AMDAutodetect\chipset2530.dll
+
+2026-12-03::13:25:36::045	InstallMan::downloadExtractChipset                :1092		downloadExtractChipset:- GetProcAddress=GetIChipset
+
+2026-12-03::13:25:36::045	InstallMan::downloadExtractChipset                :1103		downloadExtractChipset:- GetIChipset address located
+
+2026-12-03::13:25:36::045	InstallMan::downloadExtractChipset                :1105		downloadExtractChipset:- Calling GetIChipset()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1121		downloadExtractChipset:- GetIChipset() returned, m_pLPIChipset=00000172E1E6EA80
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1124		downloadExtractChipset:- Calling locateDriverUrl()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1126		downloadExtractChipset:- locateDriverUrl() returned: https://drivers.amd.com/drivers/installer/chipset/AMD_Chipset_Software.exe
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1133		downloadExtractChipset:- Calling isNewPackageNeeded()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1135		downloadExtractChipset:- isNewPackageNeeded() returned: 0
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1137		downloadExtractChipset:- isNewPackageNeeded()=0 and URL path https://drivers.amd.com/drivers/installer/chipset/AMD_Chipset_Software.exe
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1167		downloadExtractChipset:- Calling getLatestVersion()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1169		downloadExtractChipset:- getLatestVersion() returned: 8.09.28.1124
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1172		downloadExtractChipset:- Calling getReleaseDate()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1174		downloadExtractChipset:- getReleaseDate() returned: 19/10/2026
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1177		downloadExtractChipset:- Calling getReleaseNotesUrl()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1179		downloadExtractChipset:- getReleaseNotesUrl() returned: https://www.amd.com/en/resources/support-articles/release-notes/RN-RYZEN-CHIPSET-8-09-28-1124.html
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1183		downloadExtractChipset:- Calling getInstallerSize()...
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1185		downloadExtractChipset:- getInstallerSize() returned: 77MB
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1189		installed chipset version is  and size 0 and available chipset version 8.09.28.1124 and size 12 - Chipset Driver size: 77MB
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1191		downloadExtractChipset:- chipsetDriverReleaseDate=19/10/2026
+
+2026-12-03::13:25:36::127	InstallMan::getChipsetInstallerReleaseDate        :8661		getChipsetInstallerReleaseDate:- =19/10/2026
+
+2026-12-03::13:25:36::127	InstallMan::getChipsetInstallerSize               :8655		getChipsetInstallerSize:- =77MB
+
+2026-12-03::13:25:36::127	InstallMan::getChipsetInstallerVersion            :8630		getChipsetInstallerVersion:- =8.09.28.1124
+
+2026-12-03::13:25:36::127	InstallMan::downloadExtractChipset                :1331		downloadExtractChipset:- chipset dll state not eligible and its value is = 0 
+
+2026-12-03::13:25:36::127	InstallMan::performDetection                      :2426		downloadExtractChipset finished
+
+2026-12-03::13:25:36::128	InstallMan::performMyState                        :7140		Finished Process : 7.240648 seconds.
+
+2026-12-03::13:25:36::663	InstallMan::GetDefaultInstallSelectionToShowUser  :8829		Default Install Type Selection from inf id: 1
+
+2026-12-03::13:25:36::668	CaptureAnalyticsData::InitializeInstallAthena     :1811		Install Athena : ShowInstallAthena - 1 - isCheckboxVisible - 0 - Registry - 0 - Checkbox - 0 - CommandLine - 0 - Enabled - 0
+
+2026-12-03::13:25:36::668	CaptureAnalyticsData::InitializeInstallAthena     :1852		User opted out for Install Analytics
+
+2026-12-03::13:25:36::668	InstallMan::performMyState                        :6659		performMyState: IM_INSTALL
+
+2026-12-03::13:25:36::670	ProgressEvent::StartEvent::<lambda_1>::operator ():133 		Starting event: PreInstall
+
+2026-12-03::13:25:36::670	isWindowsServiceStopped                           :4495		Queried Windows Update Status: 1
+
+2026-12-03::13:25:36::672	InstallMan::performPreInstall                     :3672		--- InstallMan -> preinstall ---- Packages to install after install type selection:------
+
+2026-12-03::13:25:36::672	InstallMan::performPreInstall                     :3709		--- InstallMan -> Adding DIME to package list
+
+2026-12-03::13:25:36::672	InstallMan::performPreInstall::<lambda_3>::operato:3730		--- InstallMan -> Dime msi found - C:\AMD\AMD-Software-Installer\Packages\Drivers\Display\WT6A_INF\B026806\amdinstallmanager.msi
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD Install Manager W-06-1U00-000-002-235-001-00-25] file: amdinstallmanager.msi path: C:\AMD\AMD-Software-Installer\Packages\Drivers\Display\WT6A_INF\B026806 type: 3
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD Display Driver W-06-0001-000-001-001-001-00-00] file: U0206168.INF path: C:\AMD\AMD-Software-Installer\Packages\Drivers\Display\WT6A_INF type: 2
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD HDMI Audio Driver W-06-0001-000-001-039-001-00-25] file: AtihdWT6.INF path: C:\AMD\AMD-Software-Installer\Packages\Drivers\Audio\hdmi\WT64A type: 2
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD Streaming Audio Filter Driver W-10-0U01-000-001-111-001-00-25] file: amdsafd.INF path: C:\AMD\AMD-Software-Installer\Packages\Drivers\Audio\safd\WT64A type: 2
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD Navi UCSI Driver W-10-0U01-000-001-104-001-00-25] file: amducsi.INF path: C:\AMD\AMD-Software-Installer\Packages\Drivers\SBDrv\AMDUCSI\WT64A type: 2
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD Settings W-10-0U01-000-002-192-001-00-25] file: ccc-next64.msi path: C:\Users\Rocm\AppData\Local\Temp\\AMDRSInstaller\\CN\cnext\cnext64 type: 1
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [Branding64 W-10-0U03-000-002-194-001-00-25] file: CNBranding64.msi path: C:\AMD\AMD-Software-Installer\Packages\Apps\CNBranding type: 1
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD DVR64 W-06-1U01-000-002-218-001-00-25] file: amddvr64.msi path: C:\Users\Rocm\AppData\Local\Temp\\AMDRSInstaller\\CN\amddvr\amddvr64 type: 1
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD WVR64 W-10-0U01-000-002-227-001-00-25] file: wvr64.msi path: C:\Users\Rocm\AppData\Local\Temp\\AMDRSInstaller\\CN\wvr64 type: 1
+
+2026-12-03::13:25:36::763	InstallMan::performPreInstall                     :3770		--- performPreInstall -> [AMD User Experience Program Installer W-06-1U00-000-002-227-001-00-25] file: AUEP64.msi path: C:\AMD\AMD-Software-Installer\Packages\Apps\AUEP64 type: 1
+
+2026-12-03::13:25:36::864	InstallMan::performPreInstall                     :3861		Successfully added the user: Rocm, to the Performance Log Users group: Performance Log Users
+
+2026-12-03::13:25:36::866	copyAMDBugReportTool                              :616 		Copied AMD Bug Report Tool to C:\WINDOWS\SysWOW64\AMDBugReportTool.exe .
+
+2026-12-03::13:25:36::872	ProgressEvent::EndEvent::<lambda_1>::operator ()  :143 		Finished event: PreInstall
+
+2026-12-03::13:25:36::872	ProgressEvent::StartEvent::<lambda_1>::operator ():133 		Starting event: Uninstall Previous Versions
+
+2026-12-03::13:25:36::891	PackageMan::uninstallFriendUWPApplications        :1767		Attempting to uninstall AMD UWP Application
+
+2026-12-03::13:25:36::891	runCommandLine                                    :1700		Launching command cmd.exe /C ""%SYSTEMROOT%\System32\WindowsPowerShell\v1.0\powershell.exe" -NonInteractive -NoProfile -Command "& { Get-AppxPackage -AllUsers "AdvancedMicroDevicesInc-2.59462344778C5*" | Remove-AppxPackage -AllUsers ; Get-AppXProvisionedPackage -Online | where PackageName -Like "AdvancedMicroDevicesInc-2.59462344778C5*" | Remove-AppXProvisionedPackage -Online ; Get-AppxPackage -AllUsers "AdvancedMicroDevicesInc-2.AMDGraphicsProfile_0a9344xs7nr4m*" | Remove-AppxPackage -AllUsers ; Get-AppXProvisionedPackage -Online | where PackageName -Like "AdvancedMicroDevicesInc-2.AMDGraphicsProfile_0a9344xs7nr4m*" | Remove-AppXProvisionedPackage -Online ; Get-AppxPackage -AllUsers "AdvancedMicroDevicesInc-2.AMDDisplayEnhance_0a9344xs7nr4m*" | Remove-AppxPackage -AllUsers ; Get-AppXProvisionedPackage -Online | where PackageName -Like "AdvancedMicroDevicesInc-2.AMDDisplayEnhance_0a9344xs7nr4m*" | Remove-AppXProvisionedPackage -Online ; Get-AppxPackage -AllUsers "AdvancedMicroDevicesInc-2.AMDRadeonSoftware*
+
+2026-12-03::13:25:38::195	runCommandLine                                    :1742		Return value: 0
+
+2026-12-03::13:25:38::195	runCommandLine                                    :1743		Output from launched command: 
+
+
+2026-12-03::13:25:38::195	ProgressEvent::EndEvent::<lambda_1>::operator ()  :143 		Finished event: Uninstall Previous Versions
+
+2026-12-03::13:25:38::197	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD Display Driver......
+
+2026-12-03::13:25:38::197	InstallMan::performInstall::<lambda_16>::operator :4263		--- InstallMan -> Performing multi threaded install
+
+2026-12-03::13:25:39::591	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD Install Manager......
+
+2026-12-03::13:25:41::105	PackageMan::installPackages                       :784 		DIME Installed successfully, launching DIME to download selected ai packages.
+
+2026-12-03::13:25:41::105	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD Install Manager is successful. - iResult - 0
+
+2026-12-03::13:25:41::105	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD Settings......
+
+2026-12-03::13:25:50::431	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD Settings is successful. - iResult - 0
+
+2026-12-03::13:25:50::432	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of Branding64......
+
+2026-12-03::13:25:55::654	PackageMan::installPackages                       :884 		---PackageMan -> Install of Branding64 is successful. - iResult - 0
+
+2026-12-03::13:25:55::654	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD DVR64......
+
+2026-12-03::13:25:57::212	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD DVR64 is successful. - iResult - 0
+
+2026-12-03::13:25:57::227	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD WVR64......
+
+2026-12-03::13:25:58::072	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD WVR64 is successful. - iResult - 0
+
+2026-12-03::13:25:58::073	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD User Experience Program Installer......
+
+2026-12-03::13:26:10::331	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD Display Driver is successful. - iResult - 0
+
+2026-12-03::13:26:10::333	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD HDMI Audio Driver......
+
+2026-12-03::13:26:11::292	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD HDMI Audio Driver is successful. - iResult - 0
+
+2026-12-03::13:26:11::292	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD Streaming Audio Filter Driver......
+
+2026-12-03::13:26:11::304	PackageMan::installPackages                       :685 		AMD Streaming Audio Filter Driver Node ready for installation.
+
+2026-12-03::13:26:11::820	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD Streaming Audio Filter Driver is successful. - iResult - 0
+
+2026-12-03::13:26:11::821	PackageMan::installPackages                       :619 		---PackageMan -> Starting the install of AMD Navi UCSI Driver......
+
+2026-12-03::13:26:13::089	PackageMan::installPackages                       :884 		---PackageMan -> Install of AMD Navi UCSI Driver is successful. - iResult - 0
+
+2026-12-03::13:26:13::095	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::095	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::185	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::191	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::191	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::191	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::191	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::191	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::193	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::193	InstallMan::performInstall                        :4555		feature Level: 2520
+
+2026-12-03::13:26:13::193	InstallMan::performInstall                        :4575		perfrom special package installation 
+
+2026-12-03::13:26:13::253	InstallMan::createBugReportToolShortcut           :8549		created short for BugReportTool.
+
+2026-12-03::13:26:13::256	PackageMan::confirmSuccessfulDisplayDriverInstall :448 		---PackageMan -> The current active display driver is GameViewer Virtual Display Adapter by GameViewer version 15.6.5.199.
+
+2026-12-03::13:26:13::256	PackageMan::confirmSuccessfulDisplayDriverInstall :449 		---PackageMan -> The current active display driver is GameViewer Virtual Display Adapter by GameViewer inf oem39.inf.
+
+2026-12-03::13:26:13::257	PackageMan::confirmSuccessfulDisplayDriverInstall :448 		---PackageMan -> The current active display driver is Microsoft Remote Display Adapter by Microsoft version 10.0.26100.9818.
+
+2026-12-03::13:26:13::257	PackageMan::confirmSuccessfulDisplayDriverInstall :449 		---PackageMan -> The current active display driver is Microsoft Remote Display Adapter by Microsoft inf rdpidd.inf.
+
+2026-12-03::13:26:13::258	PackageMan::confirmSuccessfulDisplayDriverInstall :448 		---PackageMan -> The current active display driver is AMD Radeon RX 7900 XTX by Advanced Micro Devices, Inc. version 32.0.32029.2010.
+
+2026-12-03::13:26:13::258	PackageMan::confirmSuccessfulDisplayDriverInstall :449 		---PackageMan -> The current active display driver is AMD Radeon RX 7900 XTX by Advanced Micro Devices, Inc. inf oem17.inf.
+
+2026-12-03::13:26:13::259	PackageMan::confirmSuccessfulDisplayDriverInstall :448 		---PackageMan -> The current active display driver is Intel(R) UHD Graphics 770 by Intel Corporation version 32.0.101.6129.
+
+2026-12-03::13:26:13::259	PackageMan::confirmSuccessfulDisplayDriverInstall :449 		---PackageMan -> The current active display driver is Intel(R) UHD Graphics 770 by Intel Corporation inf oem3.inf.
+
+2026-12-03::13:26:13::455	InstallMan::performMyState                        :6661		after performInstall
+
+2026-12-03::13:26:13::539	InstallMan::performMyState                        :7140		Finished Process : 37.045786 seconds.
+
+2026-12-03::13:26:13::539	InstallMan::performAthenaSilentInstallation       :8369		InstallMan::performAthenaSilentInstallation:: m_bAMDLINKSilentAUEPInstall is true---- Athena MSI will be copied and schedule task will be created
+
+2026-12-03::13:26:13::540	CopyAUEPInstaller                                 :7118		Copied C:\AMD\AMD-Software-Installer\Packages\Apps\AUEP64\AUEP64.msi to C:\Program Files\AMD\CNext\CNext\AUEP64.msi
+
+2026-12-03::13:26:13::727	InstallMan::~InstallMan                           :7386		Install has completed. Cleaning up.
+
+2026-12-03::13:26:13::729	deleteInstallerFilesAfterInstallationIMPL         :8298		Failed to delete C:\AMD\AMD-Software-Installer\Bin64\ADDL_Common.dll.tmp. 5. Set to be deleted upon reboot.
+
+2026-12-03::13:26:13::733	deleteInstallerFilesAfterInstallationIMPL         :8298		Failed to delete C:\AMD\AMD-Software-Installer\Bin64\ATISetup.exe.tmp. 5. Set to be deleted upon reboot.
+
+2026-12-03::13:26:14::310	deleteInstallerFilesAfterInstallationIMPL         :8298		Failed to delete C:\AMD\AMD-Software-Installer\Setup.exe.tmp. 5. Set to be deleted upon reboot.
+
+2026-12-03::13:26:14::310	deleteInstallerFilesAfterInstallationIMPL         :8290		Failed to rename C:\AMD\AMD-Software-Installer\~.tmp. 32. Set to be deleted upon reboot.
+
