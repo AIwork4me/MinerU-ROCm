@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_PRODUCTION_BUCKET_CONFIG",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-06/R04R-07",
+ "status": "PROPOSED_V1_PENDING_PARITY_VALIDATION (numerical-parity + detection-quality gates not yet executed; do NOT enable in production until R04R-09 bucket-parity arm passes)",
+ "policy": {
+  "det_ocr_det_and_seal_det": {
+   "transform": "PAD-UP to next multiple of 128 (bucket = ceil(dim/128)*128, min 128, cap 4000); pad with zeros on right/bottom; run model; CROP output map back to the /32 geometry region then apply upstream ratio contract (pad does NOT change ratio_h/ratio_w - geometry preserved exactly, unlike the F03.4 resize snap that failed the IoU>=0.90@90% gate)",
+   "rationale": "R04R-06: standard-format /32 vocabulary = 22 shapes; pad-up /128 collapses near-miss consumer-scan variants into shared buckets while preserving original geometry",
+   "risk_note": "zero-padding changes conv boundary features near padded edges; detection boxes near the true right/bottom edges may shift; MUST pass preregistered parity gates (box count exact, IoU>=0.90@90%, small-object recall unchanged, seal detection unchanged, table structure unchanged, financial-field preservation) before enable"
+  },
+  "rec_ocr_rec": {
+   "transform": "PAD-UP width to next /128 multiple within [320,2560] (18 buckets); upstream resize_text_recognition_image ALREADY zero-pads to computed width, so this only extends existing padding",
+   "rationale": "CTC collapse treats trailing blank columns as no-label in principle; expected benign",
+   "risk_note": "decode outputs must be byte-identical on the non-padded region; parity gate = per-line string equality on the synthetic+dev corpus"
+  },
+  "table_cls_unet": {
+   "transform": "NONE - fixed input sizes in MinerU 4.2.3 (no dynamic-shape problem; verify at prewarm time by session input shape)"
+  },
+  "preexisting_cache_entries": "kept; bucketing only affects NEW compiles"
+ },
+ "prewarm_inventory_v1": {
+  "det_shapes_standard_formats": [[960,1344],[1152,1664],[1344,960],[1376,1984],[1504,1984],[1504,2656],[1664,1152],[1664,2336],[1696,2208],[1696,2816],[1984,1376],[1984,1504],[1984,2784],[2208,1696],[2208,3392],[2336,1664],[2336,3296],[2656,1504],[2784,1984],[2816,1696],[3296,2336],[3392,2208]],
+  "det_shapes_synthetic_dev": [[4000,2816],[4000,2912],[2496,3456]],
+  "seal_det_shapes": "same list as det (same DetResizeForTest contract; confirm at prewarm)",
+  "rec_width_buckets_128": [384,512,640,768,896,1024,1152,1280,1408,1536,1664,1792,1920,2048,2176,2304,2432,2560],
+  "rec_fixed_height": 48,
+  "compile_policy_for_prewarm": "FULL benchmarking (one-time offline cost, best kernels selected)",
+  "compile_policy_for_unplanned_miss": "MIGRAPHX_SKIP_BENCHMARKING=1 (R04R-04: 63.7s->13.1s, -79%; first-solution kernel; steady-state penalty + parity to be read from the A-vs-E matrix arms before adoption)"
+ },
+ "cache_identity_binding": {
+  "fields": ["gpu_arch=gfx1100 (48CU)", "driver=32.0.32029.2010 (Adrenalin 26.11.2)", "ep_package=Microsoft.WinML.AMD.GPU.EP.Framework.2 v2.2611.67.0", "ep_dll_file_version=7.15.2611.126", "migraphx=EP-embedded (no standalone version resource; bound via ep package version)", "miopen=NOT_PRESENT_ON_EP_PATH", "model_sha256 per model", "shape_bucket", "precision=fp32", "compiler_options=default EP", "tuning_policy=full_benchmark|skip_benchmark"],
+  "reuse_rule": "cache entries are valid ONLY for an identical binding tuple; driver/EP/package updates invalidate; no cross-machine publication without per-target qualification (order R04R-07 prohibition)"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_PERFORMANCE_PREREGISTRATION",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-10",
+ "status": "PREREGISTERED before R04R-09 P0-P5 execution; frozen targets; per campaign convention these remain PROPOSED until independent review approves the acceptance frame; owner authorization v1.6 covers execution, not review",
+ "acceptance_targets": {
+  "T1_no_repeated_full_tuning_for_prewarmed_shapes": "any request whose (model,bucket) is in the prewarm inventory MUST NOT trigger a compile >3s at first inference (evidence: compile-events sidechannel / probe t_run1)",
+  "T2_cache_reuse_across_service_restart": "after service restart on an unchanged platform identity, warm first-inference <=1.5s for every inventoried bucket (verify-performance-cache.ps1 gate)",
+  "T3_no_minute_stalls_in_steady_state": "steady-state parse throughput shows zero events >30s once inventory-covered (compile-events empty for covered buckets)",
+  "T4_warm_single_page_p95_le_5s": "single-page parse (GPU route, cache-warm) P95 <= 5.0s over the synthetic+dev corpus",
+  "T5_typical_4page_doc_p95_le_15s": "4-page document end-to-end (accept->complete) P95 <= 15s warm",
+  "T6_cached_evidence_retrieval_p95_le_500ms": "cached evidence retrieval P95 <= 500ms (RC evidence binding read path)"
+ },
+ "measurement_protocol": {
+  "P0_baseline": "current production configuration (hook + cache_dir, /32 semantics)",
+  "P1_low_coldstart_config": "MIGRAPHX_SKIP_BENCHMARKING=1 service env (unplanned-miss mitigation; steady-state + parity gates from R04R-04 E-vs-A arms must PASS first)",
+  "P2_persistent_cache": "prewarmed production cache (T2 gate)",
+  "P3_finite_buckets": "P2 + pad-up /128 bucket policy (parity gates: det box count exact + IoU>=0.90@90% + small-object recall unchanged + seal/table/financial-field preservation - preregistered, mirroring the F03.4 gate that the resize-snap variant failed)",
+  "P4_offline_autotune": "P3 + full-benchmark offline prewarm (best kernels) + shape inventory",
+  "P5_combined_production_candidate": "P4 + two-tier compile policy (offline full-bench; online skip-bench on miss) + R04R-08 queue states",
+  "reported_metrics": ["clean_install_first_run_cost_s", "offline_prewarm_total_cost_s", "cold_service_startup_with_cache_s", "first_document_latency_s", "warm_document_latency_s", "p50_p95_p99", "pages_per_s", "documents_per_min", "compile_count_per_100_pages", "cache_hit_rate", "peak_vram_mb", "queue_wait_s", "content_quality_score", "numerical_parity_sha256_match"],
+  "required_reverification": ["w04_crosstab_01 historical 1659.5s", "W04 320-task roster documents that led to NOT_RUN outcomes"],
+  "anti_inflation_rules": [
+    "single-model 100x first-inference speedup is NEVER reported as document-level speedup (order R04R-09)",
+    "P-arms report end-to-end document metrics, not component-only metrics",
+    "any CPU-fallback cell is disclosed, never averaged into GPU rows"
+  ]
+ },
+ "non_degradation_invariants": [
+  "GPU attribution (A03 residency contract unaffected)",
+  "document quality (preregistered gates unchanged)",
+  "evidence completeness + source-bound locator",
+  "financial field accuracy",
+  "cache integrity (manifest digests)",
+  "authorization fail-closed semantics untouched",
+  "determinism requirements (bitwise-repeatability observations retained; 1920x1088 non-bitwise observation standing)"
+ ]
+}
