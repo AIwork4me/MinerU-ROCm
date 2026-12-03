@@ -1,0 +1,74 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RELEASE_CANDIDATE_MANIFEST",
+ "rc_version": "1.1.0-rc.1",
+ "rc_date": "2026-12-04 (overnight mission)",
+ "order_ref": "missions/FIN012/MISSION_ORDER_OVERNIGHT_V1_0.md §9 W05",
+ "candidate_label": "HYBRID_ENGINEERING_RC (PROFILE-B). NOT HYBRID_PROFILE_QUALIFIED, NOT FULL_GPU, NOT PRODUCTION_QUALIFIED — independent quality acceptance pending (W05.6/W09).",
+
+ "identity": {
+  "package": "mineru-rocm",
+  "package_version_at_base": "1.0.0 (pyproject @ merge-base 5057cef)",
+  "rc_version": "1.1.0-rc.1",
+  "source_repository": "https://github.com/AIwork4me/MinerU-ROCm",
+  "source_branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
+  "source_commit": "<FINAL COMMIT OF THE OVERNIGHT RUN — bound at seal time; see RC_SEAL>",
+  "consumer_repository": "https://github.com/AIwork4me/Inclusive-JobBot",
+  "consumer_branch": "mission/fin012-mineru-production-qualified-integration",
+  "consumer_pin_mode": "immutable git commit (order W05.3)"
+ },
+
+ "platform_identity": {
+  "platform_revision": "FIN012_PLATFORM_REVISION_2",
+  "os": "Native Windows 11 26H2 (build 26300.9974; MB-011 informational)",
+  "gpu": "AMD Radeon RX 7900 XTX (gfx1100, 24 GB)",
+  "driver": "Adrenalin 26.11.2 WHQL / internal 32.0.32029.2010",
+  "rocm": "10.2.0 (user-mode wheels)",
+  "environment_lock": "missions/FIN012/ENVIRONMENT_LOCK_V2.json sha256 1ea583cf6b048140f3bc200faf6a1f0978e5eca844df93fcb6785748bd4a97b8"
+ },
+
+ "model_identity": {
+  "model_lock": "missions/FIN012/MODEL_LOCK.json sha256 d7f87de69bf566207aecf7aa92968bc439981c0ecc062e6c527ba696aa39d062",
+  "vlm": "MinerU2.5-Pro-2605-1.2B Q8_0 GGUF + mmproj (MODEL_LOCK-pinned)",
+  "onnx_pipeline": "8 learned models (MODEL_LOCK-pinned); GPU admission 5/8"
+ },
+
+ "runtime_identity": {
+  "vlm_engine_production": "official llama.cpp b9892 win-hip PREBUILT llama-server (MODEL_LOCK sha aaf567c3…)",
+  "vlm_engine_research_alternate": "source-built b9892 gfx1100 HIP 38582d16 — A/B-equivalence PROVEN under the A08 G1-G5 protocol ONLY; never displaces the production pin without a future explicit re-qualification",
+  "onnx_execution": "Windows ML AMDGPU EP (direct registration; persistent MIGraphX cache_dir), MIGraphX develop snapshot",
+  "onnx_routing": {
+   "gpu": ["ocr_det", "ocr_rec", "seal_det", "table_cls", "table_unet"],
+   "cpu_explicit_disclosed": ["layout PP-DocLayoutV2 (ROOT-01)", "mfr PP-FormulaNet_plus-M (ROOT-02)", "slanet-plus table structure (ROOT-03)"],
+   "silent_fallback": "NONE permitted; CPU routes are declared on every artifact"
+  },
+  "generation_contract": "OFFICIAL_GENERATION_CONTRACT.json (frozen A12.1; consumer repo evidence/FIN001/FIN012_FULL/)",
+  "capacity_boundary": "raw VLM path supports <= 2 dense pages per request (A12 max_context adjudication); W02 segmentation controller extends reliable operation to 64+ page documents via token-budgeted per-page protocol"
+ },
+
+ "segmentation_policy": {
+  "controller": "token-budget-aware deterministic controller (order W02.1 / v1.4 A17)",
+  "formula": "available_output = context_window - vision_tokens(measured) - text_prompt_tokens(measured) - template - safety_reserve(192) - output_need(alpha * vision, alpha calibrated from real transcriptions x1.15)",
+  "protocol": "per-page turns within budgeted segments + deterministic stitch (FINDING_SINGLE_PAGE_PER_TURN: the model ends each turn with <|txt_contd_src|>; multi-image requests transcribe only the first image)",
+  "evidence": "consumer repo evidence/FIN001/FIN012_FULL/W02_SEGMENTATION/ (attempt 2 = A/B arms + C-as-batched; attempt 3 = per-page protocols)"
+ },
+
+ "gateway_schema": "documents.find / parse / search / read / inspect / status (API_CONTRACT.md; Finance JobBot Gateway compatible; evidence bindings: source sha256, parse artifact sha256, parser version, tier, page, block, bbox|path, raw, normalized, validation, coverage)",
+
+ "known_limitations": [
+  "formal OmniDocBench v1.6 quality number NOT measured (FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION — gate fail-closed; OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md)",
+  "3 ONNX components CPU-routed pending upstream EP fixes (ROOT-01/02/03; MB-R04/R05/R06)",
+  "24h stability gate NOT run (W08); performance qualification partial (W07)",
+  "Layer-2 SLM consumer experiment NOT authorized (W04L2 BLOCKED)",
+  "source-built engine is research-only until separately qualified"
+ ],
+
+ "qualification_status": {
+  "HYBRID_ENGINEERING_RC": "THIS RELEASE",
+  "HYBRID_PROFILE_QUALIFIED": "NOT_GRANTED (requires M04-M08 battery + independent review)",
+  "FULL_GPU_RESEARCH_CANDIDATE": "PROFILE-C research continues",
+  "PRODUCTION_QUALIFIED": "NOT_GRANTED"
+ },
+
+ "rollback": "git checkout <previous consumer pin commit> + service restart; engine/models are digest-pinned and unchanged by RC upgrades (ROLLBACK_GUIDE.md)"
+}

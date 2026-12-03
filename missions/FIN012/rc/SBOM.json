@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RC_SBOM",
+ "rc_version": "1.1.0-rc.1",
+ "generated_utc": "2026-12-03T22:03:17",
+ "format": "seed (component inventory; CycloneDX conversion pending W05.6)",
+ "components": [
+  {
+   "type": "application",
+   "name": "mineru-rocm",
+   "version": "1.1.0-rc.1",
+   "source": "git+https://github.com/AIwork4me/MinerU-ROCm@<RC_SEAL_COMMIT>"
+  },
+  {
+   "type": "library",
+   "name": "python-deps",
+   "version": "pyproject @ merge-base 5057cef",
+   "items": [
+    "PyYAML>=6.0"
+   ]
+  },
+  {
+   "type": "application",
+   "name": "llama.cpp b9892 win-hip prebuilt llama-server",
+   "version": "b9892",
+   "sha256": "aaf567c3 (MODEL_LOCK prefix)",
+   "note": "engine binary, not pip-managed"
+  },
+  {
+   "type": "data",
+   "name": "MinerU2.5-Pro-2605-1.2B Q8_0 GGUF + mmproj",
+   "version": "2605-1.2B",
+   "sha256": "MODEL_LOCK (3f352342/b6c08ab5 prefixes)"
+  },
+  {
+   "type": "data",
+   "name": "ONNX pipeline models (8)",
+   "version": "MODEL_LOCK",
+   "note": "layout/mfr/slanet/ocr_det/ocr_rec/seal_det/table_cls/table_unet"
+  },
+  {
+   "type": "framework",
+   "name": "onnxruntime + Windows ML AMDGPU EP",
+   "version": "1.24.4/1.30.1 lanes; EP 2.2611.1.0 (KB5136903)"
+  },
+  {
+   "type": "framework",
+   "name": "ROCm user-mode runtime",
+   "version": "10.2.0"
+  }
+ ]
+}
