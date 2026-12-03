@@ -1,0 +1,68 @@
+# FIN01.2 Task Ledger (MinerU-ROCm primary lane)
+
+Primary repository ledger. Consumer-side (Inclusive-JobBot) ledger entry mirrors this.
+Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
+`PARTIAL`, `FAIL`, `BLOCKED`, `NOT_RUN`, `REVIEW_PENDING`.
+
+## M00 — Historical Audit & Scientific Preregistration
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| M00.1 | Repository audit: git state, remote HEADs, open PRs (#19/#20 MinerU-ROCm; #34/#35 IJB + 4 drafts), branch-collision check (delivery branch names free), CI, AGENTS.md, reusable assets inventory | done | PASS | missions/FIN012/EXPERIMENT_PREREGISTRATION.md §audit |
+| M00.2 | Historical FIN01.1/FIN01.2-R result re-verification & classification (PHYSICAL_VERIFIED / SOFTWARE_VERIFIED / HISTORICAL_REFERENCE / AUTHOR_REPORTED / UNVERIFIED / BLOCKED / NOT_RUN) | done | PASS | missions/FIN012/EXPERIMENT_PREREGISTRATION.md §classification |
+| M00.3 | Freeze experiment design: 12 governance artifacts (order, state, ledger, blockers, prereg, acceptance PROPOSED, roster, model lock, environment lock, evidence contract, GPU plan, data authorization) | done | FROZEN (thresholds PROPOSED; independent approval NOT_ASSIGNED) | missions/FIN012/ |
+
+## M01 — Windows ROCm 10.2 Physical Platform Closure
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| M01.1 | Official platform preflight (OS, PCI IDs, gfx1100, DXGI LUID, HIP identity, VRAM, driver, ROCm/HIP/WinML/EP/MIGraphX/ORT/torch/VS/cmake versions); re-verify B-005/B-010 against official ROCm 10.2 release pages | pending | NOT_RUN | |
+| M01.2 | ROCm physical capability re-verification (FP32/FP16/BF16 GEMM, Conv2D, SDPA, alloc, kernels, CPU parity, repeats, sustained, DLL map + SHA256) | pending | NOT_RUN | |
+| M01.3 | AMDGPU EP verification (catalog vs direct registration, DXGI LUID/EP identity, node attribution, CPU/GPU parity, multi-session, restart, negative device test) | pending | NOT_RUN | |
+
+## M02 — Complete MinerU ONNX GPU Enablement
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| M02.1 | Source-level execution graph of MinerU 4.2.3 (all learned models, weights, call sites, shapes, dtypes, ops, backends); MODEL_LOCK hard freeze | pending | NOT_RUN | |
+| M02.2 | Root-cause program: ROOT-01 layout AV, ROOT-02 FormulaNet layout, ROOT-03 SLANet Tile, ROOT-04 dynamic-shape recompile (cache/snap already proven in predecessor; formalize) | pending | NOT_RUN | |
+| M02.3 | Red-to-green verification per fix (10-step chain) + upstream issue/PR candidates | pending | NOT_RUN | |
+
+## M03 — VLM Native ROCm 10.2 HIP Enablement
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| M03.1 | Confirm current MinerU 4.2.3 VLM identity vs official source/config (model, vision encoder, mmproj, LM, tokenizer, conversion, quant, context, resolution, output format) | pending | NOT_RUN | |
+| M03.2 | Windows HIP lane on gfx1100 (b9892 prebuilt admitted in predecessor R08b/R09; re-verify under frozen contracts) | pending | NOT_RUN | |
+| M03.3 | GPU residency verification (DLLs, device, layer/vision/mmproj/KV placement, kernels, VRAM, offload, logs) | pending | NOT_RUN | |
+| M03.4 | VLM functional verification (13-scenario roster) | pending | NOT_RUN | |
+
+## M04 — Complete Pipeline Integration (MINERU_EXECUTION_MAP.json: flash/basic/standard/advanced; CLI/API/service/doclib/agent gateway) | pending | NOT_RUN | |
+
+## M05 — FULL OmniDocBench v1.6 Official Quality Alignment
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| M05.1 | Official benchmark identity (dataset source, revision, GT SHA256, full roster count vs 1651 historical, evaluator commit, CDM, metrics, missing-prediction policy, official references) | pending | NOT_RUN | |
+| M05.2 | Formal experiment matrix Q0-Q4 (CPU ref, AMDGPU EP, HIP VLM, same-model independent ref if obtainable); standard/advanced alias-vs-distinct proof | pending | NOT_RUN | |
+| M05.3 | Full prediction regeneration per arm (per-page IDs, hashes, identities, latency, failures, retries, VRAM, manifest) | pending | NOT_RUN | |
+| M05.4 | Official metric computation (all v1.6 metrics + category/language/failure breakdowns) | pending | NOT_RUN | |
+| M05.5 | Quality alignment gate (coverage 100%, delta >= -0.5 pp vs strictly comparable reference; PROPOSED) | pending | NOT_RUN | |
+| M05.6 | Divergence root-cause analysis + final-config re-evaluation | pending | NOT_RUN | |
+
+## M06 — Agent-first Capability & Evidence Qualification (atlas, typed gateway, >=300 frozen evidence tasks, A/B/C/D arms, coverage controller, 2B SLM consumer validation) | pending | NOT_RUN | |
+
+## M07 — Performance Engineering (profile breakdown, before/after optimizations, SLA targets PROPOSED) | pending | NOT_RUN | |
+
+## M08 — Production Stability (1h/8h/24h soak, concurrency 1/2/4/8, fault injection >=23 classes, recovery, stability gate PROPOSED) | pending | NOT_RUN | |
+
+## M09 — Independent Assurance & Evidence Trust (FIN01.1 credibility-defect repair, independent evaluation, negative controls, FINAL_EVIDENCE_INDEX.json, REVIEW_PENDING discipline) | pending | NOT_RUN | |
+
+## M10 — Developer Experience & Release Candidate (one-command scripts, clean install, README 15 sections, RC manifest/SBOM/locks) | pending | NOT_RUN | |
+
+## M11 — Inclusive-JobBot FIN-001 Consumer Integration (versioned dependency, typed contract, 60+6 re-run preserved as new version, FIN012_MINERU_CONSUMER_HANDOFF.md) | pending | NOT_RUN | |
+
+## Running verdicts
+
+None issued. All gates NOT_RUN except G00 IN_PROGRESS. Predecessor evidence is
+context, not credit.

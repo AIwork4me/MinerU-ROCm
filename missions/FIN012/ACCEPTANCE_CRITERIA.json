@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ACCEPTANCE_CRITERIA",
+ "generated_utc": "2026-12-03",
+ "approval_status": "PROPOSED — requires independent reviewer approval BEFORE any formal confirmation experiment (order §M00.3/§M05.5). Self-approval is prohibited.",
+ "independent_reviewer": "NOT_ASSIGNED",
+ "change_policy": "Frozen at M00.3. After any formal M05/M06/M07/M08 confirmation run begins, thresholds may not be loosened. Tightening is allowed only with recorded justification and re-run of affected arms.",
+
+ "platform": {
+  "G01_rocm_physical_runtime": {
+   "thresholds": "All M01.2 capability checks PASS on real gfx1100 with CPU-reference parity within fp16/bf16-appropriate tolerances recorded per check; sustained execution >= 10 min without error; loaded DLL paths + SHA256 recorded; repeated runs consistent",
+   "verdict_rule": "Any capability FAIL => G01 FAIL. Device-enumeration-only evidence is disallowed."
+  },
+  "G02_amdgpu_ep": {
+   "thresholds": "Direct registration works (catalog reported separately); DXGI LUID == EP device identity; node-attributed GPU execution; CPU/GPU numeric parity per model within preregistered per-model tolerance; negative device-selection test rejected; multi-session + restart behavior recorded",
+   "verdict_rule": "Catalog/Direct-Registration reported separately per order §M01.3."
+  }
+ },
+
+ "quality": {
+  "G06_full_evaluation": {
+   "roster": "Official OmniDocBench v1.6 full roster as verified at M05.1 (historical anchor 1651 pages; actual count frozen from official data + fixed revision, any difference explained)",
+   "coverage": "Execution coverage 100% of frozen roster per formal arm; missing/blank/failed predictions scored per official policy; no deletion of failed pages; identity-bound resume allowed with original records retained",
+   "metrics": "All official v1.6 evaluator metrics computed by the pinned official evaluator; no invented Overall formula"
+  },
+  "G07_official_alignment": {
+   "overall_delta_pp": ">= -0.5 pp vs strictly comparable official reference (same version, same model identity; comparability audited at Q0). If no same-version official reference obtainable, OFFICIAL_PRECISION_ALIGNED may NOT be claimed (report Official headline / Same-model alignment / Same-engine parity / Cross-engine comparison separately)",
+   "submetrics": "No unexplained significant regression in Text EditDist / Table TEDS / Formula CDM / Reading Order vs the same reference",
+   "ep_vs_cpu": "AMDGPU EP arm vs same-model CPU Reference arm within preregistered per-metric tolerance (PROPOSED: Overall |delta| <= 0.3 pp and per-metric |delta| <= 1.0 pp, else root-cause required before G07)",
+   "quantized_vlm": "If quantized VLM vs official BF16/FP16: quantization delta independently attributed (Q4 or same-model reference arm)"
+  }
+ },
+
+ "agent_first": {
+  "G08_agent_native_tools": "Capability atlas complete for actually-supported ops (native vs gateway vs project-added vs unsupported, four-way classification); all contract tests pass on live interfaces",
+  "G09_evidence_completeness": {
+   "test_set": ">= 300 frozen evidence-retrieval tasks incl. hard/adversarial/negative classes per order §M06.3 roster",
+   "thresholds": {
+    "declared_success_required_evidence_coverage": "100%",
+    "critical_field_wrong_accept": 0,
+    "cross_document_contamination": 0,
+    "invalid_or_stale_locator_accepted": 0,
+    "unauthorized_access": 0,
+    "refusals_incomplete_failures": "honestly counted in all denominators",
+    "normal_task_completion_rate": "must ALSO be reported; unconditional refusal is not a pass"
+   },
+   "arms": "A (full context) / B (search-only) / C (search+locator+bounded read) / D (deterministic coverage policy) all executed on identical docs+artifacts with frozen evidence requirements; tokens counted with the fixed target SLM tokenizer (never char-count)"
+  }
+ },
+
+ "performance": {
+  "G10_targets_proposed": {
+   "warm_basic_single_page_p95_s": "<= 5",
+   "typical_4page_contract_basic_p95_s": "<= 15",
+   "cached_search_read_p95_ms": "<= 500",
+   "recompile": "known dynamic-shape recompile eliminated or explicitly bounded",
+   "no_unbounded_gpu_waits": true,
+   "no_permanent_oom_unavailability": true
+  },
+  "reporting": "By document type / page count / resolution / tier; component speedups never reported as pipeline speedups"
+ },
+
+ "stability": {
+  "G11_8h": "8h continuous real-workload run, preregistered mix, zero unexpected service crash, no silent fallback, no contamination, no unrecoverable deadlock, no runaway queue/memory-leak trend",
+  "G12_24h": "Same for 24h continuous (single run; concatenation of shorter runs disallowed) + effective completion >= 99.9% with sample size and confidence interval reported",
+  "G13_fault_recovery": "All preregistered fault-injection classes (>= order §M08.3 list) produce bounded, structured behavior; recovery verified (bounded retry, idempotency, atomic commit, crash-safe resume, orphan cleanup, GPU release); historical 137-item backlog and stuck-GPU-call pathologies explicitly regression-tested"
+ },
+
+ "release": {
+  "G14_reproducible_install": "One-command scripts actually work end-to-end in a fresh app-level isolated environment (preflight -> deps -> models+hash verify -> GPU qualify -> service -> parse -> agent demo -> eval -> health -> diagnostics); no undocumented site-packages/DLL/env steps",
+  "G15_independent_assurance": "Independent evaluator confirms: roster conservation, dataset/prediction hashes, evaluator identity, official metric recomputation, missing-output accounting, GPU/backend identity, numeric + evidence-recall oracles, cache identity, failure ledger, stability telemetry; all preregistered negative controls detected+rejected; REVIEW_PENDING until independent review completes",
+  "G16_consumer_acceptance": "IJB consumes MinerU-ROCm via immutable commit / versioned package / digest-bound artifact; 60 OCR + 6 native-XML re-run as NEW experiment version preserving historical 63/66; page completeness, field correctness, table structure, critical evidence completeness, source attribution all pass; native XML reported separately",
+  "G17_release_closure": "RC manifest + SBOM + locks + hardware matrix + known issues + release notes + reproduction/upgrade/rollback guides + security & license report complete; no unauthorized redistribution of weights/data/logs"
+ },
+
+ "final_verdict_preconditions": "FIN012_MINERU_PRODUCTION_QUALIFIED_GO requires ALL necessary gates PASS + independent acceptance approval. Limited-scope GO/PARTIAL/BLOCKED otherwise. Gate states use only the project's formal vocabulary."
+}

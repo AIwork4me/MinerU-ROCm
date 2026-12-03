@@ -1,0 +1,70 @@
+{
+ "schema_version": 1,
+ "mission": "FIN01.2",
+ "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
+ "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
+ "updated_utc": "2026-12-03",
+ "current_phase": "M00 (audit complete, preregistration frozen) -> M01",
+ "primary_repository": {
+  "repo": "AIwork4me/MinerU-ROCm",
+  "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
+  "base_commit": "5057cef4756ceedd0be4d3dfe68bec4fe27c64e1 (origin/main)"
+ },
+ "consumer_repository": {
+  "repo": "AIwork4me/Inclusive-JobBot",
+  "branch": "mission/fin012-mineru-production-qualified-integration",
+  "base_commit": "efa05d4dd90bf3551258404bc77f5dfeaa8f0136 (mission/fin01-2-mineru-four-tier-closure head, remote-synced)"
+ },
+ "predecessor_work": {
+  "note": "FIN01.2 four-tier closure (IJB mission/fin01-2-mineru-four-tier-closure, R00-R10/F00-F09) is PREDECESSOR evidence. It informs design but no gate below may be marked PASS from predecessor runs; every formal gate requires re-execution under this mission's frozen contracts.",
+  "carried_capabilities": [
+   "AMDGPU EP direct-registration route + persistent MIGraphX cache_dir (F03); ocr_det/rec + seal_det EP-proven, /128 shape-snap",
+   "Upstream EP-side blockers root-caused: layout PP-DocLayoutV2 AV, mfr PP-FormulaNet_plus-M non-standard-layout, slanet-plus PARSE_TILE (F04)",
+   "VLM lane: llama.cpp b9892 official win-hip prebuilt physically admitted on gfx1100 (R08b/R09) and integrated via MinerU http-client route (R10)",
+   "Doclib managed server lifecycle controller f09_server_ctl.py; small_backend=onnx pinning (torch auto-flip root-caused)",
+   "radeon-ep strict harness (R02) HARNESS_READY dry-run"
+  ]
+ },
+ "gates": {
+  "G00": {"status": "IN_PROGRESS", "note": "M00 audit complete; preregistration frozen this commit; independent review of PROPOSED thresholds NOT_ASSIGNED"},
+  "G01": "NOT_RUN",
+  "G02": "NOT_RUN",
+  "G03": "NOT_RUN",
+  "G04": "NOT_RUN",
+  "G05": "NOT_RUN",
+  "G06": "NOT_RUN",
+  "G07": "NOT_RUN",
+  "G08": "NOT_RUN",
+  "G09": "NOT_RUN",
+  "G10": "NOT_RUN",
+  "G11": "NOT_RUN",
+  "G12": "NOT_RUN",
+  "G13": "NOT_RUN",
+  "G14": "NOT_RUN",
+  "G15": "NOT_RUN",
+  "G16": "NOT_RUN",
+  "G17": "NOT_RUN"
+ },
+ "final_verdicts": {
+  "MINERU_GFX1100_AMDGPU_EP_FULL_GPU_GO": "NOT_GRANTED",
+  "MINERU_GFX1100_ROCM102_HIP_VLM_GO": "NOT_GRANTED",
+  "MINERU_OMNIDOCBENCH_V16_FULL_EVALUATED": "NOT_GRANTED",
+  "MINERU_OFFICIAL_QUALITY_ALIGNMENT_GO": "NOT_GRANTED",
+  "MINERU_AGENT_FIRST_QUALIFICATION_GO": "NOT_GRANTED",
+  "MINERU_PERFORMANCE_GO": "NOT_GRANTED",
+  "MINERU_24H_STABILITY_GO": "NOT_GRANTED",
+  "MINERU_RELEASE_CANDIDATE_GO": "NOT_GRANTED",
+  "FIN012_MINERU_CONSUMER_GO": "NOT_GRANTED",
+  "FIN012_MINERU_PRODUCTION_QUALIFIED_GO": "NOT_GRANTED"
+ },
+ "open_blockers": [
+  "MB-010 driver (inherited B-010): host driver 32.0.21030.2001 vs ROCm 10.2 matrix Adrenalin 26.11.2 (32.0.32029.2010) - owner decision 1 pending",
+  "MB-005 toolchain (inherited B-005): no VS Build Tools; VLM lane unblocked via official b9892 prebuilt; still blocks from-source builds/debug/minimizers",
+  "MB-011 OS build (inherited B-011): 26300.9974 newer than ROCm 10.2 listed Windows versions - informational",
+  "MB-R04 layout EP AV (upstream EP-side; F04 causal map)",
+  "MB-R05 mfr MIGraphX non-standard-layout (upstream EP-side)",
+  "MB-R06 slanet PARSE_TILE dynamic-shape (upstream EP-side)",
+  "MB-A01 data-use authorization: 6 registry decisions PENDING_REVIEW, reviewer NOT_ASSIGNED; OmniDocBench v1.6 dataset license re-verification pending at M05.1"
+ ],
+ "independent_review": "NOT_ASSIGNED"
+}

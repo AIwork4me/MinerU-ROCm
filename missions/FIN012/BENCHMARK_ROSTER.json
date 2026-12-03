@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_BENCHMARK_ROSTER",
+ "generated_utc": "2026-12-03",
+ "status": "FROZEN-BASIS — roster identity (revision + SHA256 + exact page roster) hard-freezes at M05.1 from official sources before any formal prediction is generated; the arm structure and denominators policy are frozen NOW.",
+
+ "benchmark": {
+  "name": "OmniDocBench",
+  "version": "v1.6 (v1_6) ONLY",
+  "explicitly_excluded": ["v1.5 and all historical versions", "all other general-purpose document-parsing benchmarks (order §M01/§M06.3)"],
+  "historical_anchor_pages": 1651,
+  "historical_anchor_note": "Both predecessor full runs (MinerU-ROCm results/omnidocbench/v1.6 pipeline + vlm-vllm) executed 1651/1651 succeeded. Actual count MUST be re-derived from official data at fixed revision; any difference explained and the correct roster frozen (order §M05.1).",
+  "to_freeze_at_M05.1": [
+   "official dataset source URL + acquisition route",
+   "dataset revision (commit/tag) + GT SHA256 (whole-set and per-artifact)",
+   "exact page roster with unique page IDs",
+   "official evaluator commit (opendatalab/OmniDocBench) + CDM evaluator identity; starting candidate: AIwork4me/OmniDocBench-ROCm engine wheel 0.3.2 sha256 a6e1d97d… (pinned in this repo's CI) wrapping the official evaluator — exact evaluator identity it embeds must be extracted and frozen at M05.1",
+   "metric definitions, normalization, missing-prediction policy",
+   "official model references usable for Q0 comparability audit"
+  ]
+ },
+
+ "formal_arms": {
+  "Q0": {
+   "scope": "official reference results for the SAME MinerU version + model identity as our arms; comparability audit (engine, decoding, quantization) — reference, not execution",
+   "status": "PENDING_M05.1"
+  },
+  "Q1": {
+   "scope": "CPU Reference Pipeline (MinerU 4.2.3 pipeline backend, all ONNX models CPU), full v1.6",
+   "backend": "cpu"
+  },
+  "Q2": {
+   "scope": "Windows AMDGPU EP Pipeline (small models on EP per frozen routing map; CPU-explicit components disclosed), full v1.6",
+   "backend": "amdgpu-ep"
+  },
+  "Q3": {
+   "scope": "Windows ROCm 10.2 HIP VLM (b9892 win-hip llama-server route), full v1.6",
+   "backend": "hip-vlm"
+  },
+  "Q4": {
+   "scope": "same-model independent reference for precision attribution; execute only if obtainable",
+   "backend": "as-available"
+  },
+  "tier_policy": "Standard and Advanced: full separate evaluation UNLESS source+config identity proves alias/identical execution path (then reuse allowed with identity proof recorded). Flash and native-XML paths: applicability/functional verification only, never mixed into official OCR accuracy comparison.",
+  "prediction_regeneration": "All arms regenerate 100% of predictions on the target physical GPU (Q1 CPU excepted by design). Historical gfx1151/W7900 predictions are ineligible (order §3)."
+ },
+
+ "per_page_record_requirements": [
+  "unique page id", "input SHA256", "prediction SHA256", "model identity",
+  "runtime identity", "backend identity", "latency", "failure status",
+  "retry count", "peak VRAM", "prediction manifest entry"
+ ],
+
+ "denominator_rules": [
+  "missing/blank/failed predictions scored per official policy",
+  "no failed-page deletion; no success-only evaluation; no subset-as-full claims",
+  "no GT-informed prediction tuning on the confirmation set",
+  "identity-bound resume allowed; first-attempt success vs post-retry recovery reported separately"
+ ],
+
+ "auxiliary_rosters_NOT_benchmark": {
+  "m06_evidence_tasks": ">=300 frozen evidence-retrieval tasks (order §M06.3), independent of OmniDocBench; not an OCR benchmark",
+  "m11_consumer_roster": "FIN01.1 frozen 60 OCR + 6 native-XML docs re-run as a new experiment version"
+ }
+}

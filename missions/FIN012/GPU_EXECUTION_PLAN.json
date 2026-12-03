@@ -1,0 +1,42 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_GPU_EXECUTION_PLAN",
+ "generated_utc": "2026-12-03",
+ "gpu": "single AMD Radeon RX 7900 XTX (gfx1100, 24 GB) — exclusive physical target",
+
+ "authorization_basis": {
+  "standing_directive": "The FIN01.2 mission order (missions/FIN012/MISSION_ORDER.md, received from the machine owner in chat 2026-12-03) instructs immediate execution of M00-M11 and authorizes phase-wise GPU work within its bounds ('允许分阶段申请授权，不要求所有实验一次性获得批准').",
+  "still_requiring_owner_decision": [
+   "AMD Adrenalin driver update (F00 Decision 1; MB-010)",
+   "VS 2022 Build Tools install (F00 Decision 2; MB-005)"
+  ],
+  "prohibited": ["destructive system modification", "driver/toolchain changes without approval", "experiments conflicting with another mission's active GPU lease"],
+  "conflict_check": "No llama/python/mineru GPU processes running at mission start (verified 2026-12-03). IJNANO/IJEVAL lanes are CPU/currently-idle per memory; before each GPU block, re-check for foreign GPU processes and yield if an active lease exists."
+ },
+
+ "phased_schedule": {
+  "phase_1_m01": {"scope": "platform preflight + ROCm capability re-verification + AMDGPU EP 8-point verification", "gpu_load": "bursts, minutes", "conflicts": "none expected"},
+  "phase_2_m02_m03": {"scope": "component-level ONNX admission (8 slots + any new) and VLM admission re-runs under frozen contracts (13-scenario roster)", "gpu_load": "minutes-to-tens-of-minutes per probe"},
+  "phase_3_m04": {"scope": "tier execution map verification (flash/basic/standard/advanced) across CLI/API/service/doclib/gateway", "gpu_load": "moderate"},
+  "phase_4_m05": {"scope": "FULL OmniDocBench v1.6 arms: Q1 CPU (GPU idle, schedulable alongside), Q2 EP pipeline, Q3 HIP VLM, Q4 if obtainable — the dominant GPU consumers; per-page latency + VRAM telemetry on", "gpu_load": "hours-to-days of continuous execution", "discipline": "one arm at a time on the GPU; Q1 can interleave on CPU"},
+  "phase_5_m06": {"scope": "agent-first A/B/C/D + >=300 evidence tasks + coverage controller; 2B SLM consumer validation only if its own admission/authorization is complete, else BLOCKED", "gpu_load": "moderate"},
+  "phase_6_m07": {"scope": "performance profiling + before/after optimization pairs on identical loads", "gpu_load": "moderate-heavy"},
+  "phase_7_m08": {"scope": "1h engineering gate, then 8h, then 24h continuous soak; concurrency 1/2/4/8; fault injection in isolated env", "gpu_load": "continuous days", "discipline": "soak blocks are exclusive: no other mission GPU work during 8h/24h runs; launch via Start-Process detached to survive session interrupts"},
+  "phase_8_m09_m10": {"scope": "independent verification passes, negative controls, clean-install validation", "gpu_load": "bursts"}
+ },
+
+ "experiment_variables_frozen": [
+  "model identities (MODEL_LOCK)", "backend routing per component", "shape-snap policy (/128 det)",
+  "VLM server flags + context + sampling (greedy for admission; eval decode params frozen at M05.2)",
+  "cache dirs (per-model, never wiped mid-arm)", "evaluator commit + metric config"
+ ],
+
+ "stopping_conditions": [
+  "VRAM exhaustion without recovery => stop arm, record, diagnose; no resolution-lowering workaround",
+  "any silent fallback detected => stop, record, root-cause before continuing the arm",
+  "driver/toolchain-level failure => record BLOCKED evidence, continue non-dependent work",
+  "GPU thermal/hang => stop, preserve logs, report; do not retry-loop unbounded"
+ ],
+
+ "telemetry_minimums_per_gpu_block": ["device identity binding (DID/LUID)", "DLL provenance", "peak VRAM", "kernel-activity or node-attribution evidence", "wall clock + timestamps"]
+}

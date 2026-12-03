@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_DATA_USE_AUTHORIZATION",
+ "generated_utc": "2026-12-03",
+ "status": "PRE-REGISTRATION — no real-dataset effective use under this mission before the corresponding decision below is EFFECTIVE. Fail-closed, per IJB src/fin01/authorization.py evaluate_use semantics.",
+
+ "registry_of_record": "AIwork4me/Inclusive-JobBot contracts/FIN001/authorization/DATA_USE_AUTHORIZATION_REGISTRY.json (rights_v2). This mission does not create a parallel registry; it registers its needs there.",
+
+ "datasets": {
+  "omnidocbench_v16": {
+   "planned_use": "M05 formal quality evaluation (all arms)",
+   "authorization_status": "NOT_YET_VERIFIED",
+   "m05_1_gate": "Before the first formal prediction: acquire from official source at frozen revision; record license terms, per-artifact use restrictions, GT SHA256; register decision in the IJB registry; effective use requires an effective decision. If any artifact's terms exclude our use, that artifact follows the official missing-prediction policy with the cause recorded — never quietly dropped.",
+   "historical_note": "Predecessor full runs used this dataset on Linux/gfx1151 under MinerU-ROCm governance; their authorization trail is inherited only if the registry decision covers this mission's use — verify, do not assume."
+  },
+  "fin011_roster_60_ocr_plus_6_xml": {
+   "planned_use": "M11.3 consumer acceptance re-run (new experiment version, historical 63/66 preserved)",
+   "authorization_status": "PENDING_REVIEW (6 registry decisions; reviewer NOT_ASSIGNED; F02 governance exception recorded for FIN01.1 B07)",
+   "gate": "Effective use requires the registry decisions to move to EFFECTIVE under an assigned reviewer. Until then M11.3 stays BLOCKED on this item; engineering may prepare the harness against synthetic mirrors."
+  },
+  "m06_evidence_tasks": {
+   "planned_use": ">=300 frozen evidence-retrieval tasks",
+   "authorization_status": "BY_CONSTRUCTION",
+   "gate": "Built from licensed/authorized inputs and independently synthesized documents only (order §M06.3); every synthetic artifact carries provenance + license; no real-dataset reuse without its own effective decision."
+  },
+  "m08_fault_injection": {
+   "planned_use": "corrupted/truncated/oversized/protected adversarial inputs",
+   "gate": "Generated synthetic + quarantined scratch space; never host files; controlled isolation per order §M08.3."
+  }
+ },
+
+ "redistribution_rules": [
+  "no model weights, raw dataset artifacts, or sensitive logs committed to GitHub without explicit redistribution grant",
+  "evidence files redacted at capture (IJB scan-sensitive gate; MinerU-ROCm scripts/redact_internal.py)",
+  "sample predictions committed to the repo must contain only benchmark content licensed for redistribution"
+ ],
+
+ "sla": "Authorization gaps are recorded as BLOCKED with missing-dependency notes; they never convert to PASS, and CPU-side/synthetic engineering continues meanwhile (order §4)."
+}

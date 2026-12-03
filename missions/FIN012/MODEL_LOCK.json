@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_MODEL_LOCK",
+ "generated_utc": "2026-12-03",
+ "status": "PROPOSED — component slots + identity sources frozen now; per-weight SHA256 hard-freeze lands at M02.1 (small models) and M03.1 (VLM), BEFORE any M05 formal prediction run. Version basis: MinerU 4.2.3 (or explicitly review-approved compatible revision).",
+
+ "document_engine": {
+  "package": "mineru 4.2.3",
+  "identity_freeze_gate": "M02.1 regenerates the full execution graph from actual installed source; any newly discovered learned model joins this lock before use (order forbids fixing the denominator at eight to hide models)"
+ },
+
+ "onnx_small_models_slots": {
+  "ocr_det": {"family_hint": "ch_PP-OCRv6_tiny_det (predecessor F03 cache provenance)", "gpu_route": "AMDGPU EP + cache_dir, /128 shape-snap"},
+  "ocr_rec": {"family_hint": "PP-OCRv6 rec", "gpu_route": "AMDGPU EP + cache_dir (unbounded width vocabulary — warm claims scoped to seen shapes)"},
+  "seal_det": {"gpu_route": "AMDGPU EP + cache_dir"},
+  "table_cls": {"gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
+  "table_unet": {"gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
+  "layout": {"family_hint": "PP-DocLayoutV2", "gpu_route": "CPU-explicit pending MB-R04 (EP AV)"},
+  "mfr": {"family_hint": "PP-FormulaNet_plus-M", "gpu_route": "CPU-explicit pending MB-R05"},
+  "slanet": {"family_hint": "slanet-plus", "gpu_route": "CPU-explicit pending MB-R06"},
+  "identity_source": "IJB evidence/FIN001/FIN011/B02_MINERU_EXECUTION_MAP.json + B03 (weights, hashes, call sites); re-derive from MinerU 4.2.3 source at M02.1 and pin sha256 + acquisition source + license here"
+ },
+
+ "vlm": {
+  "predecessor_identity": {
+   "weights": "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+   "mmproj": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+   "repo": "jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF (via MinerU model registry)",
+   "verification": "re-fetched set byte-identical to FIN011 B04 pinned manifest (2026-12-03)"
+  },
+  "m031_requirement": "Confirm MinerU 4.2.3's officially recommended VLM identity from its own source/config — do NOT assume identity with the historical 2.5-Pro configuration (order §M03.1). Quantization (Q8_0 vs official BF16/FP16) requires independent attribution at M05.5."
+ },
+
+ "engine_binaries": {
+  "llama_cpp": {
+   "revision": "b9892",
+   "asset": "llama-b9892-bin-win-hip-radeon-x64.zip (official release prebuilt, 323 MB)",
+   "verification": "predecessor R08: llama-server sha256 == pinned aaf567c3… (full hash in IJB evidence/FIN001/FIN012/R08_LLAMA_CPP_B9892_WIN_HIP_IDENTITY.json)",
+   "runtime_libs": "hipBLAS etc. from ROCm 10.2 user-mode wheels at IJB runtime/llama-cpp/rocm-libs",
+   "known_caveat": "upstream issue #26929 gfx1100 detection — NOT reproduced in predecessor smoke (R08b); re-verify under frozen contracts at M03.2"
+  },
+  "onnxruntime": ["onnxruntime-directml 1.24.4 (MinerU venv, direct-registration route)", "onnxruntime-windowsml 1.25.2 (radeon-ort lane)"],
+  "winml_amdgpu_ep": "MSIX Microsoft.WinML.AMD.GPU.EP.Framework.2 v2.2611.67.0",
+  "torch": "2.15.0+rocm10.2.0 (mineru venv; GPU-visible; small_backend pinned to onnx to avoid torch fp16 HIP crash — see ENVIRONMENT_LOCK)"
+ },
+
+ "provenance_rules": [
+  "immutable commit/version + SHA256 for every actually-used repo, model, evaluator (no moving main/latest/unverified URLs)",
+  "no redistribution of weights to GitHub without explicit license grant",
+  "identity changes after any formal run invalidate affected arms (order §4)"
+ ]
+}

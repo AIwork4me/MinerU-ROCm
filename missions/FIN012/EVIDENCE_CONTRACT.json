@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_EVIDENCE_CONTRACT",
+ "generated_utc": "2026-12-03",
+ "scope": "Evidence discipline for every FIN01.2 artifact on both repositories.",
+
+ "storage": {
+  "primary_lane": "AIwork4me/MinerU-ROCm branch mission/mineru-windows-gfx1100-rocm102-production-rc, missions/FIN012/ (governance + engineering evidence) and results/ (formal run outputs)",
+  "consumer_lane": "AIwork4me/Inclusive-JobBot branch mission/fin012-mineru-production-qualified-integration, evidence/FIN001/FIN012_FULL/ (new namespace; predecessor evidence/FIN001/FIN012/ stays immutable)",
+  "immutability": "committed evidence files are never edited after the run they describe; corrections ship as successor artifacts that cite their predecessor"
+ },
+
+ "per_artifact_required_fields": [
+  "artifact path", "SHA256", "file size", "producer commit", "execution run ID",
+  "hardware identity (GPU DID/LUID binding where GPU-touched)", "runtime identity",
+  "source inputs", "verification status", "independent reviewer status"
+ ],
+
+ "verification_classes": "PHYSICAL_VERIFIED / SOFTWARE_VERIFIED / HISTORICAL_REFERENCE / AUTHOR_REPORTED / UNVERIFIED / BLOCKED / NOT_RUN — every claimed result carries one (order §M00.2).",
+
+ "gpu_claims": [
+  "a GPU claim requires: device identity binding + DLL/runtime provenance + kernel-level or node-attributed execution evidence; torch.cuda.is_available()/enumeration/DLL-existence never suffices (order §M01.2)",
+  "AMDGPU EP success never equated to ROCm HIP success and vice versa (order §M01.3)",
+  "doclib parses carry NO provider provenance (parses.via = local/remote only) — GPU claims need separate node-attributed evidence"
+ ],
+
+ "final_index": {
+  "file": "FINAL_EVIDENCE_INDEX.json",
+  "gate": "generated and re-verified after ALL experiments close (M09.4); covers M00-M11 key artifacts; B05-B08-class evidence not yet indexed may not be described as sealed"
+ },
+
+ "negative_controls": "Preregistered key controls (order §M09.3 list) must each be demonstrably detected and rejected; control results are evidence, not deletions.",
+
+ "redaction": "Redact local identities at capture; run the repo scan gate before every push; never pipe the gate; re-add redacted files after fixing findings.",
+
+ "reports": {
+  "m05": ["OMNIDOCBENCH_V16_FULL_REPORT_CN.md", "OMNIDOCBENCH_V16_FULL_REPORT_EN.md", "OFFICIAL_ALIGNMENT_REPORT.md", "PER_PAGE_RESULTS.jsonl", "METRIC_RESULT.json", "PREDICTION_MANIFEST.json", "DATASET_IDENTITY.json", "FAILURE_ATLAS.json", "QUALITY_REGRESSION_REPORT.md", "REPRODUCTION_COMMANDS.md"],
+  "final": ["FIN012_MINERU_PRODUCTION_QUALIFICATION_FINAL_REPORT_CN.md", "EN summary"],
+  "handoff": ["FIN012_MINERU_CONSUMER_HANDOFF.md (IJB lane)"]
+ },
+
+ "status_vocabulary_only": ["PASS", "PARTIAL", "FAIL", "BLOCKED", "NOT_RUN", "REVIEW_PENDING"]
+}

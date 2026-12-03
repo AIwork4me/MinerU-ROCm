@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ENVIRONMENT_LOCK",
+ "generated_utc": "2026-12-03",
+ "status": "FROZEN-BASIS — carried from IJB evidence/FIN001/FIN012/F00_HOST_READINESS.json + F00_ENVIRONMENT_LOCK.json (fresh collection 2026-12-02). M01.1 re-collects every field under run id FIN012-M01 and diffs against this lock; any drift is recorded and invalidates affected physical results (order §4).",
+
+ "host_basis": {
+  "os": "Windows 11, build 26300.9974 (display 26H2; registry ProductName stale) — B-011 informational gap vs ROCm 10.2 listed versions",
+  "gpu": "AMD Radeon RX 7900 XTX, gfx1100 (RDNA3), PCI 0x1002:0x744c, 24 GB dedicated (25753026560 B)",
+  "driver": "32.0.21030.2001 (2025-09-25 WU WHQL) — EP min satisfied; ROCm 10.2 official matrix (Adrenalin 26.11.2 / 32.0.32029.2010) NOT satisfied (MB-010)",
+  "cpp_toolchain": "ABSENT (MB-005)",
+  "storage": "~336 GB free on repo drive at freeze time"
+ },
+
+ "software_stack_to_reverify_at_M01": {
+  "rocm_user_mode": "ROCm 10.2.0 wheels (hip sanity PASS, CPU parity 8.7e-07, bitwise repeatable at freeze)",
+  "hip_runtime": "amdhip64_7 / amd_comgr from rocm102 wheels (predecessor R08b DLL provenance)",
+  "winml_amdgpu_ep": "MSIX Microsoft.WinML.AMD.GPU.EP.Framework.2 v2.2611.67.0 (min 2.5.96 satisfied)",
+  "onnxruntime": "directml 1.24.4 (MinerU venv) / windowsml 1.25.2 (radeon-ort)",
+  "pytorch": "2.15.0+rocm10.2.0 — GPU-visible; DANGER: small_backend=auto resolves to torch and PytorchPaddleOCR fp16 crashes with hipErrorInvalidDeviceFunction; pin MINERU_MODEL_SMALL_BACKEND=onnx + MINERU_MODEL_SOURCE=auto at every launcher",
+  "mineru": "4.2.3 (managed doclib server; readiness gate = GET /v1/tiers 200; 4 basic-tier ONNX kinds load at boot)",
+  "python": "per-venv; mineru venv + .venv-winml isolated"
+ },
+
+ "verified_routes_carried": {
+  "ep_direct_registration": "ort.register_execution_provider_library('AMDGPUExecutionProvider', <MSIX InstallLocation>/ExecutionProvider/amdgpu-ep.dll); exactly ONE device per session; multi-session segfault risk => one component per subprocess",
+  "ep_cache": "provider option cache_dir=<per-model dir> (persistent MIGraphX .mxr); EP silently accepts unknown options => only behavioral evidence qualifies",
+  "vlm_server": "b9892 win-hip llama-server (Start-Process detached; session-interrupt kills job-object-linked children)"
+ },
+
+ "m01_must_confirm_from_official_pages": [
+  "ROCm 10.2 supported Windows versions + driver matrix (reject historical assumptions)",
+  "WinML AMDGPU EP official package min requirements",
+  "MIGraphX version actually shipped inside the EP MSIX",
+  "Visual Studio / cmake / ninja / clang absence re-confirmed"
+ ],
+
+ "locking_rules": [
+  "every physical execution attempt binds to run-id + commit + this lock's diff status",
+  "system-level changes (driver, toolchain) require owner approval first (F00 Owner Decision package)",
+  "DLL paths + SHA256 recorded at M01.2 for the actual runtime set in use"
+ ]
+}
