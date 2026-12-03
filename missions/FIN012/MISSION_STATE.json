@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-03",
- "current_phase": "M02.3 done (G03 PARTIAL 5/8) + M03 done (G04 PASS REVIEW_PENDING) -> M05.1 dataset in flight",
+ "current_phase": "M05.1 dataset identity frozen (1651/1651, GT sha a45cd84b…) -> M05.2 experiment matrix",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",

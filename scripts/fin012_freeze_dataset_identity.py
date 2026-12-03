@@ -51,13 +51,15 @@ def main() -> int:
         rel = page.get("page_info", {}).get("image_path", "")
         stem = pathlib.PurePosixPath(rel).stem
         img = images_dir / rel
+        attr = page.get("page_info", {}).get("page_attribute", {}) or {}
         entry = {
             "page_id": stem,
             "image": rel,
             "present": img.is_file(),
-            "language": page.get("page_info", {}).get("language"),
-            "page_type": (page.get("page_info", {}).get("page_type")
-                          or page.get("page_info", {}).get("type")),
+            "language": attr.get("language"),
+            "data_source": attr.get("data_source"),
+            "layout": attr.get("layout"),
+            "subset": attr.get("subset"),
         }
         if img.is_file():
             entry["image_sha256"] = sha256_file(img)
@@ -66,10 +68,14 @@ def main() -> int:
             missing += 1
         roster.append(entry)
     langs: dict[str, int] = {}
-    types: dict[str, int] = {}
+    sources: dict[str, int] = {}
+    layouts: dict[str, int] = {}
+    subsets: dict[str, int] = {}
     for r in roster:
-        langs[str(r.get("language"))] = langs.get(str(r.get("language")), 0) + 1
-        types[str(r.get("page_type"))] = types.get(str(r.get("page_type")), 0) + 1
+        for dic, key in ((langs, "language"), (sources, "data_source"),
+                         (layouts, "layout"), (subsets, "subset")):
+            v = str(r.get(key))
+            dic[v] = dic.get(v, 0) + 1
     doc = {
         "schema_version": 1,
         "artifact_id": "FIN012_DATASET_IDENTITY",
@@ -96,7 +102,9 @@ def main() -> int:
             "pages": roster,
             "missing_images": missing,
             "language_breakdown": langs,
-            "page_type_breakdown": types,
+            "data_source_breakdown": sources,
+            "layout_breakdown": layouts,
+            "subset_breakdown": subsets,
         },
         "storage": {
             "dataset_dir": str(DATASET_DIR).replace(
