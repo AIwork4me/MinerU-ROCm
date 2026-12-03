@@ -1,0 +1,287 @@
+{
+  "schema": "FIN01_HW01_ROCM_RUNTIME/v1",
+  "run_id": "FIN012-M01-HW01-20261203T103437Z",
+  "created_utc": "2026-12-03T02:34:37Z",
+  "collector": "scripts/fin001/hw/run_hw01_sanity.py",
+  "python": {
+    "executable": "<repo>\\.runtime\\rocm102\\venv\\Scripts\\python.exe",
+    "version": "3.12.10",
+    "is_venv": true,
+    "prefix": "<repo>\\.runtime\\rocm102\\venv"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "checks": [
+    {
+      "test_id": "torch.version.hip_present",
+      "status": "PASS",
+      "detail": "torch.version.hip = '7.17.26434'"
+    },
+    {
+      "test_id": "device.arch_is_gfx1100",
+      "status": "PASS",
+      "detail": "gcnArchName = 'gfx1100'",
+      "evidence": {
+        "name": "AMD Radeon RX 7900 XTX",
+        "total_memory_bytes": 25753026560
+      }
+    },
+    {
+      "test_id": "memory.write_read_roundtrip",
+      "status": "PASS",
+      "detail": "arange(4096) copied back intact",
+      "evidence": {
+        "tensor_device": "cuda:0"
+      }
+    },
+    {
+      "test_id": "matmul.tensor_on_gpu",
+      "status": "PASS",
+      "detail": "result device = cuda:0",
+      "evidence": {
+        "witness_kind": "TORCH_TENSOR_DEVICE"
+      }
+    },
+    {
+      "test_id": "matmul.fp32_matches_cpu_reference",
+      "status": "PASS",
+      "detail": "relative max abs error = 8.676e-07 (tolerance 1e-5)",
+      "evidence": {
+        "max_abs_error": 9.253904633510501e-05,
+        "scale": 106.6665273340694
+      }
+    },
+    {
+      "test_id": "matmul.repeatable_bitwise",
+      "status": "PASS",
+      "detail": "two identical runs are bitwise equal"
+    },
+    {
+      "test_id": "matmul.fp16_runs_on_gpu",
+      "status": "PASS",
+      "detail": "fp16 relative max abs error = 2.936e-04",
+      "evidence": {
+        "max_abs_error": 0.03132097329944372
+      }
+    },
+    {
+      "test_id": "matmul.bf16_runs_on_gpu",
+      "status": "PASS",
+      "detail": "bf16 relative max abs error = 2.344e-03",
+      "evidence": {
+        "max_abs_error": 0.250039666891098
+      }
+    },
+    {
+      "test_id": "conv2d.runs_and_matches",
+      "status": "PASS",
+      "detail": "conv2d relative max abs error = 1.875e-07",
+      "evidence": {
+        "max_abs_error": 5.922623860676879e-06
+      }
+    },
+    {
+      "test_id": "attention.sdpa_runs_and_matches",
+      "status": "PASS",
+      "detail": "sdpa max abs error = 6.587e-07",
+      "evidence": {
+        "max_abs_error": 6.587089240728261e-07
+      }
+    },
+    {
+      "test_id": "sync.sustained_loop",
+      "status": "PASS",
+      "detail": "20 iterations synchronised in 0.033 s",
+      "evidence": {
+        "seconds": 0.032961
+      }
+    }
+  ],
+  "verdict": "PASS",
+  "blocked_reason": null,
+  "torch": {
+    "version": "2.15.0+rocm10.2.0",
+    "hip_version": "7.17.26434",
+    "cuda_version_field": null,
+    "rocm_sdk_field": null,
+    "hip_compiler": null,
+    "cuda_available": true,
+    "device_count": 1,
+    "arch_list": [
+      "gfx1010",
+      "gfx1011",
+      "gfx1012",
+      "gfx1030",
+      "gfx1031",
+      "gfx1032",
+      "gfx1033",
+      "gfx1034",
+      "gfx1035",
+      "gfx1036",
+      "gfx1100",
+      "gfx1101",
+      "gfx1102",
+      "gfx1103",
+      "gfx1200",
+      "gfx1201",
+      "gfx1150",
+      "gfx1151",
+      "gfx1152",
+      "gfx1153",
+      "gfx908",
+      "gfx90a"
+    ]
+  },
+  "device": {
+    "index": 0,
+    "name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch_name": "gfx1100",
+    "arch_matches_required": true,
+    "required_arch": "gfx1100",
+    "total_memory_bytes": 25753026560,
+    "multi_processor_count": 48,
+    "mem_info_total_bytes": 25753026560,
+    "mem_info_free_bytes": 25597083648
+  },
+  "memory_peak": {
+    "max_memory_allocated_bytes": 91242496,
+    "max_memory_reserved_bytes": 94371840
+  },
+  "loaded_runtime_module_scan_dirs": [
+    "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin",
+    "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin",
+    "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\torch\\lib",
+    "<repo>\\.runtime\\rocm102\\venv\\Scripts"
+  ],
+  "loaded_runtime_modules": [
+    {
+      "name": "MIOpen.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\MIOpen.dll",
+      "sha256": "2a3a026c088a873738b6ebfa8524b2f01b463331bde5f90e6e7f02c2e5fa6859"
+    },
+    {
+      "name": "MIOpenCKGroupedConv_gfx1100.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\MIOpenCKGroupedConv_gfx1100.dll",
+      "sha256": "9315bd337a98242afd807a66b5f9c0855b528696b2fbf5e1fd1e15b3c0672101"
+    },
+    {
+      "name": "amd_comgr.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\amd_comgr.dll",
+      "sha256": "cddea6ccb87b6f2b03e8b718459529936d4c6a85284104a3d56eb3c6a3922189"
+    },
+    {
+      "name": "amdhip64_7.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\amdhip64_7.dll",
+      "sha256": "1742ada70fb013062b062f03d7720e7bddcf42c548388d1bb07c32f9ad5f7b16"
+    },
+    {
+      "name": "hipblas.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\hipblas.dll",
+      "sha256": "f6504867205c74c9af84dd1425e69e8a607abeadba6f8235eddc0bd38641268e"
+    },
+    {
+      "name": "hiprtc0717.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\hiprtc0717.dll",
+      "sha256": "e4a8a43189dcedc86d64b6149583b93730f5089ec8ae19dbd13bea103a996713"
+    },
+    {
+      "name": "libhipblaslt.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\libhipblaslt.dll",
+      "sha256": "c297fefd964bdf7b5a976ed685100a97b72a59268b2206bd0cc12f03c30ee78c"
+    },
+    {
+      "name": "rocblas.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\rocblas.dll",
+      "sha256": "554616d00beaf935fd6250edae494147c4fa73a97be570181ef30c850f9c5e40"
+    },
+    {
+      "name": "rocm-openblas.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\rocm-openblas.dll",
+      "sha256": "e911ea6a828a2cc24074446ca98eb3c987d961e2b15db60aa41ec1613e1a0936"
+    },
+    {
+      "name": "rocm_kpack.dll",
+      "loaded": true,
+      "path": "<repo>\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\rocm_kpack.dll",
+      "sha256": "7a490af934744f747fa43dc42e31e24def5f2c847d071be0993d53af3c982359"
+    }
+  ],
+  "package_identity": [
+    {
+      "name": "rocm-sdk-core",
+      "version": "10.2.0",
+      "installed": true,
+      "record_sha256": "c074adaf05e66d64c85e813b6c85a664be0e60e11c47d924b4121bf1892b5791",
+      "record_entries": 684
+    },
+    {
+      "name": "rocm-sdk-libraries",
+      "version": "10.2.0",
+      "installed": true,
+      "record_sha256": "b22c0665970c22eef8539ae338bab732bfb34504e94d872ed0eb0f81da6d7884",
+      "record_entries": 70
+    },
+    {
+      "name": "rocm-sdk-device-gfx1100",
+      "version": "10.2.0",
+      "installed": true,
+      "record_sha256": "1698b9754e3ba276c0d2d462f14b266b405334198669b31f0d0a0df546845c33",
+      "record_entries": 263
+    },
+    {
+      "name": "amd-torch-device-gfx1100",
+      "version": "2.15.0+rocm10.2.0",
+      "installed": true,
+      "record_sha256": "3f1a4651ee06b51ca822615c3cfa0eccc3f4805bdaa5a095ce7c5c02523d6fb6",
+      "record_entries": 6
+    },
+    {
+      "name": "torch",
+      "version": "2.15.0+rocm10.2.0",
+      "installed": true,
+      "record_sha256": "272b1353afc3d24247462646a93cc2f1ecdc647e5843ebc9b7c7699b0f956c55",
+      "record_entries": 15101
+    },
+    {
+      "name": "torchvision",
+      "version": "0.29.2+rocm10.2.0",
+      "installed": true,
+      "record_sha256": "6595ce59e32083603d197223860becd2555f82e44191d0596dc7497d360e5910",
+      "record_entries": 379
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.11.1+rocm10.2.0",
+      "installed": true,
+      "record_sha256": "f448bf145ab1257d825a2a7a784cc4921c88825381574eae24c6e00dd5da8baf",
+      "record_entries": 166
+    },
+    {
+      "name": "rocm",
+      "version": "10.2.0",
+      "installed": true,
+      "record_sha256": "2899132fc62d74fee997fada5ddd90468617f4bf7df0de94c8e388140b4d3b43",
+      "record_entries": 30
+    }
+  ],
+  "rocm_sdk": {
+    "version": "10.2.0"
+  },
+  "evidence_integrity": {
+    "bound_to_run_id": true,
+    "remote_inference_used": false,
+    "synthetic_telemetry": false,
+    "stale_cache_used": false
+  }
+}

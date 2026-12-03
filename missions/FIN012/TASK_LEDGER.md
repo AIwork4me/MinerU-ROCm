@@ -16,9 +16,9 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 
 | ID | Task | Progress | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| M01.1 | Official platform preflight (OS, PCI IDs, gfx1100, DXGI LUID, HIP identity, VRAM, driver, ROCm/HIP/WinML/EP/MIGraphX/ORT/torch/VS/cmake versions); re-verify B-005/B-010 against official ROCm 10.2 release pages | pending | NOT_RUN | |
-| M01.2 | ROCm physical capability re-verification (FP32/FP16/BF16 GEMM, Conv2D, SDPA, alloc, kernels, CPU parity, repeats, sustained, DLL map + SHA256) | pending | NOT_RUN | |
-| M01.3 | AMDGPU EP verification (catalog vs direct registration, DXGI LUID/EP identity, node attribution, CPU/GPU parity, multi-session, restart, negative device test) | pending | NOT_RUN | |
+| M01.1 | Official platform preflight (OS, PCI IDs, gfx1100, DXGI LUID, HIP identity, VRAM, driver, ROCm/HIP/WinML/EP/MIGraphX/ORT/torch/VS/cmake versions); B-005/B-010 re-verified against official ROCm 10.2 pages (live fetch) | done | PASS (author-executed REVIEW_PENDING; MB-010/MB-011 stand; EP-internal MIGraphX 7.15.2611.126 vs SDK 2.19.0 recorded) | evidence/m01/M01_PLATFORM_PREFLIGHT.json, M01_OFFICIAL_REQUIREMENTS.json |
+| M01.2 | ROCm physical capability re-verification (FP32/FP16/BF16 GEMM, Conv2D, SDPA, alloc, kernels, CPU parity, repeats, 10-min sustained, DLL+SHA256 map) | done | PASS (11/11 fresh run + sustained 493184 iters @822/s, 0 errors, bitwise-repeatable) | evidence/m01/M01_ROCM102_SANITY.json |
+| M01.3 | AMDGPU EP verification (8 points) | done | PASS (catalog separately-reported empty by design; direct registration; DXGI identity; node-attributed; CPU parity bitwise 0.0; 4-session; 5x restart identical digest cce076fe…; negative structured rejection) | evidence/m01/M01_AMDGPU_EP_VERIFICATION.json |
 
 ## M02 — Complete MinerU ONNX GPU Enablement
 

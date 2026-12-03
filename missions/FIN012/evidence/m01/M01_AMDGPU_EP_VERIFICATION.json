@@ -1,0 +1,287 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M01_AMDGPU_EP_VERIFICATION",
+ "generated_utc_start": "2026-12-03T02:46:53Z",
+ "collector": "scripts/fin001/hw/m01_amdgpu_ep_verify.py",
+ "mission_gate": "M01.3 (GPU_EXECUTION_PLAN phase 1)",
+ "predecessor": "evidence/FIN001/FIN011/B01_AMDGPU_EP_CANARY.json (immutable)",
+ "git": {
+  "head": "dabe56c7f5b9b8b83f0d09dc5c79cb9a67dfadb6"
+ },
+ "points": {
+  "P1_catalog": {
+   "status": "REPORTED_SEPARATELY",
+   "available_providers_before_registration": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "amdgpu_listed": false,
+   "note": "Catalog listing absent is the documented per-user MSIX behavior; direct registration below is the working route and is the sole basis for any GPU claim."
+  },
+  "P2_direct_registration": {
+   "status": "PASS",
+   "registered": true,
+   "ep_devices_raw": [
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB0E1FF0>",
+     "ep_name": "CPUExecutionProvider"
+    },
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB0E1FF0>",
+     "ep_name": "DmlExecutionProvider"
+    },
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB675030>",
+     "ep_name": "DmlExecutionProvider"
+    },
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB677C70>",
+     "ep_name": "DmlExecutionProvider"
+    },
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB675470>",
+     "ep_name": "AMDGPUExecutionProvider"
+    },
+    {
+     "device": "<onnxruntime.capi.onnxruntime_pybind11_state.OrtHardwareDevice object at 0x00000250BB6753B0>",
+     "ep_name": "AMDGPUExecutionProvider"
+    }
+   ],
+   "note": "empty device list with successful registration is possible; session-level proof follows"
+  },
+  "P3_dxgi_ep_identity": {
+   "dxgi_adapters": [
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-00011ff4"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-0001e3da"
+    },
+    {
+     "description": "Intel(R) UHD Graphics 770",
+     "vendor_id": "0x8086",
+     "device_id": "0xa780",
+     "dedicated_video_memory_bytes": 134217728,
+     "adapter_luid": "00000000-00013e5a"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-03729836"
+    },
+    {
+     "description": "Microsoft Basic Render Driver",
+     "vendor_id": "0x1414",
+     "device_id": "0x008c",
+     "dedicated_video_memory_bytes": 0,
+     "adapter_luid": "00000000-00013def"
+    }
+   ],
+   "amd_adapters": [
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-00011ff4"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-0001e3da"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-03729836"
+    }
+   ],
+   "amd_device_ids": [
+    "0x744c"
+   ],
+   "amd_luids": [
+    "00000000-00011ff4",
+    "00000000-0001e3da",
+    "00000000-03729836"
+   ],
+   "single_physical_amd_gpu_did_744c": true,
+   "ep_device_binding": {
+    "route": "add_provider_for_devices",
+    "providers": [
+     "CPUExecutionProvider"
+    ],
+    "finite_output": true
+   },
+   "status": "PASS"
+  },
+  "P4_node_attribution": {
+   "status": "PASS",
+   "providers": [
+    "AMDGPUExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "node_events": [
+    {
+     "node": "AMDGPUExecutionProvider_AMDGPUExecutionProvider_856080723263750264_0_0_kernel_time",
+     "provider": "AMDGPUExecutionProvider"
+    }
+   ],
+   "all_on_target_ep": true
+  },
+  "P5_cpu_gpu_parity": {
+   "status": "PASS",
+   "tolerance": 0.0001,
+   "max_abs_err": 0.0,
+   "bitwise_equal": true,
+   "input_digest": "d991e06666af6dc7cbf1a1791e26f4cbfa3f5d09d96b941e09cbb7e86889aa2c",
+   "model_sha256": "13b0ecc9e9613309d8f289c6d476c8ec8e8e7c00ef3955ed01ab6c20656ab257"
+  },
+  "P6_multi_session": {
+   "spawn": {
+    "returncode": 0
+   },
+   "result": {
+    "sessions": [
+     {
+      "i": 0,
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "ok": true
+     },
+     {
+      "i": 1,
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "ok": true
+     },
+     {
+      "i": 2,
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "ok": true
+     },
+     {
+      "i": 3,
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "ok": true
+     }
+    ],
+    "status": "COMPLETED_4_SESSIONS"
+   },
+   "status": "PASS_4_IN_PROCESS_SESSIONS",
+   "stderr_tail": "\u001b[0;93m2026-12-03 10:46:55.8203298 [W:onnxruntime:Default, onnxruntime_pybind_module.cc:45 onnxruntime::python::CreateOrtEnv] Init provider bridge failed.\u001b[m\n"
+  },
+  "P7_repeated_start_exit": {
+   "status": "PASS",
+   "runs": [
+    {
+     "i": 0,
+     "returncode": 0,
+     "payload": {
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "digest": "cce076fe16f0b6e2"
+     }
+    },
+    {
+     "i": 1,
+     "returncode": 0,
+     "payload": {
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "digest": "cce076fe16f0b6e2"
+     }
+    },
+    {
+     "i": 2,
+     "returncode": 0,
+     "payload": {
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "digest": "cce076fe16f0b6e2"
+     }
+    },
+    {
+     "i": 3,
+     "returncode": 0,
+     "payload": {
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "digest": "cce076fe16f0b6e2"
+     }
+    },
+    {
+     "i": 4,
+     "returncode": 0,
+     "payload": {
+      "providers": [
+       "AMDGPUExecutionProvider",
+       "CPUExecutionProvider"
+      ],
+      "digest": "cce076fe16f0b6e2"
+     }
+    }
+   ],
+   "output_digests_identical_across_restarts": true,
+   "digests": [
+    "cce076fe16f0b6e2"
+   ]
+  },
+  "P8_negative_device_selection": {
+   "behavior": "rejected: TypeError(\"add_provider_for_devices(): incompatible function arguments. The following argument types are supported:\\n    1. (self: onnxruntime.capi.onnxruntime_pybind11_state.SessionOptions, arg0: collections.abc.Sequence[onnxruntime.capi.onnxruntime_pybind11_state.OrtEpDevice], arg1: collections.ab",
+   "status": "STRUCTURED_REJECTION"
+  }
+ },
+ "ep_library": {
+  "path_kind": "WINDOWS_ML_MSIX",
+  "package": "Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe",
+  "sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+  "size_bytes": 553936
+ },
+ "runtime": {
+  "onnxruntime": "1.30.1",
+  "python": "3.12.10"
+ },
+ "generated_utc_end": "2026-12-03T02:47:15Z",
+ "summary": {
+  "P1_catalog": "REPORTED_SEPARATELY",
+  "P2_direct_registration": "PASS",
+  "P3_dxgi_ep_identity": "PASS",
+  "P4_node_attribution": "PASS",
+  "P5_cpu_gpu_parity": "PASS",
+  "P6_multi_session": "PASS_4_IN_PROCESS_SESSIONS",
+  "P7_repeated_start_exit": "PASS",
+  "P8_negative_device_selection": "STRUCTURED_REJECTION"
+ }
+}

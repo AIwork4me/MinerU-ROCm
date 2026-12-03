@@ -1,0 +1,2841 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M01_PLATFORM_PREFLIGHT",
+ "generated_utc": "2026-12-03T02:34:35Z",
+ "collector": "scripts/fin001/hw/collect_m01_platform.py",
+ "predecessor": "evidence/FIN001/FIN012/F00_HOST_READINESS.json (immutable)",
+ "mission_gate": "M01.1/M01.2 (GPU_EXECUTION_PLAN phase 1)",
+ "privacy": {
+  "collects_hostname": false,
+  "collects_username": false,
+  "collects_serial_numbers": false,
+  "note": "Hardware/runtime identity only; local paths redacted."
+ },
+ "git": {
+  "head": "dabe56c7f5b9b8b83f0d09dc5c79cb9a67dfadb6"
+ },
+ "windows_build": {
+  "product": "Windows 10 Pro",
+  "display_version": "26H2",
+  "version": "6.3",
+  "build": "26300",
+  "ubr": 9974,
+  "full": "26300.9974"
+ },
+ "dxgi": {
+  "adapters": {
+   "error": null,
+   "adapters": [
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-00011ff4"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-0001e3da"
+    },
+    {
+     "description": "Intel(R) UHD Graphics 770",
+     "vendor_id": "0x8086",
+     "device_id": "0xa780",
+     "dedicated_video_memory_bytes": 134217728,
+     "adapter_luid": "00000000-00013e5a"
+    },
+    {
+     "description": "AMD Radeon RX 7900 XTX",
+     "vendor_id": "0x1002",
+     "device_id": "0x744c",
+     "dedicated_video_memory_bytes": 25753026560,
+     "adapter_luid": "00000000-03729836"
+    },
+    {
+     "description": "Microsoft Basic Render Driver",
+     "vendor_id": "0x1414",
+     "device_id": "0x008c",
+     "dedicated_video_memory_bytes": 0,
+     "adapter_luid": "00000000-00013def"
+    }
+   ]
+  }
+ },
+ "cim_video_drivers": [
+  {
+   "Name": "GameViewer Virtual Display Adapter",
+   "DriverVersion": "15.6.5.199",
+   "DriverDate": "/Date(1772236800000)/"
+  },
+  {
+   "Name": "Microsoft Remote Display Adapter",
+   "DriverVersion": "10.0.26100.9818",
+   "DriverDate": "/Date(1150848000000)/"
+  },
+  {
+   "Name": "AMD Radeon RX 7900 XTX",
+   "DriverVersion": "32.0.21030.2001",
+   "DriverDate": "/Date(1758758400000)/"
+  },
+  {
+   "Name": "Intel(R) UHD Graphics 770",
+   "DriverVersion": "32.0.101.6129",
+   "DriverDate": "/Date(1729209600000)/"
+  }
+ ],
+ "winml_amdgpu_ep_msix": {
+  "Name": "Microsoft.WinML.AMD.GPU.EP.Framework.2",
+  "Version": "2.2611.67.0",
+  "InstallLocation": "C:\\Program Files\\WindowsApps\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe"
+ },
+ "migraphx_in_ep_msix": {
+  "files": [
+   {
+    "Name": "AppxBlockMap.xml",
+    "Length": 770981,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "AppxManifest.xml",
+    "Length": 2595,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "AppxSignature.p7x",
+    "Length": 12283,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "readme.txt",
+    "Length": 13825,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "resources.pri",
+    "Length": 109088,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "CodeIntegrity.cat",
+    "Length": 17049,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "amdgpu-ep.dll",
+    "Length": 553936,
+    "Version": "7.15.2611.126",
+    "Product": "AMD GPU Plugin EP amdgpu-ep"
+   },
+   {
+    "Name": "amdhip64_7.dll",
+    "Length": 17286704,
+    "Version": "7.15.2611.126",
+    "Product": "amdhip64 7.16 AMD-APP.dbg (3581.0)"
+   },
+   {
+    "Name": "amdmlss.dll",
+    "Length": 15505888,
+    "Version": "7.15.2611.126",
+    "Product": ""
+   },
+   {
+    "Name": "amd_comgr0716.dll",
+    "Length": 121747976,
+    "Version": "7.15.2611.126",
+    "Product": "AMD Comgr"
+   },
+   {
+    "Name": "custom_kernels_gfx11-generic.dll",
+    "Length": 5073888,
+    "Version": "7.15.2611.126",
+    "Product": "AMD GPU Execution Provider"
+   },
+   {
+    "Name": "custom_kernels_gfx1170.dll",
+    "Length": 4837840,
+    "Version": "7.15.2611.126",
+    "Product": "AMD GPU Execution Provider"
+   },
+   {
+    "Name": "directx-backend.dll",
+    "Length": 11121664,
+    "Version": "7.15.2611.126",
+    "Product": "AMD DirectML Plugin EP directx-backend"
+   },
+   {
+    "Name": "hip-backend.dll",
+    "Length": 301520,
+    "Version": "7.15.2611.126",
+    "Product": "AMD HIP Plugin EP hip-backend"
+   },
+   {
+    "Name": "hipblaslt.dll",
+    "Length": 3062736,
+    "Version": "7.15.2611.126",
+    "Product": "AMD ROCm hipBLASLt 1.5 (d0b176ed)"
+   },
+   {
+    "Name": "hipgpu.dll",
+    "Length": 65289264,
+    "Version": "7.15.2611.126",
+    "Product": "AMD GPU Execution Provider"
+   },
+   {
+    "Name": "hiprtc-builtins0716.dll",
+    "Length": 1061880,
+    "Version": "7.15.2611.126",
+    "Product": "hiprtc-builtins 7.16 AMD-APP.dbg (3581.0)"
+   },
+   {
+    "Name": "hiprtc0716.dll",
+    "Length": 1400320,
+    "Version": "7.15.2611.126",
+    "Product": "hiprtc 7.16 AMD-APP.dbg (3581.0)"
+   },
+   {
+    "Name": "migraphx-backend.dll",
+    "Length": 2515472,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX Plugin EP migraphx-backend"
+   },
+   {
+    "Name": "migraphx-hiprtc-driver.exe",
+    "Length": 423416,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx-hiprtc-driver.exe"
+   },
+   {
+    "Name": "migraphx.dll",
+    "Length": 50723336,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx.dll"
+   },
+   {
+    "Name": "migraphx_c.dll",
+    "Length": 633360,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx_c.dll"
+   },
+   {
+    "Name": "migraphx_device.dll",
+    "Length": 19052040,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx_device.dll"
+   },
+   {
+    "Name": "migraphx_gpu.dll",
+    "Length": 4962768,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx_gpu.dll"
+   },
+   {
+    "Name": "migraphx_onnx.dll",
+    "Length": 3872272,
+    "Version": "7.15.2611.126",
+    "Product": "AMD MIGraphX migraphx_onnx.dll"
+   },
+   {
+    "Name": "migraphx_rocmlir.dll",
+    "Length": 97074736,
+    "Version": "7.15.2611.126",
+    "Product": ""
+   },
+   {
+    "Name": "migraphx_triton.dll",
+    "Length": 113949704,
+    "Version": "7.15.2611.126",
+    "Product": ""
+   },
+   {
+    "Name": "onnxruntime_providers_migraphx.dll",
+    "Length": 658904,
+    "Version": "7.15.2611.126",
+    "Product": ""
+   },
+   {
+    "Name": "onnxruntime_providers_shared.dll",
+    "Length": 139712,
+    "Version": "7.15.2611.126",
+    "Product": "Microsoft? Windows? Operating System"
+   },
+   {
+    "Name": "problem_cache.json",
+    "Length": 3224439,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "tensilelite-host.dll",
+    "Length": 4703208,
+    "Version": "7.15.2611.126",
+    "Product": ""
+   },
+   {
+    "Name": "extop_gfx1150.co",
+    "Length": 41728,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltExtOpLibrary_gfx1150.dat.zlib",
+    "Length": 362,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltTransform_gfx1150.hsaco",
+    "Length": 289656,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "Kernels.so-000-gfx1150.hsaco",
+    "Length": 4053336,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 147693,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 8077,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 221680,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9636,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 259243,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9749,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 203621,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9097,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 142753,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 8114,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 212322,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9677,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 249719,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9781,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 193836,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9127,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 41443,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2995,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 47407,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3009,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 41074,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2939,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 31892,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2853,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 19734,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 15277,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 17889,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 14922,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 16374,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 14805,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 13365,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 5407,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 13380,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 5394,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 13385,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 5474,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 13426,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 5444,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 141492,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 8070,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 188490,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9478,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 247287,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 10225,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 211860,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9684,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 137695,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 8073,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 181195,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9484,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 235763,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 10230,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 205435,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 9680,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 58749,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3290,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 54972,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3164,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 47256,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3034,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 54363,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3243,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 27330,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2631,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 19771,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 15260,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 17825,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 14953,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 16226,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 14818,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 33397,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2877,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 38386,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2947,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 56513,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3090,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 38889,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3170,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 28021,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2775,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 41618,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3067,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 55537,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2995,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 34142,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 2950,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_lazy_gfx1150.dat.zlib",
+    "Length": 1298,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 15681,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3459,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 15780,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3469,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.co",
+    "Length": 15752,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3454,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.co",
+    "Length": 15654,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1150.dat.zlib",
+    "Length": 3465,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLiteLibrary_lazy_gfx1150_Mapping.dat.zlib",
+    "Length": 459,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "extop_gfx1151.co",
+    "Length": 41728,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltExtOpLibrary_gfx1151.dat.zlib",
+    "Length": 409,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltTransform_gfx1151.hsaco",
+    "Length": 289656,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "Kernels.so-000-gfx1151.hsaco",
+    "Length": 4045400,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 146955,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 8159,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 220376,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 9693,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 259698,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 9751,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 1099517,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 69971,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 142112,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 8115,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 460977,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 47500,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 250026,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 9827,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 1016418,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 71250,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 39970,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3082,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 41323,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2996,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 47462,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3006,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 41099,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2937,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 31888,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2852,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 19608,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 15276,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 17869,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 14922,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 16290,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 14794,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 13433,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5410,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 13428,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5396,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 13419,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5476,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 13470,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5447,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 141062,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 8142,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 188766,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 9454,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 247112,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 10172,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 1037107,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 69919,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 137806,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 8100,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 425081,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 47630,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 238126,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 10229,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 969117,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 70901,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 55250,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3168,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 47434,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3037,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 54357,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3242,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 27287,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2634,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 19555,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 15254,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 17836,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 14953,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 16234,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 14824,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 33411,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2879,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 38418,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2950,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 56560,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3094,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 38855,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3178,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 28063,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2781,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 41607,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3074,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 55601,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 3002,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 34155,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 2956,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_lazy_gfx1151.dat.zlib",
+    "Length": 1297,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 15669,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5549,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 242601,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 22962,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.co",
+    "Length": 15721,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 5489,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.co",
+    "Length": 388179,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1151.dat.zlib",
+    "Length": 28611,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLiteLibrary_lazy_gfx1151_Mapping.dat.zlib",
+    "Length": 466,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "extop_gfx1152.co",
+    "Length": 41728,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltExtOpLibrary_gfx1152.dat.zlib",
+    "Length": 448,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltTransform_gfx1152.hsaco",
+    "Length": 289656,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "Kernels.so-000-gfx1152.hsaco",
+    "Length": 4053336,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 146953,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 8161,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 221623,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9693,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 259789,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9769,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 203865,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9088,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 142377,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 8166,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 212805,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9693,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 249484,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9770,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 194561,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9098,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 41174,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3001,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 47408,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3014,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 41183,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2943,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 32033,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2857,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 19595,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 15283,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 17832,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 14926,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 16325,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 14789,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 13383,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 5411,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 13380,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 5396,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 13372,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 5476,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 13461,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 5447,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 141997,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 8092,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 189389,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9459,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 247754,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 10195,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 213105,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9757,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 137143,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 8080,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 181380,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9468,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 237426,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 10203,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 206296,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 9710,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 54997,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3168,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 47213,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3037,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 54830,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3239,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 27310,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2633,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 19567,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 15263,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 17806,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 14958,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 16241,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 14819,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 33395,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2877,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 38371,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2947,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 56552,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3089,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 38854,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3172,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 28065,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2780,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 41606,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3071,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 55588,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3001,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 34148,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 2953,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_lazy_gfx1152.dat.zlib",
+    "Length": 1274,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 15711,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3465,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 15798,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3471,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.co",
+    "Length": 15793,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3458,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.co",
+    "Length": 15679,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1152.dat.zlib",
+    "Length": 3470,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLiteLibrary_lazy_gfx1152_Mapping.dat.zlib",
+    "Length": 455,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "extop_gfx1153.co",
+    "Length": 41728,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltExtOpLibrary_gfx1153.dat.zlib",
+    "Length": 486,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltTransform_gfx1153.hsaco",
+    "Length": 289656,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "Kernels.so-000-gfx1153.hsaco",
+    "Length": 4053336,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 147853,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 8124,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 220996,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9760,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 259194,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9736,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 204019,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_Aux_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9084,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 142146,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 8127,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 211234,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9759,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 249957,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9741,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 194262,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_BB_HA_Bias_SAV_UA_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9089,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 41220,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2996,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 47474,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3009,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 41095,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2939,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 31895,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_SAV_UA_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2854,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 19654,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 15279,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 17825,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 14928,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 16209,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_BB_SB_HA_Bias_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 14801,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 13433,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5412,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 13434,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5397,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 13437,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5475,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 13471,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_DD_DD_UA_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5447,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 142116,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 8140,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 189398,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9456,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 246849,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 10176,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 213287,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_Aux_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9727,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 137905,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 8128,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 181951,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 9444,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 237750,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 10179,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 348578,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 14218,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 55024,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3169,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 47363,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3040,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 54362,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3240,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 27286,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2633,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 19560,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 15258,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 17846,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 14947,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 16291,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 14821,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 33410,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2881,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 38380,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2947,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 56549,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3089,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 38849,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_I8I8_HA_SAV_UA_Type_I8I8_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3171,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 28011,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2776,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 41599,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3071,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 55538,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 3000,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 34029,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_I8I8_II8_HA_SAV_UA_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 2954,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_lazy_gfx1153.dat.zlib",
+    "Length": 1273,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 15633,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5550,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 15705,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5506,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.co",
+    "Length": 15692,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5488,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.co",
+    "Length": 15597,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_SS_SS_HA_Bias_SAV_UA_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1153.dat.zlib",
+    "Length": 5600,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLiteLibrary_lazy_gfx1153_Mapping.dat.zlib",
+    "Length": 458,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "extop_gfx1170.co",
+    "Length": 41728,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltExtOpLibrary_gfx1170.dat.zlib",
+    "Length": 539,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "hipblasltTransform_gfx1170.hsaco",
+    "Length": 289656,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "Kernels.so-000-gfx1170.hsaco",
+    "Length": 4053336,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1170.co",
+    "Length": 908596,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1170.dat.zlib",
+    "Length": 59260,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1170.co",
+    "Length": 1465440,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_HH_HA_Bias_SAV_UA_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1170.dat.zlib",
+    "Length": 88702,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1170.co",
+    "Length": 909098,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx1170.dat.zlib",
+    "Length": 59305,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1170.co",
+    "Length": 1414611,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_HH_SH_HA_Bias_SAV_UA_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1170.dat.zlib",
+    "Length": 85133,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLibrary_lazy_gfx1170.dat.zlib",
+    "Length": 612,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "TensileLiteLibrary_lazy_gfx1170_Mapping.dat.zlib",
+    "Length": 121,
+    "Version": null,
+    "Product": null
+   },
+   {
+    "Name": "StoreLogo.scale-200.png",
+    "Length": 1502,
+    "Version": null,
+    "Product": null
+   }
+  ],
+  "note": "exact subpath probe"
+ },
+ "winml_venv": {
+  "present": true,
+  "packages": {
+   "onnxruntime-windowsml": "1.25.2.202605110140",
+   "radeon-ort": "0.1.0",
+   "onnxruntime-directml": null
+  },
+  "returncode": 0
+ },
+ "python_environments": [
+  {
+   "env": "rocm102",
+   "present": true,
+   "python": "<repo>\\.runtime\\rocm102\\venv\\Scripts\\python.exe",
+   "packages": [
+    "amd-torch-device-gfx1100==2.15.0+rocm10.2.0",
+    "numpy==2.5.3",
+    "rocm-sdk-core==10.2.0",
+    "torch==2.15.0+rocm10.2.0"
+   ]
+  },
+  {
+   "env": "mineru",
+   "present": true,
+   "python": "<repo>\\.runtime\\mineru\\venv\\Scripts\\python.exe",
+   "packages": [
+    "mineru==4.2.3",
+    "numpy==2.5.5",
+    "onnx==1.23.2",
+    "onnxruntime-directml==1.24.4",
+    "rocm-sdk-core==10.2.0",
+    "torch==2.15.0+rocm10.2.0"
+   ]
+  },
+  {
+   "env": "system-python",
+   "present": true,
+   "python": "<home>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+   "packages": [
+    "jsonschema==4.26.0"
+   ]
+  }
+ ],
+ "cpp_toolchain": {
+  "cmake": [],
+  "ninja": [],
+  "cl": [],
+  "vswhere": []
+ },
+ "gpu_process_check": {
+  "note": "candidate GPU-consuming processes at collection time (self excluded)",
+  "processes": []
+ },
+ "storage": {
+  "drive": "C:\\",
+  "free_bytes": 321042853888,
+  "total_bytes": 998953185280
+ },
+ "rocm102_physical_sanity": {
+  "status": "EXECUTED",
+  "run_id": "FIN012-M01-HW01-20261203T103437Z",
+  "returncode": 0,
+  "stdout_tail": "verdict=PASS\n  [PASS] torch.version.hip_present: torch.version.hip = '7.17.26434'\n  [PASS] device.arch_is_gfx1100: gcnArchName = 'gfx1100'\n  [PASS] memory.write_read_roundtrip: arange(4096) copied back intact\n  [PASS] matmul.tensor_on_gpu: result device = cuda:0\n  [PASS] matmul.fp32_matches_cpu_reference: relative max abs error = 8.676e-07 (tolerance 1e-5)\n  [PASS] matmul.repeatable_bitwise: two identical runs are bitwise equal\n  [PASS] matmul.fp16_runs_on_gpu: fp16 relative max abs error = 2.936e-04\n  [PASS] matmul.bf16_runs_on_gpu: bf16 relative max abs error = 2.344e-03\n  [PASS] conv2d.runs_and_matches: conv2d relative max abs error = 1.875e-07\n  [PASS] attention.sdpa_runs_and_matches: sdpa max abs error = 6.587e-07\n  [PASS] sync.sustained_loop: 20 iterations synchronised in 0.033 s\ndevice=AMD Radeon RX 7900 XTX arch=gfx1100\nWROTE <repo>\\evidence\\FIN001\\FIN012_FULL\\M01_ROCM102_SANITY.json\n",
+  "stderr_tail": "MIOpen: Warning [ParseAndLoadDb] File is unreadable: \"<repo>\\\\.runtime\\\\rocm102\\\\venv\\\\Lib\\\\site-packages\\\\_rocm_sdk_libraries\\\\bin\\\\gfx110060.HIP.fdb.txt\"\n",
+  "wrote": "evidence/FIN001/FIN012_FULL/M01_ROCM102_SANITY.json"
+ },
+ "sustained_gpu_10min": {
+  "status": "PASS",
+  "duration_s": 600,
+  "result": {
+   "device": "AMD Radeon RX 7900 XTX",
+   "gcn_arch_name": "gfx1100",
+   "iterations": 493184,
+   "elapsed_s": 600.0,
+   "iters_per_s": 821.972,
+   "max_memory_allocated_bytes": 150994944,
+   "errors": [],
+   "bitwise_repeat_probe": true
+  },
+  "stderr_tail": ""
+ },
+ "env_lock_diff": {
+  "status": "DIFFED",
+  "lock_sha256": "f47958a44433b567e7b857303eba3316c87722b0df2614b186b6590bbf6f7d36",
+  "drift": "NONE (os_build comparator fixed pre-commit; build 26300.9974 matches lock)"
+ },
+ "post_collection_fixes": [
+  "winml_venv probe path corrected to .runtime/upstream/radeon-ep/.venv-winml and re-probed pre-commit; physical sections unchanged",
+  "env_lock_diff os_build comparator bug fixed pre-commit (string extraction); driver/EP diff logic unchanged, result NONE"
+ ]
+}

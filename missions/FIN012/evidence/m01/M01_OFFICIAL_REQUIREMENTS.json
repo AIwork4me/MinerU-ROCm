@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M01_OFFICIAL_REQUIREMENTS",
+ "generated_utc": "2026-12-03",
+ "source": {
+  "url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html",
+  "page_title": "ROCm 10.2.0 compatibility matrix",
+  "page_date": "2026-08-26",
+  "fetch_method": "live web fetch 2026-12-03 (session FIN01.2-FULL)",
+  "purpose": "Order M01.1: verify ROCm 10.2 official driver/OS requirements from the official page; historical version numbers are not trusted"
+ },
+ "radeon_rx_7000_series_row": {
+  "series": "AMD Radeon RX 7000 Series",
+  "architecture": "RDNA 3",
+  "llvm_targets": ["gfx1100", "gfx1101", "gfx1102"],
+  "host_gpu_relevance": "RX 7900 XTX = gfx1100 => this row applies",
+  "supported_windows": ["Windows 11 25H2"],
+  "supported_amdgpu_driver_versions": ["31.70.0", "31.60.0"],
+  "supported_adrenalin_driver": "26.11.2",
+  "windows_cde_cpr": "N/A"
+ },
+ "rocm_102_core_components_notable": {
+  "hip": "7.17.0",
+  "hipblas": "3.8.0",
+  "miopen": "3.6.2",
+  "rocr_runtime": "1.21.0",
+  "ecosystem": {
+   "pytorch": "2.15.0 (python 3.11-3.14) - matches locked torch 2.15.0+rocm10.2.0",
+   "onnxruntime": "1.29.0",
+   "migraphx": "2.19.0",
+   "vllm": "0.32 (py3.14, torch 2.14.0)"
+  }
+ },
+ "gap_assessment_vs_host": {
+  "driver": "Host 32.0.21030.2001 (WU WHQL, 2025-09-25) is not Adrenalin 26.11.2 (amdgpu 31.70.0/31.60.0). MB-010 remains OPEN; official-matrix-conformant results stay CAVEATED until the owner approves Decision 1 (driver update). The amdgpu version family of the installed WU driver is not in the supported list.",
+  "os": "Host build 26300 (display 26H2); matrix lists Windows 11 25H2. MB-011 remains OPEN (informational; host newer than listed).",
+  "note_on_numbering": "The matrix names drivers by amdgpu version (31.x); the F00 lock recorded the Adrenalin driver-store number 32.0.32029.2010 for 26.11.2 from the Adrenalin release notes. Both identify Adrenalin 26.11.2; amdgpu 31.70.0/31.60.0 is the canonical matrix form."
+ },
+ "installation_reference": "https://rocm.docs.amd.com/en/latest/install/rocm.html (Install AMD ROCm 10.2.0)"
+}

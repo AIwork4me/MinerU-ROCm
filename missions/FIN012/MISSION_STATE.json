@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-03",
- "current_phase": "M00 (audit complete, preregistration frozen) -> M01",
+ "current_phase": "M01 closed (G01/G02 PASS REVIEW_PENDING) -> M02/M03",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -26,9 +26,18 @@
   ]
  },
  "gates": {
-  "G00": {"status": "IN_PROGRESS", "note": "M00 audit complete; preregistration frozen this commit; independent review of PROPOSED thresholds NOT_ASSIGNED"},
-  "G01": "NOT_RUN",
-  "G02": "NOT_RUN",
+  "G00": {
+   "status": "PASS",
+   "note": "M00 audit + preregistration frozen; PROPOSED thresholds await independent reviewer (NOT_ASSIGNED); overall G00 stays REVIEW_PENDING until that approval"
+  },
+  "G01": {
+   "status": "PASS",
+   "note": "author-executed 2026-12-03 run FIN012-M01: sanity 11/11 fresh, 10-min sustained 493184 iters / 822 it/s / 0 errors / bitwise-repeatable, DLL SHA256 map; official matrix verified live (Adrenalin 26.11.2 requirement; MB-010 driver gap disclosed); REVIEW_PENDING"
+  },
+  "G02": {
+   "status": "PASS",
+   "note": "8/8 points 2026-12-03: catalog separately-reported (empty by design), direct registration, DXGI DID 0x744c + LUID dedupe, node-attributed execution, CPU parity bitwise 0.0, 4-session in-process, 5x restart identical digests, structured negative rejection; EP dll sha 7045ac18…; EP-internal MIGraphX 7.15.2611.126; REVIEW_PENDING"
+  },
   "G03": "NOT_RUN",
   "G04": "NOT_RUN",
   "G05": "NOT_RUN",

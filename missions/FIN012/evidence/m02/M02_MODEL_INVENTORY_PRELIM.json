@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M02_MODEL_INVENTORY_PRELIM",
+ "generated_utc": "2026-12-03",
+ "status": "PRELIMINARY — on-disk identity + hashes frozen now from the actual model store; call-site/shape/dtype/operator mapping (the full M02.1 execution graph) regenerates from MinerU 4.2.3 installed source in the M02.1 step and then hard-freezes MODEL_LOCK.",
+ "mineru_version": "4.2.3 (venv pip list)",
+ "onnx_tree_commit": "de70e917d417d8bdee7b985f9431d52b35efcd23 (huggingface tree cache, MinerU-4_models_onnx)",
+ "store_paths_redacted": "models/MinerU-4_models_onnx (repo .runtime/mineru/models) + home/models twin",
+ "onnx_small_models": {
+  "layout": {"file": "Layout/PP-DocLayoutV2/inference.onnx", "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac", "bytes": 213963712, "config_sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"},
+  "mfr": {"file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx", "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193", "bytes": 591263297, "config_sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"},
+  "ocr_rec": {"file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx", "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634", "bytes": 21159378},
+  "ocr_det": {"file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx", "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8", "bytes": 1780590, "config_sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"},
+  "seal_det": {"file": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx", "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0", "bytes": 4769171, "config_sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"},
+  "table_cls": {"file": "Table/PP-LCNet_x1_0_table_cls.onnx", "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949", "bytes": 6776877},
+  "slanet": {"file": "Table/slanet-plus.onnx", "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69", "bytes": 7758650},
+  "table_unet": {"file": "Table/unet.onnx", "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20", "bytes": 8335007}
+ },
+ "vlm_gguf": {
+  "weights": {"file": "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf", "sha256": "3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7", "bytes": 531066496},
+  "mmproj": {"file": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf", "sha256": "b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8", "bytes": 709409600},
+  "note": "on-disk identity equals the predecessor B04/R08 pinned set; M03.1 must still confirm this is the officially recommended VLM for MinerU 4.2.3 from its own source/config"
+ },
+ "denominator_note": "Exactly 8 learned ONNX components on disk, matching the historical table; M02.1 must still prove from source that no additional learned model participates in any tier (order M02.1 forbids pre-fixing the denominator at eight to hide models)."
+}
