@@ -57,7 +57,7 @@ int main() {
     HIP_CHECK(hipFree(dx)); HIP_CHECK(hipFree(dy)); HIP_CHECK(hipFree(do_));
     delete[] hx; delete[] hy; delete[] ho;
 
-    std::printf("TC05_OK arch=%s gfx=%x max_err=%.3e tolerance=1e-4\n",
-                prop.gcnArchName, prop.gcnArch, max_err);
+    std::printf("TC05_OK arch=%s max_err=%.3e tolerance=1e-4\n",
+                prop.gcnArchName, max_err);
     return (prop.gcnArchName[0] != '\0' && max_err < 1e-4) ? 0 : 1;
 }

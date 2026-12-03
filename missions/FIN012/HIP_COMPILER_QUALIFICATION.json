@@ -1,0 +1,10 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_HIP_COMPILER_QUALIFICATION",
+ "compiler": "hipcc 7.17.26434-2a0e6e6771 (AMD clang 24.0.0git) from rocm102 wheels, MSVC lld-link host",
+ "target": "gfx1100 via --offload-arch=gfx1100 (hipcc default gfx906-class is NOT runnable on gfx1100 - recorded gotcha)",
+ "test": "TC05 saxpy kernel, 2^20 elements, GPU vs CPU double-precision reference",
+ "result": "PASS \u2014 arch=gfx1100, max_err=0.000e+00 (bitwise), exit 0",
+ "runtime_note": "exe needs _rocm_sdk_core/bin + _rocm_sdk_libraries/bin on PATH (amdhip64_7.dll); scripted in run_tc_qual.ps1",
+ "evidence": "missions/FIN012/host_remediation/toolchain_qual/results/CPP_TOOLCHAIN_QUALIFICATION.json"
+}

@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CPP_TOOLCHAIN_LOCK",
+ "frozen_utc": "2026-12-03T15:55:00Z",
+ "msvc": {
+  "version": "19.44.35230 (toolset 14.44.35207, v143)",
+  "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+  "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226"
+ },
+ "windows_sdk": "10.0.26100.0 (VCTools recommended; INCLUDE/LIB captured in qualification developer_env)",
+ "cmake": {
+  "version": "3.31.6-msvc6",
+  "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+  "sha256": "6fe2e6431b45cf32b9b2f3e50a8efae046a2366eb34d0fb36da027cf56102aec"
+ },
+ "ninja": {
+  "version": "1.12.1",
+  "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe",
+  "sha256": "ff29bcb5f547174bae6b73c84278cce9b674e8ebc2f3c3926ab21030b33f34b8"
+ },
+ "clang_hip_lane": {
+  "version": "AMD clang 24.0.0git (ROCm llvm-project bdc35841)",
+  "exe": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\lib\\llvm\\bin\\clang.exe",
+  "sha256": "32a72776f01c1b23f28863b05cf714c7fdda30c5a88793b90ffe4077516d2f17",
+  "source": "rocm102 wheels _rocm_sdk_core (hipcc 7.17.26434-2a0e6e6771)"
+ },
+ "hipcc": {
+  "version": "HIP 7.17.26434-2a0e6e6771",
+  "bat": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Lib\\site-packages\\_rocm_sdk_core\\bin\\hipcc.bat"
+ },
+ "msbuild": {
+  "version": "17.14",
+  "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\MSBuild\\Current\\Bin\\amd64\\MSBuild.exe"
+ },
+ "notes": [
+  "standalone LLVM/Clang not installed system-wide; the HIP-lane AMD clang serves TC04 and all HIP builds (representative of the actual build route)",
+  "environment bring-up: missions/FIN012/host_remediation/vsdev.ps1 (vcvars64 import)",
+  "final TC05 re-verification on the post-driver platform happens in P0.04 requalification"
+ ]
+}

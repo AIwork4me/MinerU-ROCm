@@ -1,0 +1,10 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CPP_TOOLCHAIN_INSTALLATION",
+ "installed_utc": "2026-12-03T15:55:00Z",
+ "route": "winget Microsoft.VisualStudio.2022.BuildTools 17.14.45 (official source; installer vs_BuildTools.exe sha256 310c13b8238876afb4e823a91112230ee2d2c5a45c431d4062af7aadedff9c4c4c, hash verified by winget)",
+ "workload": "Microsoft.VisualStudio.Workload.VCTools --includeRecommended (--quiet --wait --norestart)",
+ "owner_authorization": "order v1.1 \u00a70.1 MB-005 (UAC consent granted by owner, attempt 3, 2026-12-03)",
+ "logs": "missions/FIN012/host_remediation/logs/winget_vs_buildtools_install*.log (3 attempts; 1-2 exit 1602 UAC unanswered, 3 success)",
+ "result": "\u5df2\u6210\u529f\u5b89\u88c5 / WINGET_EXIT=0; component discovery + TC01-TC05 execution confirm"
+}

@@ -5,7 +5,8 @@
 # Exit 0 only if every selected test passes.
 param(
     [switch]$WithHip,
-    [string]$HipCompiler = 'hipcc'
+    [string]$HipCompiler = 'hipcc',
+    [string]$ClangPath = 'clang++'
 )
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
@@ -22,5 +23,6 @@ foreach ($line in $envOut) {
 }
 
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\toolchain_qual\run_tc_qual.ps1" `
-    -OutDir "$here\toolchain_qual\results" $(if ($WithHip) { '-WithHip' })
+    -OutDir "$here\toolchain_qual\results" -ClangPath $ClangPath `
+    $(if ($WithHip) { '-WithHip' }) $(if ($WithHip) { '-HipCompiler'; $HipCompiler })
 exit $LASTEXITCODE

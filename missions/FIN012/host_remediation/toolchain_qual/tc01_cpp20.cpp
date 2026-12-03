@@ -11,7 +11,9 @@ int main() {
     static_assert(square(7) == 49);
     int acc = 0;
     for (auto [x, y] : pts) acc += square(x) + square(y);
-    const bool ok = (acc == 91) && (sizeof(std::string_view) == 8);
+    // MSVC x64: string_view = pointer + size = 16 bytes (gcc ABI also 16;
+    // only 32-bit builds differ). Assert the pointer-size-relative layout.
+    const bool ok = (acc == 91) && (sizeof(std::string_view) == 2 * sizeof(void *));
     std::printf("TC01_OK acc=%d sv=%zu\n", acc, sizeof(std::string_view));
     return ok ? 0 : 1;
 }

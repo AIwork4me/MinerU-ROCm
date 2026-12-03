@@ -3,8 +3,9 @@
 # cl/link/cmake/ninja/clang are on PATH. Emits CPP_TOOLCHAIN_QUALIFICATION.json.
 param(
     [string]$OutDir = "$PSScriptRoot\results",
-    [switch]$WithHip,           # also run TC05 (requires hipcc on PATH)
-    [string]$HipCompiler = "hipcc"
+    [switch]$WithHip,           # also run TC05 (requires hipcc available)
+    [string]$HipCompiler = "hipcc",
+    [string]$ClangPath = "clang++"   # wheel clang++ recommended (see verify script)
 )
 $ErrorActionPreference = 'Continue'
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
@@ -26,7 +27,8 @@ $results = [ordered]@{
 
 function Add-Test([string]$Id, [bool]$Pass, [string]$Detail) {
     $results.tests += [ordered]@{ id = $Id; pass = $Pass; detail = $Detail }
-    Write-Host ("{0} {1}: {2}" -f ($Pass ? 'PASS' : 'FAIL'), $Id, $Detail)
+    $verdict = 'FAIL'; if ($Pass) { $verdict = 'PASS' }
+    Write-Host ("{0} {1}: {2}" -f $verdict, $Id, $Detail)
 }
 
 function Run-Exe([string]$Path, [string]$ExpectPrefix) {
@@ -67,18 +69,24 @@ if ($LASTEXITCODE -eq 0) {
 } else { Add-Test 'TC03_cmake_ninja' $false (Get-Content "$OutDir\tc03_configure.log" -Raw) }
 
 # TC04 — Clang/LLVM
-& clang++ -std=c++20 -Werror "$PSScriptRoot\tc04_clang.cpp" -o "$OutDir\tc04.exe" 2>&1 |
+& $ClangPath -std=c++20 -Werror "$PSScriptRoot\tc04_clang.cpp" -o "$OutDir\tc04.exe" 2>&1 |
     Out-File "$OutDir\tc04_build.log"
 if ($LASTEXITCODE -eq 0) {
     $r = Run-Exe "$OutDir\tc04.exe" 'TC04_OK'
     Add-Test 'TC04_clang' $r.pass $r.detail
 } else { Add-Test 'TC04_clang' $false (Get-Content "$OutDir\tc04_build.log" -Raw) }
 
-# TC05 — HIP kernel on gfx1100 vs CPU reference
+# TC05 — HIP kernel on gfx1100 vs CPU reference (explicit offload arch:
+# hipcc's default target is gfx906-class, which will not run on gfx1100)
 if ($WithHip) {
-    & $HipCompiler -O2 "$PSScriptRoot\tc05_hip.hip" -o "$OutDir\tc05.exe" 2>&1 |
+    & $HipCompiler --offload-arch=gfx1100 -O2 "$PSScriptRoot\tc05_hip.hip" -o "$OutDir\tc05.exe" 2>&1 |
         Out-File "$OutDir\tc05_build.log"
     if ($LASTEXITCODE -eq 0) {
+        # runtime needs amdhip64_7.dll etc. from the rocm102 wheels; derive
+        # the bin dirs from the hipcc location itself (.../_rocm_sdk_core/bin)
+        $coreBin = Split-Path $HipCompiler
+        $libsBin = $coreBin -replace '_rocm_sdk_core\\bin$', '_rocm_sdk_libraries\bin'
+        $env:PATH = "$coreBin;$libsBin;$env:PATH"
         $r = Run-Exe "$OutDir\tc05.exe" 'TC05_OK'
         Add-Test 'TC05_hip_gfx1100' $r.pass $r.detail
     } else { Add-Test 'TC05_hip_gfx1100' $false (Get-Content "$OutDir\tc05_build.log" -Raw) }
@@ -87,4 +95,5 @@ if ($WithHip) {
 $results | ConvertTo-Json -Depth 6 | Out-File "$OutDir\CPP_TOOLCHAIN_QUALIFICATION.json" -Encoding utf8
 Write-Host "wrote $OutDir\CPP_TOOLCHAIN_QUALIFICATION.json"
 $failed = @($results.tests | Where-Object { -not $_.pass }).Count
-exit ($failed -gt 0 ? 1 : 0)
+$code = 0; if ($failed -gt 0) { $code = 1 }
+exit $code

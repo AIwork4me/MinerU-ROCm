@@ -1,0 +1,41 @@
+﻿{
+    "schema_version":  1,
+    "artifact_id":  "FIN012_CPP_TOOLCHAIN_QUALIFICATION",
+    "generated_utc":  "2026-12-03T05:22:47Z",
+    "developer_env":  {
+                          "cmake":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+                          "clang":  null,
+                          "INCLUDE":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\include;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\VS\\include;C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\ucrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\um;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\shared;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\winrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\cppwinrt",
+                          "cl":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+                          "link":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe",
+                          "LIB":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\lib\\10.0.26100.0\\ucrt\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\\\lib\\10.0.26100.0\\\\um\\x64",
+                          "ninja":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe"
+                      },
+    "tests":  [
+                  {
+                      "id":  "TC01_cpp20_msvc",
+                      "pass":  true,
+                      "detail":  "TC01_OK acc=91 sv=16"
+                  },
+                  {
+                      "id":  "TC02_winsdk",
+                      "pass":  true,
+                      "detail":  "TC02_OK arch=9 processors=24 pathlen=102 qpc_delta=1"
+                  },
+                  {
+                      "id":  "TC03_cmake_ninja",
+                      "pass":  true,
+                      "detail":  "TC03_OK cmake_ninja"
+                  },
+                  {
+                      "id":  "TC04_clang",
+                      "pass":  true,
+                      "detail":  "TC04_OK clang=24.0.0 libcpp=0"
+                  },
+                  {
+                      "id":  "TC05_hip_gfx1100",
+                      "pass":  true,
+                      "detail":  "TC05_OK arch=gfx1100 max_err=0.000e+00 tolerance=1e-4"
+                  }
+              ]
+}
