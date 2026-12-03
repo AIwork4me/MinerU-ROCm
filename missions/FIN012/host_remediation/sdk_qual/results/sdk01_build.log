@@ -1,0 +1,11 @@
+
+C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual>"C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Lib\site-packages\_rocm_sdk_devel\bin\hipcc" --offload-arch=gfx1100 -O2 C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual\sdk01_hip_kernel.hip -o C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual\results\sdk01.exe 
+hipcc.bat : clang: warning: argument unused during compilation: '--ld-path=C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.
+runtime\rocm102-devel\venv\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\lld-link.exe' [-Wunused-command-line-argument
+]
+所在位置 C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual\run_sdk_qual.ps1:85 字符: 1
++ & $hipcc --offload-arch=gfx1100 -O2 "$PSScriptRoot\sdk01_hip_kernel.h ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (clang: warning:...-line-argument]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

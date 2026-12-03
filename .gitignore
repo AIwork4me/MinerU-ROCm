@@ -36,5 +36,16 @@ missions/FIN012/host_remediation/toolchain_qual/results/*.exe
 missions/FIN012/host_remediation/toolchain_qual/results/*.obj
 missions/FIN012/host_remediation/logs/amd_setup_result*.log
 
+# A07: SDK qualification build outputs are regenerable; JSON+logs stay tracked
+missions/FIN012/host_remediation/sdk_qual/results/sdk04_build/
+missions/FIN012/host_remediation/sdk_qual/results/*.exe
+missions/FIN012/host_remediation/sdk_qual/results/*.obj
+
 missions/FIN012/evidence/m02/*.onnx
 missions/FIN012/host_remediation/logs/amd_setup_result*.log
+
+# A11: transform output model is regenerable (root02_routeB_standardize_transform.py)
+missions/FIN012/evidence/m02/pp_formulanet_plus_m_loopstd.onnx
+
+# A07: cl leaves .obj next to sources; regenerable
+missions/FIN012/host_remediation/sdk_qual/*.obj

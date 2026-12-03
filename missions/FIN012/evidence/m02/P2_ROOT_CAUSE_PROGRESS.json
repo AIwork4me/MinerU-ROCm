@@ -3,7 +3,6 @@
  "artifact_id": "FIN012_P2_ROOT_CAUSE_PROGRESS",
  "generated_utc": "2026-12-03T11:15:00Z",
  "mission_gate": "v1.1 §P2 (M02.2 source-level root cause closure) + v1.2 §A06 disposition (failures persist on new driver)",
-
  "ROOT-03_slanet_dynamic_tile": {
   "status": "ATTRIBUTED + MINIMAL REPRODUCER CONFIRMED (items 1-5 of the 12-item protocol)",
   "chain": [
@@ -14,9 +13,11 @@
    "5 proposed fix (two routes): (a) UPSTREAM: support dynamic repeats in parse_tile (lower to runtime broadcast/gather) — issue/PR candidate for AMD maintainers with the 20-line repro attached; (b) LOCAL graph transform: replace the Loop-implemented resize with static-computable equivalents (per fixed input bucket), subject to the full equivalence protocol (original/transformed graph, rules, numeric parity, real table-structure equality, boundary tests) — NOT attempted in this pass"
   ],
   "next": "items 6-11: red/green transform test, parity, full-model execution, real-document regression, perf impact, upstream submission",
-  "source_refs": ["migraphx_parse_tile.cpp (fetched, MIT-licensed, committed)", "AMDMIGraphX repo @ src/onnx/parse_tile.cpp"]
+  "source_refs": [
+   "migraphx_parse_tile.cpp (fetched, MIT-licensed, committed)",
+   "AMDMIGraphX repo @ src/onnx/parse_tile.cpp"
+  ]
  },
-
  "ROOT-02_mfr_loop_layout": {
   "status": "SOURCE LOCATED, MECHANISM IDENTIFIED (attribution pending loop-body tensor trace)",
   "chain": [
@@ -24,17 +25,34 @@
    "source: AMDMIGraphX src/include/migraphx/check_shapes.hpp standard-layout validator (MIGRAPHX_THROW at :278 current main); triggered when the ONNX Loop parser applies ops requiring contiguous row-major layout to loop-carried tensors whose MIGraphX instructions carry non-standard layouts (transpose/broadcast views)",
    "next: trace which mfr loop-carried instruction carries the non-standard layout (onnx graph walk of PP-FormulaNet_plus-M Loop bodies), then either an upstream layout-propagation fix candidate or a graph-local layout normalization (Insert Contiguous/Reshape) under the equivalence protocol"
   ],
-  "source_refs": ["migraphx_check_shapes.hpp (fetched, committed)"]
+  "source_refs": [
+   "migraphx_check_shapes.hpp (fetched, committed)"
+  ]
  },
-
  "ROOT-01_layout_access_violation": {
   "status": "QUEUED (next deep-dive)",
   "known": "0xC0000005 native AV inside the EP while executing PP-DocLayoutV2; persists across drivers (A06); predecessor F04 froze disable-all attribution",
   "planned": "graph-reduction minimizer to the smallest crashing subgraph (python/onnx route, no debugger needed for reduction); then map the minimal graph's op set against MIGraphX compile paths; VS Debugging Tools absent from current WinSDK (recorded — cdb not available; may add SDK Debuggers component later if native-stack capture becomes necessary)"
  },
-
  "tooling_state": {
   "hip_source_build": "BLOCKED on official HIP SDK (rocm102 wheels are runtime-only: no hipblas/rocblas headers/import libs/cmake configs; llama.cpp ggml-hip needs find_package(hip/hipblas/rocblas) >= 6.1). HIP SDK is within MB-005 authorization (official dev tools). Installer hub page is license-gated + Cloudflare for automation; documented switches -install / -install -log <path> per rocm install-on-windows docs. TODO: owner-assisted or retried download, then UAC install, then resume build_llamacpp_b9892_hip.ps1.",
   "onnx_tooling": "winml venv (onnx + onnxruntime-windowsml + EP direct registration) — proven sufficient for minimizers/reproducers"
+ },
+ "v1_3_update_2026_12_03": {
+  "ROOT-03": {
+   "status": "UPSTREAM CANDIDATE PREPARED (A10 Route A)",
+   "detail": "3-layer parse_tile candidate (literal / sym_eval-fixed rebasing open PR #5575 / runtime lowering via dimensions_of+dynamic_range+div/mod+gather) committed as root03_upstream_candidate/0001-*.patch - NOT compiled (no local MIGraphX build env); regression models t1-t4 with CPU oracles: t1 (runtime repeats in Loop) CPU PASS vs production-EP exact PARSE_TILE error (red/green pair); adjacent open PRs #5574/#5575 do NOT cover the loop-carried case; EP embeds develop snapshot post-2.19 (no public hash manifest)",
+   "production_ep_status": "UNFIXED (driver 32.0.32029.2010 still throws; candidate requires AMD build+servicing)"
+  },
+  "ROOT-02": {
+   "status": "MECHANISM ISOLATED + ROUTE B TRANSFORM VALIDATED TO NEXT BLOCKER",
+   "detail": "rejection site loop.hpp:58 check_shapes.standard() on Loop inputs; causal producer = transpose view into carried input (m1/m4 minimal repros reproduce exact production error, m2/m3/m5 green); failure mode = silent CPU fallback (920k node events CPU); Route B 0-copy Reshape wrappers (15 carried inputs): CPU parity PASS, loop-layout gate CLEARED, new distinct failure 'invalid vector subscript' remains -> separate attribution",
+   "production_ep_status": "UNFIXED (mfr still fully CPU-fallback; transform not yet GPU-green end-to-end)"
+  },
+  "ROOT-01": {
+   "status": "STILL QUEUED",
+   "detail": "F04 minimizer only probed full graph (rc=0, no crash - random feeds); re-run with real image feeds is the entry point"
+  },
+  "toolchain": "A07 CLOSED: rocm[devel] wheel SDK qualified (SDK01-06 PASS incl. hipblas/rocblas GEMM 0.0 rel-err on gfx1100, cmake roc:: targets); A08 source build SUCCEEDED (llama-server.exe 38582d16..., gfx1100, b9892) - A/B qualification pending"
  }
 }

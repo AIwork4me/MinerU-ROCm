@@ -1,0 +1,153 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROCM102_DEVELOPMENT_SDK_PROVENANCE",
+ "generated_utc": "2026-12-03T12:02:47Z",
+ "route": "A (official ROCm development wheels, whl-next index)",
+ "install_spec": "rocm[libraries,devel,device-gfx1100]==10.2.0",
+ "index_url": "https://stable.repo.amd.com/rocm/whl-next/",
+ "canonical_redirect_target": "https://stable.repo.amd.com/rocm/core/whl-next/",
+ "python": {
+  "version": "3.12.10",
+  "implementation": "CPython",
+  "venv": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv",
+  "isolation": "dedicated new venv; qualified MinerU/PyTorch environments untouched"
+ },
+ "publisher_authenticity": {
+  "official_checksum_published": false,
+  "detail": "No SHA256SUMS at index root (404 2026-12-03); no PEP503 #sha256= fragments on hrefs. Local SHA256 establishes artifact identity only; publisher authenticity rests on HTTPS TLS to stable.repo.amd.com."
+ },
+ "artifacts": [
+  {
+   "kind": "wheel",
+   "package": "rocm-sdk-core",
+   "filename": "rocm_sdk_core-10.2.0-py3-none-win_amd64.whl",
+   "version": "10.2.0",
+   "size_bytes": 829862637,
+   "sha256": "29bee175603f9fee6824027adf227a994be77e34d398f1700a817cbd17aa722f",
+   "source_url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-win_amd64.whl"
+  },
+  {
+   "kind": "wheel",
+   "package": "rocm-sdk-libraries",
+   "filename": "rocm_sdk_libraries-10.2.0-py3-none-win_amd64.whl",
+   "version": "10.2.0",
+   "size_bytes": 124764403,
+   "sha256": "68371e193500750f3b6b5f441097457c15204dc6edccd6dc808e8aa40c9d0ca6",
+   "source_url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-win_amd64.whl"
+  },
+  {
+   "kind": "wheel",
+   "package": "rocm-sdk-devel",
+   "filename": "rocm_sdk_devel-10.2.0-py3-none-win_amd64.whl",
+   "version": "10.2.0",
+   "size_bytes": 672529822,
+   "sha256": "96715919ce8089884c0e2c799f4934fefc80e41712a199fcfdd0fb4bc76f3566",
+   "source_url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-devel/rocm_sdk_devel-10.2.0-py3-none-win_amd64.whl"
+  },
+  {
+   "kind": "wheel",
+   "package": "rocm-sdk-device-gfx1100",
+   "filename": "rocm_sdk_device_gfx1100-10.2.0-py3-none-win_amd64.whl",
+   "version": "10.2.0",
+   "size_bytes": 214012344,
+   "sha256": "3b7e70b6ac994570c3167efd1347501c05fdce81a0c1a52b5befd83a4cab13c7",
+   "source_url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1100/rocm_sdk_device_gfx1100-10.2.0-py3-none-win_amd64.whl"
+  },
+  {
+   "kind": "sdist-meta",
+   "package": "rocm",
+   "filename": "rocm-10.2.0.tar.gz",
+   "version": "10.2.0",
+   "size_bytes": 29416,
+   "sha256": "1ed367cf6fcaeb183ac2cb930605320c6486888881b7d523c998f521f328f027",
+   "source_url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.2.0.tar.gz"
+  }
+ ],
+ "sdk_layout": {
+  "core": {
+   "dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_core",
+   "exists": true,
+   "manifest": {
+    "version": "10.2.0"
+   }
+  },
+  "libraries": {
+   "dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_libraries",
+   "exists": true
+  },
+  "devel": {
+   "dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel",
+   "exists": true,
+   "manifest": {
+    "version": "10.2.0"
+   }
+  },
+  "device_gfx1100": {
+   "dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_device_gfx1100",
+   "exists": false
+  }
+ },
+ "key_artifacts": {
+  "hip_include": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\include\\hip\\hip_runtime.h",
+   "exists": true
+  },
+  "hipblas_header": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\include\\hipblas\\hipblas.h",
+   "exists": true
+  },
+  "rocblas_header": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\include\\rocblas\\rocblas.h",
+   "exists": true
+  },
+  "amdhip64_import_lib": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\amdhip64.lib",
+   "exists": true
+  },
+  "hipblas_import_lib": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\hipblas.lib",
+   "exists": true
+  },
+  "rocblas_import_lib": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\rocblas.lib",
+   "exists": true
+  },
+  "cmake_hip_config": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\cmake\\hip\\hip-config.cmake",
+   "exists": true
+  },
+  "cmake_hipblas_config": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\cmake\\hipblas\\hipblas-config.cmake",
+   "exists": true
+  },
+  "cmake_rocblas_config": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\cmake\\rocblas\\rocblas-config.cmake",
+   "exists": true
+  },
+  "hipcc_bat": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\bin\\hipcc.bat",
+   "exists": true
+  },
+  "hipcc_exe": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\bin\\hipcc.exe",
+   "exists": true
+  },
+  "clang_exe": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\llvm\\bin\\clang.exe",
+   "exists": true
+  },
+  "clang_pp_exe": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\llvm\\bin\\clang++.exe",
+   "exists": true
+  },
+  "device_bitcode_dir": {
+   "path": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\llvm\\amdgcn\\bitcode",
+   "exists": true
+  }
+ },
+ "compiler_identity": {
+  "hipcc_version_output": "HIP version: 7.17.26434-2a0e6e6771\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\llvm\\bin",
+  "returncode": 0,
+  "clang_version_output": "AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102-devel\\venv\\Lib\\site-packages\\_rocm_sdk_devel\\lib\\llvm\\bin"
+ }
+}

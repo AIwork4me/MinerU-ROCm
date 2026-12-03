@@ -1,0 +1,10 @@
+-- HIP: Using hipcc from relative path: C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/rocm102-devel/venv/Lib/site-packages/_rocm_sdk_devel/bin/hipcc.exe
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- HIP: Using hipcc from relative path: C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/rocm102-devel/venv/Lib/site-packages/_rocm_sdk_devel/bin/hipcc.exe
+-- HIP version: 7.17.26434
+-- HIP compiler: clang
+-- hipblas include: C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/rocm102-devel/venv/Lib/site-packages/_rocm_sdk_devel/include
+-- rocblas include: C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/rocm102-devel/venv/Lib/site-packages/_rocm_sdk_devel/include
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/Users/Rocm/Desktop/Job/MinerU-ROCm/missions/FIN012/host_remediation/sdk_qual/results/sdk04_build

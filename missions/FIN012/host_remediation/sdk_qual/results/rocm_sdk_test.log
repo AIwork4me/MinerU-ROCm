@@ -1,0 +1,57 @@
+NOTE: Skipping profiler tests (not installed)
+testCLI (rocm_sdk.tests.base_test.ROCmBaseTest.testCLI) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk --help
+ok
+testTargets (rocm_sdk.tests.base_test.ROCmBaseTest.testTargets) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk targets
+ok
+testVersion (rocm_sdk.tests.base_test.ROCmBaseTest.testVersion) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk version
+ok
+test_initialize_process_check_version (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_check_version) ... ok
+test_initialize_process_check_version_asterisk (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_check_version_asterisk) ... ok
+test_initialize_process_check_version_mismatch (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_check_version_mismatch) ... ok
+test_initialize_process_check_version_mismatch_warning (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_check_version_mismatch_warning) ... ok
+test_initialize_process_check_version_pattern (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_check_version_pattern) ... ok
+test_initialize_process_env_preload_1 (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_env_preload_1) ... ok
+test_initialize_process_env_preload_2_comma (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_env_preload_2_comma) ... ok
+test_initialize_process_env_preload_2_semi (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_env_preload_2_semi) ... ok
+test_initialize_process_preload_libraries (rocm_sdk.tests.base_test.ROCmBaseTest.test_initialize_process_preload_libraries) ... ok
+testConsoleScripts (rocm_sdk.tests.core_test.ROCmCoreTest.testConsoleScripts) ... 
+  testConsoleScripts (rocm_sdk.tests.core_test.ROCmCoreTest.testConsoleScripts) [Check console-script hipconfig] ... ERROR
+testInstallationLayout (rocm_sdk.tests.core_test.ROCmCoreTest.testInstallationLayout)
+The `rocm_sdk` and core module must be siblings on disk. ... ok
+testPreloadLibraries (rocm_sdk.tests.core_test.ROCmCoreTest.testPreloadLibraries) ... ok
+testSharedLibrariesLoad (rocm_sdk.tests.core_test.ROCmCoreTest.testSharedLibrariesLoad) ... ok
+testConsoleScripts (rocm_sdk.tests.libraries_test.ROCmLibrariesTest.testConsoleScripts) ... ok
+testInstallationLayout (rocm_sdk.tests.libraries_test.ROCmLibrariesTest.testInstallationLayout)
+The `rocm_sdk` and libraries module must be siblings on disk. ... ok
+testSharedLibrariesLoad (rocm_sdk.tests.libraries_test.ROCmLibrariesTest.testSharedLibrariesLoad) ... ok
+testCLIPathBin (rocm_sdk.tests.devel_test.ROCmDevelTest.testCLIPathBin) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --bin
+ok
+testCLIPathCMake (rocm_sdk.tests.devel_test.ROCmDevelTest.testCLIPathCMake) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --cmake
+ok
+testCLIPathRoot (rocm_sdk.tests.devel_test.ROCmDevelTest.testCLIPathRoot) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --root
+ok
+testCLIUsesDevelRootPath (rocm_sdk.tests.devel_test.ROCmDevelTest.testCLIUsesDevelRootPath) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --root
+++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\hipconfig.exe' --rocmpath
+ok
+testInstallationLayout (rocm_sdk.tests.devel_test.ROCmDevelTest.testInstallationLayout)
+The `rocm_sdk` and devel module must be siblings on disk. ... ok
+testLibrariesMirroredIntoDevel (rocm_sdk.tests.devel_test.ROCmDevelTest.testLibrariesMirroredIntoDevel)
+Every file in the libraries platform tree must also appear in the ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --root
+ok
+testRootLLVMSymlinkExists (rocm_sdk.tests.devel_test.ROCmDevelTest.testRootLLVMSymlinkExists) ... skipped 'root LLVM symlink only exists on Linux'
+testSharedLibrariesLoad (rocm_sdk.tests.devel_test.ROCmDevelTest.testSharedLibrariesLoad) ... ++ Exec [C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\host_remediation\sdk_qual]$ 'C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Scripts\python.exe' -m rocm_sdk path --root
+ok
+
+======================================================================
+ERROR: testConsoleScripts (rocm_sdk.tests.core_test.ROCmCoreTest.testConsoleScripts) [Check console-script hipconfig]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102-devel\venv\Lib\site-packages\rocm_sdk\tests\core_test.py", line 168, in testConsoleScripts
+    ).decode(encoding)
+      ^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb2 in position 979: invalid start byte
+
+----------------------------------------------------------------------
+Ran 27 tests in 11.943s
+
+FAILED (errors=1, skipped=1)

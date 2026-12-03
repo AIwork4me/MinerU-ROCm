@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT02_MINREPRO",
+ "generated_utc": "2026-12-03T12:10:22Z",
+ "results": {
+  "m1_transpose_input": {
+   "cpu": "PASS (2, 2)",
+   "amdgpu_ep": "RED: [ONNXRuntimeError] : 11 : EP_FAIL : Failed to call function"
+  },
+  "m2_expand_input": {
+   "cpu": "PASS (2, 2)",
+   "amdgpu_ep": "PASS (2, 2)"
+  },
+  "m3_reshape_4x1": {
+   "cpu": "PASS (4, 1)",
+   "amdgpu_ep": "PASS (4, 1)"
+  },
+  "m4_concat_transpose": {
+   "cpu": "PASS (4, 2)",
+   "amdgpu_ep": "RED: [ONNXRuntimeError] : 11 : EP_FAIL : Failed to call function"
+  },
+  "m5_clean_control": {
+   "cpu": "PASS (2, 2)",
+   "amdgpu_ep": "PASS (2, 2)"
+  }
+ }
+}

@@ -1,0 +1,2 @@
+SDK01_DEVICE name=AMD Radeon RX 7900 XTX gcnArchName=gfx1100 sms=48 totalMem=24560MiB warpSize=32
+SDK01_OK arch=gfx1100 saxpy_max_err=0.000e+00 dot_ref=276811262.250000 dot_gpu=276811262.250000 dot_rel_err=0.000e+00

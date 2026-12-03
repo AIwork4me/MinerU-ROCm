@@ -1,0 +1,34 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT02_ROUTEB_TRANSFORM",
+ "generated_utc": "2026-12-03T12:18:42Z",
+ "transform": "0-copy Reshape (shape=[0]*rank) identity wrappers on Loop carried inputs; value/order/shape preserving for dynamic shapes; forces standard-layout materialization",
+ "wrapped_carried_inputs": 15,
+ "ep_original": {
+  "n_node_events": 920340,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "all_on_amdgpu": false,
+  "outputs": [
+   [
+    1,
+    1537
+   ]
+  ]
+ },
+ "ep_transformed": {
+  "n_node_events": 920343,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "all_on_amdgpu": false,
+  "outputs": [
+   [
+    1,
+    1537
+   ]
+  ]
+ },
+ "cpu_parity_transformed_vs_original": "PASS"
+}
