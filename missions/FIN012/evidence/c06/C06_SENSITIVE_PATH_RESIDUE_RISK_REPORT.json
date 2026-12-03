@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_C06_SENSITIVE_PATH_RESIDUE_RISK_REPORT",
+ "generated_utc": "2026-12-03T15:40:00Z",
+ "mission_gate": "Priority 1 / C06 (order v1.1): '对于已公开的敏感路径历史残留，形成明确风险报告，由所有者决定是否需要进一步仓库历史治理'",
+ "scanner": "IJB scripts/tools/scan_sensitive.py --root MinerU-ROCm (identity patterns: user_path / bash_user_path)",
+ "finding_count": 12,
+ "scope_of_exposure": "the local Windows account name appears as a path component inside committed evidence JSON/YAML/MD on branch history inherited from main (verified pre-existing at merge base 5057cef; NOT introduced or modified by this mission branch)",
+ "findings": [
+  {"file": "docs/HANDOFF-windows-vlm-llamacpp.md", "line": 46, "kind": "user_path in handoff doc"},
+  {"file": "results/canary/windows-hip/vlm-llamacpp/run_stats.json", "line": 1082, "kind": "user_path in run stats"},
+  {"file": "results/canary/windows-hip/vlm-llamacpp/run_summary.json", "line": 7},
+  {"file": "results/canary/windows-hip/vlm-llamacpp/runtime_environment.json", "line": 5},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_prediction_manifest.json", "line": 8268},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_provenance.json", "line": 12},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru-pipeline_v16_quick_match_cdm_run_summary.json", "line": 11},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_prediction_manifest.json", "line": 8267},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_provenance.json", "line": 11},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_stats.json", "line": 11590},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_run_summary.json", "line": 11},
+  {"file": "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_scoring_config.yaml", "line": 22}
+ ],
+ "risk_assessment": {
+  "what_leaked": "directory path strings of the form <drive>:/Users/<account>/... inside prediction manifests, provenance records, run stats and one handoff doc",
+  "severity": "LOW-to-MODERATE: account name + local layout disclosure only; no credentials, tokens, hostnames-in-context, serials, or document content beyond what the benchmark artifacts already are",
+  "amplifiers": "repository is publicly readable on GitHub; history rewrite would be required to fully remove (working-tree redaction alone leaves git history)",
+  "mitigations_already_active": [
+   "mission-branch hygiene: all new evidence redacted at capture time (HOST_PRE_CHANGE_SNAPSHOT <USERDIR> pattern; capture-time redaction added to collectors)",
+   "this mission committed 0 new identity findings (verified by scanner after fixes; 4 transient self-introduced findings were fixed pre-push)"
+  ]
+ },
+ "owner_decision_required": {
+  "options": [
+   "A. accept residual risk (recommended for now): findings are account-name-only, evidence immutability preserved; note in M09/M10 release notes",
+   "B. redact in a FORWARD commit: replace account component in the 12 files with <USERDIR> in a new commit (history still contains originals; no rewrite; keeps evidence semantics with a redaction note)",
+   "C. full history governance: force-push rewrite / fresh repo — HIGH disruption, invalidates commit SHAs referenced by evidence indexes, requires explicit separate authorization (mission order forbids self-service force-push)"
+  ],
+  "constraint": "executor will NOT rewrite history or force-push without explicit owner authorization (order v1.1 §10, §12)"
+ }
+}

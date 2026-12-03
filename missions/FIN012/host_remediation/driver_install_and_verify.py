@@ -21,8 +21,9 @@ import sys
 import time
 
 M012 = pathlib.Path(__file__).resolve().parent.parent
-PKG = pathlib.Path(r"C:\Users\Rocm\Desktop\Job\evidence\amd_driver_26.11.2"
-                   r"\whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe")
+# quarantine dir is a sibling of the two mission checkouts
+PKG = (M012.parent.parent.parent / "evidence" / "amd_driver_26.11.2" /
+       "whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe")
 EXPECTED_SHA = "ffc3d36c60b32669f8516f63b7a30d2975cf47936dff6008e56633a861b715d3"
 
 
@@ -60,11 +61,11 @@ def driver_state() -> dict:
 
 
 def hip_probe() -> dict:
-    py = (r"C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\rocm102\venv"
-          r"\Scripts\python.exe")
+    py = (M012.parent.parent.parent / "Inclusive-JobBot" / ".runtime" /
+          "rocm102" / "venv" / "Scripts" / "python.exe")
     code = ("import ctypes,sys; h=ctypes.CDLL('amdhip64_7.dll'); "
             "h.hipGetDeviceCount(ctypes.byref(ctypes.c_int(0)))" )
-    return run([py, "-c", code], timeout=120)
+    return run([str(py), "-c", code], timeout=120)
 
 
 def main() -> int:

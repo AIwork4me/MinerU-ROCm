@@ -15,8 +15,9 @@ import subprocess
 import sys
 
 M012 = pathlib.Path(__file__).resolve().parent.parent
-PKG = pathlib.Path(r"C:\Users\Rocm\Desktop\Job\evidence\amd_driver_26.11.2"
-                   r"\whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe")
+# quarantine dir is a sibling of the two mission checkouts
+PKG = (M012.parent.parent.parent / "evidence" / "amd_driver_26.11.2" /
+       "whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe")
 OUT = M012 / "AMD_DRIVER_PACKAGE_PROVENANCE.json"
 EXPECTED_BYTES = 1003914328  # HTTP content-length pinned at requirements time
 

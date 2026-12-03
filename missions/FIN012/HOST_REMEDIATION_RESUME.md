@@ -8,7 +8,9 @@
 
 ## Repos
 
-- Primary: `C:\Users\<user>\Desktop\Job\MinerU-ROCm`, branch
+`JOB_ROOT` below = the Desktop\Job folder containing both checkouts.
+
+- Primary: `$JOB_ROOT\MinerU-ROCm`, branch
   `mission/mineru-windows-gfx1100-rocm102-production-rc` — all P0 artifacts
   live under `missions/FIN012/`.
 - Consumer: `C:\Users\<user>\Desktop\Job\Inclusive-JobBot`, branch
@@ -28,7 +30,7 @@
 ## After a reboot — first commands (Git Bash)
 
 ```bash
-cd /c/Users/Rocm/Desktop/Job/MinerU-ROCm
+cd "$JOB_ROOT/MinerU-ROCm"                # JOB_ROOT = the Desktop/Job folder
 git log --oneline -3                      # confirm pre-reboot commit present
 git status --porcelain                    # expect clean
 python missions/FIN012/host_remediation/collect_pre_change_snapshot.py  # read-only re-collect for comparison
