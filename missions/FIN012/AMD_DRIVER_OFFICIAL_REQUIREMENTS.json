@@ -1,0 +1,49 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_AMD_DRIVER_OFFICIAL_REQUIREMENTS",
+ "generated_utc": "2026-12-03T12:40:00Z",
+ "requirement_source": {
+  "roc_matrix_url": "https://rocm.docs.amd.com/en/docs-10.2.0/compatibility/compatibility-matrix.html",
+  "roc_matrix_verified_utc": "2026-12-03T12:38:00Z",
+  "matrix_facts": {
+   "target_gpu_row": "Radeon RX 7000 Series (RX 7900 XTX, gfx1100, LLVM target gfx1100)",
+   "required_adrenalin": "26.11.2",
+   "amdgpu_driver_columns": ["31.70.0", "31.60.0"],
+   "windows_versions_listed": ["Windows 11 25H2"],
+   "windows_cde_cpr_driver": "N/A for these Radeon series"
+  },
+  "amd_page_url": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-7000-series/amd-radeon-rx-7900-xtx.html",
+  "amd_page_verified_utc": "2026-12-03T12:35:00Z",
+  "amd_page_facts": {
+   "revision": "Adrenalin 26.11.2 WHQL (Recommended)",
+   "release_date": "2026-11-18",
+   "page_file_size": "887 MB",
+   "full_package_url": "https://drivers.amd.com/drivers/whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe",
+   "minimal_setup_url": "https://drivers.amd.com/drivers/installer/26.20/whql/amd-software-adrenalin-edition-26.11.2-minimalsetup-261118_web.exe",
+   "http_head": {
+    "content_length_bytes": 1003914328,
+    "last_modified": "Wed, 18 Nov 2026 11:33:01 GMT",
+    "content_type": "application/octet-stream"
+   }
+  }
+ },
+ "host_boundary": {
+  "current_driver": "32.0.21030.2001 (2025-09-25 WU WHQL)",
+  "target_internal_expectation": "32.0.32029.2010 (from mission history; MUST be re-confirmed from the actual package metadata at install - not mechanically inherited)",
+  "os_build": "26300.9974 (DisplayVersion 26H2)",
+  "os_gap": "ROCm 10.2 matrix lists Windows 11 25H2 only; host is 26H2 => MB-011 remains OPEN, informational; no OS change authorized; do not bypass installer compatibility checks",
+  "selection_rule": "26.11.2 because the ROCm 10.2 matrix requires it for gfx1100 compute - NOT because it is newest; if a newer driver ships before install, still use 26.11.2 unless AMD revises the matrix"
+ },
+ "install_policy": {
+  "route": "official AMD Adrenalin setup (full package win11-b)",
+  "default": "normal upgrade; NO factory reset, NO DDU, NO deletion of other driver artifacts",
+  "silent": "confirm from actual package docs/installer behavior at run time; official GUI flow allowed if silent unsupported (record actual mode + result)",
+  "reboot": "expected; controlled per order P0.02.E (state synced to Git first)",
+  "preconditions": [
+   "GPU_MAINTENANCE_LEASE active; no foreign GPU processes",
+   "package SHA256 + Authenticode verified vs this record",
+   "both repos committed + pushed",
+   "HOST_ROLLBACK_PLAN.md R1 sources confirmed"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_AMD_DRIVER_PACKAGE_PROVENANCE",
+ "package_path": "evidence/amd_driver_26.11.2 (outside repos)",
+ "file_name": "whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe",
+ "size_bytes": 1003914328,
+ "size_matches_http_content_length": true,
+ "sha256": "ffc3d36c60b32669f8516f63b7a30d2975cf47936dff6008e56633a861b715d3",
+ "sha256_note": "AMD publishes no standalone digest; this value is the mission pin derived from the verified official CDN copy",
+ "download": {
+  "url": "https://drivers.amd.com/drivers/whql-amd-software-adrenalin-edition-26.11.2-win11-b.exe",
+  "official_page": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-7000-series/amd-radeon-rx-7900-xtx.html",
+  "downloaded_utc": "2026-12-03",
+  "channel": "AMD official CDN (drivers.amd.com) via page link with referer"
+ },
+ "authenticode_and_versioninfo": {
+  "returncode": 0,
+  "stdout": "{\"Status\":0,\"StatusMessage\":\"\u7b7e\u540d\u5df2\u901a\u8fc7\u9a8c\u8bc1\u3002\",\"SignerCertificate\":{\"Archived\":false,\"Extensions\":[\"System.Security.Cryptography.X509Certificates.X509Extension\",\"System.Security.Cryptography.X509Certificates.X509SubjectKeyIdentifierExtension\",\"System.Security.Cryptography.X509Certificates.X509KeyUsageExtension\",\"System.Security.Cryptography.X509Certificates.X509BasicConstraintsExtension\",\"System.Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension\",\"System.Security.Cryptography.X509Certificates.X509Extension\",\"System.Security.Cryptography.X509Certificates.X509Extension\",\"System.Security.Cryptography.X509Certificates.X509Extension\"],\"FriendlyName\":\"\",\"IssuerName\":{\"Name\":\"CN=Sectigo Public Code Signing CA R36, O=Sectigo Limited, C=GB\",\"Oid\":\"System.Security.Cryptography.Oid\",\"RawData\":\"48 84 49 11 48 9 6 3 85 4 6 19 2 71 66 49 24 48 22 6 3 85 4 10 19 15 83 101 99 116 105 103 111 32 76 105 109 105 116 101 100 49 43 48 41 6 3 85 4 3 19 34 83 101 99 116 105 103 111 32 80 117 98 108 105 99 32 67 111 100 101 32 83 105 103 110 105 110 103 32 67 65 32 82 51 54\"},\"NotAfter\":\"\\/Date(1808783999000)\\/\",\"NotBefore\":\"\\/Date(1714089600000)\\/\",\"HasPrivateKey\":false,\"PrivateKey\":null,\"PublicKey\":{\"Key\":\"System.Security.Cryptography.RSACryptoServiceProvider\",\"Oid\":\"System.Security.Cryptography.Oid\",\"EncodedKeyValue\":\"System.Security.Cryptography.AsnEncodedData\",\"EncodedParameters\":\"System.Security.Cryptography.AsnEncodedData\"},\"RawData\":[48,130,6,78,48,130,4,182,160,3,2,1,2,2,17,0,165,173,9,180,202,220,147,41,235,254,69,35,67,207,66,95,48,13,6,9,42,134,72,134,247,13,1,1,12,5,0,48,84,49,11,48,9,6,3,85,4,6,19,2,71,66,49,24,48,22,6,3,85,4,10,19,15,83,101,99,116,105,103,111,32,76,105,109,105,116,101,100,49,43,48,41,6,3,85,4,3,19,34,83,101,99,116,105,103,111,32,80,117,98,108,105,99,32,67,111,100,101,32,83,105,103,110,105,110,103,32,67,65,32,82,51,54,48,30,23,13,50,52,48,52,50,54,48,48,48,48,48,48,90,23,13,50,55,48,52,50,54,50,51,53,57,53,57,90,48,100,49,11,48,9,6,3,85,4,6,19,2,85,83,49,19,48,17,6,3,85,4,8,12,10,67,97,108,105,102,111,114,110,105,97,49,31,48,29,6,3,85,4,10,12,22,65,100,118,97,110,99,101,100,32,77,105,99,114,111,32,68,101,118,105,99,101,115,49,31,48,29,6,3,85,4,3,12,22,65,100,118,97,110,99,101,100,32,77,105,99,114,111,32,68,101,118,105,99,101,115,48,130,2,34,48,13,6,9,42,134,72,134,247,13,1,1,1,5,0,3,130,2,15,0,48,130,2,10,2,130,2,1,0,170,183,31,76,210,216,205,214,188,67,101,86,227,79,160,184,129,193,6,13,46,149,126,51,13,58,169,209,224,133,149,106,79,120,154,89,173,70,213,183,113,13,169,184,141,170,6,184,246,164,1,58,98,242,49,208,230,127,43,34,131,64,145,199,228,7,253,221,169,44,165,138,159,80,97,148,46,2,39,57,150,205,185,232,16,229,112,84,165,61,124,77,95,12,231,102,67,218,169,213,88,200,116,94,12,181,38,155,175,26,156,0,200,102,248,167,218,210,203,91,30,186,67,129,97,35,226,33,225,17,246,92,203,195,79,189,156,185,149,116,162,44,154,90,202,10,47,55,21,110,84,22,24,103,222,46,231,157,112,146,20,101,88,184,173,32,54,217,127,99,67,252,154,239,78,",
+  "stderr": ""
+ },
+ "requirements_ref": "AMD_DRIVER_OFFICIAL_REQUIREMENTS.json",
+ "gate": "size_match AND Authenticode Valid AND signer contains 'AMD' AND FileVersion starts 26.11 => eligible to install; else STOP",
+ "verified_facts": {
+  "authenticode_status": "Valid",
+  "signer_subject": "CN=Advanced Micro Devices, O=Advanced Micro Devices, S=California, C=US",
+  "signer_issuer": "CN=Sectigo Public Code Signing CA R36, O=Sectigo Limited, C=GB",
+  "file_version": "26.11.2.0",
+  "product_version": "26.11.2.0",
+  "company": "Advanced Micro Devices, Inc.",
+  "size_matches": true,
+  "sha256": "ffc3d36c60b32669f8516f63b7a30d2975cf47936dff6008e56633a861b715d3"
+ },
+ "install_eligible": true
+}

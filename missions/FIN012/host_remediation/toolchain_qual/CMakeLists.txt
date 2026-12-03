@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(fin012_tc03 LANGUAGES CXX)
+add_executable(tc03 tc03_cmake.cpp)
+target_compile_definitions(tc03 PRIVATE TC03_CMAKE_DEFINE=1)
+target_compile_features(tc03 PRIVATE cxx_std_20)
