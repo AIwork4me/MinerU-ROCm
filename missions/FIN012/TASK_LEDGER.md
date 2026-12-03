@@ -4,6 +4,18 @@ Primary repository ledger. Consumer-side (Inclusive-JobBot) ledger entry mirrors
 Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 `PARTIAL`, `FAIL`, `BLOCKED`, `NOT_RUN`, `REVIEW_PENDING`.
 
+## P0 — Platform Closure & Authorized Host Remediation (order v1.1 continuation)
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| P0.00 | Pre-change safety: GPU lease, environment snapshot, recovery prep, resume files | done | PASS | GPU_MAINTENANCE_LEASE.json, HOST_PRE_CHANGE_SNAPSHOT.json, HOST_REMEDIATION_PLAN.md, HOST_ROLLBACK_PLAN.md, HOST_REMEDIATION_STATE.json, HOST_REMEDIATION_RESUME.md |
+| P0.01a | Toolchain discovery + winget package identity + provenance | done | PASS | snapshot cpp_toolchain section; winget log (17.14.45, installer sha 310c13b8…) |
+| P0.01b | Install VS2022 BuildTools + VCTools workload | blocked | BLOCKED (UAC consent not granted; owner instructions in HOST_REMEDIATION_STATE.json owner_interaction) | logs/winget_vs_buildtools_install*.log (2x exit 1602) |
+| P0.01c | TC01-TC05 qualification suite + vsdev/setup/verify scripts | done (suite staged) | NOT_RUN (awaiting toolchain) | host_remediation/toolchain_qual/*, vsdev.ps1, setup/verify-build-toolchain.ps1 |
+| P0.02a | Driver 26.11.2 official requirements re-verified live + package acquired + provenance | done | PASS | AMD_DRIVER_OFFICIAL_REQUIREMENTS.json, AMD_DRIVER_PACKAGE_PROVENANCE.json (sha ffc3d36c…, Authenticode Valid AMD, 26.11.2.0) |
+| P0.02b | Driver install + controlled reboot + post-verify | pending | NOT_RUN (awaits elevation window after toolchain phase) | plan: HOST_REMEDIATION_PLAN.md Phase B |
+| P0.03/P0.04 | ENVIRONMENT_LOCK_V2 freeze + impact matrix + requalification | pending | NOT_RUN | plan: HOST_REMEDIATION_PLAN.md Phase C |
+
 ## M00 — Historical Audit & Scientific Preregistration
 
 | ID | Task | Progress | Status | Evidence |
