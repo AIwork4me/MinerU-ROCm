@@ -4,10 +4,12 @@
  "generated_utc": "2026-12-03T13:35:00Z",
  "mission_gate": "Priority 1 / C05 (order v1.1); feeds G07 (official quality alignment)",
  "audit_method": "live re-verification of official sources on 2026-12-03; leaderboard checked at BOTH repo main HEAD and the frozen evaluator commit 2b161d010d2e3aff77a0edef359ea3a6411d23cd (identical rows)",
-
  "official_leaderboard_reference": {
   "source": "opendatalab/OmniDocBench README.md, End-to-End Evaluation leaderboard table",
-  "verified_at_commits": ["2b161d010d2e3aff77a0edef359ea3a6411d23cd (frozen evaluator pin)", "main HEAD 2026-12-03"],
+  "verified_at_commits": [
+   "2b161d010d2e3aff77a0edef359ea3a6411d23cd (frozen evaluator pin)",
+   "main HEAD 2026-12-03"
+  ],
   "table_caption": "Comprehensive evaluation of document parsing on OmniDocBench (v1.6_full)",
   "row": {
    "model": "MinerU2.5-Pro",
@@ -18,7 +20,7 @@
    "formula_cdm": 97.45,
    "table_teds": 93.42,
    "table_teds_s": 95.92,
-   "read_order_edit": 0.120
+   "read_order_edit": 0.12
   },
   "column_semantics": {
    "overall_formula": "Overall = ((1 - TextEditDistance) * 100 + TableTEDS + FormulaCDM) / 3",
@@ -31,12 +33,25 @@
    "mission_vlm_lane": "same weight family pinned in MODEL_LOCK; served as Q8_0 GGUF via llama.cpp b9892 win-hip (weights sha 3f352342…, mmproj b6c08ab5…)"
   },
   "engine_precision_attribution": {
-   "status": "PARTIAL — README row does not state engine/serving config",
-   "recorded_candidate": "full-precision (fp16/bf16-class) vLLM serving with model-default decoding (community standard for this leaderboard tier)",
-   "pending": "model card README at huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B unreachable on 2026-12-03 (connect timeout, two routes); retry and pin exact serving/decoding config before any strict-comparability claim"
+   "status": "CONFIRMED (model card via hf-mirror, direct HF unreachable 2026-12-03)",
+   "engine": "vLLM (card: 'strongly recommend vllm'; vllm-async-engine, 2.12 fps concurrent on A100; vLLM >=0.10.1 with MinerULogitsProcessor; SGLang/transformers >=4.56.0 also supported)",
+   "precision": "BF16 safetensors (~1.16B params, single ~2.3GB file)",
+   "decoding": "not specified in card (model-default)",
+   "base_architecture": "Qwen2-VL (Qwen2VLForConditionalGeneration)",
+   "model_card_self_report": {
+    "omnidocbench_v16_overall_2605": 95.72,
+    "submetrics": {
+     "text_edit": 0.036,
+     "formula_cdm": 97.15,
+     "table_teds": 93.62,
+     "table_teds_s": 96.01,
+     "read_order_edit": 0.123
+    },
+    "note": "card self-report 95.72 vs leaderboard row 95.75 (run/eval-revision variance; both recorded)"
+   },
+   "release": "created 2026-05-20 (2605 update), last modified 2026-10-08, Apache-2.0, arXiv 2604.04771"
   }
  },
-
  "reference_disambiguation": {
   "rule": "these four numbers are NOT interchangeable; each has distinct model-revision/engine/precision/platform identity",
   "references": [
@@ -66,9 +81,8 @@
    }
   ]
  },
-
  "comparability_verdict": {
-  "strict_precision_alignment": "NOT_ESTABLISHED — quantization (Q8_0 GGUF vs full-precision), inference engine (llama.cpp HIP vs vLLM-class), serving/decoding config (unconfirmed at row level), and hardware (gfx1100 Windows vs unstated official hardware) all differ",
+  "strict_precision_alignment": "NOT_ESTABLISHED — CONFIRMED deltas: engine (llama.cpp HIP b9892 vs vLLM), precision (Q8_0 GGUF vs BF16), decoding (greedy admission vs model-default), hardware (gfx1100 Windows vs unstated/A100-class)",
   "permitted_claim_class": "Cross-engine Quality Comparison only",
   "challenge_target": {
    "leaderboard": 95.75,
@@ -76,9 +90,7 @@
    "floor_status": "PROPOSED — requires preregistered independent approval before formal confirmation experiments (order v1.1 §P4 Official alignment); model/engine/precision comparability conditions unmet as of this audit"
   }
  },
-
  "next_actions": [
-  "retry MinerU2.5-Pro model card fetch (HF was unreachable 2026-12-03) and pin serving/decoding/precision",
   "M05.2 experiment matrix consumes this audit as the Q0 basis",
   "after P0.02 driver upgrade: all predecessor scores above become HISTORICAL_REFERENCE only (PLATFORM_CHANGE_IMPACT_MATRIX governs)"
  ]
