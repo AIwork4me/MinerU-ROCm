@@ -13,7 +13,7 @@ import json
 import pathlib
 import sys
 
-MUR = pathlib.Path(__file__).resolve().parents[1]      # MinerU-ROCm repo
+MUR = pathlib.Path(__file__).resolve().parents[2]      # MinerU-ROCm repo root
 IJB = MUR.parent / "Inclusive-JobBot"
 W02 = IJB / "evidence/FIN001/FIN012_FULL/W02_SEGMENTATION"
 W04 = IJB / "evidence/FIN001/FIN012_FULL/W04_AGENT_FIRST"

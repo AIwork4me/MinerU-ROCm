@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RC_SEAL",
+ "rc_version": "1.1.0-rc.1",
+ "sealed_utc_local": null,
+ "source_commit": null,
+ "consumer_commit": null,
+ "clean_install_validation": "NOT_RUN tonight (fresh-machine isolated install not executed; scripts delivered and syntax-verified; existing-env checks pass)",
+ "one_hour_gate": "NOT_RUN (window exhausted; order forbids shortened substitutes)",
+ "formal_benchmark": "BLOCKED (authorization DENIED, fail-closed honored all night; 0 formal pages touched)",
+ "layer1": "executed 132 tasks/arm on the parsed-at-cutoff corpus subset (invoices 26/contracts 3/statements 6/crosstabs 1); 188 NOT_RUN slots preserved; LAYER1_SCORE.json carries the hypothesis-refuting results verbatim",
+ "notes": "RC candidate delivered as HYBRID_ENGINEERING_RC; GO decisions remain with independent review."
+}
