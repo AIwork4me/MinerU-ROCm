@@ -96,8 +96,8 @@ context, not credit.
 | W00.2 | Authorization preflight via REAL loader | done | BLOCKED-VERIFIED (gate DENIED fail-closed on 3 axes; FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION; no formal-data inference) | IJB evidence/FIN001/FIN012_FULL/OVERNIGHT_AUTH_PREFLIGHT.json; OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md |
 | W00.3 | PROFILE-A/B/C freeze | done | FROZEN | EXECUTION_PROFILES.json |
 | W01 | Full OmniDocBench v1.6 (Q3c 1651 pages + matrix) | blocked | BLOCKED (authorization; resume entry in OVERNIGHT_OWNER_AND_REVIEWER_ACTIONS.md) | — |
-| W02 | Deterministic token-budget segmentation (v1.4 A17) | in_progress | RUNNING | see DAG |
-| W03 | Four-tier execution map FINAL (A18/A19) | pending | NOT_RUN | — |
+| W02 | Deterministic token-budget segmentation (v1.4 A17) | done | PASS (see note) — attempts 1-4 ledgered; final: C3 per-page protocol coverage 1.0 AND fields 1.0 on ALL 8 docs 1..64p incl. cross-page table, 64p supplemental contract, 32p bankflow; original max_context scenario red->green; single-page-per-turn material finding (A12 multi_page reclassified); controller unit-tested (determinism/span-aware/merge/bands/coverage) | IJB evidence/FIN001/FIN012_FULL/W02_SEGMENTATION/ (W02_REPORT.md, W02_SEGMENTATION_RESULT.json, 4 attempt ledgers, FINDING_SINGLE_PAGE_PER_TURN.md) |
+| W03 | Four-tier execution map FINAL (A18/A19) | done | PARTIAL — python-api + gateway cells evidenced; CLI cells FAIL (GBK subprocess decode + CLI server-check vs jammed managed queue — rerun pending); standard tier VLM lane booted via R10-proven hook | IJB evidence/FIN001/FIN012_FULL/W03_EXECUTION_MAP/MINERU_EXECUTION_MAP_FINAL.json |
 | W04L1 | Agent-first 300-task Layer-1 deterministic qualification | pending | NOT_RUN | — |
 | W04L2 | Real 2B SLM consumer experiment | blocked | BLOCKED (SLM GPU physical-experiment authorization + admission) | — |
 | W05 | MinerU RC (PROFILE-B engineering candidate) | pending | NOT_RUN | — |
