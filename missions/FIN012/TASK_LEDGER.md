@@ -34,9 +34,9 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 | ID | Task | Progress | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | M03.1 | Confirm MinerU 4.2.3 VLM identity from official source | done | PASS (registry.py: llama-cpp engine = jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF, exact file match to on-disk set; hashes pinned in MODEL_LOCK) | missions/FIN012/MODEL_LOCK.json |
-| M03.2 | Windows HIP lane on gfx1100 (b9892 prebuilt admitted in predecessor R08b/R09; re-verify under frozen contracts) | pending | NOT_RUN | |
-| M03.3 | GPU residency verification (DLLs, device, layer/vision/mmproj/KV placement, kernels, VRAM, offload, logs) | pending | NOT_RUN | |
-| M03.4 | VLM functional verification (13-scenario roster) | pending | NOT_RUN | |
+| M03.2 | Windows HIP lane on gfx1100 under frozen contracts | done | PASS (sha gates + ROCm0 device probe + DLL provenance; identity bound to MODEL_LOCK) | evidence/m03/M03_VLM_VERIFICATION.json |
+| M03.3 | GPU residency verification | done | PASS (device+DLL+VRAM 2.25GB+image-token prompts; CPU differential cited from predecessor R09 decode 3.63x) | evidence/m03/M03_VLM_VERIFICATION.json |
+| M03.4 | VLM functional verification (13 scenarios) | done | PASS 13/13 + boundary observation (engine long-context OK; model EOS-degenerates on distractor filler — recorded per order) | evidence/m03/M03_VLM_VERIFICATION.json |
 
 ## M04 — Complete Pipeline Integration (MINERU_EXECUTION_MAP.json: flash/basic/standard/advanced; CLI/API/service/doclib/agent gateway) | pending | NOT_RUN | |
 

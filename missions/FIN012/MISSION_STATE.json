@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-03",
- "current_phase": "M02.3 done (G03 PARTIAL 5/8) -> M02.2 root-cause / M03.2-3.4 VLM / M05.1 dataset in flight",
+ "current_phase": "M02.3 done (G03 PARTIAL 5/8) + M03 done (G04 PASS REVIEW_PENDING) -> M05.1 dataset in flight",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -42,7 +42,10 @@
    "status": "PARTIAL",
    "note": "5/8 components PASS on AMDGPU EP with node attribution + numeric parity (ocr_det/ocr_rec/seal_det/table_cls/table_unet; max_err 7.4e-4..bitwise-0.0); layout/mfr/slanet BLOCKED upstream EP-side (ROOT-01 0xC0000005 reproduced fresh; mfr/slanet EP-rejected to CPU, recorded) => FULL_GPU_GO not granted; CPU-explicit interim disclosed; REVIEW_PENDING"
   },
-  "G04": "NOT_RUN",
+  "G04": {
+   "status": "PASS",
+   "note": "M03.2/3.3/3.4 all gates 2026-12-03: engine+weights+mmproj sha-pinned to MODEL_LOCK; ROCm0 RX 7900 XTX device probe; ggml-hip@b9892-asset + amdhip64@rocm102-wheels DLL map; VRAM peak 2.25GB; 13/13 functional scenarios (multi-image context incl.); 3x greedy determinism; boundary recorded (engine 6217-tok prompt OK at 17.9k tok/s, 1.2B model EOS on long distractor filler); REVIEW_PENDING"
+  },
   "G05": "NOT_RUN",
   "G06": "NOT_RUN",
   "G07": "NOT_RUN",

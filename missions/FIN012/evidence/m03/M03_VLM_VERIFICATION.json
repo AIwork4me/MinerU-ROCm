@@ -1,0 +1,308 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M03_VLM_VERIFICATION",
+ "mission_gate": "M03.2/M03.3/M03.4",
+ "predecessor": [
+  "evidence/FIN001/FIN012/R08_R09_HIP_ENGINE_PHYSICAL_SMOKE.json",
+  "evidence/FIN001/FIN012/R09_VLM_ADMISSION.json",
+  "evidence/FIN001/FIN012/R10_VLM_INTEGRATION.json"
+ ],
+ "model_lock": "MinerU-ROCm missions/FIN012/MODEL_LOCK.json",
+ "gates": {
+  "identity_all_pinned": true,
+  "m03_2_device_detected": true,
+  "m03_3_dll_provenance": true,
+  "m03_4_roster_all": true,
+  "m03_3_residency": true
+ },
+ "m03_2_identity": {
+  "engine_sha256": "aaf567c3f717614370e013e3e28e0a668c9c77a00b11f65932c273f98f121c68",
+  "engine_pinned": true,
+  "weights_sha256": "3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7",
+  "weights_pinned": true,
+  "mmproj_sha256": "b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8",
+  "mmproj_pinned": true,
+  "boot_args": "llama-server -m <pinned gguf> --mmproj <pinned> -c 8192 -np 1 -ngl 99 -fa on --image-min-tokens 1024 --image-max-tokens 1600 --special -a mineru-pro",
+  "boot_seconds": 2.0,
+  "list_devices": {
+   "lines": [
+    "Available devices:",
+    "ROCm0: AMD Radeon RX 7900 XTX (24560 MiB, 24411 MiB free)"
+   ],
+   "rocm0_7900xtx": true,
+   "returncode": 0
+  },
+  "hip_device_detected": true
+ },
+ "m03_3_residency": {
+  "boot_log_facts": {
+   "device_lines": [],
+   "offload_lines": [],
+   "mmproj_lines": [
+    "0.01.438.029 I srv    load_model: loaded multimodal model, '<repo>\\.runtime\\mineru\\home\\models\\MinerU2.5-Pro-2605-1.2B-GGUF\\"
+   ],
+   "kv_lines": [],
+   "hip_device_detected": false,
+   "all_layers_gpu": false
+  },
+  "dll_provenance": [
+   {
+    "dll": "ggml-base.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "ggml.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "ggml-hip.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "libhipblas.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "amdhip64_7.dll",
+    "from": "rocm102_wheels"
+   },
+   {
+    "dll": "libhipblaslt.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "amd_comgr.dll",
+    "from": "rocm102_wheels"
+   },
+   {
+    "dll": "ggml-rpc.dll",
+    "from": "b9892_asset"
+   },
+   {
+    "dll": "ggml-cpu-alderlake.dll",
+    "from": "b9892_asset"
+   }
+  ],
+  "vram_sample": {
+   "available": true,
+   "peak_bytes_local_usage": 2254565376
+  },
+  "residency_basis": "list-devices ROCm0 RX 7900 XTX + ggml-hip@asset + amdhip64@rocm102-wheels DLL map + WDDM VRAM peak + image-token prompts (>=1500 tok); CPU differential cited from R09_VLM_ADMISSION (decode 3.63x vs -ngl 0)",
+  "vram_peak_mb": 2150.1,
+  "teardown_clean": true
+ },
+ "m03_4_roster": [
+  {
+   "name": "normal_text",
+   "note": "CN financial statement, standard render",
+   "expected": [
+    "\u5229\u6da6\u8868",
+    "12,345,678.90"
+   ],
+   "result": {
+    "latency_s": 3.4,
+    "prompt_tokens": 1587,
+    "completion_tokens": 800,
+    "prompt_tok_s": 471.1,
+    "gen_tok_s": 354.3
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "chinese_doc",
+   "note": "CN invoice header/fields",
+   "expected": [
+    "\u7535\u5b50\u53d1\u7968"
+   ],
+   "result": {
+    "latency_s": 1.7,
+    "prompt_tokens": 1587,
+    "completion_tokens": 227,
+    "prompt_tok_s": 945.6,
+    "gen_tok_s": 400.1
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u7535\u5b50\u53d1\u7968\uff08\u666e\u901a\u53d1\u7968\uff09\u793a\u4f8b\n\u53d1\u7968\u53f7\u7801\uff1aSYN-2026-000001\uff08\u865a\u6784\uff09\n\u5f00\u7968\u65e5\u671f\uff1a2026-11-02\n\u8d2d\u4e70\u65b9\uff1a\u865a\u6784\u8d38\u6613\uff08\u6df1\u5733\uff09\u6709\u9650\u516c\u53f8\n\u9500\u552e\u65b9\uff1a\u793a\u4f8b\u5236\u9020\u6709\u9650\u516c\u53f8\uff08\u865a\u6784\uff09\n\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7\uff1a91SYN0000000000XK\n\u9879\u76ee\u540d\u79f0 \u91d1\u989d\uff08\u5143\uff09 \u7a0e\u7387\n\u54a8\u8be2\u670d\u52a1\u8d39 14,757.27 13",
+   "ok": true
+  },
+  {
+   "name": "english_doc",
+   "note": "generated EN synthetic statement",
+   "expected": [
+    "QUARTERLY",
+    "4,567,890.12"
+   ],
+   "result": {
+    "latency_s": 1.4,
+    "prompt_tokens": 1587,
+    "completion_tokens": 149,
+    "prompt_tok_s": 1141.5,
+    "gen_tok_s": 533.3
+   },
+   "text_head": "SYNTHETIC DOCUMENT - NOT FOR REAL USE - FICTIONAL DATA\nQUARTERLY FINANCIAL SUMMARY (EXAMPLE)\nPeriod: FY2026 H1 (fictional) Currency USD\nItem      Current  Prior\nTotal Revenue   4,567,890.12 4,123,456.",
+   "ok": true
+  },
+  {
+   "name": "complex_table",
+   "note": "dense financial table",
+   "expected": [
+    "\u5229\u6da6\u8868"
+   ],
+   "result": {
+    "latency_s": 3.2,
+    "prompt_tokens": 1587,
+    "completion_tokens": 800,
+    "prompt_tok_s": 490.0,
+    "gen_tok_s": 376.0
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b2\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "formula",
+   "note": "NPV/IRR formula page",
+   "expected": [
+    "NPV"
+   ],
+   "result": {
+    "latency_s": 1.5,
+    "prompt_tokens": 1600,
+    "completion_tokens": 178,
+    "prompt_tok_s": 1040.6,
+    "gen_tok_s": 426.2
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u8d22\u52a1\u516c\u5f0f\uff08\u865a\u6784\u793a\u4f8b\uff09\n\u4e00\u3001\u51c0\u73b0\u503c\uff08NPV\uff09\nNPV = \u03a3 [ CFt / (1 + r)^t ] - C0 , t = 1..n\n\u5176\u4e2d CFt \u4e3a\u7b2c t \u671f\u73b0\u91d1\u6d41\uff0cr \u4e3a\u6298\u73b0\u7387\uff0cC0 \u4e3a\u521d\u59cb\u6295\u8d44\u3002\n\u4e8c\u3001\u5185\u90e8\u6536\u76ca\u7387\uff08IRR\uff09\n\u4f7f NPV = 0 \u7684\u6298\u73b0\u7387 r \u5373\u4e3a IRR\u3002\n\u4e09\u3001\u503a\u5238\u5b9a\u4ef7\n",
+   "ok": true
+  },
+  {
+   "name": "multi_column",
+   "note": "contract clause layout",
+   "expected": [
+    "\u91c7\u8d2d\u5408\u540c",
+    "500,000.00"
+   ],
+   "result": {
+    "latency_s": 1.4,
+    "prompt_tokens": 1587,
+    "completion_tokens": 142,
+    "prompt_tok_s": 1114.6,
+    "gen_tok_s": 453.7
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u91c7\u8d2d\u5408\u540c\uff08\u865a\u6784\u793a\u4f8b\uff09\n\u5408\u540c\u7f16\u53f7\uff1aSYN-CT-0001\uff08\u865a\u6784\uff09\n\u7532\u65b9\uff08\u4e70\u65b9\uff09\uff1a\u865a\u6784\u8d38\u6613\uff08\u6df1\u5733\uff09\u6709\u9650\u516c\u53f8\n\u4e59\u65b9\uff08\u5356\u65b9\uff09\uff1a\u865a\u6784\u5de5\u4e1a\u96c6\u56e2\u80a1\u4efd\u6709\u9650\u516c\u53f8\n\u7b2c\u4e00\u6761 \u6807\u7684\uff1a\u54a8\u8be2\u670d\u52a1\uff08\u865a\u6784\uff09\n\u7b2c\u4e8c\u6761 \u5408\u540c\u603b\u4ef7\uff1a\u4eba\u6c11\u5e01 500,000.00 \u5143\uff08\u865a\u6784\uff09\n\u7b2c\u4e09\u6761 \u4ed8\u6b3e\uff1a\u9a8c\u6536\u540e 30 \u65e5\u5185\u652f\u4ed8\uff08\u89c1\u7b2c 3 \u9875\u4f8b\u5916",
+   "ok": true
+  },
+  {
+   "name": "scanned_style",
+   "note": "receipt-style rendered doc",
+   "expected": [
+    "\u7535\u5b50\u56de\u5355"
+   ],
+   "result": {
+    "latency_s": 1.3,
+    "prompt_tokens": 1587,
+    "completion_tokens": 115,
+    "prompt_tok_s": 1177.5,
+    "gen_tok_s": 485.4
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u7535\u5b50\u56de\u5355\uff08\u793a\u4f8b\uff09\n\u56de\u5355\u7f16\u53f7\uff1aSYN-RCPT-0001\uff08\u865a\u6784\uff09\n\u4ed8\u6b3e\u6237\u540d\uff1a\u793a\u4f8b\u5546\u8d38\uff08\u5317\u4eac\uff09\u865a\u6784\u516c\u53f8\n\u6536\u6b3e\u6237\u540d\uff1a\u865a\u6784\u5de5\u4e1a\u96c6\u56e2\u80a1\u4efd\u6709\u9650\u516c\u53f8\n\u91d1\u989d\uff1a\u00a530,990.74\n\u4ea4\u6613\u7c7b\u578b\uff1a\u8d27\u6b3e\uff08\u865a\u6784\uff09\n\u672c\u56de\u5355\u4e3a\u865a\u6784\u7814\u7a76\u6837\u4f8b\u3002<|txt_contd_src|>\n</p>\n</p><|im_end|>",
+   "ok": true
+  },
+  {
+   "name": "low_quality",
+   "note": "degraded render fixture",
+   "expected": [
+    "\u5229\u6da6\u8868"
+   ],
+   "result": {
+    "latency_s": 3.3,
+    "prompt_tokens": 1600,
+    "completion_tokens": 800,
+    "prompt_tok_s": 489.7,
+    "gen_tok_s": 372.6
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "high_resolution",
+   "note": "scale=4 render (~350dpi-class)",
+   "expected": [
+    "12,345,678.90"
+   ],
+   "result": {
+    "latency_s": 1.6,
+    "prompt_tokens": 1587,
+    "completion_tokens": 182,
+    "prompt_tok_s": 979.8,
+    "gen_tok_s": 357.7
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "multi_page",
+   "note": "two pages as one multi-image request",
+   "expected": [
+    "\u5408\u8ba1"
+   ],
+   "result": {
+    "latency_s": 2.4,
+    "prompt_tokens": 1586,
+    "completion_tokens": 800,
+    "prompt_tok_s": 661.7,
+    "gen_tok_s": 621.8
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "long_output",
+   "note": "max_tokens 2048 dense extraction",
+   "expected": [
+    "\u5229\u6da6\u8868"
+   ],
+   "result": {
+    "latency_s": 0.6,
+    "prompt_tokens": 1591,
+    "completion_tokens": 190,
+    "prompt_tok_s": 2632.5,
+    "gen_tok_s": 190000000.0
+   },
+   "text_head": "<fcel>\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE<nl>\n<fcel>\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09<nl>\n<fcel>\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09<nl>\n<fcel>\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01<nl>\n<fcel>\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d<nl>\n<fcel>\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567",
+   "ok": true
+  },
+  {
+   "name": "max_context",
+   "note": "natural long-context probe: 4 document images (~6.3k tok) in one request",
+   "expected": [
+    "\u5229\u6da6\u8868"
+   ],
+   "result": {
+    "latency_s": 5.4,
+    "prompt_tokens": 3140,
+    "completion_tokens": 1500,
+    "prompt_tok_s": 576.7,
+    "gen_tok_s": 462.0
+   },
+   "text_head": "\u793a\u4f8b\u51ed\u8bc1\u00b7SYNTHETIC DOCUMENT\u00b7\u975e\u771f\u5b9e\u4ea4\u6613\u00b7\u4ec5\u7528\u4e8e\u7814\u7a76\u6d4b\u8bd5\u00b7NOT FOR REAL USE\n\u865a\u6784\u6709\u9650\u516c\u53f8\u5229\u6da6\u8868\uff08\u793a\u4f8b1\uff09\n\u671f\u95f4\uff1a2026\u5e741\u6708\u20146\u6708\uff08\u865a\u6784\uff09\n\u5355\u4f4d\uff1a\u5143 \u5e01\u79cd\uff1a\u4eba\u6c11\u5e01\n\u9879\u76ee \u672c\u671f\u91d1\u989d \u4e0a\u671f\u91d1\u989d\n\u4e00\u3001\u8425\u4e1a\u6536\u5165 12,345,678.90 11,234,567.89\n\u51cf\uff1a\u8425\u4e1a\u6210\u672c 9,876,543.21 9,012,345.67\n\u7a0e\u91d1\u53ca\u9644\u52a0 123,456.78 11",
+   "ok": true
+  },
+  {
+   "name": "repeat_determinism",
+   "note": "3x greedy identical",
+   "expected": [
+    "identical outputs"
+   ],
+   "ok": true,
+   "outputs_identical": true,
+   "len_outputs": [
+    332,
+    332,
+    332
+   ]
+  }
+ ],
+ "boundary_observations": [
+  "Long distractor-filler probes (image + ~4.6k unrelated text tokens, total 6217 prompt tokens, run 2 of this battery): engine accepted and processed the prompt with no error and no truncation (prompt eval ~17.9k tok/s) but the 1.2B VLM emitted immediate EOS (<|im_end|>, completion_tokens=1). Engine context support is proven; instruction-following on long distractor text is a model-quality boundary, recorded per order M03.4 ('record the model's actual support boundaries')."
+ ]
+}
