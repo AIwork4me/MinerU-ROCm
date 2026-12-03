@@ -1,0 +1,280 @@
+{
+  "run": {
+    "run_id": "B03-20261203T025554Z",
+    "attempt_id": "ATT-1",
+    "started_utc": "2026-12-03T02:55:54Z",
+    "process_isolation": "one fresh subprocess per component",
+    "finished_utc": "2026-12-03T03:04:55Z"
+  },
+  "components": [
+    {
+      "component_id": "mineru.onnx.layout",
+      "verdict": "FAIL",
+      "error": "child process crashed rc=3221225477: thon.exe(0x00007FF7CA910000) + 0x1230 byte(s)\n0x00007FFCCBEFDDA7, C:\\WINDOWS\\System32\\KERNEL32.DLL(0x00007FFCCBED0000) + 0x2DDA7 byte(s), BaseThreadInitThunk() + 0x17 byte(s)\n0x00007FFCCC599C5C, C:\\WINDOWS\\SYSTEM32\\ntdll.dll(0x00007FFCCC4D0000) + 0xC9C5C byte(s), RtlUserThreadStart() + 0x2C byte(s)\n"
+    },
+    {
+      "component_id": "mineru.onnx.ocr_det",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+      "model_artifact_sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1,
+        "providers": [
+          "AMDGPUExecutionProvider"
+        ],
+        "all_on_amdgpu": true
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=mask (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 0.0007410049438476562,
+        "structural_match": true,
+        "mask_pixel_agreement": 0.9999891493055556,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "component_id": "mineru.onnx.ocr_rec",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+      "model_artifact_sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1,
+        "providers": [
+          "AMDGPUExecutionProvider"
+        ],
+        "all_on_amdgpu": true
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=max_err (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 5.900859832763672e-06,
+        "structural_match": true,
+        "mask_pixel_agreement": null,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "component_id": "mineru.onnx.seal_det",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+      "model_artifact_sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1,
+        "providers": [
+          "AMDGPUExecutionProvider"
+        ],
+        "all_on_amdgpu": true
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=mask (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 1.368019795222608e-07,
+        "structural_match": true,
+        "mask_pixel_agreement": 1.0,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "component_id": "mineru.onnx.mfr",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+      "model_artifact_sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 920340,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "all_on_amdgpu": false
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=max_err (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 0.0,
+        "structural_match": true,
+        "mask_pixel_agreement": null,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "FAIL"
+    },
+    {
+      "component_id": "mineru.onnx.table_cls",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/Table/PP-LCNet_x1_0_table_cls.onnx",
+      "model_artifact_sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1,
+        "providers": [
+          "AMDGPUExecutionProvider"
+        ],
+        "all_on_amdgpu": true
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=argmax (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 1.4901161193847656e-08,
+        "structural_match": true,
+        "mask_pixel_agreement": null,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "component_id": "mineru.onnx.table_slanet",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/Table/slanet-plus.onnx",
+      "model_artifact_sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1662,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "all_on_amdgpu": false
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=argmax (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 0.0,
+        "structural_match": true,
+        "mask_pixel_agreement": null,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "FAIL"
+    },
+    {
+      "component_id": "mineru.onnx.table_unet",
+      "engine": "MinerU",
+      "model": ".runtime/mineru/models/MinerU-4_models_onnx/Table/unet.onnx",
+      "model_artifact_sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20",
+      "backend": "WINML_AMDGPU_EP",
+      "is_learned_model": true,
+      "ep_library_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640",
+      "providers": [
+        "AMDGPUExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "node_accounting": {
+        "executed_node_events": 1,
+        "providers": [
+          "AMDGPUExecutionProvider"
+        ],
+        "all_on_amdgpu": true
+      },
+      "numeric_parity": {
+        "reference_backend": "REFERENCE_CPU",
+        "tolerance_preregistered": true,
+        "tolerance": "max_abs_err <= 0.002; mode=exact (mask: >=99.9% pixel agreement at 0.5; argmax: equality; exact: int equality)",
+        "max_abs_err": 0.0,
+        "structural_match": true,
+        "mask_pixel_agreement": null,
+        "within_tolerance": true,
+        "task_output_match": true
+      },
+      "output_schema_valid": true,
+      "verdict": "PASS"
+    }
+  ],
+  "verdicts": {
+    "winml_amdgpu_ep_small_models": "PARTIAL",
+    "passed_components": [
+      "mineru.onnx.ocr_det",
+      "mineru.onnx.ocr_rec",
+      "mineru.onnx.seal_det",
+      "mineru.onnx.table_cls",
+      "mineru.onnx.table_unet"
+    ],
+    "blocked_components": [
+      "mineru.onnx.layout",
+      "mineru.onnx.mfr",
+      "mineru.onnx.table_slanet"
+    ],
+    "combined": "FIN01_HW_MINERU_AMDGPU_EP_PARTIAL_5OF8_PASS",
+    "policy_deviations": [
+      "upstream MinerU pins win32 ocr_det to the CPU route for its DML path; with the AMDGPU provider attached through SessionOptions det executes on the EP as well - explicit, recorded, not a silent fallback"
+    ]
+  },
+  "failure_analysis": {
+    "mineru.onnx.mfr": "MIGraphX (EP backend) check_shapes.hpp:254 'standard: loop: Shapes are not in standard layout' - EP-side tensor-layout rejection; reproducer: this script --component mineru.onnx.mfr",
+    "mineru.onnx.table_slanet": "MIGraphX checks.cpp:35 'PARSE_TILE: dynamic shape is not supported' - EP-side dynamic-shape Tile parse failure; reproducer: --component mineru.onnx.table_slanet",
+    "mineru.onnx.layout": "native access violation (0xC0000005) inside the EP while executing PP-DocLayoutV2; reproducer: --component mineru.onnx.layout; no graph rewrite attempted (spec forbids semantic changes for admission)",
+    "least_invasive_repair_assessment": "all three failures are inside the AMDGPU EP's MIGraphX/HIP compilation path, not in MinerU or the graphs; repair belongs upstream (AMD onnxruntime-ep-amdgpu / MIGraphX), not in this mission"
+  },
+  "device": {
+    "backend": "WINML_AMDGPU_EP",
+    "gfx_target": "gfx1100",
+    "marketing_name": "AMD Radeon RX 7900 XTX",
+    "dxgi_luid": "00000000-00011baf",
+    "vram_bytes": 25753026560
+  },
+  "artifact_id": "FIN012_FULL_M02_COMPONENT_ADMISSION",
+  "mission_gate": "M02.3 (re-admission under frozen contracts)",
+  "predecessor": "evidence/FIN001/FIN011/B03_MINERU_SMALL_MODELS_AMDGPU_EP.json (immutable)",
+  "model_lock": "MinerU-ROCm missions/FIN012/MODEL_LOCK.json (frozen 2026-12-03)",
+  "git": {
+    "head": "05332ae7577e5bafdce43fb221977196f3faeff7"
+  },
+  "generated_utc": "2026-12-03T03:04:55Z"
+}

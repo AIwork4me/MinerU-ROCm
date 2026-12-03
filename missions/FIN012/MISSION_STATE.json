@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-03",
- "current_phase": "M01 closed (G01/G02 PASS REVIEW_PENDING) -> M02/M03",
+ "current_phase": "M02.3 done (G03 PARTIAL 5/8) -> M02.2 root-cause / M03.2-3.4 VLM / M05.1 dataset in flight",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -38,7 +38,10 @@
    "status": "PASS",
    "note": "8/8 points 2026-12-03: catalog separately-reported (empty by design), direct registration, DXGI DID 0x744c + LUID dedupe, node-attributed execution, CPU parity bitwise 0.0, 4-session in-process, 5x restart identical digests, structured negative rejection; EP dll sha 7045ac18…; EP-internal MIGraphX 7.15.2611.126; REVIEW_PENDING"
   },
-  "G03": "NOT_RUN",
+  "G03": {
+   "status": "PARTIAL",
+   "note": "5/8 components PASS on AMDGPU EP with node attribution + numeric parity (ocr_det/ocr_rec/seal_det/table_cls/table_unet; max_err 7.4e-4..bitwise-0.0); layout/mfr/slanet BLOCKED upstream EP-side (ROOT-01 0xC0000005 reproduced fresh; mfr/slanet EP-rejected to CPU, recorded) => FULL_GPU_GO not granted; CPU-explicit interim disclosed; REVIEW_PENDING"
+  },
   "G04": "NOT_RUN",
   "G05": "NOT_RUN",
   "G06": "NOT_RUN",

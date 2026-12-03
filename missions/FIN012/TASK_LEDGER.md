@@ -26,7 +26,8 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 | --- | --- | --- | --- | --- |
 | M02.1 | Source-level execution graph (per-model graph inspection: nodes/ops/dynamic-dims/Loop-Tile flags; call sites; tier routing; denominator scan) + MODEL_LOCK hard freeze | done | PASS (author-executed REVIEW_PENDING; no ninth learned model found by literal scan) | evidence/m02/M02_EXECUTION_MAP.json |
 | M02.2 | Root-cause program: ROOT-01 layout AV, ROOT-02 FormulaNet layout, ROOT-03 SLANet Tile, ROOT-04 dynamic-shape recompile (cache/snap already proven in predecessor; formalize) | pending | NOT_RUN | |
-| M02.3 | Red-to-green verification per fix (10-step chain) + upstream issue/PR candidates | pending | NOT_RUN | |
+| M02.3 | Component admission battery re-run under frozen contracts | done | PARTIAL 5/8 EP PASS (ocr_det 7.4e-4 / ocr_rec 5.9e-6 / seal_det 1.4e-7 / table_cls 1.5e-8 / table_unet bitwise; all AMDGPU-node-attributed); layout/mfr/slanet BLOCKED upstream EP-side, CPU-explicit disclosed | evidence/m02/M02_COMPONENT_ADMISSION.json |
+| M02.3b | Red-to-green verification per fix (10-step chain) + upstream issue/PR candidates | pending | NOT_RUN (no in-mission fix yet; upstream disposition at M02.2) | |
 
 ## M03 — VLM Native ROCm 10.2 HIP Enablement
 
