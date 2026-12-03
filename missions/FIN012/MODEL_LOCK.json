@@ -2,7 +2,7 @@
  "schema_version": 1,
  "artifact_id": "FIN012_MODEL_LOCK",
  "generated_utc": "2026-12-03",
- "status": "PROPOSED — component slots + identity sources frozen now; per-weight SHA256 hard-freeze lands at M02.1 (small models) and M03.1 (VLM), BEFORE any M05 formal prediction run. Version basis: MinerU 4.2.3 (or explicitly review-approved compatible revision).",
+ "status": "FROZEN 2026-12-03 (M02.1 graph inspection + M03.1 source confirmation complete; hashes hard-pinned). Version basis: MinerU 4.2.3. Identity changes invalidate affected formal arms (order section 4).",
 
  "document_engine": {
   "package": "mineru 4.2.3",
@@ -10,25 +10,30 @@
  },
 
  "onnx_small_models_slots": {
-  "ocr_det": {"family_hint": "ch_PP-OCRv6_tiny_det (predecessor F03 cache provenance)", "gpu_route": "AMDGPU EP + cache_dir, /128 shape-snap"},
-  "ocr_rec": {"family_hint": "PP-OCRv6 rec", "gpu_route": "AMDGPU EP + cache_dir (unbounded width vocabulary — warm claims scoped to seen shapes)"},
-  "seal_det": {"gpu_route": "AMDGPU EP + cache_dir"},
-  "table_cls": {"gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
-  "table_unet": {"gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
-  "layout": {"family_hint": "PP-DocLayoutV2", "gpu_route": "CPU-explicit pending MB-R04 (EP AV)"},
-  "mfr": {"family_hint": "PP-FormulaNet_plus-M", "gpu_route": "CPU-explicit pending MB-R05"},
-  "slanet": {"family_hint": "slanet-plus", "gpu_route": "CPU-explicit pending MB-R06"},
-  "identity_source": "IJB evidence/FIN001/FIN011/B02_MINERU_EXECUTION_MAP.json + B03 (weights, hashes, call sites); re-derive from MinerU 4.2.3 source at M02.1 and pin sha256 + acquisition source + license here"
+  "ocr_det": {"file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx", "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8", "bytes": 1780590, "nodes": 242, "graph": "fully dynamic HxW", "gpu_route": "AMDGPU EP + cache_dir, /128 shape-snap"},
+  "ocr_rec": {"file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx", "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634", "bytes": 21159378, "nodes": 481, "graph": "dynamic width (unbounded shape vocabulary)", "gpu_route": "AMDGPU EP + cache_dir (warm claims scoped to seen shapes)"},
+  "seal_det": {"file": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx", "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0", "bytes": 4769171, "nodes": 324, "graph": "dynamic HxW", "gpu_route": "AMDGPU EP + cache_dir"},
+  "table_cls": {"file": "Table/PP-LCNet_x1_0_table_cls.onnx", "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949", "bytes": 6776877, "nodes": 143, "graph": "fixed 224x224", "gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
+  "table_unet": {"file": "Table/unet.onnx", "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20", "bytes": 8335007, "nodes": 279, "graph": "dynamic HxW", "gpu_route": "AMDGPU EP (predecessor B03 PASS)"},
+  "layout": {"file": "Layout/PP-DocLayoutV2/inference.onnx", "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac", "bytes": 213963712, "nodes": 3753, "graph": "dynamic batch + Tile", "gpu_route": "CPU-explicit pending MB-R04 (EP AV)"},
+  "mfr": {"file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx", "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193", "bytes": 591263297, "nodes": 520, "graph": "Loop + Tile (structural cause of MIGraphX non-standard-layout rejection)", "gpu_route": "CPU-explicit pending MB-R05"},
+  "slanet": {"file": "Table/slanet-plus.onnx", "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69", "bytes": 7758650, "nodes": 830, "graph": "Loop + dynamic HxW (PARSE_TILE rejection cause)", "gpu_route": "CPU-explicit pending MB-R06"},
+  "onnx_tree_commit": "de70e917d417d8bdee7b985f9431d52b35efcd23 (huggingface opendatalab/MinerU-4_models_onnx)",
+  "torch_variant_note": "small_backend=torch substitutes PP-FormulaNet_plus-M.pth (MinerU-4_models_torch); host pins onnx (torch fp16 HIP crash fenced off)",
+  "denominator_proof": "installed-package artifact-literal scan (M02_EXECUTION_MAP.json denominator_scan) finds exactly these 8 ONNX files + torch .pth twin + VLM GGUF pair; no ninth learned model",
+  "identity_source": "evidence/FIN001/FIN012_FULL/M02_EXECUTION_MAP.json (graph inspection + call sites: model/registry.py, model/layout/pp_doclayoutv2.py, model/ocr/pp_ocr_v6_onnx.py, model/runtime/hybrid.py)"
  },
 
  "vlm": {
-  "predecessor_identity": {
-   "weights": "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
-   "mmproj": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
-   "repo": "jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF (via MinerU model registry)",
-   "verification": "re-fetched set byte-identical to FIN011 B04 pinned manifest (2026-12-03)"
+  "m031_status": "SOURCE-CONFIRMED 2026-12-03",
+  "official_identity": {
+    "registry": "mineru/model/registry.py MINERU_2_5_PRO_2605_1_2B_GGUF",
+    "repos": "huggingface+modelscope jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF (llama-cpp engine); vllm/lmdeploy engines use opendatalab/MinerU2.5-Pro-2605-1.2B",
+    "main": "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf sha256 3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7 (531066496 B)",
+    "mmproj": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf sha256 b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8 (709409600 B)",
+    "verification": "on-disk set == registry paths; hashes recomputed this mission; re-fetch byte-identity vs FIN011 B04 manifest previously verified"
   },
-  "m031_requirement": "Confirm MinerU 4.2.3's officially recommended VLM identity from its own source/config — do NOT assume identity with the historical 2.5-Pro configuration (order §M03.1). Quantization (Q8_0 vs official BF16/FP16) requires independent attribution at M05.5."
+  "quantization_attribution": "Q8_0 GGUF vs any official BF16/FP16 reference requires independent quantization-delta attribution at M05.5"
  },
 
  "engine_binaries": {

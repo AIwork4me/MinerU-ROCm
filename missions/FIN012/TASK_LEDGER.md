@@ -24,7 +24,7 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 
 | ID | Task | Progress | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| M02.1 | Source-level execution graph of MinerU 4.2.3 (all learned models, weights, call sites, shapes, dtypes, ops, backends); MODEL_LOCK hard freeze | pending | NOT_RUN | |
+| M02.1 | Source-level execution graph (per-model graph inspection: nodes/ops/dynamic-dims/Loop-Tile flags; call sites; tier routing; denominator scan) + MODEL_LOCK hard freeze | done | PASS (author-executed REVIEW_PENDING; no ninth learned model found by literal scan) | evidence/m02/M02_EXECUTION_MAP.json |
 | M02.2 | Root-cause program: ROOT-01 layout AV, ROOT-02 FormulaNet layout, ROOT-03 SLANet Tile, ROOT-04 dynamic-shape recompile (cache/snap already proven in predecessor; formalize) | pending | NOT_RUN | |
 | M02.3 | Red-to-green verification per fix (10-step chain) + upstream issue/PR candidates | pending | NOT_RUN | |
 
@@ -32,7 +32,7 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 
 | ID | Task | Progress | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| M03.1 | Confirm current MinerU 4.2.3 VLM identity vs official source/config (model, vision encoder, mmproj, LM, tokenizer, conversion, quant, context, resolution, output format) | pending | NOT_RUN | |
+| M03.1 | Confirm MinerU 4.2.3 VLM identity from official source | done | PASS (registry.py: llama-cpp engine = jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF, exact file match to on-disk set; hashes pinned in MODEL_LOCK) | missions/FIN012/MODEL_LOCK.json |
 | M03.2 | Windows HIP lane on gfx1100 (b9892 prebuilt admitted in predecessor R08b/R09; re-verify under frozen contracts) | pending | NOT_RUN | |
 | M03.3 | GPU residency verification (DLLs, device, layer/vision/mmproj/KV placement, kernels, VRAM, offload, logs) | pending | NOT_RUN | |
 | M03.4 | VLM functional verification (13-scenario roster) | pending | NOT_RUN | |

@@ -1,0 +1,1157 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_M02_EXECUTION_MAP",
+ "generated_utc": "2026-12-03T02:49:43Z",
+ "collector": "scripts/fin001/hw/m02_execution_map.py",
+ "mission_gate": "M02.1",
+ "subject": {
+  "package": "mineru",
+  "version": "4.2.3",
+  "store": "<repo>/.runtime/mineru/models/MinerU-4_models_onnx",
+  "onnx_tree_commit": "de70e917d417d8bdee7b985f9431d52b35efcd23"
+ },
+ "git": {
+  "head": "ea8d47e6631c77fd943461218571b861c65591aa"
+ },
+ "components": {
+  "layout": {
+   "file": "Layout/PP-DocLayoutV2/inference.onnx",
+   "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac",
+   "bytes": 213963712,
+   "ir_version": 8,
+   "opset": {
+    "ai.onnx": 17
+   },
+   "producer": null,
+   "inputs": [
+    {
+     "name": "im_shape",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      2
+     ],
+     "dynamic_dims": true
+    },
+    {
+     "name": "image",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.1",
+      3,
+      800,
+      800
+     ],
+     "dynamic_dims": true
+    },
+    {
+     "name": "scale_factor",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.2",
+      2
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fetch_name_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.3",
+      8
+     ]
+    },
+    {
+     "name": "fetch_name_1",
+     "dtype": "INT32",
+     "dims": [
+      "DynamicDimension.4"
+     ]
+    }
+   ],
+   "node_count": 3753,
+   "op_histogram_top15": [
+    [
+     "Identity",
+     1294
+    ],
+    [
+     "Add",
+     357
+    ],
+    [
+     "Reshape",
+     252
+    ],
+    [
+     "Concat",
+     178
+    ],
+    [
+     "Unsqueeze",
+     169
+    ],
+    [
+     "MatMul",
+     167
+    ],
+    [
+     "Mul",
+     161
+    ],
+    [
+     "Slice",
+     157
+    ],
+    [
+     "Transpose",
+     127
+    ],
+    [
+     "Shape",
+     117
+    ],
+    [
+     "Conv",
+     111
+    ],
+    [
+     "BatchNormalization",
+     98
+    ],
+    [
+     "Squeeze",
+     92
+    ],
+    [
+     "Cast",
+     80
+    ],
+    [
+     "Relu",
+     79
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": true,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": true
+  },
+  "mfr": {
+   "file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+   "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193",
+   "bytes": 591263297,
+   "ir_version": 8,
+   "opset": {
+    "ai.onnx": 17
+   },
+   "producer": "MinerU torch export",
+   "inputs": [
+    {
+     "name": "encoder/image",
+     "dtype": "FLOAT",
+     "dims": [
+      "batch",
+      1,
+      384,
+      384
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "token_ids",
+     "dtype": "INT64",
+     "dims": [
+      "batch",
+      "length"
+     ]
+    }
+   ],
+   "node_count": 520,
+   "op_histogram_top15": [
+    [
+     "Conv",
+     174
+    ],
+    [
+     "Relu",
+     117
+    ],
+    [
+     "Constant",
+     81
+    ],
+    [
+     "Concat",
+     33
+    ],
+    [
+     "Add",
+     23
+    ],
+    [
+     "Reshape",
+     18
+    ],
+    [
+     "Unsqueeze",
+     16
+    ],
+    [
+     "Transpose",
+     15
+    ],
+    [
+     "MatMul",
+     13
+    ],
+    [
+     "Shape",
+     7
+    ],
+    [
+     "Gather",
+     6
+    ],
+    [
+     "ConstantOfShape",
+     5
+    ],
+    [
+     "Slice",
+     4
+    ],
+    [
+     "Cast",
+     2
+    ],
+    [
+     "Pad",
+     2
+    ]
+   ],
+   "has_loop": true,
+   "has_tile": true,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": true
+  },
+  "ocr_rec": {
+   "file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+   "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+   "bytes": 21159378,
+   "ir_version": 6,
+   "opset": {
+    "ai.onnx": 11
+   },
+   "producer": null,
+   "inputs": [
+    {
+     "name": "x",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      3,
+      48,
+      "DynamicDimension.1"
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fetch_name_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      "Reshape_471_o0__d2",
+      18710
+     ]
+    }
+   ],
+   "node_count": 481,
+   "op_histogram_top15": [
+    [
+     "Identity",
+     135
+    ],
+    [
+     "Add",
+     103
+    ],
+    [
+     "Conv",
+     57
+    ],
+    [
+     "Mul",
+     43
+    ],
+    [
+     "Div",
+     18
+    ],
+    [
+     "ReduceMean",
+     15
+    ],
+    [
+     "Erf",
+     13
+    ],
+    [
+     "MatMul",
+     13
+    ],
+    [
+     "Relu",
+     10
+    ],
+    [
+     "Transpose",
+     9
+    ],
+    [
+     "Slice",
+     8
+    ],
+    [
+     "Squeeze",
+     8
+    ],
+    [
+     "Reshape",
+     8
+    ],
+    [
+     "HardSigmoid",
+     5
+    ],
+    [
+     "Sigmoid",
+     5
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": true
+  },
+  "ocr_det": {
+   "file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+   "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+   "bytes": 1780590,
+   "ir_version": 10,
+   "opset": {
+    "ai.onnx": 14
+   },
+   "producer": null,
+   "inputs": [
+    {
+     "name": "x",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      3,
+      "DynamicDimension.1",
+      "DynamicDimension.2"
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fetch_name_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "ConvTranspose_459_o0__d0",
+      1,
+      "ConvTranspose_459_o0__d2",
+      "ConvTranspose_459_o0__d3"
+     ]
+    }
+   ],
+   "node_count": 242,
+   "op_histogram_top15": [
+    [
+     "Conv",
+     83
+    ],
+    [
+     "Mul",
+     39
+    ],
+    [
+     "Add",
+     36
+    ],
+    [
+     "Relu",
+     20
+    ],
+    [
+     "HardSigmoid",
+     13
+    ],
+    [
+     "Div",
+     13
+    ],
+    [
+     "Erf",
+     13
+    ],
+    [
+     "GlobalAveragePool",
+     8
+    ],
+    [
+     "Resize",
+     6
+    ],
+    [
+     "ReduceMean",
+     5
+    ],
+    [
+     "Concat",
+     2
+    ],
+    [
+     "ConvTranspose",
+     2
+    ],
+    [
+     "MaxPool",
+     1
+    ],
+    [
+     "Sigmoid",
+     1
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": false
+  },
+  "seal_det": {
+   "file": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+   "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0",
+   "bytes": 4769171,
+   "ir_version": 8,
+   "opset": {
+    "ai.onnx": 17
+   },
+   "producer": "pytorch",
+   "inputs": [
+    {
+     "name": "image",
+     "dtype": "FLOAT",
+     "dims": [
+      "batch",
+      3,
+      "height",
+      "width"
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "maps",
+     "dtype": "FLOAT",
+     "dims": [
+      "batch",
+      1,
+      "height",
+      "width"
+     ]
+    }
+   ],
+   "node_count": 324,
+   "op_histogram_top15": [
+    [
+     "Add",
+     71
+    ],
+    [
+     "Mul",
+     70
+    ],
+    [
+     "Conv",
+     62
+    ],
+    [
+     "Constant",
+     46
+    ],
+    [
+     "HardSwish",
+     24
+    ],
+    [
+     "Relu",
+     12
+    ],
+    [
+     "GlobalAveragePool",
+     10
+    ],
+    [
+     "Clip",
+     8
+    ],
+    [
+     "Div",
+     8
+    ],
+    [
+     "Resize",
+     6
+    ],
+    [
+     "HardSigmoid",
+     2
+    ],
+    [
+     "ConvTranspose",
+     2
+    ],
+    [
+     "Concat",
+     1
+    ],
+    [
+     "BatchNormalization",
+     1
+    ],
+    [
+     "Sigmoid",
+     1
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": false
+  },
+  "table_cls": {
+   "file": "Table/PP-LCNet_x1_0_table_cls.onnx",
+   "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949",
+   "bytes": 6776877,
+   "ir_version": 10,
+   "opset": {
+    "ai.onnx": 9
+   },
+   "producer": null,
+   "inputs": [
+    {
+     "name": "x",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      3,
+      224,
+      224
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "fetch_name_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      2
+     ]
+    }
+   ],
+   "node_count": 143,
+   "op_histogram_top15": [
+    [
+     "Conv",
+     32
+    ],
+    [
+     "Mul",
+     31
+    ],
+    [
+     "HardSigmoid",
+     30
+    ],
+    [
+     "BatchNormalization",
+     27
+    ],
+    [
+     "Identity",
+     7
+    ],
+    [
+     "Add",
+     5
+    ],
+    [
+     "GlobalAveragePool",
+     3
+    ],
+    [
+     "Relu",
+     2
+    ],
+    [
+     "Shape",
+     1
+    ],
+    [
+     "Slice",
+     1
+    ],
+    [
+     "Concat",
+     1
+    ],
+    [
+     "Reshape",
+     1
+    ],
+    [
+     "MatMul",
+     1
+    ],
+    [
+     "Softmax",
+     1
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": true
+  },
+  "slanet": {
+   "file": "Table/slanet-plus.onnx",
+   "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69",
+   "bytes": 7758650,
+   "ir_version": 7,
+   "opset": {
+    "ai.onnx": 14
+   },
+   "producer": null,
+   "inputs": [
+    {
+     "name": "x",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.0",
+      3,
+      "DynamicDimension.1",
+      "DynamicDimension.2"
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "save_infer_model/scale_0.tmp_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.3",
+      "DynamicDimension.4",
+      8
+     ]
+    },
+    {
+     "name": "save_infer_model/scale_1.tmp_0",
+     "dtype": "FLOAT",
+     "dims": [
+      "DynamicDimension.5",
+      "DynamicDimension.6",
+      50
+     ]
+    }
+   ],
+   "node_count": 830,
+   "op_histogram_top15": [
+    [
+     "Constant",
+     484
+    ],
+    [
+     "Conv",
+     77
+    ],
+    [
+     "BatchNormalization",
+     73
+    ],
+    [
+     "HardSwish",
+     73
+    ],
+    [
+     "Cast",
+     31
+    ],
+    [
+     "Concat",
+     23
+    ],
+    [
+     "Reshape",
+     15
+    ],
+    [
+     "Slice",
+     13
+    ],
+    [
+     "Shape",
+     8
+    ],
+    [
+     "Squeeze",
+     8
+    ],
+    [
+     "ConstantOfShape",
+     5
+    ],
+    [
+     "Resize",
+     3
+    ],
+    [
+     "Add",
+     3
+    ],
+    [
+     "GlobalAveragePool",
+     2
+    ],
+    [
+     "Relu",
+     2
+    ]
+   ],
+   "has_loop": true,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": true
+  },
+  "table_unet": {
+   "file": "Table/unet.onnx",
+   "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20",
+   "bytes": 8335007,
+   "ir_version": 6,
+   "opset": {
+    "ai.onnx": 11
+   },
+   "producer": "pytorch",
+   "inputs": [
+    {
+     "name": "input",
+     "dtype": "FLOAT",
+     "dims": [
+      "batch",
+      3,
+      "height",
+      "width"
+     ],
+     "dynamic_dims": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "dtype": "INT64",
+     "dims": [
+      1,
+      "batch",
+      "height",
+      "width"
+     ]
+    }
+   ],
+   "node_count": 279,
+   "op_histogram_top15": [
+    [
+     "Relu",
+     74
+    ],
+    [
+     "Conv",
+     73
+    ],
+    [
+     "Constant",
+     35
+    ],
+    [
+     "Add",
+     17
+    ],
+    [
+     "Shape",
+     15
+    ],
+    [
+     "Concat",
+     13
+    ],
+    [
+     "Unsqueeze",
+     11
+    ],
+    [
+     "Gather",
+     10
+    ],
+    [
+     "Slice",
+     5
+    ],
+    [
+     "Cast",
+     5
+    ],
+    [
+     "Resize",
+     5
+    ],
+    [
+     "BatchNormalization",
+     5
+    ],
+    [
+     "MaxPool",
+     3
+    ],
+    [
+     "ConvTranspose",
+     2
+    ],
+    [
+     "ReduceMax",
+     1
+    ]
+   ],
+   "has_loop": false,
+   "has_tile": false,
+   "has_if": false,
+   "has_nonstandard_layout_risk_ops": false
+  }
+ },
+ "call_sites": {
+  "layout": {
+   "registry_key": "pp_doclayout_v2",
+   "sites": [
+    {
+     "site": "model/registry.py:23",
+     "line": "\"pp_doclayout_v2\": \"Layout/PP-DocLayoutV2\","
+    },
+    {
+     "site": "model/registry.py:50",
+     "line": "\"pp_doclayout_v2\": \"Layout/PP-DocLayoutV2/inference.onnx\","
+    },
+    {
+     "site": "model/layout/pp_doclayoutv2.py:16",
+     "line": "from transformers.models.pp_doclayout_v2.configuration_pp_doclayout_v2 import PPDocLayoutV2ReadingOrderConfig"
+    },
+    {
+     "site": "model/layout/pp_doclayoutv2.py:17",
+     "line": "from transformers.models.pp_doclayout_v2.modeling_pp_doclayout_v2 import ("
+    },
+    {
+     "site": "model/layout/pp_doclayoutv2.py:278",
+     "line": "args.model = str(MINERU_4_MODELS_TORCH.pp_doclayout_v2.ensure())"
+    },
+    {
+     "site": "model/layout/pp_doclayout_v2_onnx.py:246",
+     "line": "args.model = str(MINERU_4_MODELS_ONNX.pp_doclayout_v2.ensure())"
+    },
+    {
+     "site": "model/runtime/hybrid.py:286",
+     "line": "weight=str(MINERU_4_MODELS_ONNX.pp_doclayout_v2.ensure()),"
+    },
+    {
+     "site": "model/runtime/hybrid.py:294",
+     "line": "str(MINERU_4_MODELS_TORCH.pp_doclayout_v2.ensure()),"
+    }
+   ],
+   "site_count": 8
+  },
+  "ocr_det": {
+   "registry_key": "ocr_det",
+   "sites": [
+    {
+     "site": "model/registry.py:52",
+     "line": "\"ocr_det\": \"OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:85",
+     "line": "model_kind: Literal[\"ocr_det\", \"seal_det\"] = \"ocr_det\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:389",
+     "line": "model_kind=\"seal_det\" if self.is_seal else \"ocr_det\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:559",
+     "line": "args.det = args.det or str(MINERU_4_MODELS_ONNX.ocr_det.ensure())"
+    },
+    {
+     "site": "model/runtime/hybrid.py:321",
+     "line": "detector = MINERU_4_MODELS_ONNX.seal_det if lang == \"seal\" else MINERU_4_MODELS_ONNX.ocr_det"
+    },
+    {
+     "site": "model/runtime/onnx.py:179",
+     "line": "eligible = model_kind in {\"layout\", \"ocr_rec\", \"mfr\", \"unet\"} or (model_kind == \"ocr_det\" and sys.platform == \"linux\")"
+    },
+    {
+     "site": "model/runtime/onnx.py:195",
+     "line": "if model_kind == \"ocr_det\" and not isinstance(adapter, WebGPUDevice):"
+    },
+    {
+     "site": "model/table/rec/unet_table/main.py:151",
+     "line": "\"t_ocr_res\": [[box_4_2_poly_to_box_4_1(ocr_det[0]), ocr_det[1]] for ocr_det in ocr_res_list],"
+    },
+    {
+     "site": "model/table/rec/unet_table/main.py:158",
+     "line": "_, sorted_idx = sorted_ocr_boxes([ocr_det[0] for ocr_det in dict_res[\"t_ocr_res\"]], threhold=0.3)"
+    }
+   ],
+   "site_count": 9
+  },
+  "ocr_rec": {
+   "registry_key": "ocr_rec",
+   "sites": [
+    {
+     "site": "model/registry.py:54",
+     "line": "\"ocr_rec\": \"OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:268",
+     "line": "self.session = ort_session(compact.path, device, intra_op_num_threads, model_kind=\"ocr_rec\")"
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:560",
+     "line": "args.rec = args.rec or str(MINERU_4_MODELS_ONNX.ocr_rec.ensure())"
+    },
+    {
+     "site": "model/runtime/hybrid.py:325",
+     "line": "rec_model_path=str(MINERU_4_MODELS_ONNX.ocr_rec.ensure()),"
+    },
+    {
+     "site": "model/runtime/onnx.py:179",
+     "line": "eligible = model_kind in {\"layout\", \"ocr_rec\", \"mfr\", \"unet\"} or (model_kind == \"ocr_det\" and sys.platform == \"linux\")"
+    },
+    {
+     "site": "model/runtime/onnx_calibration.py:199",
+     "line": "\"rec_metacommands\": metacommands_enabled(adapter.vendor, \"ocr_rec\") if isinstance(adapter, GpuAdapter) else None,"
+    },
+    {
+     "site": "model/runtime/onnx_calibration.py:208",
+     "line": "model_kind=\"ocr_rec\","
+    },
+    {
+     "site": "model/runtime/onnx_device.py:22",
+     "line": "\"intel\": {\"layout\": False, \"mfr\": True, \"ocr_rec\": False, \"unet\": False},"
+    },
+    {
+     "site": "model/runtime/onnx_device.py:23",
+     "line": "\"amd\": {\"layout\": True, \"mfr\": True, \"ocr_rec\": True, \"unet\": True},"
+    },
+    {
+     "site": "model/runtime/onnx_device.py:24",
+     "line": "\"nvidia\": {\"layout\": True, \"mfr\": True, \"ocr_rec\": False, \"unet\": False},"
+    },
+    {
+     "site": "model/runtime/onnx_device.py:129",
+     "line": "model = MINERU_4_MODELS_ONNX.ocr_rec.ensure() if allow_download else MINERU_4_MODELS_ONNX.ocr_rec.ensure(source=\"local\")"
+    }
+   ],
+   "site_count": 11
+  },
+  "seal_det": {
+   "registry_key": "seal_det",
+   "sites": [
+    {
+     "site": "model/registry.py:56",
+     "line": "\"seal_det\": \"OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:85",
+     "line": "model_kind: Literal[\"ocr_det\", \"seal_det\"] = \"ocr_det\","
+    },
+    {
+     "site": "model/ocr/pp_ocr_v6_onnx.py:389",
+     "line": "model_kind=\"seal_det\" if self.is_seal else \"ocr_det\","
+    },
+    {
+     "site": "model/runtime/hybrid.py:321",
+     "line": "detector = MINERU_4_MODELS_ONNX.seal_det if lang == \"seal\" else MINERU_4_MODELS_ONNX.ocr_det"
+    }
+   ],
+   "site_count": 4
+  },
+  "mfr": {
+   "registry_key": "pp_formulanet_plus_m_weights",
+   "sites": [
+    {
+     "site": "model/registry.py:24",
+     "line": "\"pp_formulanet_plus_m_weights\": \"MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.pth\","
+    },
+    {
+     "site": "model/registry.py:58",
+     "line": "\"pp_formulanet_plus_m_weights\": \"MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx\","
+    },
+    {
+     "site": "model/runtime/hybrid.py:302",
+     "line": "model_path=str(MINERU_4_MODELS_ONNX.pp_formulanet_plus_m_weights.ensure()),"
+    },
+    {
+     "site": "model/runtime/hybrid.py:310",
+     "line": "weights_path = MINERU_4_MODELS_TORCH.pp_formulanet_plus_m_weights.ensure()"
+    }
+   ],
+   "site_count": 4
+  },
+  "slanet": {
+   "registry_key": "slanet_plus",
+   "sites": [
+    {
+     "site": "model/registry.py:27",
+     "line": "\"slanet_plus\": \"Table/slanet-plus.onnx\","
+    },
+    {
+     "site": "model/registry.py:60",
+     "line": "\"slanet_plus\": \"Table/slanet-plus.onnx\","
+    },
+    {
+     "site": "model/runtime/hybrid.py:33",
+     "line": "from ..table.rec.slanet_plus.main import PaddleTableModel"
+    },
+    {
+     "site": "model/runtime/hybrid.py:147",
+     "line": "from ..table.rec.slanet_plus.main import PaddleTableModel"
+    },
+    {
+     "site": "model/runtime/hybrid.py:160",
+     "line": "ocr_engine, model_path=str(small_model_repo(small_backend).slanet_plus.ensure()), small_backend=small_backend"
+    },
+    {
+     "site": "model/table/rec/slanet_plus/main.py:23",
+     "line": "model_type: Optional[str] = \"slanet_plus\""
+    },
+    {
+     "site": "model/table/rec/slanet_plus/main.py:156",
+     "line": "slanet_plus_model_path = model_path or str(small_model_repo(small_backend).slanet_plus.ensure())"
+    },
+    {
+     "site": "model/table/rec/slanet_plus/main.py:157",
+     "line": "input_args = PaddleTableInput(model_type=\"slanet_plus\", model_path=slanet_plus_model_path, small_backend=small_backend)"
+    }
+   ],
+   "site_count": 8
+  },
+  "table_unet": {
+   "registry_key": "unet_structure",
+   "sites": [
+    {
+     "site": "model/registry.py:28",
+     "line": "\"unet_structure\": \"Table/unet.onnx\","
+    },
+    {
+     "site": "model/registry.py:61",
+     "line": "\"unet_structure\": \"Table/unet.onnx\","
+    },
+    {
+     "site": "model/runtime/hybrid.py:138",
+     "line": "ocr_engine, model_path=str(small_model_repo(small_backend).unet_structure.ensure()), small_backend=small_backend"
+    },
+    {
+     "site": "model/table/rec/unet_table/main.py:272",
+     "line": "model_path = model_path or str(small_model_repo(small_backend).unet_structure.ensure())"
+    }
+   ],
+   "site_count": 4
+  },
+  "table_cls": {
+   "registry_key": "paddle_table_cls",
+   "sites": [
+    {
+     "site": "model/registry.py:29",
+     "line": "\"paddle_table_cls\": \"Table/PP-LCNet_x1_0_table_cls.onnx\","
+    },
+    {
+     "site": "model/registry.py:62",
+     "line": "\"paddle_table_cls\": \"Table/PP-LCNet_x1_0_table_cls.onnx\","
+    },
+    {
+     "site": "model/runtime/hybrid.py:32",
+     "line": "from ..table.cls.paddle_table_cls import PaddleTableClsModel"
+    },
+    {
+     "site": "model/runtime/hybrid.py:114",
+     "line": "from ..table.cls.paddle_table_cls import PaddleTableClsModel"
+    },
+    {
+     "site": "model/runtime/hybrid.py:117",
+     "line": "model_path=str(small_model_repo(small_backend).paddle_table_cls.ensure()), small_backend=small_backend"
+    },
+    {
+     "site": "model/table/cls/paddle_table_cls.py:18",
+     "line": "model_path or str(small_model_repo(small_backend).paddle_table_cls.ensure()), small_backend=small_backend"
+    }
+   ],
+   "site_count": 6
+  }
+ },
+ "tier_routing": {
+  "tiers": [
+   "flash",
+   "basic",
+   "standard",
+   "advanced"
+  ],
+  "effort_by_tier": "_EFFORT_BY_TIER: Final[dict[str, str]] = {\n    \"flash\": \"flash\",\n    \"basic\": \"medium\",\n    \"standard\": \"high\",\n    \"advanced\": \"xhigh\",\n}",
+  "model_tier_for_server_tiers_docstring": "advanced \u590d\u7528 Standard \u914d\u7f6e\u4f46\u4e0d\u589e\u52a0\u53d1\u5e03\u6863\u4f4d (advanced reuses the standard model configuration; source: parser/server_tiers.py)",
+  "required_modules_note": "required_modules_for_tier: VLM modules required only for standard without server_url; onnxruntime always; torch modules iff resolve_model_backend()=='torch' (host pins onnx)",
+  "vlm_engines": {
+   "llama-cpp": "MinerU2.5-Pro-2605-1.2B-GGUF (Q8_0 main + mmproj)",
+   "vllm/lmdeploy": "MinerU2.5-Pro-2605-1.2B (non-Windows lanes)"
+  },
+  "flash_uses_no_learned_models": true,
+  "standard_vs_advanced": "same model set; effort high vs xhigh => distinct execution parameter; predictions may differ => M05.2 evaluates both unless identity-proof emerges"
+ },
+ "denominator_scan": {
+  "learned_artifact_literals_found": [
+   ".gguf",
+   ".onnx",
+   ".pth",
+   ".safetensors",
+   "Layout/PP-DocLayoutV2/inference.onnx",
+   "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+   "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.pth",
+   "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+   "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+   "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+   "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+   "Table/PP-LCNet_x1_0_table_cls.onnx",
+   "Table/slanet-plus.onnx",
+   "Table/unet.onnx",
+   "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+   "{REC_OUTPUT_FORMAT}-{source_sha}.onnx",
+   "{model_name}.pth"
+  ],
+  "note": "cross-checked against registry.py ModelRepo paths; anything outside the known repos would appear here"
+ }
+}
