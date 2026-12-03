@@ -59,14 +59,25 @@ routing remains the disclosed interim.
 
 ## MB-R05 — FormulaNet rejected: "Shapes are not in standard layout"
 
-- Status: OPEN (upstream EP-side)
+- Status: OPEN (upstream EP-side) — v1.3 progress: causal producer isolated
+  (transpose view into a Loop carried input; minimal repros m1/m4 red with
+  the exact production error, controls green; failure mode = silent CPU
+  fallback, 920k node events). Route B 0-copy-Reshape transform
+  (evidence/m02/root02_routeB_standardize_transform.py): CPU parity PASS,
+  loop gate CLEARED, distinct 'invalid vector subscript' failure remains
+  (attribution next). See ROOT01_ROOT02_CAUSAL_REPORT.md.
 
 PP-FormulaNet_plus-M: MIGraphX layout propagation rejects Loop/subgraph/
 non-contiguous patterns. M02.2 ROOT-02.
 
 ## MB-R06 — SLANet rejected: "PARSE_TILE: dynamic shape is not supported"
 
-- Status: OPEN (upstream EP-side)
+- Status: OPEN (upstream EP-side) — v1.3 progress (A10): upstream candidate
+  patch prepared (3-layer parse_tile; runtime lowering via existing ops;
+  NOT compiled — no local MIGraphX build env) + regression t1-t4 with CPU
+  oracles (t1 = exact production error on EP). Open upstream PRs #5574/#5575
+  don't cover the loop-carried runtime-repeats case. Production EP stays
+  UNFIXED pending AMD build/servicing. See ROOT03_UPSTREAM_RESEARCH md.
 
 slanet-plus dynamic Tile repeats. M02.2 ROOT-03.
 
@@ -92,3 +103,19 @@ authorization decision.
   owner decisions still required for system-level changes (driver, toolchain).
 - GitHub reachability from this host is intermittent; pushes retried; `gh api`
   is the fallback route for reads.
+
+## MB-S01 — HIP source-build SDK unavailable (runtime-only rocm wheels)
+
+- Status: **CLOSED 2026-12-03** (v1.3 §A07 Route A)
+
+Superseded the v1.2 verdict ("wheel layout is runtime-only"): the official
+`rocm[devel]` extra wheel from the whl-next index carries the complete
+development SDK (hip/hipblas/rocblas headers, 258 import libs incl.
+amdhip64/hipblas/rocblas .lib, lib/cmake configs, hipcc+clang, bitcode;
+devel tar expanded via `rocm-sdk init`). SDK01–SDK06 qualification ALL
+PASS on gfx1100 (hipblas+rocblas GEMM 0.0 rel-err vs CPU; CMake discovery
+via roc:: targets; loaded DLLs hashed). Provenance:
+host_remediation/sdk_qual/results/ROCM102_DEVELOPMENT_SDK_{PROVENANCE,
+QUALIFICATION}.json. Consequence: llama.cpp b9892 source build SUCCEEDED
+(A08, A/B exact-output match vs prebuilt); MB-005's residual "still
+blocks from-source llama.cpp" clause is fully retired.
