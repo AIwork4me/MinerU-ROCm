@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_C02_PHASE2_FINDINGS",
+ "generated_utc": "2026-12-03T09:55:00Z",
+ "mission_gate": "v1.2 amendment §A02 / C02 phase 2 — oracle-instrumented re-admission on PLATFORM_REVISION_2",
+ "context": "VLM battery run 2 (mineru venv, oracle v2 active, max_tokens 4096) replaced the old keyword-containment verdicts with structured ones. The historical 13/13 collapsed: every content scenario FAILed or was NOT_ASSESSABLE. Run 2 evidence superseded by run 3 (classification fixes below), but its FINDINGS are the substance — recorded here per '真实证据优先于 PASS 数量'.",
+
+ "findings": [
+  {
+   "id": "F1-repetition-degeneration",
+   "observation": "normal_text / complex_table / low_quality / multi_page hit the 4096 cap (finish_reason=length) with REPETITION LOOPS: identical table content cycled ('金额/一、营业收入 12,345,678.90 11,234,567.89/减：营业成本…' repeating)",
+   "interpretation": "classic small-model greedy decoding degeneration on dense table extraction; the old 800 cap cut the loop earlier and keyword hits masked it — the historical 'PASS' was keyword theater",
+   "classification": "MAX_TOKENS + degenerate repetition; content completeness NOT certifiable at this decode config"
+  },
+  {
+   "id": "F2-early-eos-mid-content",
+   "observation": "chinese_doc (fr=stop, 227 tok) ends mid-table-row: '…咨询服务费 14,757.27 13'; english_doc ends '4,123,456.'; multi_column ends '…见第 3 页例外'",
+   "interpretation": "model emits EOS while actively mid-cell/mid-number — incomplete extraction",
+   "classification": "new class EOS_MID_CONTENT (added to oracle, FAIL verdict)"
+  },
+  {
+   "id": "F3-special-token-leakage",
+   "observation": "scanned_style output contains raw control tokens in content: '<|txt_contd_src|>', '</p>', '<|im_end|>' (server booted with --special)",
+   "interpretation": "transport syntax leaks into content; also corrupted the v1 pipe-based serialization heuristic (pipes in <|…|>)",
+   "classification": "oracle now strips special tokens before analysis; the leakage itself is recorded as an output-hygiene property of the --special boot config (flag was frozen from predecessor admission; changing it is a config decision for M05.2 decode-parameter freeze, not a silent edit)"
+  },
+  {
+   "id": "F4-distractor-boundary-reproduction",
+   "observation": "boundary probes unchanged from v1 platform: engine processes long prompts fine; immediate-EOS on long irrelevant filler is a model instruction-following boundary",
+   "classification": "unchanged (causal analysis stands: engine/backend/context eliminated)"
+  }
+ ],
+
+ "oracle_fixes_derived": [
+  "strip_special_tokens() before all axes",
+  "EOS_MID_CONTENT class (mid-number/mid-cell endings with fr=stop) → FAIL",
+  "max_context probe: finish_only opt-in (context-capacity probe, no content oracle by design)",
+  "determinism roster entry carries verdict",
+  "3 new regression tests (26/26 green)"
+ ],
+
+ "implications": [
+  "G04 re-evaluation must reflect these verdicts honestly: roster_all=false under the hardened oracle at the CURRENT boot/decode config",
+  "the decode-config decision (max_tokens, --special, sampling) moves to the M05.2 preregistered freeze — completeness-assessable configs need an anti-degeneration strategy (e.g. repetition penalty / lower max_tokens with continuation) — a DESIGN decision to preregister, not to improvise per-run",
+  "model-vs-engine attribution: all four findings are model-behavior classes; engine/runtime/平台 re-verification (identity, device, DLLs, VRAM, determinism) remains PASS"
+ ]
+}
