@@ -1,0 +1,2 @@
+=== matrix start 2026-12-04T07:36:21+08:00 ===
+[2026-12-04T07:36:21+08:00] --tag ocr_det_F_populate --model ocr_det --shapes 960x960,736x1280,512x640,224x2240,1920x1088,64x64 --cache-dir /c/Users/Rocm/Desktop/Job/MinerU-ROCm/missions/FIN012/evidence/r04r/ab/caches/ocr_det_F

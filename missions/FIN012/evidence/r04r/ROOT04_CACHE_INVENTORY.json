@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_CACHE_INVENTORY",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-03",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2 (RX 7900 XTX gfx1100, driver 32.0.32029.2010, EP WinML AMD.GPU.EP.Framework.2 v2.2611.67.0, DLLs 7.15.2611.126)",
+ "layers": {
+  "L1_miopen_system_finddb": {
+   "expected_location_linux": "/opt/rocm/share/miopen/db; Windows equivalent n/a",
+   "actual": "ABSENT - no *.udb.txt / MIOpen system db anywhere under Job tree or LOCALAPPDATA (find sweep 2026-12-04)",
+   "reason": "MIOpen is not part of the EP stack (ROOT04_BACKEND_ATTRIBUTION). MIOpen.dll exists only inside ROCm 10.2 python SDK wheels (mineru venv, rocm102, rocm102-devel, IJSDK rocm-libs) reachable solely from the torch-ROCm wheel stack.",
+   "hit_miss_relevance": "NONE on the EP cold path"
+  },
+  "L2_miopen_user_finddb": {
+   "actual": "ABSENT as a database. Only residue: %TEMP%\\miopen-lockfiles\\{87d5e3d2..._gfx110060.HIP.3_6_2_8faffed0f.udb.txt.lock, ...ufdb.txt.lock, d41d8cd9..._memory_gfx1100.lock} - zero-byte lock files, mtime 2026-12-01T13:57:34+0800",
+   "provenance": "torch-ROCm wheel stack (doclib small_backend auto-flip incident window), NOT the AMDGPU EP path; EP runs never create/modify these (verified created_or_changed=empty across R04R-01 runs)",
+   "lock_state": "stale, zero-byte, owner process gone; harmless to EP; retained as evidence",
+   "corruption": "none observable (no db files exist to corrupt)"
+  },
+  "L3_miopen_perfdb": {
+   "actual": "ABSENT - no *.pdb.txt MIOpen perf db anywhere",
+   "hit_miss_relevance": "NONE on the EP cold path"
+  },
+  "L4_miopen_kernel_cache": {
+   "actual": "ABSENT - no MIOpen kernel cache dir (no MIOPEN_USER_CACHE_PATH/SYSTEM_CACHE_PATH artifacts)",
+   "hit_miss_relevance": "NONE on the EP cold path"
+  },
+  "L5_migraphx_problem_cache": {
+   "actual": "SHIPPED READ-ONLY with the EP MSIX package: <InstallLocation>\\ExecutionProvider\\problem_cache.json, 3,224,439 bytes",
+   "structure": "JSON list of 5 per-arch entries: [{cu_count, device_name, gfx_name, wavefront_size}, [[solutions...]]] for gfx1151(20CU), gfx1201(32CU), gfx1100(48CU - THIS GPU), gfx1150(8CU), gfx1200(8CU); sample solved problem: fused_reduce int64 lens [1,1,1,128]",
+   "permissions": "WindowsApps MSIX ACL - read/execute for users; package updates replace it; user cannot extend in place",
+   "env_control": "MIGRAPHX_PROBLEM_CACHE string present in migraphx DLLs (override path not yet runtime-verified - R04R-07 follow-up)",
+   "hit_miss_relevance": "consulted at MIGraphX compile time for precomputed solutions of common sub-problems"
+  },
+  "L6_amdgpu_ep_persistent_mxr_cache": {
+   "mechanism": "EP provider option cache_dir (F03-discovered; the only cache-related string in amdgpu-ep.dll); persisted compiled MIGraphX programs keyed <trigger?>-<graph_id>-<device_hash?>-32-0-<solution_hash>.mxr",
+   "production_instance": {
+    "path": "IJB .runtime/fin001/f03_migx_cache (set as FIN012_MIGX_CACHE_DIR by scripts/fin001/f09_server_ctl.py:44 for the doclib server; hook default fallback MINERU_HOME/migx_cache exists but is unused/empty)",
+    "files": 421,
+    "total_bytes": 32915859605,
+    "total_bytes_human": "32.9 GB (avg ~78 MB per .mxr)",
+    "growth_by_day": {"2026-12-02": 54, "2026-12-03": 119, "2026-12-04": 248},
+    "distinct_graph_ids": {"de254daaa0b80dfc": 130, "97aaa5ea1f7408a4": 265, "cc0a196271d04335": 13, "382e51a24cc59072": 6, "a97bcacc0af09251": 6, "a38d0dd7e0690619": 1},
+    "lock_state": "no .lock/.tmp residue; no corruption signs (warm loads verified F03 + overnight runs)",
+    "process_ownership": "single doclib server process (serial worker) per f09 lifecycle; all workers share the same dir via env",
+    "persistence": "survives process restart (F03 warm phase) and service restart (overnight W02 reuse)"
+   },
+   "research_instances": ["MinerU-ROCm missions/FIN012/evidence/r04r/attr_cache (1 mxr, committed as format evidence)", "missions/FIN012/evidence/r04r/ab/caches/*_F and *_G (experiment F/G arms)"]
+  },
+  "L7_ort_session_runtime_cache": {
+   "actual": "in-memory per-process only; session_create_s ~0.02 across all arms (no disk state); ORT optimized-model file cache not enabled",
+   "persistence": "none across restarts by design"
+  },
+  "L_extra_gemm_metadata": {
+   "hipblaslt_library": "<InstallLocation>\\ExecutionProvider\\hipblaslt\\library (TensileLite GEMM tuning metadata shipped with EP)",
+   "custom_kernels": "custom_kernels_gfx11-generic.dll + custom_kernels_gfx1170.dll shipped in package"
+  }
+ },
+ "worker_sharing_audit": {
+  "doclib": "single managed server (f09_server_ctl) with FIN012_MIGX_CACHE_DIR pinned to the shared production cache dir; no MSIX sandbox effect on the cache (cache lives in IJB .runtime, normal user ACL)",
+  "cross_worker_risk": "none today (serial worker); concurrent multi-worker writes to the same cache_dir are untested - flagged for R04R-08 session-pool design"
+ },
+ "stale_lock_audit": "only the 3 stale zero-byte MIOpen locks (L2, torch-stack residue); no MIGraphX/MXR lock residue anywhere",
+ "temp_dir_reuse_audit": "EP temp artifacts under %TEMP% (r04r_probe.onnx etc.) are per-process; no cross-run temp cache reuse observed",
+ "cache_version_conflict_audit": "single EP version on host (2.2611.67.0); .mxr keys carry graph+device components; no mixed-version cache observed; cache identity binding requirements for production packaging deferred to R04R-07 manifest",
+ "no_global_cache_clear": "ORDER CONSTRAINT HONORED: no global cache used by other missions was cleared; all R04R cold experiments use isolated per-run dirs"
+}

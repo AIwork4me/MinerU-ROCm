@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04R00_HISTORICAL_RECOVERY",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-00",
+ "f03_artifacts_recovered": {
+  "cold_ocr_det": {
+   "file": "IJB evidence/FIN001/FIN012/F03_EPCACHE_COLD_ocr_det.json (generated_utc 2026-12-01T23:13:04Z)",
+   "model_sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+   "shapes": [[960,960],[736,1280],[512,640],[224,2240],[1920,1088],[64,64]],
+   "sum_first_s": 488.747,
+   "per_shape_first_s": [67.755, 86.563, 80.872, 84.741, 87.871, 80.945]
+  },
+  "warm_ocr_det": {"sum_first_s": 2.764, "speedup_vs_cold": 176.8},
+  "cold_seal_det": {
+   "model_sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0",
+   "sum_first_s": 442.371
+  },
+  "warm_seal_det": {"sum_first_s": 3.399, "speedup_vs_cold": 130.1},
+  "scripts": ["IJB scripts/fin001/hw/f03_ep_cache_probe.py", "IJB scripts/fin001/hw/f03_cache_prewarm.py", "IJB src/fin01/mineru_hooks/fin012_amdgpu_hook.py"],
+  "bitwise_repeatability_observation_retained": "shape 1920x1088 repeatable=false in BOTH cold and warm F03 phases (non-bitwise repeatable at this shape); all other shapes bitwise repeatable within-process; F03 pre-dates PLATFORM_REVISION_2 requalification",
+  "classification": "HISTORICAL COMPONENT-LEVEL EVIDENCE - predates PLATFORM_REVISION_2 freeze; must be re-validated on the current platform before any formal product claim (re-validation = R04R-04 arms A/F on this platform)"
+ },
+ "gate_doc_review": {
+  "url": "https://github.com/AIwork4me/omnidocbench-amd-windows/blob/main/docs/benchmarks/mineru-sample81-gate-2026-08-01.md",
+  "platform_of_that_doc": "Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151), ROCm 7.2.1 / HIP 7.2.53211 - A DIFFERENT MACHINE from the current gfx1100/RX 7900 XTX host",
+  "documented_miopen_windows_pathologies": [
+   "unclean shutdown (Event 41 Kernel-Power 2026-08-01) left 35 MB user find-db corrupt",
+   "MIOpen(HIP) Warning [TryLockOperation] timed lock timed out on gfx1151_20.HIP.3_5_1_98f923c854.ufdb.txt.lock - every convolution algorithm lookup paid a lock timeout",
+   "crash inside miopenFindConvolutionForwardAlgorithm via miopen::RamDb::StoreRecord (abort on write)",
+   "degraded run 200-450 s/page vs expected 9-29 s/page; recovery = delete user find-db + stale locks (pure cache, MIOpen rebuilds)",
+   "first conv full MIOpen find 14.2 s; steady conv 15.88 ms/iter; fresh 130-page sample 67.8 min incl one-time find-db rebuild across new shapes"
+  ],
+  "transfer_assessment": "Those pathologies belong to an MIOpen-DIRECT stack (MIOpen Find API in the request path). The current WinML AMDGPU EP stack contains NO MIOpen (ROOT04_BACKEND_ATTRIBUTION.json), so the specific lock/corruption failure mode CANNOT occur on the current EP path. Equivalent risk surface on the current stack: (a) .mxr cache corruption on unclean shutdown - not observed (421-file production cache clean; no locks/tmp residue), (b) per-shape first-compile cost - CONFIRMED present and is the ROOT-04R subject"
+ },
+ "finddb_lock_investigation_current_platform": {
+  "system_finddb": "ABSENT",
+  "user_finddb": "ABSENT (no .ufdb.txt/.udb.txt databases anywhere under Job tree or LOCALAPPDATA)",
+  "locks": "%TEMP%/miopen-lockfiles/ contains 3 zero-byte stale locks (gfx110060.HIP.3_6_2 udb/ufdb + memory lock) mtime 2026-12-01T13:57:34+0800 - attributed to the torch-ROCm wheel stack (doclib small_backend auto-flip incident window), never created/modified by EP runs (verified)",
+  "verdict": "No FindDb file locks, no database corruption, no new-shape re-tuning database issues exist on the current platform's EP path because MIOpen is not in that path at all"
+ },
+ "constraint_compliance": "No global cache used by other missions was cleared; the 421-file production cache and the F03 historical cache were only read/listed; all new cold experiments use isolated per-run cache dirs"
+}
