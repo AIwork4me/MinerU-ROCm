@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_BACKEND_ATTRIBUTION",
+ "generated_utc": "2026-12-03T23:30:23Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-01",
+ "method": "static package inventory + live process module enumeration (psapi EnumProcessModulesEx, LIST_MODULES_ALL) at pre-session/post-session/post-first-inference + MIOpen cache-root filesystem differential + MIGraphX compile trace",
+ "model": {
+  "file": "ch_PP-OCRv6_tiny_det_infer.onnx",
+  "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+ },
+ "shape": [
+  64,
+  64
+ ],
+ "no_ep_modification": true,
+ "ep_package": {
+  "appx_name": "Microsoft.WinML.AMD.GPU.EP.Framework.2",
+  "version": "2.2611.67.0",
+  "install_location": "C:\\Program Files\\WindowsApps\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe",
+  "files": [
+   {
+    "name": "amd_comgr0716.dll",
+    "bytes": 121747976
+   },
+   {
+    "name": "amdgpu-ep.dll",
+    "bytes": 553936
+   },
+   {
+    "name": "amdhip64_7.dll",
+    "bytes": 17286704
+   },
+   {
+    "name": "amdmlss.dll",
+    "bytes": 15505888
+   },
+   {
+    "name": "custom_kernels_gfx11-generic.dll",
+    "bytes": 5073888
+   },
+   {
+    "name": "custom_kernels_gfx1170.dll",
+    "bytes": 4837840
+   },
+   {
+    "name": "directx-backend.dll",
+    "bytes": 11121664
+   },
+   {
+    "name": "hip-backend.dll",
+    "bytes": 301520
+   },
+   {
+    "name": "hipblaslt.dll",
+    "bytes": 3062736
+   },
+   {
+    "name": "hipgpu.dll",
+    "bytes": 65289264
+   },
+   {
+    "name": "hiprtc-builtins0716.dll",
+    "bytes": 1061880
+   },
+   {
+    "name": "hiprtc0716.dll",
+    "bytes": 1400320
+   },
+   {
+    "name": "migraphx-backend.dll",
+    "bytes": 2515472
+   },
+   {
+    "name": "migraphx-hiprtc-driver.exe",
+    "bytes": 423416
+   },
+   {
+    "name": "migraphx.dll",
+    "bytes": 50723336
+   },
+   {
+    "name": "migraphx_c.dll",
+    "bytes": 633360
+   },
+   {
+    "name": "migraphx_device.dll",
+    "bytes": 19052040
+   },
+   {
+    "name": "migraphx_gpu.dll",
+    "bytes": 4962768
+   },
+   {
+    "name": "migraphx_onnx.dll",
+    "bytes": 3872272
+   },
+   {
+    "name": "migraphx_rocmlir.dll",
+    "bytes": 97074736
+   },
+   {
+    "name": "migraphx_triton.dll",
+    "bytes": 113949704
+   },
+   {
+    "name": "onnxruntime_providers_migraphx.dll",
+    "bytes": 658904
+   },
+   {
+    "name": "onnxruntime_providers_shared.dll",
+    "bytes": 139712
+   },
+   {
+    "name": "problem_cache.json",
+    "bytes": 3224439
+   },
+   {
+    "name": "tensilelite-host.dll",
+    "bytes": 4703208
+   }
+  ],
+  "miopen_dlls_in_package": [],
+  "problem_cache_json": {
+   "present": true,
+   "bytes": 3224439
+  },
+  "dll_file_versions": "7.15.2611.126 for amdgpu-ep.dll, migraphx.dll, migraphx_gpu.dll, migraphx_rocmlir.dll, migraphx_triton.dll, amdhip64_7.dll, hiprtc0716.dll, amd_comgr0716.dll, hipblaslt.dll, tensilite-host.dll (Get-Item .VersionInfo)"
+ },
+ "process_env_probe": {
+  "path_has_rocm_sdk_bin": false,
+  "miopen_env_vars_set": {}
+ },
+ "runtime_modules": {
+  "new_at_session_create": {
+   "total": 51,
+   "library_family_rows": [
+    {
+     "family": "COMGR",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\amd_comgr0716.dll",
+     "file_version": ""
+    },
+    {
+     "family": "HIP",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\amdhip64_7.dll",
+     "file_version": ""
+    },
+    {
+     "family": "HIP",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\hip-backend.dll",
+     "file_version": ""
+    },
+    {
+     "family": "HIP",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\hipgpu.dll",
+     "file_version": ""
+    },
+    {
+     "family": "hipRTC",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\hiprtc0716.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx-backend.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx_c.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx_device.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx_gpu.dll",
+     "file_version": ""
+    },
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx_onnx.dll",
+     "file_version": ""
+    }
+   ]
+  },
+  "new_at_first_inference": {
+   "total": 10,
+   "library_family_rows": [
+    {
+     "family": "MIGraphX",
+     "path": "c:\\program files\\windowsapps\\microsoft.winml.amd.gpu.ep.framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\executionprovider\\migraphx_rocmlir.dll",
+     "file_version": ""
+    }
+   ]
+  },
+  "unloaded_during_run": {
+   "total": 0,
+   "library_family_rows": []
+  }
+ },
+ "miopen_cache_roots": {
+  "before": {
+   "LOCALAPPDATA/AMD/MIOpen": [],
+   "TEMP/miopen-lockfiles": [
+    "87d5e3d236ced9c82fdc7119a702da5b_gfx110060.HIP.3_6_2_8faffed0f.udb.txt.lock (mtime 2026-12-01T13:57:34.436425)",
+    "87d5e3d236ced9c82fdc7119a702da5b_gfx110060.HIP.3_6_2_8faffed0f.ufdb.txt.lock (mtime 2026-12-01T13:57:34.424743)",
+    "d41d8cd98f00b204e9800998ecf8427e_memory_gfx1100.lock (mtime 2026-12-01T13:57:34.425743)"
+   ],
+   "HOME/.cache/miopen": []
+  },
+  "after": {
+   "LOCALAPPDATA/AMD/MIOpen": [],
+   "TEMP/miopen-lockfiles": [
+    "87d5e3d236ced9c82fdc7119a702da5b_gfx110060.HIP.3_6_2_8faffed0f.udb.txt.lock (mtime 2026-12-01T13:57:34.436425)",
+    "87d5e3d236ced9c82fdc7119a702da5b_gfx110060.HIP.3_6_2_8faffed0f.ufdb.txt.lock (mtime 2026-12-01T13:57:34.424743)",
+    "d41d8cd98f00b204e9800998ecf8427e_memory_gfx1100.lock (mtime 2026-12-01T13:57:34.425743)"
+   ],
+   "HOME/.cache/miopen": []
+  },
+  "created_or_changed": {
+   "LOCALAPPDATA/AMD/MIOpen": [],
+   "TEMP/miopen-lockfiles": [],
+   "HOME/.cache/miopen": []
+  },
+  "any_miopen_artifact_seen": true
+ },
+ "timing_s": {
+  "session_create": 0.021,
+  "first_inference_64x64": 64.884
+ },
+ "sanity": {
+  "out_shape": [
+   1,
+   1,
+   64,
+   64
+  ],
+  "out_finite": true
+ },
+ "cache_dir_listing_after": [
+  "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-4fc8f4ffeed81bff.mxr"
+ ],
+ "attribution_answers": {
+  "q1_miopen_dll_loaded": false,
+  "q2_miopen_executes_convolutions": "NO_FOR_EP_PATH",
+  "evidence_note": "No MIOpen DLL exists in the EP package; conv kernels are MIGraphX's own (channelwise/winograd headers compiled in), rocMLIR-generated kernels, hipBLASLt/TensileLite GEMM, compiled via hipRTC/COMGR. miopen_* strings in migraphx_gpu.dll are MIGraphX op names (miopen_apply/miopen_contiguous passes), not MIOpen library calls.",
+  "q3_find_apis": "NOT_APPLICABLE_NO_MIOpen",
+  "q4_immediate_apis": "NOT_APPLICABLE_NO_MIOpen",
+  "q5_compile_solution": "NOT_APPLICABLE_NO_MIOpen",
+  "q6_conv_implementation": "MIGraphX own kernels + rocMLIR + hipBLASLt/TensileLite (families actually loaded: COMGR, HIP, MIGraphX, hipRTC)",
+  "q1_evidence": "psutil module enumeration (51 new modules at session create incl. migraphx*/comgr/hip/hiprtc; migraphx_rocmlir.dll additionally at first-inference compile) contains NO MIOpen module; PATH had no _rocm_sdk_libraries/bin entry; no MIOPEN_* env vars set",
+  "q2_evidence": "(a) no MIOpen DLL in EP package; (b) no MIOpen module loaded at runtime; (c) zero MIOpen cache/lock artifacts created during run; (d) compile trace kernel census is 100% mlir_*/channelwise_conv_* symbols. MIOpen.dll DOES exist on host inside ROCm 10.2 python SDK wheels (mineru venv, rocm102, rocm102-devel, IJSDK rocm-libs) with MIOpenCKGroupedConv_gfx1100.dll - reachable only from the torch-ROCm wheel stack, NOT from the EP.",
+  "miopen_lockfile_provenance": "TEMP/miopen-lockfiles/* gfx110060 HIP.3_6_2 locks mtime 2026-12-01T13:57:34 predate F03 (2026-12-02T07:13+0800) and were NOT created/modified by EP runs (created_or_changed empty across both R04R-01 runs). Attribution: the torch-ROCm-wheel stack in mineru venv (amd_torch_device_gfx1100 wheels) - the known doclib small_backend torch auto-flip incident route. Distinct stack from the AMDGPU EP; do not conflate.",
+  "final_verdict": "Windows AMDGPU EP (WinML AMD.GPU.EP.Framework.2 v2.2611.67.0, DLLs 7.15.2611.126) executes ocr_det convolutions via MIGraphX's own kernel paths: rocMLIR-generated mlir_convolution* kernels + channelwise_conv kernels, compiled through hipRTC/COMGR at first inference per shape. MIOpen is NOT loaded and NOT invoked on the EP path. MIOpen questions (Find/Immediate/CompileSolution) are NOT_APPLICABLE to the EP cold path on this platform."
+ },
+ "compile_trace_kernel_census": {
+  "mlir_convolution": 744,
+  "mul_reduce_sum_kernel": 403,
+  "mlir_convolution_add_relu": 403,
+  "mlir_convolution_broadcast_add_mul_erf_add_mul_mul": 403,
+  "channelwise_conv_add_kernel": 279,
+  "mlir_convolution_broadcast_add_add": 279,
+  "mlir_convolution_broadcast_add_relu": 186,
+  "mul_add_clip_mul_kernel": 155,
+  "channelwise_conv_kernel": 155,
+  "mul_add_clip_mul_add_kernel": 155,
+  "contiguous_kernel": 93,
+  "mlir_convolution_mul_add_clip_unsqueeze": 93,
+  "mul_add_add_kernel": 93,
+  "concat_kernel": 93,
+  "add_kernel": 62,
+  "pad_kernel": 62,
+  "pooling_kernel": 31,
+  "mlir_convolution_add": 31,
+  "mlir_convolution_reshape": 31,
+  "add_relu_kernel": 31,
+  "mlir_reshape_convolution_reshape": 31,
+  "add_sigmoid_kernel": 31
+ },
+ "compile_trace_note": "MIGRAPHX_TRACE_COMPILE=1 console capture; every convolution symbol is mlir_* or channelwise_conv_*; zero MIOpen-generated kernel symbols; trace also shows gpu::code_object entries with code_object offsets (embedded compiled kernels)"
+}

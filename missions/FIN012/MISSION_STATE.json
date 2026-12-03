@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-04",
- "current_phase": "OVERNIGHT MISSION v1.0 CLOSED (window 21:34-~05:30 +0800): W00 done (auth DENIED fail-closed); W02 CLOSED (per-page protocol: cov 1.0 + fields 1.0 on ALL 8 docs 1..64p; single-page-per-turn material finding); W03 PARTIAL (API+gateway PASS, CLI cells FAIL w/ reasons); W04 Layer-1 executed 132/arm + 188 NOT_RUN preserved (hypothesis-refuting honest results incl. -10.5% token saving on short-doc subset, 673 foreign hits in B, zero contamination in D); W05 RC 1.1.0-rc.1 delivered; W06 ROOT-01 INCOMPLETE_FEEDS_NO_AV_VERDICT + ROOT-02 probe ready-not-run (window); W08 1h gate NOT_RUN (no shortened substitute); morning reports + RC_SEAL written",
+ "current_phase": "AMENDMENT v1.6 ACTIVE: owner authorization recorded (OWNER_AUTHORIZATION_V16.json; order verbatim MISSION_ORDER_V1_6_AMENDMENT.md); loader recheck DENIED fail-closed on 3 independent-review axes as required (evidence/r04r/V16_AUTH_PREFLIGHT.json; formal v1.6 benchmark remains blocked pending independent review, A04 package ready); ROOT-04 upgraded to ROOT-04R MIOpen/MIGraphX cold-path causal attribution (R04R-00..R04R-11) IN PROGRESS. Prior overnight mission CLOSED as described in git history",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",

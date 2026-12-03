@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_V16_AUTH_PREFLIGHT",
+ "generated_local": "2026-12-04 07:23 +0800",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md section 0 (loader recheck under owner authorization v1.6)",
+ "loader_invoked": "src/fin01/authorization.py::gate_use (real call, no mock)",
+ "registry_file": "contracts/FIN001/authorization/DATA_USE_AUTHORIZATION_REGISTRY.json",
+ "registry_sha256": "d59bf050b8aa38b6260c8ba1e3e79ce0aa3f96c124c62af53d86946c518d0dbb",
+ "registry_review_status": "DRAFT_READY",
+ "probes": [
+  {
+   "artifact_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496",
+   "allowed": false,
+   "reasons": [
+    "authorization registry review_status='DRAFT_READY'; only an independently reviewed registry can authorize execution",
+    "dataset 'OmniDocBench-v1.6' missing from admission registry",
+    "effective-use record status='EFFECTIVE_SCOPE_LIMITED' (not APPROVED)"
+   ]
+  },
+  {
+   "artifact_sha256": "4f96301809f2afdc65aad3f16add56b602f3b120ad8d16a0148cea74b5b2ad50",
+   "allowed": false,
+   "reasons": [
+    "authorization registry review_status='DRAFT_READY'; only an independently reviewed registry can authorize execution",
+    "dataset 'OmniDocBench-v1.6' missing from admission registry",
+    "effective-use record status='EFFECTIVE_SCOPE_LIMITED' (not APPROVED)"
+   ]
+  }
+ ],
+ "verdict": "DENIED (fail-closed) on all 3 independent-review axes after owner authorization v1.6",
+ "disposition": "Owner consent recorded in missions/FIN012/OWNER_AUTHORIZATION_V16.json (owner-axis only). Independent-review axes intentionally NOT closed: reviewer assignment/admission/APPROVED require an independent reviewer per loader semantics; audit package REVIEW_PACKAGE_OMNIDOCBENCH_V16_2026-12-03.md remains ready. Formal v1.6 benchmark execution stays blocked until that review completes."
+}

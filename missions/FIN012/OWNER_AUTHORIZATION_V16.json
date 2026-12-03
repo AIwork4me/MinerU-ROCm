@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_OWNER_AUTHORIZATION_V16",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md (recorded verbatim; section 0)",
+ "authorization_source": {
+  "who": "Machine / project owner (human, machine-local principal; distinct from all AI authoring sessions)",
+  "statement_verbatim": "我全部授权。",
+  "channel": "chat mission order FIN01.2 Amendment v1.6 section 0, received 2026-12-04",
+  "form": "blanket owner authorization over the enumerated task list below"
+ },
+ "binding": {
+  "mission": "FIN01.2 (MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure) incl. Amendments v1.1-v1.5, Overnight Mission v1.0, Amendment v1.6",
+  "hardware": "AMD Radeon RX 7900 XTX (gfx1100, 24GB)",
+  "platform_revision": "FIN012_PLATFORM_REVISION_2 (ENVIRONMENT_LOCK_V2; driver 32.0.32029.2010 / Adrenalin 26.11.2, ROCm 10.2-class wheel stack)",
+  "experiment_roster": [
+   "OmniDocBench v1.6 full evaluation (1651/1651 pages) - PROJECT-OWNER AXIS APPROVED; execution still gated by data-use authorization (see gate_disposition)",
+   "Layer-1 Agent-first experiments",
+   "Layer-2 real 2B SLM physical experiments (A/B/C/D/E)",
+   "MIOpen auto-tuning",
+   "MIGraphX compilation & performance tuning",
+   "Shape bucketing",
+   "Persistent cache",
+   "Session pool",
+   "ROCm C++ source builds",
+   "ROOT-01/02/03/04R root-cause fixes",
+   "MinerU Release Candidate builds",
+   "FIN-001 consumer integration",
+   "1h / 8h / 24h stability experiments",
+   "isolated development environments and lawful software dependency installation"
+  ]
+ },
+ "owner_approval_disposition": {
+  "closed_by_this_record": [
+   "GPU resource usage on the target RX 7900 XTX for the roster above (no further per-task owner confirmation required for these items)",
+   "All engineering / research execution listed in binding.experiment_roster that requires only owner consent"
+  ],
+  "explicitly_NOT_closed_by_this_record": [
+   "Third-party data licenses (dataset license terms are facts of the licenses, not owner consent)",
+   "Independent reviewer qualification / assignment (campaign independent_review remains NOT_ASSIGNED)",
+   "IJEVAL-mandated independent approvals (separate lane, separate contracts)",
+   "All qualification verdicts in MISSION_STATE.json (remain NOT_GRANTED until independent review)"
+  ],
+  "no_forging_clause": "Per order v1.6 section 0: no self-forged independent approval, no loader modification or bypass, no elevation of unqualified status. This record does not write, edit or speak for any reviewer field in any registry."
+ },
+ "gate_disposition": {
+  "data_use_gate_OmniDocBench_v1_6": {
+   "loader": "IJB src/fin01/authorization.py::gate_use (verified real call 2026-12-04)",
+   "status_after_owner_authorization": "STILL DENIED (fail-closed honored)",
+   "reason": "All three failing axes are independent-review facts (registry review_status INDEPENDENTLY_REVIEWED; admission record with privacy assessment; APPROVED decision with reviewer identity != author, independent_of_author=true, non-DRAFT license assessment). The loader itself documents that no code path can mint an independent reviewer. Owner consent is not any of these axes.",
+   "owner_axis_only": "SATISFIED - project-owner approval of the v1.6 full evaluation is now on record (this file); no owner-side prerequisite remains",
+   "audit_material": "IJB contracts/FIN001/authorization/REVIEW_PACKAGE_OMNIDOCBENCH_V16_2026-12-03.md + registry notes 2026-12-03 A04 entry (kept current; no further prep needed for reviewer onboarding)",
+   "preflight_evidence": "missions/FIN012/evidence/r04r/V16_AUTH_PREFLIGHT.json"
+  },
+  "engineering_gates": "ROOT-04R and all roster engineering proceeds under this authorization without further owner confirmation, subject to existing platform locks (ENVIRONMENT_LOCK_V2, MODEL_LOCK) and non-degradation requirements (order R04R-10)"
+ },
+ "verification": {
+  "loader_recheck_utc": "2026-12-04",
+  "registry_sha256_at_recheck": "d59bf050b8aa38b6260c8ba1e3e79ce0aa3f96c124c62af53d86946c518d0dbb",
+  "result": "DENIED on all 3 axes (unchanged from overnight preflight; expected and required)"
+ },
+ "integrity": {
+  "author_identity": "FIN01.2 v1.6 session 2026-12-04 (records owner's statement; does not act as reviewer)",
+  "not_a_reviewer_record": true
+ }
+}
