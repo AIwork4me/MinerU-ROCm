@@ -23,7 +23,14 @@
  "formal_arms": {
   "Q0": {
    "scope": "official reference results for the SAME MinerU version + model identity as our arms; comparability audit (engine, decoding, quantization) — reference, not execution",
-   "status": "PENDING_M05.1"
+   "status": "CANDIDATE_ANCHOR_FOUND_2026-12-03",
+   "candidate": {
+    "source": "opendatalab/OmniDocBench README leaderboard (fetched via gh api 2026-12-03)",
+    "row": "MinerU2.5-Pro | Specialized VLMs | 1.2B | Overall 95.75 | 0.036 | 97.45 | 93.42 | 95.92 | 0.120",
+    "model_identity": "opendatalab/MinerU2.5-Pro-2605-1.2B — exactly our VLM identity (we run its Q8_0 GGUF quantization via llama.cpp; official row is full-precision vLLM-class serving => quantization + engine attribution mandatory)",
+    "leaderboard_update_note": "[2026/03/31] update lists MinerU2.5 among re-evaluated models",
+    "audit_todo_M05.2": "confirm leaderboard column semantics from the README table header; confirm GT dataset version/revision and evaluator commit behind the row; reconcile vs the mission-order historical anchor 95.30 (upstream README local-deployment table) — two distinct official references must not be conflated"
+   }
   },
   "Q1": {
    "scope": "CPU Reference Pipeline (MinerU 4.2.3 pipeline backend, all ONNX models CPU), full v1.6",
