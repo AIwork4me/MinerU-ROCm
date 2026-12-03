@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_AMD_DRIVER_POST_REBOOT_VERIFICATION",
+ "verified_utc": "2026-12-03T13:30:30Z",
+ "driver_state": {
+  "utc": "2026-12-03T13:30:29Z",
+  "cim_videocontrollers": {
+   "cmd": [
+    "powershell",
+    "-NoProfile",
+    "-Command"
+   ],
+   "returncode": 0,
+   "stdout_tail": "[{\"Name\":\"GameViewer Virtual Display Adapter\",\"DriverVersion\":\"15.6.5.199\",\"DriverDate\":\"\\/Date(1772236800000)\\/\",\"PNPDeviceID\":\"ROOT\\\\DISPLAY\\\\0000\",\"Status\":\"OK\"},{\"Name\":\"AMD Radeon RX 7900 XTX\",\"DriverVersion\":\"32.0.32029.2010\",\"DriverDate\":\"\\/Date(1794960000000)\\/\",\"PNPDeviceID\":\"PCI\\\\VEN_1002\\u0026DEV_744C\\u0026SUBSYS_0E3B1002\\u0026REV_C8\\\\6\\u002613FD3BF3\\u00260\\u002600000008\",\"Status\":\"OK\"},{\"Name\":\"Intel(R) UHD Graphics 770\",\"DriverVersion\":\"32.0.101.6129\",\"DriverDate\":\"\\/Date(1729209600000)\\/\",\"PNPDeviceID\":\"PCI\\\\VEN_8086\\u0026DEV_A780\\u0026SUBSYS_D0001458\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\",\"Status\":\"OK\"}]\n",
+   "stderr_tail": ""
+  },
+  "pnputil_amd_display": {
+   "cmd": [
+    "pnputil",
+    "/enum-drivers"
+   ],
+   "returncode": 0,
+   "stdout_tail": "\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem9.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      mshdadac.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Intel Corporation\n\ufffd\ufffd\ufffd\ufffd:         MEDIA\n\ufffd\ufffd GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     10/18/2024 32.0.101.6129\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem0.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      netwtw08.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Intel\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     06/12/2025 23.150.0.4\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Declarative\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem22.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      netwtw6e.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Intel\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     04/13/2026 24.40.0.4\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem1.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      netwtw6e.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Intel\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     06/12/2025 23.150.0.4\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Declarative\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem20.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      prnms009.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Microsoft\n\ufffd\ufffd\ufffd\ufffd:         Printer\n\ufffd\ufffd GUID:         {4d36e979-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\u6c7e:      4.0\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     06/21/2006 10.0.26100.4484\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows\n\ufffd\ufffd\ufffd\ufffd:        Legacy\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem2.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      rt25cx21x64.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Realtek\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     07/29/2024 1125.20.729.2024\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem33.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      rt640x64.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Realtek\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     04/07/2026 10.80.50.407\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem24.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      rtucx22x64.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Realtek\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     03/30/2016 11.19.602.2025\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem38.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      rtump64x64sta.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Realtek\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     06/02/2025 10.65.20.603\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem17.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      u0206168.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Advanced Micro Devices, Inc.\n\ufffd\ufffd\ufffd\ufffd:         Display\n\ufffd\ufffd GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     11/18/2026 32.0.32029.2010\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Declarative\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem8.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      u0420529.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Advanced Micro Devices, Inc.\n\ufffd\ufffd\ufffd\ufffd:         Display\n\ufffd\ufffd GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     09/25/2025 32.0.21030.2001\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Declarative\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem21.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      voiceclarityep_audio_component.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      Microsoft Corporation\n\ufffd\ufffd\ufffd\ufffd:         AudioProcessingObject\n\ufffd\ufffd GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     06/16/2026 1.0.4.7057\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:     oem41.inf\n\u052d\u02bc\ufffd\ufffd\ufffd\ufffd:      wintun.inf\n\ufffd\u1e69\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:      WireGuard LLC\n\ufffd\ufffd\ufffd\ufffd:         Net\n\ufffd\ufffd GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6c7e:     10/13/2021 0.14.0.0\n\u01e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd:        Microsoft Windows Hardware Compatibility Publisher\n\ufffd\ufffd\ufffd\ufffd:        Universal\nWHCP \ufffd\u6c7e:      \u03b4\u05aa\n\n",
+   "stderr_tail": ""
+  },
+  "registry_display_class": {
+   "cmd": [
+    "reg",
+    "query",
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}"
+   ],
+   "returncode": 1,
+   "stdout_tail": "\n\n",
+   "stderr_tail": "\ufffd\ufffd\ufffd\ufffd: \u03f5\u0373\ufffd\u04b2\ufffd\ufffd\ufffd\u05b8\ufffd\ufffd\ufffd\ufffd\u05e2\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u05b5\ufffd\ufffd\n"
+  },
+  "ep_msix": {
+   "cmd": [
+    "powershell",
+    "-NoProfile",
+    "-Command"
+   ],
+   "returncode": 0,
+   "stdout_tail": "2.2611.67.0\n",
+   "stderr_tail": ""
+  }
+ },
+ "hip_user_mode_probe": {
+  "cmd": [
+   "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\rocm102\\venv\\Scripts\\python.exe",
+   "-c",
+   "import ctypes,sys; h=ctypes.CDLL('amdhip64_7.dll'); h.hipGetDeviceCount(ctypes.byref(ctypes.c_int(0)))"
+  ],
+  "returncode": 0,
+  "stdout_tail": "",
+  "stderr_tail": ""
+ },
+ "checks": {
+  "driver_version_target": "32.0.32029.2010 expected (confirm from package metadata; MB-010 closes on observed version + reboot persistence)",
+  "gpu_status_ok": true,
+  "ep_msix_present": true
+ }
+}
