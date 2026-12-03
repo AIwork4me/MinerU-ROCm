@@ -35,3 +35,6 @@ missions/FIN012/host_remediation/toolchain_qual/results/tc03_build/
 missions/FIN012/host_remediation/toolchain_qual/results/*.exe
 missions/FIN012/host_remediation/toolchain_qual/results/*.obj
 missions/FIN012/host_remediation/logs/amd_setup_result*.log
+
+missions/FIN012/evidence/m02/*.onnx
+missions/FIN012/host_remediation/logs/amd_setup_result*.log
