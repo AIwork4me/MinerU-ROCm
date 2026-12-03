@@ -18,7 +18,9 @@ Status values: `pending`, `in_progress`, `done`, `blocked`. Verdicts: `PASS`,
 | P0.04a | ROCm requalification | done | PASS (sanity all-PASS + 600s sustained 813.47 it/s bitwise, 0 err) | M01_PLATFORM_PREFLIGHT.json + M01_ROCM102_SANITY.json (V2 run) |
 | P0.04b | EP 8-point requalification | done | PASS (8/8) | M01_AMDGPU_EP_VERIFICATION.json (V2 run) |
 | P0.04c | ONNX admission re-run + A06 driver-delta | done | PARTIAL 5/8 (3 failures persist identically; driver exonerated; P2 disposition) | M02_COMPONENT_ADMISSION.json, A06_DRIVER_DELTA_CONTROLLED_COMPARISON.json |
-| P0.04d | VLM re-admission (oracle + telemetry) | in_progress | NOT_RUN (in flight) | M03_VLM_VERIFICATION.json |
+| P0.04d | VLM re-admission (oracle + telemetry) | done | PARTIAL honest (engine lane PASS; roster 5 PASS / 4 NOT_ASSESSABLE / 2 FAIL_CONTENT; findings recorded; decode design to M05.2) | M03_VLM_VERIFICATION.json, C02_PHASE2_FINDINGS.json |
+| P0.04e | TC05 recheck on new platform | done | PASS (bitwise 0.0) | toolchain_qual/results/CPP_TOOLCHAIN_QUALIFICATION.json |
+| P0 close | FIN012_PLATFORM_REMEDIATION_COMPLETE | done | DECLARED | FIN012_PLATFORM_REMEDIATION_COMPLETE.json |
 
 ## M00 — Historical Audit & Scientific Preregistration
 

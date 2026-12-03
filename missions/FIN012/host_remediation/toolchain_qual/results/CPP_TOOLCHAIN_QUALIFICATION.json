@@ -1,7 +1,7 @@
 ﻿{
     "schema_version":  1,
     "artifact_id":  "FIN012_CPP_TOOLCHAIN_QUALIFICATION",
-    "generated_utc":  "2026-12-03T05:22:47Z",
+    "generated_utc":  "2026-12-03T10:15:43Z",
     "developer_env":  {
                           "cmake":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
                           "clang":  null,
@@ -20,7 +20,7 @@
                   {
                       "id":  "TC02_winsdk",
                       "pass":  true,
-                      "detail":  "TC02_OK arch=9 processors=24 pathlen=102 qpc_delta=1"
+                      "detail":  "TC02_OK arch=9 processors=24 pathlen=102 qpc_delta=2"
                   },
                   {
                       "id":  "TC03_cmake_ninja",

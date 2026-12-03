@@ -2,7 +2,7 @@
  "schema_version": 1,
  "artifact_id": "FIN012_HOST_REMEDIATION_STATE",
  "updated_utc": "2026-12-03",
- "phase": "P0.04_REQUALIFICATION_IN_FLIGHT",
+ "phase": "COMPLETE — FIN012_PLATFORM_REMEDIATION_COMPLETE declared (P0.00-P0.04 closed; MB-005+MB-010 CLOSED; MB-011 informational)",
  "current_git": {
   "mineru_rocm": "4b98ab0 (pushed)",
   "inclusive_jobbot": "47c5c69e1487b0d05e91d9b4f28d5834fc9a05dc (pushed)"
@@ -29,7 +29,7 @@
   "A01/A02 oracle v2 complete (23/23 tests, 7 negative amount regressions, 6 mutation tests)",
   "A05 hygiene: build outputs untracked+ignored, identity redactions applied, tree = 12 historical findings only"
  ],
- "next_command": "VLM re-admission (in flight, mineru venv) -> TC05 recheck -> FIN012_PLATFORM_REMEDIATION_COMPLETE; then A03 HIP residency + source build; A04 review package consumed by reviewer",
+ "next_command": "A03 source build + strict HIP residency; then P2 source-level root-cause attack",
  "owner_interaction": {
   "blocker": "VS Build Tools install failed twice with exit 1602 (user cancelled / UAC consent not granted). Host has UAC fully enforced (EnableLUA=1, ConsentPromptBehaviorAdmin=5, PromptOnSecureDesktop=1) and this agent session runs with a filtered (non-elevated) token. Windows requires an interactive click on the secure desktop; this cannot and must not be bypassed (order forbids disabling security mechanisms).",
   "owner_options": [

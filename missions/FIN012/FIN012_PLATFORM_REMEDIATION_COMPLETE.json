@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_PLATFORM_REMEDIATION_COMPLETE",
+ "declared_utc": "2026-12-03T10:35:00Z",
+ "authority": "order v1.1 §P0 acceptance + §P0.02.G; v1.2 amendment A05/A06 consumed",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2",
+ "scope": "host remediation closure only (H00-H06 lane); mission gates G00-G17 continue under their own evidence and review discipline",
+
+ "closure_conditions_verification": {
+  "MB-005_toolchain": {
+   "installed": "VS2022 BuildTools 17.14.45 (winget official, installer sha 310c13b8…)",
+   "components": "MSVC 19.44.35230 (v143 14.44.35207), WinSDK 10.0.26100, CMake 3.31.6, Ninja 1.12.1, AMD clang 24.0.0git + hipcc 7.17.26434 (rocm102 wheels)",
+   "qualification": "TC01-TC05 PASS on PRE-change platform AND re-PASS on PLATFORM_REVISION_2 (TC05: real HIP kernel on gfx1100, max_err 0.000e+00 vs CPU reference)",
+   "scripts_committed": "setup/verify-build-toolchain.ps1, vsdev.ps1, toolchain_qual suite",
+   "identity_frozen": "CPP_TOOLCHAIN_LOCK.json (sha-pinned executables)",
+   "status": "CLOSED"
+  },
+  "MB-010_driver": {
+   "target_driver_active": "32.0.32029.2010 (Adrenalin 26.11.2 WHQL, ROCm 10.2 matrix requirement)",
+   "reboot_persistence": "verified (fresh LastBootUpTime, same DriverVersion, GPU Status OK)",
+   "gpu_functional": "ROCm sanity all-PASS (fp32/fp16/bf16/conv2d/sdpa/bitwise) + 600s sustained 813.47 it/s 0 errors",
+   "rocm_physical": "PASS under ENVIRONMENT_LOCK_V2",
+   "ep_basic": "8/8 points PASS under ENVIRONMENT_LOCK_V2",
+   "identity_frozen": "ENVIRONMENT_LOCK_V2.json (PLATFORM_REVISION_2)",
+   "package_provenance": "official CDN, sha256 ffc3d36c…, Authenticode Valid (AMD), documented-switch install",
+   "status": "CLOSED"
+  },
+  "MB-011_os_boundary": "OPEN informational (host 26H2 build 26300.9974 vs matrix-listed Win11 25H2); reported separately per order; no OS change authorized"
+ },
+
+ "requalification_summary": {
+  "rocm": "PASS (sanity suite + sustained)",
+  "amdgpu_ep": "PASS (8/8)",
+  "onnx_components": "PARTIAL 5/8 re-established; A06 controlled comparison: layout 0xC0000005 / mfr loop-layout / slanet PARSE_TILE persist IDENTICALLY across drivers => upstream EP-side, driver exonerated => P2 source-level attack",
+  "vlm": "engine lane PASS (identity pins, device, DLL provenance, VRAM, determinism); functional roster honest PARTIAL under hardened oracle (5 PASS / 4 NOT_ASSESSABLE repetition-degeneration / 2 FAIL_CONTENT); model-behavior findings recorded in C02_PHASE2_FINDINGS.json; decode-config design escalates to M05.2 preregistration",
+  "tc05": "PASS on new platform (bitwise)"
+ },
+
+ "historical_evidence_disposition": "PLATFORM_CHANGE_IMPACT_MATRIX.json governs: driver-era physical evidence is HISTORICAL_REFERENCE; data/code identity freezes unaffected",
+ "residuals": [
+  "A03 strict HIP residency evidence (vision/mmproj/layers/KV/kernel differential) outstanding — v1.2 amendment tracks it",
+  "llama.cpp source-build candidate (P0.01.F) not yet built — toolchain and pinned source (ee445f9/b9892) ready",
+  "independent reviewer NOT_ASSIGNED (A04 package prepared, gate fail-closed)"
+ ]
+}
