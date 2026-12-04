@@ -70,15 +70,26 @@ reality-check).
 Model-level recommendation table (evidence refs inline; generated from the
 measured decision matrix `TUNING_POLICY_DECISION.json`):
 
-| Model | Shapes studied | Recommended default | Evidence |
-|---|---|---|---|
-| ocr_det | 960×1344, 1920×1088, 2496×3456, 4000×2816 | see scorecard (F02-pending where marked) | f02 raw cells |
-| seal_det | same 4 | see scorecard | f02 raw cells |
-| ocr_rec | 48×{640,1280,2560} | see scorecard | f02 raw cells |
-| table_cls | 224×224 fixed | one-time compile; policy immaterial after prewarm | f02 raw cells |
-| table_unet | 512×512 (admission shape; input is dynamic — MODEL_LOCK corrected) | see scorecard | f02 raw cells |
-| layout / mfr / slanet | — | NOT_ADMITTED on this EP (upstream); CPU-explicit interim | MB-R04/05/06 |
-| VLM (2.5-Pro 1.2B Q8) | n/a | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE (native HIP llama.cpp) | MODEL_LOCK |
+| Model | Shapes studied | Measured verdict | Cold full -> skip | Warm p50 (full/skip) | Break-even |
+|---|---|---|---|---|---|
+| ocr_det | 960x1344, 1920x1088 | SKIP_BENCHMARK_OFFLINE | 67.0 -> 15.5 s (-77%) / 68.1 -> 16.8 s (-75%) | ~0.004 / ~0.004 s | NO practical payback |
+| ocr_det | 2496x3456, 4000x2816 | SKIP_BENCHMARK_ON_DEMAND | 79.5 -> 26.4 s (-67%) / 84.2 -> 30.4 s (-64%) | ~0.005 / ~0.005 s | NO practical payback |
+| seal_det | 960x1344 .. 2496x3456 | SKIP_BENCHMARK_ON_DEMAND | 63 -> 22 (-65%) .. 102 -> 61 (-40%) | ~0.002-0.008 s | 11.8k-80.5k inv |
+| seal_det | 4000x2816 | FULL_BENCHMARK_OFFLINE (only full-wins cell: be 7.4k) | 115.5 -> 74.0 s (-36%) | ~0.006 / ~0.006 s | 7,440 inv |
+| ocr_rec | 48x{640,1280,2560} | SKIP (REVIEW_FLAGGED: cpu-ref 1.1-1.7e-5 vs 5.9e-6 battery envelope, cross-arm-consistent) | ~49 -> ~15 s (-70%) | 0.002-0.005 s | 108.6k inv |
+| table_cls | 224x224 fixed | SKIP (REVIEW_FLAGGED as above) | 23.5 -> 3.4 s (-86%) | <0.002 s | 201k inv |
+| table_unet | 512x512 | SKIP_BENCHMARK_ON_DEMAND | 41.5 -> ~7 s (est from cold-skip pattern) | <0.002 s | 135k inv |
+| layout/mfr/slanet | - | NOT_ADMITTED_GPU (upstream) | - | - | - |
+| VLM | n/a | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE | - | - | - |
+
+Lifecycle grid: skip wins 90/91 scenarios (one_off .. version_churn); full wins
+only seal_det@4000x2816@prod_high. Determinism: det models execution-nondeterministic
+per-run under BOTH policies (digest level; ~1e-6 vs CPU, envelope 7.4e-4);
+ocr_rec skip is cross-compile self-consistent while full varies per compile.
+Cache: EP key is policy-blind (T-X warm-loaded the full cache under skip env);
+full/skip namespaces MUST stay disjoint. Scorecards:
+`FULL_VS_SKIP_SHAPE_SCORECARD.json`, `FULL_VS_SKIP_MODEL_SCORECARD.json`,
+decision matrix `TUNING_POLICY_DECISION.json` (policy_version f02-2026-12-04).
 
 ## 5. Why first-compile speed is the wrong sole metric
 

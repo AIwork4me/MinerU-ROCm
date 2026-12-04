@@ -64,17 +64,25 @@ miss 成本（`ROOT04_PRODUCTION_BUCKET_CONFIG.json` reality-check）。
 
 ## 4. 各模型适合什么策略？
 
-模型级推荐表（内联证据引用；由实测决策矩阵 `TUNING_POLICY_DECISION.json` 生成）：
+| 模型 | 研究 Shape | 实测裁决 | 冷编译 full -> skip | 热态 p50 (full/skip) | 回收次数 |
+|---|---|---|---|---|---|
+| ocr_det | 960x1344、1920x1088 | SKIP_BENCHMARK_OFFLINE | 67.0 -> 15.5 s（-77%）/ 68.1 -> 16.8 s（-75%） | ~0.004 / ~0.004 s | 无实际回收点 |
+| ocr_det | 2496x3456、4000x2816 | SKIP_BENCHMARK_ON_DEMAND | 79.5 -> 26.4 s（-67%）/ 84.2 -> 30.4 s（-64%） | ~0.005 / ~0.005 s | 无实际回收点 |
+| seal_det | 960x1344 .. 2496x3456 | SKIP_BENCHMARK_ON_DEMAND | 63 -> 22（-65%）.. 102 -> 61（-40%） | ~0.002-0.008 s | 1.18万-8.05万次 |
+| seal_det | 4000x2816 | FULL_BENCHMARK_OFFLINE（唯一 full 胜出格：回收 7.4k 次） | 115.5 -> 74.0 s（-36%） | ~0.006 / ~0.006 s | 7,440 次 |
+| ocr_rec | 48x{640,1280,2560} | SKIP（REVIEW_FLAGGED：cpu-ref 1.1-1.7e-5 对 5.9e-6 电池包络，跨臂一致） | ~49 -> ~15 s（-70%） | 0.002-0.005 s | 10.86万次 |
+| table_cls | 224x224 固定 | SKIP（同上 REVIEW_FLAGGED） | 23.5 -> 3.4 s（-86%） | <0.002 s | 20.1万次 |
+| table_unet | 512x512 | SKIP_BENCHMARK_ON_DEMAND | 41.5 -> ~7 s（按 skip 冷编译模式估计） | <0.002 s | 13.5万次 |
+| layout/mfr/slanet | - | NOT_ADMITTED_GPU（上游） | - | - | - |
+| VLM | 不适用 | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE | - | - | - |
 
-| 模型 | 研究 Shape | 推荐默认 | 证据 |
-|---|---|---|---|
-| ocr_det | 960×1344、1920×1088、2496×3456、4000×2816 | 见计分表（标注 F02-pending 处为未定） | f02 raw cells |
-| seal_det | 同上 4 个 | 见计分表 | f02 raw cells |
-| ocr_rec | 48×{640,1280,2560} | 见计分表 | f02 raw cells |
-| table_cls | 224×224 固定 | 一次性编译；预热后策略无关紧要 | f02 raw cells |
-| table_unet | 512×512（准入 Shape；输入实为动态——MODEL_LOCK 已更正） | 见计分表 | f02 raw cells |
-| layout / mfr / slanet | — | 本 EP 未准入（上游问题）；CPU 显式路由为过渡 | MB-R04/05/06 |
-| VLM（2.5-Pro 1.2B Q8） | 不适用 | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE（原生 HIP llama.cpp） | MODEL_LOCK |
+生命周期网格：skip 在 90/91 个场景获胜（one_off .. version_churn）；full 仅在
+seal_det@4000x2816@prod_high 胜出。确定性：det 模型在两种策略下均出现每轮
+执行级非确定（摘要级；对 CPU 约 1e-6，包络 7.4e-4）；ocr_rec 的 skip 跨编译
+自洽而 full 每次编译变化。缓存：EP 键对策略不敏感（T-X 在 skip 环境下热加载了
+full 缓存）；full/skip 命名空间必须隔离。计分表：
+`FULL_VS_SKIP_SHAPE_SCORECARD.json`、`FULL_VS_SKIP_MODEL_SCORECARD.json`，
+决策矩阵 `TUNING_POLICY_DECISION.json`（policy_version f02-2026-12-04）。
 
 ## 5. 为什么不能只看首次编译速度
 
