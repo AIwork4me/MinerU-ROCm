@@ -1,0 +1,16 @@
+[chain] waiting for matrix end marker 2026-12-04T07:54:08+08:00
+[chain] matrix ended 2026-12-04T08:49:13+08:00; starting r04r05
+timepasses lines: 0 | first_s: 65.251 | A-E bench: 319.23900000000003
+WROTE C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\r04r\ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json
+[chain] r04r05 rc=0 2026-12-04T08:50:21+08:00; starting prewarm skip-bench
+C:\Users\Rocm\Desktop\Job\MinerU-ROCm\deploy\prewarm-mineru.ps1 : 无法将参数绑定到参数“Path”，因为该参数是空值。
+    + CategoryInfo          : InvalidData: (:) [prewarm-mineru.ps1]，ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,prewarm-mineru.ps1
+ 
+[chain] prewarm rc=1 2026-12-04T08:50:21+08:00; starting verify
+C:\Users\Rocm\Desktop\Job\MinerU-ROCm\deploy\verify-performance-cache.ps1 : Cannot bind argument to parameter 'Path' be
+cause it is null.
+    + CategoryInfo          : InvalidData: (:) [verify-performance-cache.ps1], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,verify-performance-cache.ps1
+ 
+[chain] verify rc=1 2026-12-04T08:50:21+08:00; chain complete

@@ -39,13 +39,27 @@
     "files": 421,
     "total_bytes": 32915859605,
     "total_bytes_human": "32.9 GB (avg ~78 MB per .mxr)",
-    "growth_by_day": {"2026-12-02": 54, "2026-12-03": 119, "2026-12-04": 248},
-    "distinct_graph_ids": {"de254daaa0b80dfc": 130, "97aaa5ea1f7408a4": 265, "cc0a196271d04335": 13, "382e51a24cc59072": 6, "a97bcacc0af09251": 6, "a38d0dd7e0690619": 1},
+    "growth_by_day": {
+     "2026-12-02": 54,
+     "2026-12-03": 119,
+     "2026-12-04": 248
+    },
+    "distinct_graph_ids": {
+     "de254daaa0b80dfc": 130,
+     "97aaa5ea1f7408a4": 265,
+     "cc0a196271d04335": 13,
+     "382e51a24cc59072": 6,
+     "a97bcacc0af09251": 6,
+     "a38d0dd7e0690619": 1
+    },
     "lock_state": "no .lock/.tmp residue; no corruption signs (warm loads verified F03 + overnight runs)",
     "process_ownership": "single doclib server process (serial worker) per f09 lifecycle; all workers share the same dir via env",
     "persistence": "survives process restart (F03 warm phase) and service restart (overnight W02 reuse)"
    },
-   "research_instances": ["MinerU-ROCm missions/FIN012/evidence/r04r/attr_cache (1 mxr, committed as format evidence)", "missions/FIN012/evidence/r04r/ab/caches/*_F and *_G (experiment F/G arms)"]
+   "research_instances": [
+    "MinerU-ROCm missions/FIN012/evidence/r04r/attr_cache (1 mxr, committed as format evidence)",
+    "missions/FIN012/evidence/r04r/ab/caches/*_F and *_G (experiment F/G arms)"
+   ]
   },
   "L7_ort_session_runtime_cache": {
    "actual": "in-memory per-process only; session_create_s ~0.02 across all arms (no disk state); ORT optimized-model file cache not enabled",
@@ -63,5 +77,10 @@
  "stale_lock_audit": "only the 3 stale zero-byte MIOpen locks (L2, torch-stack residue); no MIGraphX/MXR lock residue anywhere",
  "temp_dir_reuse_audit": "EP temp artifacts under %TEMP% (r04r_probe.onnx etc.) are per-process; no cross-run temp cache reuse observed",
  "cache_version_conflict_audit": "single EP version on host (2.2611.67.0); .mxr keys carry graph+device components; no mixed-version cache observed; cache identity binding requirements for production packaging deferred to R04R-07 manifest",
- "no_global_cache_clear": "ORDER CONSTRAINT HONORED: no global cache used by other missions was cleared; all R04R cold experiments use isolated per-run dirs"
+ "no_global_cache_clear": "ORDER CONSTRAINT HONORED: no global cache used by other missions was cleared; all R04R cold experiments use isolated per-run dirs",
+ "mxr_key_format": {
+  "pattern": "21200-<model_graph_hash>-<device_hash>-32-0-<shape_solution_hash>.mxr",
+  "evidence": "ocr_det@64x64 produced identical last-hash 4fc8f4ffeed81bff in r04r01 attr_cache, ab/caches/ocr_det_F and ocr_det_G (three independent dirs); 6 shapes -> 6 files per model cache; device hash 9880cf1608079e0d constant on this host; graph hash de254daaa0b80dfc constant for ocr_det model file sha 193bab7a...; production cache holds 6 distinct graph hashes (2 dominant: 97aaa5ea1f7408a4 x265, de254daaa0b80dfc x130)",
+  "implication": "cache key binds model+device+shape; driver/EP version binding is enforced by content format (unverified assumption - do not reuse across EP versions without verify-performance-cache.ps1 digest+behavior check)"
+ }
 }

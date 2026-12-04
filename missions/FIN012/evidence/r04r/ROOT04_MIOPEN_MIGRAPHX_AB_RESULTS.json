@@ -1,0 +1,226 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_MIOPEN_MIGRAPHX_AB_RESULTS",
+ "generated_utc": "2026-12-04T00:49:20Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-04",
+ "protocol": "one process per arm; isolated per-run cache dirs; frozen model/driver/runtime identity (EP 2.2611.67.0, DLLs 7.15.2611.126, driver 32.0.32029.2010, PLATFORM_REVISION_2); F03 shape set; deterministic inputs (rng 20261204)",
+ "models": {
+  "ocr_det": {
+   "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+   "A_default_cold": {
+    "n": 3,
+    "mean_s": 406.656,
+    "min_s": 404.732,
+    "max_s": 409.656
+   },
+   "E_skipbench_cold": {
+    "n": 3,
+    "mean_s": 87.417,
+    "min_s": 86.944,
+    "max_s": 88.039
+   },
+   "F_populate_cold": 485.89,
+   "F_warm_restart": {
+    "n": 3,
+    "mean_s": 2.859,
+    "min_s": 2.81,
+    "max_s": 2.948
+   },
+   "G_populate_cold_skipbench": 88.465,
+   "G_warm_restart_skipbench": {
+    "n": 3,
+    "mean_s": 2.763,
+    "min_s": 2.735,
+    "max_s": 2.794
+   },
+   "steady_state_run4_s": {
+    "n": 3,
+    "mean_s": 0.002,
+    "min_s": 0.002,
+    "max_s": 0.002
+   },
+   "steady_state_run4_s_skipbench": {
+    "n": 3,
+    "mean_s": 0.002,
+    "min_s": 0.002,
+    "max_s": 0.002
+   },
+   "session_create_s": {
+    "n": 3,
+    "mean_s": 0.018,
+    "min_s": 0.018,
+    "max_s": 0.019
+   },
+   "benchmarking_delta_A_minus_E_s": 319.239,
+   "cache_speedup_cold_vs_warm": 170.0
+  },
+  "seal_det": {
+   "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0",
+   "A_default_cold": {
+    "n": 3,
+    "mean_s": 368.377,
+    "min_s": 366.38,
+    "max_s": 370.478
+   },
+   "E_skipbench_cold": {
+    "n": 3,
+    "mean_s": 115.073,
+    "min_s": 114.484,
+    "max_s": 115.568
+   },
+   "F_populate_cold": 432.984,
+   "F_warm_restart": {
+    "n": 3,
+    "mean_s": 3.425,
+    "min_s": 3.392,
+    "max_s": 3.478
+   },
+   "G_populate_cold_skipbench": 121.306,
+   "G_warm_restart_skipbench": {
+    "n": 3,
+    "mean_s": 3.238,
+    "min_s": 3.178,
+    "max_s": 3.32
+   },
+   "steady_state_run4_s": {
+    "n": 3,
+    "mean_s": 0.002,
+    "min_s": 0.002,
+    "max_s": 0.002
+   },
+   "steady_state_run4_s_skipbench": {
+    "n": 3,
+    "mean_s": 0.002,
+    "min_s": 0.002,
+    "max_s": 0.002
+   },
+   "session_create_s": {
+    "n": 3,
+    "mean_s": 0.031,
+    "min_s": 0.029,
+    "max_s": 0.035
+   },
+   "benchmarking_delta_A_minus_E_s": 253.304,
+   "cache_speedup_cold_vs_warm": 126.4
+  }
+ },
+ "arms": {
+  "B_miopen_fast_negative_control": {
+   "runs": [
+    65.992,
+    63.368,
+    63.219
+   ],
+   "mean_s": 64.193,
+   "baseline_64x64_s": [
+    63.737,
+    64.111
+   ],
+   "verdict": "MIOPEN_FIND_MODE=FAST has NO effect on the EP cold path (within run-to-run noise), consistent with MIOpen absence (R04R-01)"
+  },
+  "C_miopen_pretuned_db": {
+   "verdict": "NOT_APPLICABLE - no MIOpen on the EP path (ROOT04_BACKEND_ATTRIBUTION); FindDb/PerfDb prepopulation has no mechanism to act. Empirically covered by arm B env no-op."
+  },
+  "D_miopen_kernel_cache": {
+   "verdict": "NOT_APPLICABLE - same basis as C (no MIOpen kernel cache exists on this stack; L1-L4 ABSENT in ROOT04_CACHE_INVENTORY)."
+  }
+ },
+ "parity": {
+  "ocr_det": {
+   "960x960": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "736x1280": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "512x640": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "224x2240": {
+    "A_unique_digests": 2,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "2 distinct"
+   },
+   "1920x1088": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "64x64": {
+    "A_unique_digests": 1,
+    "E_matches_A": true,
+    "Fwarm_matches_A": true,
+    "A_digest": "746d118f2a33340b"
+   }
+  },
+  "seal_det": {
+   "960x960": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "736x1280": {
+    "A_unique_digests": 2,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "2 distinct"
+   },
+   "512x640": {
+    "A_unique_digests": 2,
+    "E_matches_A": true,
+    "Fwarm_matches_A": false,
+    "A_digest": "2 distinct"
+   },
+   "224x2240": {
+    "A_unique_digests": 2,
+    "E_matches_A": true,
+    "Fwarm_matches_A": false,
+    "A_digest": "2 distinct"
+   },
+   "1920x1088": {
+    "A_unique_digests": 3,
+    "E_matches_A": false,
+    "Fwarm_matches_A": false,
+    "A_digest": "3 distinct"
+   },
+   "64x64": {
+    "A_unique_digests": 1,
+    "E_matches_A": true,
+    "Fwarm_matches_A": true,
+    "A_digest": "7a7302e7fb4bef27"
+   }
+  }
+ },
+ "notes": [
+  "Arm G cold-populate uses SKIP_BENCHMARKING (per two-tier policy: offline full-bench for production prewarm; skip-bench only for unplanned-miss mitigation) - G_populate equals an E-config compile into a persistent dir.",
+  "F03 historical replication on PLATFORM_REVISION_2: ocr_det cold 485.9s vs F03 488.7s; warm restart 2.95s vs 2.76s."
+ ],
+ "determinism_findings": {
+  "method": "out_sha256_f32 per shape per arm (float32 output bytes)",
+  "x64x64": "ALL arms (A/E/F-warm/G-warm) bitwise IDENTICAL (digest 746d118f...): skip-bench == full-bench == cache-warm at this shape",
+  "x960x960": "A (fresh full-bench compiles) = 3 DISTINCT digests over 3 reps (benchmark timing noise selects different solutions run-to-run); E = 1 digest self-consistent; F-warm = 1 digest (differs from E: benchmark-picked vs first-solution kernel); G-warm == E digest. => SKIP_BENCHMARKING is MORE compile-to-compile deterministic than default at this shape",
+  "x1920x1088": "ALL arms 3/3 distinct digests INCLUDING warm cache restarts (same compiled program re-run) => execution-level nondeterminism (F03-known observation, extends to warm restarts); orthogonal to compile path; out_sum agrees to ~1e-3 relative",
+  "other_shapes": "same pattern as 960 (A 3-distinct, E/F/G self-consistent) - see parity block",
+  "implication_for_R04R10": "numerical-parity gate for skip-bench adoption: PASS at quality level (out_sum equal to 4 decimals; 64x64 bitwise); determinism IMPROVED vs default except the execution-nondeterministic 1920x1088 (preexisting)"
+ },
+ "cold_variance_disclosure": "F_populate (485.9s ocr) vs A mean (406.7s): identical config, ~19% machine-level variance in cold compiles (driver/kernel shader-cache warm effects beyond EP cache control); both quoted, no cherry-pick. seal_det equivalent: 433.0 vs 368.4.",
+ "per_shape_benchmarking_s": {
+  "ocr_det_6shapes": 319.239,
+  "ocr_det_per_shape": 53.2,
+  "seal_det_6shapes": 253.304,
+  "seal_det_per_shape": 42.2,
+  "note": "benchmarking share of cold: 78.5% (ocr) / 68.7% (seal)"
+ }
+}

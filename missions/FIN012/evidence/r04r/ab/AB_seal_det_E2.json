@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_CAUSAL_PROBE",
+ "tag": "seal_det_E2",
+ "generated_utc": "2026-12-04T00:43:55Z",
+ "model": {
+  "name": "seal_PP-OCRv4_det_infer.onnx",
+  "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+ },
+ "env_overrides": {
+  "MIGRAPHX_SKIP_BENCHMARKING": "1"
+ },
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\r04r\\ab\\caches\\seal_det_E2_084157",
+ "cache_files_before_listdir": [
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-33ccc937159c335c.mxr",
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-4fc8f4ffeed81bff.mxr",
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-5c823dbc7c3a7e96.mxr",
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-a2fe39a5a6453917.mxr",
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-e7840336eaddf1df.mxr",
+  "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-fad17f5c7ef5b0e3.mxr"
+ ],
+ "session_create_s": 0.029,
+ "rows": [
+  {
+   "shape": [
+    960,
+    960
+   ],
+   "t_run1_s": 19.706,
+   "t_run2_s": 0.007,
+   "t_run3_s": 0.006,
+   "t_run4_s": 0.006,
+   "out_finite": true,
+   "out_sha256_f32": "7d4885f609af8366b84fff582e375d904304a2e313381f693a93e618112e8ec9",
+   "out_sum": 0.022795960307121277,
+   "out_absmax": 3.1055060389917344e-07
+  },
+  {
+   "shape": [
+    736,
+    1280
+   ],
+   "t_run1_s": 19.804,
+   "t_run2_s": 0.008,
+   "t_run3_s": 0.006,
+   "t_run4_s": 0.006,
+   "out_finite": true,
+   "out_sha256_f32": "b660e6c24f1b2c63603a05b70adb9c861fe94a319a8e23e47028a41e983da402",
+   "out_sum": 0.0247059129178524,
+   "out_absmax": 1.8127010434909607e-06
+  },
+  {
+   "shape": [
+    512,
+    640
+   ],
+   "t_run1_s": 17.406,
+   "t_run2_s": 0.004,
+   "t_run3_s": 0.004,
+   "t_run4_s": 0.003,
+   "out_finite": true,
+   "out_sha256_f32": "334ae5b9c391e9cec3f8e10d8ae45ddf1fd8b2e609575856990f37a1c36dba55",
+   "out_sum": 0.00836796686053276,
+   "out_absmax": 1.6784711931450147e-07
+  },
+  {
+   "shape": [
+    224,
+    2240
+   ],
+   "t_run1_s": 17.825,
+   "t_run2_s": 0.005,
+   "t_run3_s": 0.004,
+   "t_run4_s": 0.003,
+   "out_finite": true,
+   "out_sha256_f32": "60c52ef2d2c596898b92c7338da30d44bd6954d23c35809523ee7eb3ce76304e",
+   "out_sum": 0.014642336405813694,
+   "out_absmax": 3.0878243251208914e-06
+  },
+  {
+   "shape": [
+    1920,
+    1088
+   ],
+   "t_run1_s": 25.435,
+   "t_run2_s": 0.009,
+   "t_run3_s": 0.008,
+   "t_run4_s": 0.008,
+   "out_finite": true,
+   "out_sha256_f32": "3dc61430ac08291bdf0758d4a4c43299c000160f59e74f3dc5f21bfc7ce4a6b3",
+   "out_sum": 0.050988778471946716,
+   "out_absmax": 4.0612201246403856e-07
+  },
+  {
+   "shape": [
+    64,
+    64
+   ],
+   "t_run1_s": 15.392,
+   "t_run2_s": 0.002,
+   "t_run3_s": 0.002,
+   "t_run4_s": 0.002,
+   "out_finite": true,
+   "out_sha256_f32": "7a7302e7fb4bef279985461b439ea1dc4fadc38157e35afbc4ff374e03d27c45",
+   "out_sum": 0.0001224454608745873,
+   "out_absmax": 6.58354011306983e-08
+  }
+ ],
+ "sum_run1_s": 115.568,
+ "sum_steady_s": 0.028,
+ "ep_identity": "WinML AMD.GPU.EP.Framework.2 v2.2611.67.0 / DLLs 7.15.2611.126",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2 (driver 32.0.32029.2010)"
+}

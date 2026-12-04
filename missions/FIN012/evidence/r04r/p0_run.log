@@ -1,0 +1,10 @@
+server start rc: 0 an binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 6392)。
+READINESS TIMEOUT - see evidence file
+stop rc: 0 endpoint pid gone: True
+server start rc: 0 n binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 17068)。
+READY: {"waited_s": 10.3, "endpoint_pid": 4052, "server_id": "69c4ae89-5b7c-42c4-8858-0a046b631f9f", "session_kinds": ["layout", "ocr_det", "ocr_rec", "seal_det"]}
+  [P0] w04_crosstab_01: done 2260.2s
+stop rc: 0 endpoint pid gone: True
+[P0] docs=1 latency=2260.2s mxr_new=36 -> R04R09_P0.json

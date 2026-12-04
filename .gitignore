@@ -49,3 +49,5 @@ missions/FIN012/evidence/m02/pp_formulanet_plus_m_loopstd.onnx
 
 # A07: cl leaves .obj next to sources; regenerable
 missions/FIN012/host_remediation/sdk_qual/*.obj
+missions/FIN012/evidence/r04r/ab/caches/*_[0-9]*/
+missions/FIN012/evidence/r04r/ab/caches/

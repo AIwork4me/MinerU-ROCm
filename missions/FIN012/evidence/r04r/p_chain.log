@@ -1,0 +1,41 @@
+[chain] waiting for P0 done 2026-12-04T09:43:05+08:00
+[chain] P0 failed; aborting chain
+[chain] waiting for P0 done 2026-12-04T09:43:18+08:00
+[chain] P0 failed; aborting chain
+[chain] waiting for P0 done 2026-12-04T09:50:00+08:00
+[chain] waiting for P0 done 2026-12-04T09:51:29+08:00
+[chain] P0 failed; aborting chain
+[chain] P0 failed; aborting chain
+[chain] waiting for P0 done 2026-12-04T09:58:18+08:00
+[chain] P0 failed; aborting chain
+[chain] waiting for P0 done 2026-12-04T10:05:32+08:00
+[chain] P0 done; starting P1 2026-12-04T10:49:10+08:00
+server start rc: 0 n binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 24076)。
+READINESS TIMEOUT - see evidence file
+stop rc: 0 endpoint pid gone: True
+server start rc: 0 n binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 16992)。
+READY: {"waited_s": 10.4, "endpoint_pid": 22924, "server_id": "c7071d2c-3930-471a-aaaa-b75eba0bf590", "session_kinds": ["layout", "ocr_det", "ocr_rec", "seal_det"]}
+  [P1] w04_crosstab_01: done 577.5s
+stop rc: 0 endpoint pid gone: True
+[P1] docs=1 latency=577.5s mxr_new=36 -> R04R09_P1.json
+[chain] P1 rc=0 2026-12-04T11:04:39+08:00; starting P2 (reuse P0 home)
+server start rc: 0 an binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 7900)。
+READY: {"waited_s": 10.3, "endpoint_pid": 24724, "server_id": "a28cd9af-a699-4b1a-8925-b8c3d3d1385b", "session_kinds": ["layout", "ocr_det", "ocr_rec", "seal_det"]}
+stop rc: 0 endpoint pid gone: True
+server start rc: 0 n binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 22132)。
+READY: {"waited_s": 10.3, "endpoint_pid": 14728, "server_id": "62bf581f-0c2f-44ed-bdca-d37e10ffada6", "session_kinds": ["layout", "ocr_det", "ocr_rec", "seal_det"]}
+  [P2] w04_crosstab_01: done 35.3s
+stop rc: 0 endpoint pid gone: True
+[P2] docs=1 latency=35.3s mxr_new=0 -> R04R09_P2.json
+[chain] P2 rc=0 2026-12-04T11:06:13+08:00; starting PP (production)
+server start rc: 0 an binary NOT used: <repo>\.runtime\mineru\venv\Lib\site-packages\mineru_llama_cpp\bin\llama-server.exe
+服务已启动(PID 9248)。
+READY: {"waited_s": 10.4, "endpoint_pid": 11536, "server_id": "45f273ad-5674-4038-9658-f4d57fe5c8d9", "session_kinds": ["layout", "ocr_det", "ocr_rec", "seal_det"]}
+  [PP] w04_crosstab_01: done 35.3s
+stop rc: 0 endpoint pid gone: True
+[PP] docs=1 latency=35.3s mxr_new=0 -> R04R09_PP.json
+[chain] PP rc=0 2026-12-04T11:07:18+08:00; chain complete

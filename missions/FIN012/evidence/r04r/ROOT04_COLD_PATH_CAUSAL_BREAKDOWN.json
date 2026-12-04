@@ -1,0 +1,183 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_COLD_PATH_CAUSAL_BREAKDOWN",
+ "generated_utc": "2026-12-04T00:50:21Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_6_AMENDMENT.md R04R-05",
+ "instrumented_run": {
+  "model": "ocr_det 64x64 fresh cache",
+  "env": [
+   "MIGRAPHX_TIME_PASSES=1",
+   "MIGRAPHX_TRACE_COMPILE=1",
+   "MIGRAPHX_TRACE_HIPRTC=1"
+  ],
+  "session_create_s": 0.021,
+  "first_inference_s": 65.251,
+  "subprocess_wall_s": 67.529,
+  "timepasses_lines_found": 0,
+  "timepasses_top": [],
+  "timepasses_parse": {
+   "format": "passname: X.XXXXms per line (fixed regex); 274807-line capture",
+   "grand_total_pass_ms": 23116.1,
+   "top20_passes_s": [
+    {
+     "pass": "optimize_module",
+     "total_s": 9.93,
+     "invocations": 184
+    },
+    {
+     "pass": "simplify_algebra",
+     "total_s": 8.73,
+     "invocations": 196
+    },
+    {
+     "pass": "simplify_reshapes",
+     "total_s": 1.43,
+     "invocations": 243
+    },
+    {
+     "pass": "rewrite_gelu",
+     "total_s": 1.11,
+     "invocations": 3
+    },
+    {
+     "pass": "fuse_pointwise_reduce",
+     "total_s": 0.57,
+     "invocations": 3
+    },
+    {
+     "pass": "fuse_reduce",
+     "total_s": 0.32,
+     "invocations": 9
+    },
+    {
+     "pass": "rewrite_reshapes",
+     "total_s": 0.31,
+     "invocations": 34
+    },
+    {
+     "pass": "normalize_ops",
+     "total_s": 0.16,
+     "invocations": 6
+    },
+    {
+     "pass": "fuse_pointwise",
+     "total_s": 0.16,
+     "invocations": 12
+    },
+    {
+     "pass": "rewrite_reduce",
+     "total_s": 0.12,
+     "invocations": 3
+    },
+    {
+     "pass": "layout_convolution",
+     "total_s": 0.1,
+     "invocations": 3
+    },
+    {
+     "pass": "fuse_attention",
+     "total_s": 0.05,
+     "invocations": 3
+    },
+    {
+     "pass": "memory_coloring",
+     "total_s": 0.03,
+     "invocations": 2097
+    },
+    {
+     "pass": "dead_code_elimination",
+     "total_s": 0.02,
+     "invocations": 7164
+    },
+    {
+     "pass": "eliminate_contiguous",
+     "total_s": 0.02,
+     "invocations": 12
+    },
+    {
+     "pass": "eliminate_common_subexpression",
+     "total_s": 0.01,
+     "invocations": 240
+    },
+    {
+     "pass": "propagate_constant",
+     "total_s": 0.01,
+     "invocations": 187
+    },
+    {
+     "pass": "eliminate_convert",
+     "total_s": 0.01,
+     "invocations": 204
+    },
+    {
+     "pass": "fuse_concat",
+     "total_s": 0.01,
+     "invocations": 3
+    },
+    {
+     "pass": "simplify_qdq",
+     "total_s": 0.01,
+     "invocations": 3
+    }
+   ]
+  }
+ },
+ "causal_decomposition": {
+  "basis": "A arms (default cold, n=3) vs E arms (skip-benchmarking cold, n=3), same shape set, isolated caches, same platform revision",
+  "A_mean_sum_run1_s": 406.656,
+  "E_mean_sum_run1_s": 87.417,
+  "benchmarking_cost_6shapes_s": 319.239,
+  "benchmarking_cost_per_shape_s": 53.207
+ },
+ "phase_table": {
+  "ort_session_create_s": {
+   "value": 0.021,
+   "evidence": "probe wall clock (all arms 0.019-0.021)"
+  },
+  "graph_partition_s": "NOT_ESTABLISHED (inside session create; not separately observable via EP hooks)",
+  "graph_optimization_s": "NOT_ESTABLISHED (inside session create)",
+  "migraphx_compile_s": {
+   "timed_compiler_passes_total_s": 23.1,
+   "top_passes": "optimize_module 9.93s (n=184, wraps MLIR codegen), simplify_algebra 8.73s (n=196), simplify_reshapes 1.43s",
+   "evidence": "MIGRAPHX_TIME_PASSES=1 parse of 274807-line capture; r04r05_timepasses.log"
+  },
+  "miopen_find_s": {
+   "value": 0,
+   "evidence": "NOT_APPLICABLE - MIOpen absent from EP path (R04R-01)"
+  },
+  "miopen_tuning_s": {
+   "value": 0,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "miopen_kernel_compilation_s": {
+   "value": 0,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "hiprtc_compilation_s": "NOT_ESTABLISHED separately (inside optimize_module; TRACE_HIPRTC events present in log but untimestamped)",
+  "mlir_compilation_s": "NOT_ESTABLISHED separately (inside optimize_module; mlir_convolution symbols confirmed in trace)",
+  "gemm_tuning_s": "NOT_ESTABLISHED (GEMM tuning envs absent from this build; det model is conv-dominated)",
+  "mxr_load_s": {
+   "value": "F/G warm-arm first inference 0.4-0.5s/shape",
+   "evidence": "F and G arms"
+  },
+  "cache_lookup_s": "NOT_ESTABLISHED separately (sub-ms; included in warm first-run)",
+  "first_inference_s": {
+   "value": 65.251,
+   "evidence": "instrumented run"
+  },
+  "steady_state_s": {
+   "value": "2-9 ms/shape (t_run4)",
+   "evidence": "all arms"
+  },
+  "benchmarking_s": {
+   "value_per_shape_64x64": 50.6,
+   "value_6shapes_ocr": 319.239,
+   "value_6shapes_seal": 253.304,
+   "evidence": "causal A-minus-E diff (n=3 each)"
+  }
+ },
+ "verdict": "MIGRAPHX_PRIMARY_CAUSE",
+ "verdict_note": "filled after matrix assembly (see ROOT04_MIOPEN_MIGRAPHX_AB_RESULTS.json)",
+ "verdict_rationale": "The entire cold path is MIGraphX-internal: solution benchmarking (50.6s/shape at 64x64; 78.5% of 6-shape cold on ocr_det, 68.7% on seal_det; causal A-E diff n=3) + compiler passes (23.1s timed at 64x64, optimizer/simplifier-dominated, wrapping rocMLIR codegen and hipRTC code-object builds). Trigger for new documents = CACHE_MISS on the dynamic shape vocabulary (det /32 round-nearest, rec raw-integer width). MIOpen contributes ZERO (absent from the stack; env no-op verified n=3). Not MULTI_FACTOR: ORT partitioning and session create are 0.02s; MIOpen axes excluded with runtime+binary+trace evidence.",
+ "non_additivity_disclosure": "pass-time total (23.1s) and benchmarking causal estimate (50.6s) are NOT strictly additive: pass timers cover pass-internal work; benchmark selection cost partially overlaps uninstrumented sections; first_inference total (65.25s) is the only strict wall-clock bound. Reported as measured, never summed into a fake decomposition."
+}

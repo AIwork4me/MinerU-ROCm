@@ -14,7 +14,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$repo = Split-Path -Parent $MyInvocation.MyCommand.Directory
+$repo = Split-Path -Parent $PSScriptRoot
 $engine = Join-Path $repo "scripts\r04r\r04r07_prewarm.py"
 if (-not (Test-Path $VenvPython)) { throw "venv python not found: $VenvPython" }
 if (-not (Test-Path $engine)) { throw "prewarm engine not found: $engine" }

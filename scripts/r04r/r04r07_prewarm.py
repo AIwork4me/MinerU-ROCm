@@ -119,12 +119,12 @@ def main() -> int:
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
     all_rows = []
+    ort, amd = register_ep()  # once per process: re-registration raises
+    dev = probe_device(ort, amd)
     for model_name in args.models.split(","):
         model = MODELS[model_name]
         msha = hashlib.sha256(model.read_bytes()).hexdigest()
         before = {p.name: p.stat().st_size for p in cache.iterdir()}
-        ort, amd = register_ep()
-        dev = probe_device(ort, amd)
         so = ort.SessionOptions()
         so.log_severity_level = 3
         so.add_provider_for_devices([dev], {"cache_dir": str(cache)})

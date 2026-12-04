@@ -18,19 +18,167 @@
   "table_cls_unet": {
    "transform": "NONE - fixed input sizes in MinerU 4.2.3 (no dynamic-shape problem; verify at prewarm time by session input shape)"
   },
-  "preexisting_cache_entries": "kept; bucketing only affects NEW compiles"
+  "preexisting_cache_entries": "kept; bucketing only affects NEW compiles",
+  "compile_cost_reality_check": {
+   "skip_bench_by_shape_measured": {
+    "64x64": "13.1 s (vs 63.7 default, -79.4%)",
+    "960x960..2240x2240 (F03 set avg)": "E-arm 87.4 s total / 6 shapes = 14.6 s avg (vs A 67.8 avg, -78.5%)",
+    "2784x1984": "96.1 s",
+    "2816x1696": "95.0 s",
+    "3296x2336": "100.4 s",
+    "3392x2208": "100.4 s",
+    "4000x2816": "107.6 s",
+    "4000x2912": "109.4 s",
+    "2496x3456": "102.1 s"
+   },
+   "source": "missions/FIN012/evidence/r04r/prewarm_run.log (2026-12-04, ocr_det skip-bench prewarm)",
+   "implication": "compile cost scales with shape size; at production document sizes (~2000-4000px) skip-bench still costs ~95-110 s per new shape. The PERSISTENT CACHE (prewarm) is the primary mitigation; skip-bench reduces (not eliminates) the unplanned-miss cost. Two-tier policy retained with corrected expectations."
+  }
  },
  "prewarm_inventory_v1": {
-  "det_shapes_standard_formats": [[960,1344],[1152,1664],[1344,960],[1376,1984],[1504,1984],[1504,2656],[1664,1152],[1664,2336],[1696,2208],[1696,2816],[1984,1376],[1984,1504],[1984,2784],[2208,1696],[2208,3392],[2336,1664],[2336,3296],[2656,1504],[2784,1984],[2816,1696],[3296,2336],[3392,2208]],
-  "det_shapes_synthetic_dev": [[4000,2816],[4000,2912],[2496,3456]],
+  "det_shapes_standard_formats": [
+   [
+    960,
+    1344
+   ],
+   [
+    1152,
+    1664
+   ],
+   [
+    1344,
+    960
+   ],
+   [
+    1376,
+    1984
+   ],
+   [
+    1504,
+    1984
+   ],
+   [
+    1504,
+    2656
+   ],
+   [
+    1664,
+    1152
+   ],
+   [
+    1664,
+    2336
+   ],
+   [
+    1696,
+    2208
+   ],
+   [
+    1696,
+    2816
+   ],
+   [
+    1984,
+    1376
+   ],
+   [
+    1984,
+    1504
+   ],
+   [
+    1984,
+    2784
+   ],
+   [
+    2208,
+    1696
+   ],
+   [
+    2208,
+    3392
+   ],
+   [
+    2336,
+    1664
+   ],
+   [
+    2336,
+    3296
+   ],
+   [
+    2656,
+    1504
+   ],
+   [
+    2784,
+    1984
+   ],
+   [
+    2816,
+    1696
+   ],
+   [
+    3296,
+    2336
+   ],
+   [
+    3392,
+    2208
+   ]
+  ],
+  "det_shapes_synthetic_dev": [
+   [
+    4000,
+    2816
+   ],
+   [
+    4000,
+    2912
+   ],
+   [
+    2496,
+    3456
+   ]
+  ],
   "seal_det_shapes": "same list as det (same DetResizeForTest contract; confirm at prewarm)",
-  "rec_width_buckets_128": [384,512,640,768,896,1024,1152,1280,1408,1536,1664,1792,1920,2048,2176,2304,2432,2560],
+  "rec_width_buckets_128": [
+   384,
+   512,
+   640,
+   768,
+   896,
+   1024,
+   1152,
+   1280,
+   1408,
+   1536,
+   1664,
+   1792,
+   1920,
+   2048,
+   2176,
+   2304,
+   2432,
+   2560
+  ],
   "rec_fixed_height": 48,
   "compile_policy_for_prewarm": "FULL benchmarking (one-time offline cost, best kernels selected)",
   "compile_policy_for_unplanned_miss": "MIGRAPHX_SKIP_BENCHMARKING=1 (R04R-04: 63.7s->13.1s, -79%; first-solution kernel; steady-state penalty + parity to be read from the A-vs-E matrix arms before adoption)"
  },
  "cache_identity_binding": {
-  "fields": ["gpu_arch=gfx1100 (48CU)", "driver=32.0.32029.2010 (Adrenalin 26.11.2)", "ep_package=Microsoft.WinML.AMD.GPU.EP.Framework.2 v2.2611.67.0", "ep_dll_file_version=7.15.2611.126", "migraphx=EP-embedded (no standalone version resource; bound via ep package version)", "miopen=NOT_PRESENT_ON_EP_PATH", "model_sha256 per model", "shape_bucket", "precision=fp32", "compiler_options=default EP", "tuning_policy=full_benchmark|skip_benchmark"],
+  "fields": [
+   "gpu_arch=gfx1100 (48CU)",
+   "driver=32.0.32029.2010 (Adrenalin 26.11.2)",
+   "ep_package=Microsoft.WinML.AMD.GPU.EP.Framework.2 v2.2611.67.0",
+   "ep_dll_file_version=7.15.2611.126",
+   "migraphx=EP-embedded (no standalone version resource; bound via ep package version)",
+   "miopen=NOT_PRESENT_ON_EP_PATH",
+   "model_sha256 per model",
+   "shape_bucket",
+   "precision=fp32",
+   "compiler_options=default EP",
+   "tuning_policy=full_benchmark|skip_benchmark"
+  ],
   "reuse_rule": "cache entries are valid ONLY for an identical binding tuple; driver/EP/package updates invalidate; no cross-machine publication without per-target qualification (order R04R-07 prohibition)"
  }
 }

@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$repo = Split-Path -Parent $MyInvocation.MyCommand.Directory
+$repo = Split-Path -Parent $PSScriptRoot
 $engine = Join-Path $repo "scripts\r04r\r04r04_causal_probe.py"
 if ($Tag -eq "") { $Tag = "COLD_{0}_{1}" -f $Model, (Get-Date -Format "HHmmss") }
 $envArgs = @()

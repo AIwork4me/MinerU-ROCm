@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_ROOT04_CAUSAL_PROBE",
+ "tag": "B2_MIOPENFAST",
+ "generated_utc": "2026-12-04T00:48:07Z",
+ "model": {
+  "name": "ch_PP-OCRv6_tiny_det_infer.onnx",
+  "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+ },
+ "env_overrides": {
+  "MIOPEN_FIND_MODE": "FAST"
+ },
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\r04r\\ab\\caches\\B2_MIOPENFAST_084701",
+ "cache_files_before_listdir": [
+  "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-4fc8f4ffeed81bff.mxr"
+ ],
+ "session_create_s": 0.019,
+ "rows": [
+  {
+   "shape": [
+    64,
+    64
+   ],
+   "t_run1_s": 63.368,
+   "t_run2_s": 0.002,
+   "t_run3_s": 0.002,
+   "t_run4_s": 0.002,
+   "out_finite": true,
+   "out_sha256_f32": "a94ef9776b57f778137939a6430a6fa37b766efd3686cf014dc22b93a17de579",
+   "out_sum": 0.007576495409011841,
+   "out_absmax": 6.328089511953294e-05
+  }
+ ],
+ "sum_run1_s": 63.368,
+ "sum_steady_s": 0.002,
+ "ep_identity": "WinML AMD.GPU.EP.Framework.2 v2.2611.67.0 / DLLs 7.15.2611.126",
+ "platform_revision": "FIN012_PLATFORM_REVISION_2 (driver 32.0.32029.2010)"
+}

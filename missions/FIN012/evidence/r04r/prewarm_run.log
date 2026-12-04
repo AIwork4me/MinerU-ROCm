@@ -1,0 +1,92 @@
+2026-12-04 08:51:10.533003 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:51:10.533192 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 960x1344 first=  88.088s COMPILED
+2026-12-04 08:52:39.815377 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:52:39.815423 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1152x1664 first=  90.167s COMPILED
+2026-12-04 08:54:08.777677 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:54:08.777721 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1344x960 first=  88.064s COMPILED
+2026-12-04 08:55:39.265382 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:55:39.265424 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1376x1984 first=  91.856s COMPILED
+2026-12-04 08:57:11.248901 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:57:11.248945 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1504x1984 first=  92.196s COMPILED
+2026-12-04 08:58:45.520634 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 08:58:45.520680 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1504x2656 first=  94.754s COMPILED
+2026-12-04 09:00:16.943354 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:00:16.943448 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1664x1152 first=  89.123s COMPILED
+2026-12-04 09:01:49.175610 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:01:49.175656 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1664x2336 first=  93.913s COMPILED
+2026-12-04 09:03:23.096550 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:03:23.096600 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1696x2208 first=  95.189s COMPILED
+2026-12-04 09:04:59.558914 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:04:59.558962 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1696x2816 first=  95.711s COMPILED
+2026-12-04 09:06:32.666129 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:06:32.666175 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1984x1376 first=  92.195s COMPILED
+2026-12-04 09:08:05.100408 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:08:05.100453 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1984x1504 first=  90.953s COMPILED
+2026-12-04 09:09:39.902187 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:09:39.902232 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 1984x2784 first=  96.520s COMPILED
+2026-12-04 09:11:14.138258 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:11:14.138304 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2208x1696 first=  93.427s COMPILED
+2026-12-04 09:12:54.170259 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:12:54.170306 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2208x3392 first= 101.566s COMPILED
+2026-12-04 09:14:30.062638 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:14:30.062683 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2336x1664 first=  94.405s COMPILED
+2026-12-04 09:16:10.681256 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:16:10.681303 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2336x3296 first= 102.348s COMPILED
+2026-12-04 09:17:46.933449 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:17:46.933497 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2656x1504 first=  96.182s COMPILED
+2026-12-04 09:19:25.425181 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:19:25.425225 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2784x1984 first=  96.099s COMPILED
+2026-12-04 09:21:00.476621 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:21:00.476677 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2816x1696 first=  95.044s COMPILED
+2026-12-04 09:22:40.003832 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:22:40.003875 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 3296x2336 first= 100.427s COMPILED
+2026-12-04 09:24:20.295652 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:24:20.295697 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 3392x2208 first= 100.387s COMPILED
+2026-12-04 09:26:06.679421 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:26:06.679463 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 4000x2816 first= 107.623s COMPILED
+2026-12-04 09:27:54.956242 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:27:54.956292 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 4000x2912 first= 109.446s COMPILED
+2026-12-04 09:29:40.239981 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 1, 1},padding_mode=0,stride={1, 1},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 09:29:40.240029 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={0, 0, 0, 0},stride={1, 1},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+[ocr_det] 2496x3456 first= 102.095s COMPILED
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\r04r07_prewarm.py", line 169, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\r04r07_prewarm.py", line 126, in main
+    ort, amd = register_ep()
+               ^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\r04r07_prewarm.py", line 65, in register_ep
+    ort.register_execution_provider_library("AMDGPUExecutionProvider", str(ep))
+onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : library is already registered under AMDGPUExecutionProvider
+prewarm FAILED (exit 1)
+所在位置 C:\Users\Rocm\Desktop\Job\MinerU-ROCm\deploy\prewarm-mineru.ps1:27 字符: 28
++ ... ($LASTEXITCODE -ne 0) { throw "prewarm FAILED (exit $LASTEXITCODE)" }
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (prewarm FAILED (exit 1):String) [], RuntimeException
+    + FullyQualifiedErrorId : prewarm FAILED (exit 1)
+ 

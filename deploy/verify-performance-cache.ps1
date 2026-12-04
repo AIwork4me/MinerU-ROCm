@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$repo = Split-Path -Parent $MyInvocation.MyCommand.Directory
+$repo = Split-Path -Parent $PSScriptRoot
 $manifestPath = Join-Path $repo "missions\FIN012\evidence\r04r\ROOT04_CACHE_MANIFEST.json"
 if (-not (Test-Path $manifestPath)) { throw "manifest not found: $manifestPath (run prewarm first)" }
 $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
