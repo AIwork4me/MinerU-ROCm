@@ -1,0 +1,163 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_F02_FULL_VS_SKIP_RAW_ROW",
+ "tag": "ocr_rec_C3",
+ "generated_utc": "2026-12-04T14:08:04Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.5",
+ "mode": "warm",
+ "model": {
+  "name": "ch_PP-OCRv6_small_rec_infer.onnx",
+  "slot": "ocr_rec",
+  "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+ },
+ "env_overrides": {},
+ "tuning_policy": "full_benchmark",
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\fin001\\f02_caches\\C_full_ocr_rec",
+ "cache_ns_state": {
+  "files": 3,
+  "bytes": 110171803
+ },
+ "session_create_s": 0.062,
+ "rows": [
+  {
+   "shape": [
+    48,
+    640
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     48,
+     640
+    ]
+   ],
+   "input_sha256": "74c387f666d9b3c1b391597fafcf1f836dc4c40b53aec60e27770b9eb57b19d2",
+   "t_run1_s": 0.463,
+   "t_run2_s": 0.004,
+   "steady_n": 8,
+   "steady_p50_s": 0.0023,
+   "steady_p95_s": 0.0033,
+   "steady_p99_s": 0.0033,
+   "digests_by_run": {
+    "1": "63b497f6ff13678fc188c4a1d03cc3997c66d3db30e033372746722ba973a195",
+    "3": "63b497f6ff13678fc188c4a1d03cc3997c66d3db30e033372746722ba973a195",
+    "5": "63b497f6ff13678fc188c4a1d03cc3997c66d3db30e033372746722ba973a195",
+    "10": "63b497f6ff13678fc188c4a1d03cc3997c66d3db30e033372746722ba973a195"
+   },
+   "unique_digests": 1,
+   "out_finite": true,
+   "out_absmax": 0.736481785774231,
+   "out_sum": 80.0,
+   "cache_before": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_after": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    48,
+    1280
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     48,
+     1280
+    ]
+   ],
+   "input_sha256": "578f586d621122cdb6c8743dea26705c84b09339780bc17ad80e4c7da53c7c82",
+   "t_run1_s": 0.555,
+   "t_run2_s": 0.006,
+   "steady_n": 8,
+   "steady_p50_s": 0.0044,
+   "steady_p95_s": 0.0054,
+   "steady_p99_s": 0.0054,
+   "digests_by_run": {
+    "1": "41603157a6d5702df85800ca720a76ce898670137d43f27f138d66b72caa150f",
+    "3": "41603157a6d5702df85800ca720a76ce898670137d43f27f138d66b72caa150f",
+    "5": "41603157a6d5702df85800ca720a76ce898670137d43f27f138d66b72caa150f",
+    "10": "41603157a6d5702df85800ca720a76ce898670137d43f27f138d66b72caa150f"
+   },
+   "unique_digests": 1,
+   "out_finite": true,
+   "out_absmax": 0.7547039985656738,
+   "out_sum": 160.0,
+   "cache_before": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_after": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    48,
+    2560
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     48,
+     2560
+    ]
+   ],
+   "input_sha256": "58babef7e610767b4ca499991e25d9349e0ff05d5daa6db2338b2edc53986173",
+   "t_run1_s": 0.557,
+   "t_run2_s": 0.005,
+   "steady_n": 8,
+   "steady_p50_s": 0.0048,
+   "steady_p95_s": 0.0088,
+   "steady_p99_s": 0.0088,
+   "digests_by_run": {
+    "1": "6c04652661f364fcceafb12c20cac329e7e9b80c7acb5df864d107fd02f08b57",
+    "3": "6c04652661f364fcceafb12c20cac329e7e9b80c7acb5df864d107fd02f08b57",
+    "5": "6c04652661f364fcceafb12c20cac329e7e9b80c7acb5df864d107fd02f08b57",
+    "10": "6c04652661f364fcceafb12c20cac329e7e9b80c7acb5df864d107fd02f08b57"
+   },
+   "unique_digests": 1,
+   "out_finite": true,
+   "out_absmax": 0.680303692817688,
+   "out_sum": 320.0,
+   "cache_before": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_after": {
+    "files": 3,
+    "bytes": 110171803
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  }
+ ],
+ "censored": [],
+ "cpu_ref_mode_max_abs_err": null,
+ "rss_before": 35352576,
+ "rss_after": 366985216,
+ "ep_identity": "WinML AMD.GPU.EP.Framework.2 v2.2611.67.0 / DLLs 7.15.2611.126",
+ "gpu_driver": "32.0.32029.2010 (PLATFORM_REVISION_2)",
+ "gpu_mem_telemetry": "NOT_MEASURED (perf-counter query unreliable from probe; disclosed per plan)",
+ "determinism_note": "digests_by_run keys are run indices; unique_digests==1 => bitwise-stable within cell"
+}

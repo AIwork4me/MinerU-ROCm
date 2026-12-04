@@ -1,0 +1,219 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_F02_FULL_VS_SKIP_RAW_ROW",
+ "tag": "ocr_det_A1",
+ "generated_utc": "2026-12-04T14:13:27Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.5",
+ "mode": "cold",
+ "model": {
+  "name": "ch_PP-OCRv6_tiny_det_infer.onnx",
+  "slot": "ocr_det",
+  "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+ },
+ "env_overrides": {},
+ "tuning_policy": "full_benchmark",
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\fin001\\f02_caches\\C_full_ocr_det",
+ "cache_ns_state": {
+  "files": 4,
+  "bytes": 142569311
+ },
+ "session_create_s": 0.027,
+ "rows": [
+  {
+   "shape": [
+    960,
+    1344
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     960,
+     1344
+    ]
+   ],
+   "input_sha256": "7dbddd8a1fd29d95bb97dbdd0967caf39ac2907de87c0580940c63b3e5b00f29",
+   "t_run1_s": 67.818,
+   "t_run2_s": 0.008,
+   "steady_n": 98,
+   "steady_p50_s": 0.0048,
+   "steady_p95_s": 0.0053,
+   "steady_p99_s": 0.0058,
+   "digests_by_run": {
+    "1": "ebb13143674a6b0b5dcf4f3525b1c0178e65937847d20e2c6f0e0d6d66dba338",
+    "3": "57d682759fc7fc7907f3fca4ee2a32e8ecb5d58686e15d53fbb0583b14c23a5d",
+    "5": "67e38a6cc800d3199f8130f694cfeb6da972710e3607858ec7a99ae7599a190c",
+    "10": "48201a926f7bae0738f5bb3b79dae9b2d22fa57efbffe87eecf57a69132230a1",
+    "25": "224f99189dd71d26954ce7558707eeb17441d2a719d1787eead6590ba36ce701",
+    "50": "0fecce0942200899743849be503cfd64e44c250630372390790d0c19652643fb",
+    "100": "8ea5b3ecfda436dfea5fa8dc83377a1fe9be45b0e767ba8f52d07dc4e469a20b"
+   },
+   "unique_digests": 7,
+   "out_finite": true,
+   "out_absmax": 0.0029413425363600254,
+   "out_sum": 251.41046142578125,
+   "cache_before": {
+    "files": 0,
+    "bytes": 0
+   },
+   "cache_after": {
+    "files": 1,
+    "bytes": 10091009
+   },
+   "cache_delta": {
+    "files": 1,
+    "bytes": 10091009
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    1920,
+    1088
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     1920,
+     1088
+    ]
+   ],
+   "input_sha256": "b18428b8add49d29ae4176758e08b4ca5f98438204851a5ef3855df8c93c78a8",
+   "t_run1_s": 68.74,
+   "t_run2_s": 0.01,
+   "steady_n": 98,
+   "steady_p50_s": 0.0069,
+   "steady_p95_s": 0.0074,
+   "steady_p99_s": 0.0097,
+   "digests_by_run": {
+    "1": "23c74871e3a00ffdf493674d4d3c66b74088f41e0fab9a18866f15357a5f8c1a",
+    "3": "6213218dc35e8c5f302274fc12f209c5e520710802f2fa2dd8be8062823783a5",
+    "5": "e81bc4fbc818735ec9f19190ca83ff4655eed97f51e679badd37309d9e494533",
+    "10": "13413ebc88bd1fdda4baeea1b9cfbb55a4b84282a848a7b96594d49404738509",
+    "25": "bcd799c42448dcc239cb9b85f675f5e889816f03133a20acc333998458884a67",
+    "50": "c1d0846088bee2b85a336f638aa23ed830e868401c84edc901709df0e45e01de",
+    "100": "e566681149627808d75b484c1b8c0d178f3b72ce048007aab6bde2b0bce95a8d"
+   },
+   "unique_digests": 7,
+   "out_finite": true,
+   "out_absmax": 0.0013278863625600934,
+   "out_sum": 318.6684875488281,
+   "cache_before": {
+    "files": 1,
+    "bytes": 10091009
+   },
+   "cache_after": {
+    "files": 2,
+    "bytes": 24755581
+   },
+   "cache_delta": {
+    "files": 1,
+    "bytes": 14664572
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    2496,
+    3456
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     2496,
+     3456
+    ]
+   ],
+   "input_sha256": "c1c4361a027594e9d0bc85ceb7aa9056690e1fdb997f6dac916fb0e0da4ea2ef",
+   "t_run1_s": 80.105,
+   "t_run2_s": 0.031,
+   "steady_n": 98,
+   "steady_p50_s": 0.0256,
+   "steady_p95_s": 0.0274,
+   "steady_p99_s": 0.031,
+   "digests_by_run": {
+    "1": "4b3a2d28c559fe56f4a97763a59184a8f14afa022d852fc4a9ac22110df6be51",
+    "3": "2a2da719856d1fa7c91af775453fc0c089d3df2fd13ed2597b8ef79aefd28c3e",
+    "5": "35e855821c8fd8d56935d49292dcf5ee2b8965a354dc71b6d8cef8cc5f389fb5",
+    "10": "f52fd4b240b6a417d69f58ca039cab79bd9c9afec0a17617f8fde7c4ddc696b9",
+    "25": "cb4682ee2acd08c881532106466263d4b35a49882ea88fb6de0d467d3abfa63e",
+    "50": "fd994ca12fcda4190c97734b87641b38973636bc2674cbd1f79034bd6fb03930",
+    "100": "234814bd23b244e3b79083e15827ab633c5842dea79bf5bf9e7794b23c64522a"
+   },
+   "unique_digests": 7,
+   "out_finite": true,
+   "out_absmax": 0.0028261810075491667,
+   "out_sum": 1610.4854736328125,
+   "cache_before": {
+    "files": 2,
+    "bytes": 24755581
+   },
+   "cache_after": {
+    "files": 3,
+    "bytes": 76237671
+   },
+   "cache_delta": {
+    "files": 1,
+    "bytes": 51482090
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    4000,
+    2816
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     4000,
+     2816
+    ]
+   ],
+   "input_sha256": "468c51491c66c88bc81e199ebf44a81840d500acd1ca4ffff558d394eac7e4ed",
+   "t_run1_s": 85.449,
+   "t_run2_s": 0.03,
+   "steady_n": 98,
+   "steady_p50_s": 0.0265,
+   "steady_p95_s": 0.0295,
+   "steady_p99_s": 0.0306,
+   "digests_by_run": {
+    "1": "ac08fb687410501f1710d1ea9ae3bbc6b8d825fc96deaf6d377ff19e4dd6452c",
+    "3": "63e373d4e469845b4124ab1e09ff352b6cdeadced2bb10a8c9b87ba1e49a441b",
+    "5": "ab54356db90c95e613524d4a7af2c5833a74735a56b1931245fb6c7f0a0f6101",
+    "10": "794d39ba72f70dbe82da722854be4c120d38097dea72a3d1e56591e5d49c54c2",
+    "25": "d708539fe02067cd4fd409b81f2b7638359733c17b04fc54e9e2a69d477cf403",
+    "50": "96e22292037d5a166384082e9c99c2b74728c2c1fef0689ee380f6d79a325d6e",
+    "100": "81dae28a6e39c8bd14e910db9663182f1bbec32def1f239f595da1506122e0ba"
+   },
+   "unique_digests": 7,
+   "out_finite": true,
+   "out_absmax": 0.003789780894294381,
+   "out_sum": 2070.80078125,
+   "cache_before": {
+    "files": 3,
+    "bytes": 76237671
+   },
+   "cache_after": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_delta": {
+    "files": 1,
+    "bytes": 66331640
+   },
+   "censored": false
+  }
+ ],
+ "censored": [],
+ "cpu_ref_mode_max_abs_err": null,
+ "rss_before": 35229696,
+ "rss_after": 1006534656,
+ "ep_identity": "WinML AMD.GPU.EP.Framework.2 v2.2611.67.0 / DLLs 7.15.2611.126",
+ "gpu_driver": "32.0.32029.2010 (PLATFORM_REVISION_2)",
+ "gpu_mem_telemetry": "NOT_MEASURED (perf-counter query unreliable from probe; disclosed per plan)",
+ "determinism_note": "digests_by_run keys are run indices; unique_digests==1 => bitwise-stable within cell"
+}

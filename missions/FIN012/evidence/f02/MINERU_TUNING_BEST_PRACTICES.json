@@ -1,0 +1,378 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_MINERU_TUNING_BEST_PRACTICES",
+ "policy_version": "f02-2026-12-04",
+ "generated_utc": "2026-12-04T15:05:30Z",
+ "decision_priority": [
+  "content_correctness",
+  "determinism_reliability",
+  "user_wait",
+  "lifecycle_cost",
+  "storage"
+ ],
+ "source_artifacts": {
+  "TUNING_POLICY_DECISION.json": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87",
+  "FULL_VS_SKIP_SHAPE_SCORECARD.json": "0c51fbbd41ef888c2edd6489bb996b21a37df6bb76f92c76bbb851f1cd3f5ee2"
+ },
+ "cache_namespace_rule": "full_benchmark and skip_benchmark caches MUST be disjoint directories (EP cache key not proven to encode tuning policy)",
+ "warm_acceptance_gate_s": 1.5,
+ "policies": [
+  {
+   "model": "ocr_det",
+   "shape_bucket": [
+    960,
+    1344
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.0244548320770264e-06] vs envelope 0.00074",
+   "measured": {
+    "cold_full_compile_s": 67.016,
+    "cold_skip_compile_s": 15.512,
+    "steady_full_p50_s": 0.0045,
+    "steady_skip_p50_s": 0.0045,
+    "break_even_invocations": null,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells ocr_det@[960, 1344]"
+  },
+  {
+   "model": "ocr_det",
+   "shape_bucket": [
+    1920,
+    1088
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.6774283722043037e-06] vs envelope 0.00074",
+   "measured": {
+    "cold_full_compile_s": 67.811,
+    "cold_skip_compile_s": 16.773,
+    "steady_full_p50_s": 0.0066,
+    "steady_skip_p50_s": 0.0065,
+    "break_even_invocations": null,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells ocr_det@[1920, 1088]"
+  },
+  {
+   "model": "ocr_det",
+   "shape_bucket": [
+    2496,
+    3456
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [2.2939639165997505e-06] vs envelope 0.00074",
+   "measured": {
+    "cold_full_compile_s": 79.488,
+    "cold_skip_compile_s": 26.383,
+    "steady_full_p50_s": 0.0253,
+    "steady_skip_p50_s": 0.027,
+    "break_even_invocations": 31238.2,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells ocr_det@[2496, 3456]"
+  },
+  {
+   "model": "ocr_det",
+   "shape_bucket": [
+    4000,
+    2816
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [3.9298320189118385e-06] vs envelope 0.00074",
+   "measured": {
+    "cold_full_compile_s": 84.1487,
+    "cold_skip_compile_s": 30.3513,
+    "steady_full_p50_s": 0.0252,
+    "steady_skip_p50_s": 0.0295,
+    "break_even_invocations": 12511.0,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells ocr_det@[4000, 2816]"
+  },
+  {
+   "model": "ocr_rec",
+   "shape_bucket": [
+    48,
+    640
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED_REVIEW_FLAGGED",
+   "quality_gate": "cpu_ref_max_abs_err [1.5914440155029297e-05] vs envelope 5.9e-06",
+   "measured": {
+    "cold_full_compile_s": 48.9653,
+    "cold_skip_compile_s": 14.7803,
+    "steady_full_p50_s": 0.0019,
+    "steady_skip_p50_s": 0.0018,
+    "break_even_invocations": null,
+    "determinism_within_full": true,
+    "determinism_within_skip": true
+   },
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 640]"
+  },
+  {
+   "model": "ocr_rec",
+   "shape_bucket": [
+    48,
+    1280
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED_REVIEW_FLAGGED",
+   "quality_gate": "cpu_ref_max_abs_err [1.1265277862548828e-05] vs envelope 5.9e-06",
+   "measured": {
+    "cold_full_compile_s": 49.4827,
+    "cold_skip_compile_s": 15.1827,
+    "steady_full_p50_s": 0.0029,
+    "steady_skip_p50_s": 0.0028,
+    "break_even_invocations": null,
+    "determinism_within_full": true,
+    "determinism_within_skip": true
+   },
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 1280]"
+  },
+  {
+   "model": "ocr_rec",
+   "shape_bucket": [
+    48,
+    2560
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED_REVIEW_FLAGGED",
+   "quality_gate": "cpu_ref_max_abs_err [1.6510486602783203e-05] vs envelope 5.9e-06",
+   "measured": {
+    "cold_full_compile_s": 49.7247,
+    "cold_skip_compile_s": 17.143,
+    "steady_full_p50_s": 0.0044,
+    "steady_skip_p50_s": 0.0047,
+    "break_even_invocations": 108605.6,
+    "determinism_within_full": true,
+    "determinism_within_skip": true
+   },
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 2560]"
+  },
+  {
+   "model": "seal_det",
+   "shape_bucket": [
+    960,
+    1344
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.2987928244001523e-07] vs envelope 1.4e-07",
+   "measured": {
+    "cold_full_compile_s": 62.8897,
+    "cold_skip_compile_s": 22.628,
+    "steady_full_p50_s": 0.0051,
+    "steady_skip_p50_s": 0.0056,
+    "break_even_invocations": 80523.3,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells seal_det@[960, 1344]"
+  },
+  {
+   "model": "seal_det",
+   "shape_bucket": [
+    1920,
+    1088
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.3577256652297365e-07] vs envelope 1.4e-07",
+   "measured": {
+    "cold_full_compile_s": 65.9217,
+    "cold_skip_compile_s": 25.7157,
+    "steady_full_p50_s": 0.0075,
+    "steady_skip_p50_s": 0.0081,
+    "break_even_invocations": 67010.0,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells seal_det@[1920, 1088]"
+  },
+  {
+   "model": "seal_det",
+   "shape_bucket": [
+    2496,
+    3456
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.3497560047426305e-07] vs envelope 1.4e-07",
+   "measured": {
+    "cold_full_compile_s": 102.6353,
+    "cold_skip_compile_s": 61.2733,
+    "steady_full_p50_s": 0.031,
+    "steady_skip_p50_s": 0.0345,
+    "break_even_invocations": 11817.7,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells seal_det@[2496, 3456]"
+  },
+  {
+   "model": "seal_det",
+   "shape_bucket": [
+    4000,
+    2816
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "FULL_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [1.3628396544618226e-07] vs envelope 1.4e-07",
+   "measured": {
+    "cold_full_compile_s": 115.4653,
+    "cold_skip_compile_s": 73.7993,
+    "steady_full_p50_s": 0.0327,
+    "steady_skip_p50_s": 0.0383,
+    "break_even_invocations": 7440.4,
+    "determinism_within_full": false,
+    "determinism_within_skip": false
+   },
+   "evidence_ref": "F02 raw cells seal_det@[4000, 2816]"
+  },
+  {
+   "model": "table_cls",
+   "shape_bucket": [
+    224,
+    224
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "status": "ESTABLISHED_REVIEW_FLAGGED",
+   "quality_gate": "cpu_ref_max_abs_err [1.1920928955078125e-07] vs envelope 1.5e-08",
+   "measured": {
+    "cold_full_compile_s": 23.5183,
+    "cold_skip_compile_s": 3.378,
+    "steady_full_p50_s": 0.0006,
+    "steady_skip_p50_s": 0.0007,
+    "break_even_invocations": 201403.3,
+    "determinism_within_full": true,
+    "determinism_within_skip": true
+   },
+   "evidence_ref": "F02 raw cells table_cls@[224, 224]"
+  },
+  {
+   "model": "table_unet",
+   "shape_bucket": [
+    512,
+    512
+   ],
+   "applicability": {
+    "platform": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / DLL 7.15.2611.126",
+    "precision": "fp32",
+    "input_regime": "pad-up bucket vocabulary; unplanned shapes route per best-practices guide §11"
+   },
+   "recommended_policy": "SKIP_BENCHMARK_ON_DEMAND",
+   "status": "ESTABLISHED",
+   "quality_gate": "cpu_ref_max_abs_err [0.0] vs envelope 0.0",
+   "measured": {
+    "cold_full_compile_s": 39.964,
+    "cold_skip_compile_s": 12.8973,
+    "steady_full_p50_s": 0.0033,
+    "steady_skip_p50_s": 0.0035,
+    "break_even_invocations": 135333.3,
+    "determinism_within_full": true,
+    "determinism_within_skip": true
+   },
+   "evidence_ref": "F02 raw cells table_unet@[512, 512]"
+  },
+  {
+   "model": "layout",
+   "shape_bucket": "ALL",
+   "recommended_policy": "NOT_ADMITTED_GPU",
+   "status": "NOT_QUALIFIED",
+   "quality_gate": "EP admission failed (upstream): MB-R04/R05/R06",
+   "evidence_ref": "missions/FIN012/BLOCKERS.md"
+  },
+  {
+   "model": "mfr",
+   "shape_bucket": "ALL",
+   "recommended_policy": "NOT_ADMITTED_GPU",
+   "status": "NOT_QUALIFIED",
+   "quality_gate": "EP admission failed (upstream): MB-R04/R05/R06",
+   "evidence_ref": "missions/FIN012/BLOCKERS.md"
+  },
+  {
+   "model": "slanet",
+   "shape_bucket": "ALL",
+   "recommended_policy": "NOT_ADMITTED_GPU",
+   "status": "NOT_QUALIFIED",
+   "quality_gate": "EP admission failed (upstream): MB-R04/R05/R06",
+   "evidence_ref": "missions/FIN012/BLOCKERS.md"
+  },
+  {
+   "model": "vlm_2.5_pro_1.2b_q8",
+   "shape_bucket": "n/a",
+   "recommended_policy": "MIGRAPHX_BENCHMARKING_NOT_APPLICABLE",
+   "status": "ESTABLISHED",
+   "quality_gate": "native HIP lane; not an ORT/EP model",
+   "evidence_ref": "MODEL_LOCK.json"
+  }
+ ]
+}

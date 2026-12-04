@@ -46,7 +46,8 @@ def cells_for(cells, model, policy, kind):
             "warm_full": f"{model}_C", "warm_skip": f"{model}_D",
             "cpuref": f"{model}_CPUREF"}.get(kind)
     return [v for k, v in cells.items() if k.startswith(pref)
-            and k[len(pref):].isdigit() and v["model"]["slot"] == model]
+            and (k[len(pref):] == "" or k[len(pref):].isdigit())
+            and v["model"]["slot"] == model]
 
 
 def rows_for(celllist, shape):
@@ -172,7 +173,8 @@ def main() -> int:
         model_rows[model] = {
             "model": model,
             "shapes_measured": len(mrows),
-            "all_err_within_envelope": all(r["err_within_envelope"] is not False for r in mrows) if mrows else None,
+            "all_err_gate_ok": all(r.get("err_gate") is not False for r in mrows) if mrows else None,
+            "review_flagged_shapes": [r["shape"] for r in mrows if r.get("err_gate") is None and r.get("cpu_ref_max_abs_err")],
             "any_censored": any(r["censored"] for r in mrows),
             "determinism": {
                 "full_bitwise_within_cell": all(r["determinism_within_full"] for r in mrows) if mrows else None,
@@ -190,8 +192,10 @@ def main() -> int:
             v = "NOT_QUALIFIED"
         elif r.get("cpu_ref_max_abs_err") is None and r["model"] != "table_unet":
             v = "INCONCLUSIVE"
-        elif r.get("err_gate") is None:
-            v = "INCONCLUSIVE"   # REVIEW-flagged parity (disclosed err_note)
+        elif r.get("err_gate") is None and r.get("cpu_ref_max_abs_err"):
+            v = "REVIEW_FLAGGED_" + ("FULL_BENCHMARK_OFFLINE" if r.get("determinism_within_full") and not r.get("determinism_within_skip") else
+                                     "SKIP_BENCHMARK_OFFLINE" if r.get("break_even_invocations") is None or (r.get("break_even_invocations") or 0) > 10000 else
+                                     "FULL_BENCHMARK_OFFLINE")
         elif r["censored"]:
             v = "INCONCLUSIVE"
         elif r["determinism_within_full"] and not r["determinism_within_skip"]:

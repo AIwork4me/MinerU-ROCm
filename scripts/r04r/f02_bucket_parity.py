@@ -117,7 +117,6 @@ def main() -> int:
     hook.activate()
 
     orig_resize = ops.DetResizeForTest.resize_image_type0
-    orig_rec_resize = ops.resize_text_recognition_image
 
     results = {}
 

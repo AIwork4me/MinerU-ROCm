@@ -1,0 +1,207 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_F02_FULL_VS_SKIP_RAW_ROW",
+ "tag": "ocr_det_C3",
+ "generated_utc": "2026-12-04T14:29:25Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.5",
+ "mode": "warm",
+ "model": {
+  "name": "ch_PP-OCRv6_tiny_det_infer.onnx",
+  "slot": "ocr_det",
+  "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+ },
+ "env_overrides": {},
+ "tuning_policy": "full_benchmark",
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\fin001\\f02_caches\\C_full_ocr_det",
+ "cache_ns_state": {
+  "files": 4,
+  "bytes": 142569311
+ },
+ "session_create_s": 0.02,
+ "rows": [
+  {
+   "shape": [
+    960,
+    1344
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     960,
+     1344
+    ]
+   ],
+   "input_sha256": "7dbddd8a1fd29d95bb97dbdd0967caf39ac2907de87c0580940c63b3e5b00f29",
+   "t_run1_s": 0.512,
+   "t_run2_s": 0.007,
+   "steady_n": 8,
+   "steady_p50_s": 0.0061,
+   "steady_p95_s": 0.0069,
+   "steady_p99_s": 0.0069,
+   "digests_by_run": {
+    "1": "f31f4fce93ff295c5a26ea80464bd22a0143fa7b606275bdb9caa6766e7a3820",
+    "3": "9475ea09de741398b2a31ec2e9422a6eaed4994ed46f41f360192827b4ac3386",
+    "5": "bb445214365e6685296d7057043877540a6535862b59539494ca25d77ac92991",
+    "10": "b50a73282065defd1e62e2d3feb576465237faac1b5689891e2fb48ea0839788"
+   },
+   "unique_digests": 4,
+   "out_finite": true,
+   "out_absmax": 0.0029413162264972925,
+   "out_sum": 251.40997314453125,
+   "cache_before": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_after": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    1920,
+    1088
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     1920,
+     1088
+    ]
+   ],
+   "input_sha256": "b18428b8add49d29ae4176758e08b4ca5f98438204851a5ef3855df8c93c78a8",
+   "t_run1_s": 0.579,
+   "t_run2_s": 0.009,
+   "steady_n": 8,
+   "steady_p50_s": 0.0068,
+   "steady_p95_s": 0.0091,
+   "steady_p99_s": 0.0091,
+   "digests_by_run": {
+    "1": "29200f056fdd119e3de493ac59d0ffbd94a4f8dc39a1c871ba42f35f2fcf5074",
+    "3": "0ecebb515475a7c25e630b4d387358d8544294483cd45933be6f240a3631cb57",
+    "5": "6e3998312fd568d1f4c0167bcdf5463f04ab6524f01943420a79e267f90fdc20",
+    "10": "650fda678770f217374df006ff5f28f073ef5be1a91e6857d5b51173a203bfef"
+   },
+   "unique_digests": 4,
+   "out_finite": true,
+   "out_absmax": 0.0013278769329190254,
+   "out_sum": 318.66668701171875,
+   "cache_before": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_after": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    2496,
+    3456
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     2496,
+     3456
+    ]
+   ],
+   "input_sha256": "c1c4361a027594e9d0bc85ceb7aa9056690e1fdb997f6dac916fb0e0da4ea2ef",
+   "t_run1_s": 0.72,
+   "t_run2_s": 0.033,
+   "steady_n": 8,
+   "steady_p50_s": 0.0278,
+   "steady_p95_s": 0.0337,
+   "steady_p99_s": 0.0337,
+   "digests_by_run": {
+    "1": "3253e1039a561553ba54374a312129fd53b60ede5ac34c9ad1100ec6b596a0bf",
+    "3": "273055c582eacf4483b237359be6b1213f6d79b8b7c658fad56a0d15c2d3f8a9",
+    "5": "65f80fe4957563ea4e48be361c5ac9f7bf2c633fd45694a13eced370098f0476",
+    "10": "b9494302a0e24065f8560897c7867a7ecc985e8c18fe1f16093dc7e96fab50da"
+   },
+   "unique_digests": 4,
+   "out_finite": true,
+   "out_absmax": 0.0028261716943234205,
+   "out_sum": 1610.48291015625,
+   "cache_before": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_after": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  },
+  {
+   "shape": [
+    4000,
+    2816
+   ],
+   "dims": [
+    [
+     1,
+     3,
+     4000,
+     2816
+    ]
+   ],
+   "input_sha256": "468c51491c66c88bc81e199ebf44a81840d500acd1ca4ffff558d394eac7e4ed",
+   "t_run1_s": 0.701,
+   "t_run2_s": 0.029,
+   "steady_n": 8,
+   "steady_p50_s": 0.0256,
+   "steady_p95_s": 0.0295,
+   "steady_p99_s": 0.0295,
+   "digests_by_run": {
+    "1": "ae62f76090444cbf4562e4eff9aa7393c95b9bd7ddc7e3cbb90bd49bd1b9a477",
+    "3": "727a64f8c564bb6e55e4ce1f18f01fa6f4f9745075a3d934950df4042fe95d20",
+    "5": "e76b895825a86db3a03f195f779c468a7fc8dd79cdf995b64f03dc05cc075d33",
+    "10": "67b5c802d8cc6fb9f1f0e6aea15d2c528c4c9314f9f212f801ed7da49e5edce6"
+   },
+   "unique_digests": 4,
+   "out_finite": true,
+   "out_absmax": 0.0037897988222539425,
+   "out_sum": 2070.80322265625,
+   "cache_before": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_after": {
+    "files": 4,
+    "bytes": 142569311
+   },
+   "cache_delta": {
+    "files": 0,
+    "bytes": 0
+   },
+   "censored": false
+  }
+ ],
+ "censored": [],
+ "cpu_ref_mode_max_abs_err": null,
+ "rss_before": 35348480,
+ "rss_after": 603197440,
+ "ep_identity": "WinML AMD.GPU.EP.Framework.2 v2.2611.67.0 / DLLs 7.15.2611.126",
+ "gpu_driver": "32.0.32029.2010 (PLATFORM_REVISION_2)",
+ "gpu_mem_telemetry": "NOT_MEASURED (perf-counter query unreliable from probe; disclosed per plan)",
+ "determinism_note": "digests_by_run keys are run indices; unique_digests==1 => bitwise-stable within cell"
+}

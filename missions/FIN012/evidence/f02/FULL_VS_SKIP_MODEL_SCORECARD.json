@@ -1,0 +1,176 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_VS_SKIP_MODEL_SCORECARD",
+ "generated_utc": "2026-12-04T15:05:00Z",
+ "models": {
+  "ocr_det": {
+   "model": "ocr_det",
+   "shapes_measured": 4,
+   "all_err_gate_ok": true,
+   "review_flagged_shapes": [],
+   "any_censored": false,
+   "determinism": {
+    "full_bitwise_within_cell": false,
+    "skip_bitwise_within_cell": false,
+    "shapes_with_multi_digest_full": [
+     [
+      960,
+      1344
+     ],
+     [
+      1920,
+      1088
+     ],
+     [
+      2496,
+      3456
+     ],
+     [
+      4000,
+      2816
+     ]
+    ],
+    "shapes_with_multi_digest_skip": [
+     [
+      960,
+      1344
+     ],
+     [
+      1920,
+      1088
+     ],
+     [
+      2496,
+      3456
+     ],
+     [
+      4000,
+      2816
+     ]
+    ]
+   },
+   "evidence": "missions/FIN012/evidence/f02/raw/ (T-A/B/C/D cells)"
+  },
+  "ocr_rec": {
+   "model": "ocr_rec",
+   "shapes_measured": 3,
+   "all_err_gate_ok": true,
+   "review_flagged_shapes": [
+    [
+     48,
+     640
+    ],
+    [
+     48,
+     1280
+    ],
+    [
+     48,
+     2560
+    ]
+   ],
+   "any_censored": false,
+   "determinism": {
+    "full_bitwise_within_cell": true,
+    "skip_bitwise_within_cell": true,
+    "shapes_with_multi_digest_full": [
+     [
+      48,
+      640
+     ],
+     [
+      48,
+      1280
+     ],
+     [
+      48,
+      2560
+     ]
+    ],
+    "shapes_with_multi_digest_skip": []
+   },
+   "evidence": "missions/FIN012/evidence/f02/raw/ (T-A/B/C/D cells)"
+  },
+  "seal_det": {
+   "model": "seal_det",
+   "shapes_measured": 4,
+   "all_err_gate_ok": true,
+   "review_flagged_shapes": [],
+   "any_censored": false,
+   "determinism": {
+    "full_bitwise_within_cell": false,
+    "skip_bitwise_within_cell": false,
+    "shapes_with_multi_digest_full": [
+     [
+      960,
+      1344
+     ],
+     [
+      1920,
+      1088
+     ],
+     [
+      2496,
+      3456
+     ],
+     [
+      4000,
+      2816
+     ]
+    ],
+    "shapes_with_multi_digest_skip": [
+     [
+      960,
+      1344
+     ],
+     [
+      1920,
+      1088
+     ],
+     [
+      2496,
+      3456
+     ],
+     [
+      4000,
+      2816
+     ]
+    ]
+   },
+   "evidence": "missions/FIN012/evidence/f02/raw/ (T-A/B/C/D cells)"
+  },
+  "table_cls": {
+   "model": "table_cls",
+   "shapes_measured": 1,
+   "all_err_gate_ok": true,
+   "review_flagged_shapes": [
+    [
+     224,
+     224
+    ]
+   ],
+   "any_censored": false,
+   "determinism": {
+    "full_bitwise_within_cell": true,
+    "skip_bitwise_within_cell": true,
+    "shapes_with_multi_digest_full": [],
+    "shapes_with_multi_digest_skip": []
+   },
+   "evidence": "missions/FIN012/evidence/f02/raw/ (T-A/B/C/D cells)"
+  },
+  "table_unet": {
+   "model": "table_unet",
+   "shapes_measured": 1,
+   "all_err_gate_ok": true,
+   "review_flagged_shapes": [],
+   "any_censored": false,
+   "determinism": {
+    "full_bitwise_within_cell": true,
+    "skip_bitwise_within_cell": true,
+    "shapes_with_multi_digest_full": [],
+    "shapes_with_multi_digest_skip": []
+   },
+   "evidence": "missions/FIN012/evidence/f02/raw/ (T-A/B/C/D cells)"
+  }
+ }
+}

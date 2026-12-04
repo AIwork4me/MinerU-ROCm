@@ -1,0 +1,132 @@
+=== post-matrix chain start 2026-12-04T23:00:03+08:00 ===
+[2026-12-04T23:00:03+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_A1 --model table_unet --mode cold --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_full_table_unet
+2026-12-04 23:00:17.949731 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:00:17.950202 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:00:17.950308 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:00:17.950379 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:00:17.950408 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:00:17.950429 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_A1", "t_sess": 0.034, "run1": [[[512, 512], 41.513]], "censored": 0}
+[2026-12-04T23:00:48+08:00] OK
+[2026-12-04T23:00:48+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_B1 --model table_unet --mode cold --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_skip_table_unet --env MIGRAPHX_SKIP_BENCHMARKING=1
+2026-12-04 23:01:01.966381 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:01.966533 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:01.966555 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:01.966576 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:01.966600 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:01.966621 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_B1", "t_sess": 0.03, "run1": [[[512, 512], 13.032]], "censored": 0}
+[2026-12-04T23:01:04+08:00] OK
+[2026-12-04T23:01:04+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_A2 --model table_unet --mode cold --shapes 512x512
+2026-12-04 23:01:17.720717 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:17.720878 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:17.720900 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:17.720921 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:17.720945 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:17.720965 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_A2", "t_sess": 0.035, "run1": [[[512, 512], 39.39]], "censored": 0}
+[2026-12-04T23:01:46+08:00] OK
+[2026-12-04T23:01:46+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_B2 --model table_unet --mode cold --shapes 512x512 --env MIGRAPHX_SKIP_BENCHMARKING=1
+2026-12-04 23:01:59.849980 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:59.850124 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:59.850146 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:59.850167 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:59.850190 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:01:59.850211 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_B2", "t_sess": 0.031, "run1": [[[512, 512], 12.869]], "censored": 0}
+[2026-12-04T23:02:01+08:00] OK
+[2026-12-04T23:02:01+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_A3 --model table_unet --mode cold --shapes 512x512
+2026-12-04 23:02:15.653565 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:15.653722 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:15.653746 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:15.653767 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:15.653794 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:15.653814 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_A3", "t_sess": 0.032, "run1": [[[512, 512], 38.989]], "censored": 0}
+[2026-12-04T23:02:43+08:00] OK
+[2026-12-04T23:02:43+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_B3 --model table_unet --mode cold --shapes 512x512 --env MIGRAPHX_SKIP_BENCHMARKING=1
+2026-12-04 23:02:57.409702 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:57.409832 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:57.409854 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:57.409874 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:57.409897 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=gpu::mlir_op[op=convolution[padding={1, 1, 1, 1},stride={2, 2},dilation={1, 1},group=1,padding_mode=0],tag=conv_pointwise],additional_args=1,ignore_modules=0,output_shape=nullopt]
+2026-12-04 23:02:57.409917 [WARN] [:0] output buffer doesn't match output for gpu::precompile_op[op=pooling[mode=max,padding={0, 0, 0, 0},padding_mode=0,stride={2, 2},lengths={2, 2},dilations={1, 1},ceil_mode=0,count_include_pad=0,lp_order=2,dyn_global=0],additional_args=1,ignore_modules=0,output_shape=nullopt]
+{"tag": "table_unet_B3", "t_sess": 0.036, "run1": [[[512, 512], 12.791]], "censored": 0}
+[2026-12-04T23:02:59+08:00] OK
+[2026-12-04T23:02:59+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_C1 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_full_table_unet --steady 100
+{"tag": "table_unet_C1", "t_sess": 0.03, "run1": [[[512, 512], 0.46]], "censored": 0}
+[2026-12-04T23:03:02+08:00] OK
+[2026-12-04T23:03:02+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_D1 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_skip_table_unet --env MIGRAPHX_SKIP_BENCHMARKING=1 --steady 100
+{"tag": "table_unet_D1", "t_sess": 0.03, "run1": [[[512, 512], 0.389]], "censored": 0}
+[2026-12-04T23:03:05+08:00] OK
+[2026-12-04T23:03:05+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_C2 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_full_table_unet --steady 10
+{"tag": "table_unet_C2", "t_sess": 0.029, "run1": [[[512, 512], 0.462]], "censored": 0}
+[2026-12-04T23:03:08+08:00] OK
+[2026-12-04T23:03:08+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_D2 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_skip_table_unet --env MIGRAPHX_SKIP_BENCHMARKING=1 --steady 10
+{"tag": "table_unet_D2", "t_sess": 0.031, "run1": [[[512, 512], 0.391]], "censored": 0}
+[2026-12-04T23:03:11+08:00] OK
+[2026-12-04T23:03:11+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_C3 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_full_table_unet --steady 10
+{"tag": "table_unet_C3", "t_sess": 0.049, "run1": [[[512, 512], 0.455]], "censored": 0}
+[2026-12-04T23:03:14+08:00] OK
+[2026-12-04T23:03:14+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_D3 --model table_unet --mode warm --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_skip_table_unet --env MIGRAPHX_SKIP_BENCHMARKING=1 --steady 10
+{"tag": "table_unet_D3", "t_sess": 0.03, "run1": [[[512, 512], 0.384]], "censored": 0}
+[2026-12-04T23:03:17+08:00] OK
+[2026-12-04T23:03:17+08:00] scripts/r04r/f02_full_skip_probe.py --tag table_unet_CPUREF --model table_unet --mode cpu_ref --shapes 512x512 --cache-dir C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/.runtime/fin001/f02_caches/C_full_table_unet --steady 3
+{"tag": "table_unet_CPUREF", "t_sess": 0.03, "run1": [[[512, 512], 0.456]], "censored": 0}
+[2026-12-04T23:03:20+08:00] OK
+[2026-12-04T23:03:20+08:00] scripts/r04r/f02_bucket_parity.py
+[fin012-amdgpu] det /128 snap disabled: upstream /32 geometry preserved (default; F03.4 verdict)
+[fin012-amdgpu] hook active; EP amdgpu-ep.dll; cache migx_cache
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_bucket_parity.py", line 248, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_bucket_parity.py", line 120, in main
+    orig_rec_resize = ops.resize_text_recognition_image
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'mineru.model._internal.pytorchocr.data.imaug.operators' has no attribute 'resize_text_recognition_image'
+[2026-12-04T23:03:23+08:00] FAIL (continue)
+[2026-12-04T23:03:23+08:00] scripts/r04r/f02_aggregate.py
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_aggregate.py", line 274, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_aggregate.py", line 175, in main
+    "all_err_within_envelope": all(r["err_within_envelope"] is not False for r in mrows) if mrows else None,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_aggregate.py", line 175, in <genexpr>
+    "all_err_within_envelope": all(r["err_within_envelope"] is not False for r in mrows) if mrows else None,
+                                   ~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'err_within_envelope'
+[2026-12-04T23:03:24+08:00] FAIL (continue)
+[2026-12-04T23:03:24+08:00] scripts/r04r/f02_best_practices_json.py
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_best_practices_json.py", line 98, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\scripts\r04r\f02_best_practices_json.py", line 34, in main
+    dec = json.loads((BASE / "TUNING_POLICY_DECISION.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f02\\TUNING_POLICY_DECISION.json'
+[2026-12-04T23:03:24+08:00] FAIL (continue)
+[2026-12-04T23:03:24+08:00] scripts/r04r/f02_cache_lifecycle.py
+C_full_ocr_det {'manifest_entries': 4, 'on_disk_files': 4, 'intact': 4, 'integrity_pass': True, 'total_bytes': 142569311, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_ocr_det.json'}
+C_full_ocr_rec {'manifest_entries': 3, 'on_disk_files': 3, 'intact': 3, 'integrity_pass': True, 'total_bytes': 110171803, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_ocr_rec.json'}
+C_full_seal_det {'manifest_entries': 4, 'on_disk_files': 4, 'intact': 4, 'integrity_pass': True, 'total_bytes': 3022207514, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_seal_det.json'}
+C_full_table_cls {'manifest_entries': 1, 'on_disk_files': 1, 'intact': 1, 'integrity_pass': True, 'total_bytes': 7030386, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_table_cls.json'}
+C_full_table_unet {'manifest_entries': 1, 'on_disk_files': 1, 'intact': 1, 'integrity_pass': True, 'total_bytes': 9348672, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_table_unet.json'}
+C_skip_ocr_det {'manifest_entries': 5, 'on_disk_files': 5, 'intact': 5, 'integrity_pass': True, 'total_bytes': 144498095, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_ocr_det.json'}
+C_skip_ocr_rec {'manifest_entries': 3, 'on_disk_files': 3, 'intact': 3, 'integrity_pass': True, 'total_bytes': 109938164, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_ocr_rec.json'}
+C_skip_seal_det {'manifest_entries': 4, 'on_disk_files': 4, 'intact': 4, 'integrity_pass': True, 'total_bytes': 3021309969, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_seal_det.json'}
+C_skip_table_cls {'manifest_entries': 1, 'on_disk_files': 1, 'intact': 1, 'integrity_pass': True, 'total_bytes': 7002378, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_table_cls.json'}
+C_skip_table_unet {'manifest_entries': 1, 'on_disk_files': 1, 'intact': 1, 'integrity_pass': True, 'total_bytes': 9156956, 'manifest_path': 'C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_table_unet.json'}
+wrote CACHE_LIFECYCLE_MANIFEST.json
+ALL_INTEGRITY_PASS: True
+[2026-12-04T23:03:34+08:00] OK
+=== post-matrix chain end 2026-12-04T23:03:34+08:00 ===
