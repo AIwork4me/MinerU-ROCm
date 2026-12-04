@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CACHE_FOOTPRINT_REPORT",
+ "generated_utc": "2026-12-04T14:02:05Z",
+ "roots": {
+  "product_f03_migx_cache": {
+   "exists": true,
+   "mxr_files": 421,
+   "total_bytes": 32915859605,
+   "total_gib": 30.66,
+   "max_single_bytes": 313476426,
+   "min_single_bytes": 2903315
+  },
+  "r04r_prewarm_cache": {
+   "exists": true,
+   "mxr_files": 68,
+   "total_bytes": 17502396094,
+   "total_gib": 16.3,
+   "max_single_bytes": 1507275990,
+   "min_single_bytes": 10070715
+  },
+  "r04r_home_p0": {
+   "exists": true,
+   "mxr_files": 36,
+   "total_bytes": 3094576828,
+   "total_gib": 2.88,
+   "max_single_bytes": 222188108,
+   "min_single_bytes": 2898779
+  },
+  "r04r_home_p1": {
+   "exists": true,
+   "mxr_files": 36,
+   "total_bytes": 3091666993,
+   "total_gib": 2.88,
+   "max_single_bytes": 222121908,
+   "min_single_bytes": 2946313
+  },
+  "f02_caches": {
+   "exists": true,
+   "mxr_files": 11,
+   "total_bytes": 274194387,
+   "total_gib": 0.26,
+   "max_single_bytes": 47185438,
+   "min_single_bytes": 2497227
+  },
+  "ab_attr_caches": {
+   "exists": true,
+   "mxr_files": 25,
+   "total_bytes": 1389265234,
+   "total_gib": 1.29,
+   "max_single_bytes": 274878418,
+   "min_single_bytes": 2678437
+  }
+ }
+}

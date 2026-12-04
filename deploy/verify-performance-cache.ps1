@@ -8,11 +8,27 @@
 param(
     [Parameter(Mandatory = $true)][string]$CacheDir,
     [string]$Models = "ocr_det,seal_det,ocr_rec",
-    [string]$VenvPython = "C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\mineru\venv\Scripts\python.exe"
+    [string]$VenvPython = ""   # auto-discovered when empty (F04.4)
 )
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $repo = Split-Path -Parent $PSScriptRoot
+
+# ---- runtime discovery (F04.4: no absolute-path dependency) ----
+function Find-MineruPython {
+    param([string]$Explicit)
+    if ($Explicit -and (Test-Path $Explicit)) { return $Explicit }
+    $candidates = @(
+        (Join-Path $repo ".venv\Scripts\python.exe"),
+        "C:\Users\Rocm\Desktop\Job\Inclusive-JobBot\.runtime\mineru\venv\Scripts\python.exe",
+        "$env:USERPROFILE\Desktop\Job\Inclusive-JobBot\.runtime\mineru\venv\Scripts\python.exe"
+    )
+    foreach ($c in $candidates) { if (Test-Path $c) { return $c } }
+    $g = Get-Command python -ErrorAction SilentlyContinue
+    if ($g) { return $g.Source }
+    throw "no python runtime found; pass -VenvPython explicitly"
+}
+$py = Find-MineruPython $VenvPython
 $manifestPath = Join-Path $repo "missions\FIN012\evidence\r04r\ROOT04_CACHE_MANIFEST.json"
 if (-not (Test-Path $manifestPath)) { throw "manifest not found: $manifestPath (run prewarm first)" }
 $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -31,6 +47,6 @@ if ($missing -gt 0 -or $digestMismatch -gt 0) { throw "cache integrity FAILED (m
 
 # --- cross-process warm reuse (fresh process = production-restart semantics) ---
 $engine = Join-Path $repo "scripts\r04r\r04r07_prewarm.py"
-& $VenvPython $engine --cache-dir $CacheDir --models $Models --verify-only
+& $py $engine --cache-dir $CacheDir --models $Models --verify-only
 if ($LASTEXITCODE -ne 0) { throw "warm-reuse verification FAILED (a shape was not warm)" }
 Write-Host "VERIFY OK: manifest digests intact; full inventory warm across a fresh process."
