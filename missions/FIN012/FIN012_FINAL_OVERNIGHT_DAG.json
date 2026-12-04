@@ -1,0 +1,419 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FINAL_OVERNIGHT_DAG",
+ "generated_utc": "2026-12-04",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md (sha256 9337be3deb6bf0950d5b84f6d3fea2ff3675edd4c1393465f211d5d771fc7025, committed verbatim)",
+ "window": "10h default; final 30min for verification/seal/push/morning report",
+ "repos": {
+  "primary": "MinerU-ROCm mission/mineru-windows-gfx1100-rocm102-production-rc @ bacf942a2dc807ae9ee0865a95a889ac9665581a (verified == remote)",
+  "consumer": "Inclusive-JobBot mission/fin012-mineru-production-qualified-integration @ cbc30a26e2ad468b82a79be3f956cebe8e3e3ed2 (verified == remote)"
+ },
+ "scheduling_rules": [
+  "single GPU lease: one GPU experiment at a time; CPU-only work runs in parallel",
+  "no task failure may end the mission; blocked tasks -> next READY task",
+  "every long task has heartbeat (log append) + resumable run id",
+  "atomic evidence writes (tmp file + rename); bounded retries (3, backoff)",
+  "denominators never shrink; NOT_RUN preserved as first-class state"
+ ],
+ "tasks": [
+  {
+   "id": "F00",
+   "deps": [],
+   "priority": 1,
+   "authorization": "owner v1.6/v1.8 standing",
+   "resources": "cpu",
+   "evidence": "FIN012_FINAL_EVIDENCE_BASELINE.json",
+   "timeout_min": 30,
+   "retry": 2,
+   "checkpoint": "per-section",
+   "status": "READY",
+   "next_action": "execute now"
+  },
+  {
+   "id": "F01.1",
+   "deps": [
+    "F00"
+   ],
+   "priority": 1,
+   "authorization": "fail-closed loader check (no dataset read)",
+   "resources": "cpu",
+   "evidence": "missions/FIN012/evidence/r04r/V18_AUTH_PREFLIGHT.json",
+   "timeout_min": 10,
+   "retry": 1,
+   "checkpoint": "verdict",
+   "status": "READY",
+   "next_action": "execute after F00"
+  },
+  {
+   "id": "F01.2",
+   "deps": [
+    "F00"
+   ],
+   "priority": 2,
+   "authorization": "read-only evidence review",
+   "resources": "cpu",
+   "evidence": "SLM_PASSPORT_EVIDENCE_REVIEW.json",
+   "timeout_min": 30,
+   "retry": 1,
+   "checkpoint": "per-model",
+   "status": "READY",
+   "next_action": "execute after F00"
+  },
+  {
+   "id": "F02.1",
+   "deps": [
+    "F00"
+   ],
+   "priority": 1,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "MINERU_TUNING_MODEL_INVENTORY.json",
+   "timeout_min": 20,
+   "retry": 2,
+   "checkpoint": "per-model",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.2",
+   "deps": [
+    "F02.1"
+   ],
+   "priority": 1,
+   "authorization": "dev docs only (no formal dataset)",
+   "resources": "cpu",
+   "evidence": "MINERU_ACTUAL_SHAPE_DISTRIBUTION.json",
+   "timeout_min": 60,
+   "retry": 2,
+   "checkpoint": "per-source",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.4",
+   "deps": [
+    "F02.1",
+    "F02.2"
+   ],
+   "priority": 1,
+   "authorization": "prereg before execution",
+   "resources": "cpu",
+   "evidence": "FULL_VS_SKIP_EXPERIMENT_PLAN.json",
+   "timeout_min": 20,
+   "retry": 1,
+   "checkpoint": "frozen",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.5-TA-TB",
+   "deps": [
+    "F02.4"
+   ],
+   "priority": 1,
+   "authorization": "owner GPU standing",
+   "resources": "gpu-exclusive",
+   "evidence": "FULL_VS_SKIP_RAW_RESULTS.jsonl (T-A/T-B rows)",
+   "timeout_min": 150,
+   "retry": 2,
+   "checkpoint": "per model-cell",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.5-TC-TD",
+   "deps": [
+    "F02.5-TA-TB"
+   ],
+   "priority": 1,
+   "authorization": "owner GPU standing",
+   "resources": "gpu-exclusive",
+   "evidence": "FULL_VS_SKIP_RAW_RESULTS.jsonl (T-C/T-D rows)",
+   "timeout_min": 90,
+   "retry": 2,
+   "checkpoint": "per model-cell",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.7",
+   "deps": [
+    "F02.5-TC-TD"
+   ],
+   "priority": 1,
+   "authorization": "owner standing",
+   "resources": "gpu+cpu",
+   "evidence": "numerical parity section of scorecards",
+   "timeout_min": 45,
+   "retry": 2,
+   "checkpoint": "per-model",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.8",
+   "deps": [
+    "F02.7"
+   ],
+   "priority": 1,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "TUNING_BREAK_EVEN_ANALYSIS.json",
+   "timeout_min": 20,
+   "retry": 1,
+   "checkpoint": "frozen",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.9-F02.10",
+   "deps": [
+    "F02.8"
+   ],
+   "priority": 1,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "TUNING_POLICY_DECISION.json + FULL_VS_SKIP_MODEL_SCORECARD.json + FULL_VS_SKIP_SHAPE_SCORECARD.json",
+   "timeout_min": 30,
+   "retry": 1,
+   "checkpoint": "frozen",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F02.3",
+   "deps": [
+    "F02.4"
+   ],
+   "priority": 2,
+   "authorization": "owner GPU standing",
+   "resources": "gpu-exclusive",
+   "evidence": "QUALIFIED_SHAPE_BUCKET_MATRIX.json",
+   "timeout_min": 120,
+   "retry": 2,
+   "checkpoint": "per-bucket",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F03",
+   "deps": [
+    "F02.9-F02.10"
+   ],
+   "priority": 2,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "docs/performance/MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_CN.md + _EN.md + MINERU_TUNING_BEST_PRACTICES.json",
+   "timeout_min": 60,
+   "retry": 1,
+   "checkpoint": "per-section",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F04.1",
+   "deps": [
+    "F02.5-TC-TD"
+   ],
+   "priority": 2,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "verify-performance-cache v2 isolation semantics",
+   "timeout_min": 40,
+   "retry": 2,
+   "checkpoint": "per-gate",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F04.2",
+   "deps": [],
+   "priority": 3,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "CACHE_FOOTPRINT_REPORT.json + CACHE_LIFECYCLE_MANIFEST.json",
+   "timeout_min": 30,
+   "retry": 1,
+   "checkpoint": "frozen",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F04.3",
+   "deps": [
+    "F02.9-F02.10"
+   ],
+   "priority": 2,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "src/mineru_dataset_edition/radeon_ep_perf module + tests",
+   "timeout_min": 90,
+   "retry": 2,
+   "checkpoint": "per-component",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F04.4",
+   "deps": [
+    "F04.3",
+    "F02.3"
+   ],
+   "priority": 2,
+   "authorization": "owner GPU standing",
+   "resources": "gpu-exclusive",
+   "evidence": "prewarm run per measured policy + independent verify",
+   "timeout_min": 60,
+   "retry": 2,
+   "checkpoint": "per-model",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F05",
+   "deps": [
+    "F04.4"
+   ],
+   "priority": 3,
+   "authorization": "owner GPU standing",
+   "resources": "gpu-exclusive",
+   "evidence": "P3-P5 arms + U0/U1/U2 crosstab + 71-doc roster",
+   "timeout_min": 180,
+   "retry": 2,
+   "checkpoint": "per-arm",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F06",
+   "deps": [],
+   "priority": 3,
+   "authorization": "owner standing",
+   "resources": "gpu",
+   "evidence": "FOUR_TIER_QUALIFICATION_MATRIX.json",
+   "timeout_min": 60,
+   "retry": 2,
+   "checkpoint": "per-tier",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F06Q",
+   "deps": [
+    "F04.3"
+   ],
+   "priority": 3,
+   "authorization": "owner standing",
+   "resources": "cpu+gpu",
+   "evidence": "queue state machine implementation",
+   "timeout_min": 60,
+   "retry": 2,
+   "checkpoint": "per-state",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F08",
+   "deps": [],
+   "priority": 2,
+   "authorization": "owner standing (dev set only)",
+   "resources": "cpu",
+   "evidence": "oracle-isolation negative tests + scoped-search contract",
+   "timeout_min": 60,
+   "retry": 2,
+   "checkpoint": "per-test",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F09L1",
+   "deps": [
+    "F05"
+   ],
+   "priority": 3,
+   "authorization": "owner standing (dev set)",
+   "resources": "gpu(through parse)+cpu",
+   "evidence": "AGENT_FIRST_ABCD_E_RESULTS.jsonl additions on re-parsed docs",
+   "timeout_min": 120,
+   "retry": 2,
+   "checkpoint": "per-batch",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F09L2",
+   "deps": [
+    "F01.2"
+   ],
+   "priority": 2,
+   "authorization": "BLOCKED (model admission)",
+   "resources": "gpu",
+   "evidence": "-",
+   "timeout_min": 0,
+   "retry": 0,
+   "checkpoint": "-",
+   "status": "BLOCKED",
+   "next_action": "await independent passport approval (no self-sign)"
+  },
+  {
+   "id": "F10",
+   "deps": [],
+   "priority": 4,
+   "authorization": "owner standing (bounded window)",
+   "resources": "gpu",
+   "evidence": "ROOT-01/02/03 bounded windows",
+   "timeout_min": 60,
+   "retry": 1,
+   "checkpoint": "per-probe",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F11",
+   "deps": [
+    "F04.3",
+    "F06Q"
+   ],
+   "priority": 3,
+   "authorization": "owner standing",
+   "resources": "cpu",
+   "evidence": "RC.2 manifest + locks",
+   "timeout_min": 45,
+   "retry": 1,
+   "checkpoint": "frozen",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F12",
+   "deps": [
+    "F11"
+   ],
+   "priority": 3,
+   "authorization": "owner standing",
+   "resources": "gpu",
+   "evidence": "STABILITY_REPORT.json",
+   "timeout_min": 70,
+   "retry": 1,
+   "checkpoint": "per-gate",
+   "status": "PENDING",
+   "next_action": "await deps"
+  },
+  {
+   "id": "F13",
+   "deps": [
+    "ALL"
+   ],
+   "priority": 1,
+   "authorization": "independent review NOT_ASSIGNED",
+   "resources": "cpu",
+   "evidence": "FIN012_FINAL_GATE_MATRIX.json + morning reports",
+   "timeout_min": 30,
+   "retry": 1,
+   "checkpoint": "final",
+   "status": "PENDING",
+   "next_action": "await deps"
+  }
+ ],
+ "note": "statuses updated live during execution; this file never pre-declares outcomes"
+}

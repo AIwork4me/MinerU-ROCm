@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FINAL_EVIDENCE_BASELINE",
+ "generated_utc_local": "2026-12-04 late evening (+0800)",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F00 (Amendment v1.7 R17-00 substance inlined)",
+ "purpose": "Freeze the exact-head reconciliation of ROOT-04R first-tranche conclusions BEFORE new v1.8 execution, with measurement-class discipline attached to every number.",
+ "repos_at_baseline": {
+  "MinerU-ROCm": "bacf942a2dc807ae9ee0865a95a889ac9665581a (== remote, clean)",
+  "Inclusive-JobBot": "cbc30a26e2ad468b82a79be3f956cebe8e3e3ed2 (== remote, clean)"
+ },
+ "frozen_first_tranche_conclusions": {
+  "no_miopen_on_ep_path": {
+   "claim": "当前被测 AMDGPU EP 路径无 MIOpen 参与证据",
+   "class": "ORIGINAL_MEASURED (4-fold proof, R04R-01)",
+   "evidence": "missions/FIN012/evidence/r04r/ROOT04_BACKEND_ATTRIBUTION.json"
+  },
+  "migx_benchmarking_primary_cold_overhead": {
+   "claim": "MIGraphX Benchmarking 为主要冷路径开销",
+   "class": "CAUSAL_DIFFERENTIAL_ESTIMATE (R04R-05 instrumented A-E decomposition; TIME_PASSES 23.1s compiler passes @64x64; benchmarking 50.6s/shape causal; non-additivity disclosed)",
+   "evidence": "ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json"
+  },
+  "benchmarking_differential": {
+   "ocr_det": "-78.5% cold-compile (A 406.7s -> E 87.4s, 6-shape F03 set, x3 reps)",
+   "seal_det": "-68.7% cold-compile (A 368.4s -> E 115.1s)",
+   "class": "COMPONENT_LEVEL, n=3 reps, frozen identity"
+  },
+  "flash_document_arms_w04_crosstab_01_7p": {
+   "P0_cold": "2260.2s (36 compiles)",
+   "P1_skipbench_cold": "577.5s (-74.4%, same 36 compiles)",
+   "P2_restart_reuse": "35.3s (0 compiles; 64.0x vs P0)",
+   "PP_production_cache": "35.3s (0 compiles)",
+   "class": "DOCUMENT_LEVEL but FLASH-TIER SUBSTITUTION (tier=flash; historical basic-tier 1659.5s not same-tier comparable); single 7-page document; NOT a four-tier product-path result"
+  },
+  "cross_restart_persistent_cache": "64.0x (P0 2260.2s -> P2 35.3s, same doc, service restart between) — SINGLE-DOC, flash lane",
+  "prewarm_inventory": {
+   "shapes_compiled": 68,
+   "breakdown": "ocr_det 25 + seal_det 25 + ocr_rec 18 (width buckets h=48)",
+   "manifest_entries": 43,
+   "manifest_reconciliation": "43 = seal_det 25 + ocr_rec 18; ocr_det 25 files ON DISK but ABSENT from manifest (manifest predates ocr_det completion); 0 manifested-missing; 25 unmanifested on disk",
+   "verify_result": "fresh-process 68/68 warm; manifest 43/43 intact 0-mismatch (both true; different denominators)",
+   "cache_bytes_measured": 17502396094,
+   "cache_size_measured": "16.30 GiB (17.50 GB decimal) — prior '约 16.73GB' report used a different unit/rounding; exact bytes now frozen"
+  },
+  "execution_nondeterminism_1920x1088": "observed on ocr_det/seal_det outputs incl. warm cache loads (run-to-run digest variation) — under investigation in F02.7 classification",
+  "cache_footprint_measured_v18": {
+   "product_cache_f03_migx_cache": "31 GiB (du) ≈ 33.3 GB decimal — prior report '约 32.9GB' consistent within GiB/GB rounding",
+   "max_single_mxr": "1,507,275,990 bytes = 1.51 GB (r04r_prewarm_cache, seal-det large bucket) — CORRECTION FROZEN: the prior report line 'single mxr up to 262MB' described ONLY the ab/ F-G arm caches (25 mxr there, max 262MB), NOT the prewarm/production caches; report will be repaired in v1.8 deliverables",
+   "ab_caches": "25 mxr retained in evidence attr_cache"
+  }
+ },
+ "classification_vocabulary_enforced": [
+  "ORIGINAL_MEASURED (direct timestamped run)", "CAUSAL_DIFFERENTIAL_ESTIMATE (arm subtraction, non-additivity disclosed)",
+  "COMPONENT_LEVEL vs DOCUMENT_LEVEL (never mixed in one claim)",
+  "FLASH_PATH vs FOUR_TIER_PRODUCT_PATH (flash 64x never generalized)",
+  "CACHE_HIT classification (hit/miss by file-level differential + warm-latency gate, never inferred from elapsed time alone)",
+  "PRODUCT_PERFORMANCE_GATE (T1-T6 preregistration, PROPOSED until independent review)"
+ ],
+ "special_repairs_frozen": {
+  "1_diagnostic_vs_acceptance_threshold": "the <10s warm-load observation in R04R-07 verify is DIAGNOSTIC ONLY; acceptance T2 gate remains warm first-inference <=1.5s (preregistered); seal warm loads 0.65-4.4s are file-IO driven and DO NOT satisfy T2 at 4.4s",
+  "2_prewarm_shapes_vs_bucket_inventory": "68 prewarm shapes are NOT the final bucketed inventory; final inventory = QUALIFIED_SHAPE_BUCKET_MATRIX.json (F02.3) gated by parity; 43-entry manifest incomplete (see reconciliation above)",
+  "3_layer1_oracle_leakage": "historical 320-task Layer-1 results carry GT-leakage defect => DIAGNOSTIC-GRADE ONLY; formal value claims require F08/F09 re-execution with oracle isolation",
+  "4_demo_vs_acceptance": "historical W05 demo is NOT full Finance JobBot consumer acceptance; acceptance = F11 consumer qualification with exact-field oracle",
+  "5_rc1_scope": "RC 1.1.0-rc.1 is HYBRID_ENGINEERING_RC ONLY (CPU-routed layout/mfr/slanet disclosed); not production-qualified",
+  "6_queue_design_vs_feature": "R04R-08 queue = DESIGN + state mapping, not a deployed feature; production claim requires F06 real implementation"
+ ],
+ "authorization_state_at_baseline": {
+  "gate_use_verdict": "DENIED (fail-closed) — re-executed live this session; registry review_status=DRAFT_READY; dataset absent from admission registry; effective record EFFECTIVE_SCOPE_LIMITED != APPROVED",
+  "registry_sha256_now": "d59bf050b8aa38b6260c8ba1e3e79ce0aa3f96c124c62af53d86946c518d0dbb (evolved since preflight e80e8881…; verdict unchanged)",
+  "consequence": "FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION persists; no formal-dataset inference; F07 waits"
+ },
+ "platform_preflight_v18": {
+  "gpu": "AMD Radeon RX 7900 XTX verified via CIM (driver 32.0.32029.2010 = frozen PLATFORM_REVISION_2)",
+  "disk_free_c": "230 GB",
+  "repos": "both clean at verified baselines == remote"
+ }
+}
