@@ -1,0 +1,193 @@
+# Windows + ROCm（gfx1100 / RX 7900 XTX）上的 MinerU：MIGraphX 调优最佳实践
+
+FIN01.2 交付物 F03（中文）。全部结论基于冻结平台 `FIN012_PLATFORM_REVISION_2`
+（RX 7900 XTX、驱动 32.0.32029.2010 / Adrenalin 26.11.2、ROCm 10.2 用户态 wheel、
+AMDGPU EP `Microsoft.WinML.AMD.GPU.EP.Framework.2` v2.2611.67.0、EP DLL
+7.15.2611.126、MinerU 4.2.3）上的真实实验。Full/Skip A/B 证据：
+`missions/FIN012/evidence/f02/`。
+
+> **适用范围警告**：以上测量仅针对一块 GPU（RX 7900 XTX，RDNA3，gfx1100）。
+> 未经重新资格认证（§15），不得外推到其他 Radeon GPU。八个 MinerU ONNX 模型
+> 中的三个（layout、FormulaNet、SLANet）当前根本无法在该 EP 构建上运行（§2.4）。
+
+---
+
+## 1. 为什么 MIGraphX 第一次执行特别慢？
+
+每一个**新的（模型，输入 Shape）组合**在首次推理返回前都会触发一次完整的
+MIGraphX 编译。ocr_det 实测（R04R-04/05）：
+
+| 项目 | 耗时 | 证据 |
+|---|---:|---|
+| Session 创建 | 0.02–0.06 s | `ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json` |
+| 64×64 首次推理（Full Benchmarking） | 65.3 s | 同上 |
+| — 其中编译器 pass（`MIGraphX_TIME_PASSES`） | 23.1 s | 274,807 行采集 |
+| — 其中 benchmarking（A−E 因果差分） | ~50.6 s | R04R-04 A/E 臂 |
+| 4000×2816（生产页尺寸）首次推理 | ~100–300 s | F02 矩阵（§6） |
+
+Benchmarking = MIGraphX 为每个算子编译**候选解并在 GPU 上实测耗时以选最优**。
+这是冷路径的主要成本，且随 Shape 尺寸增大而上升。
+
+## 2. 当前 AMDGPU EP 路径与 MIOpen Auto-tuning 的区别
+
+- 本 EP 路径**没有 MIOpen 参与**（四重证明，R04R-01：
+  `ROOT04_BACKEND_ATTRIBUTION.json`）。`MIOPEN_FIND_MODE=FAST` 在此为空操作
+  （B 臂负对照：n=3 计时完全一致）。
+- MIOpen 把 kernel 选择缓存在自己的 solver DB；此处 MIGraphX 把编译产物持久化
+  为 EP `cache_dir` 提供程序选项指向目录下的 **`.mxr` 文件**（通过
+  `SessionOptions.add_provider_for_devices` 传入）。
+- 因此调优是**按 Shape**发生的——不做桶化时，新页面尺寸就是一次新编译（§6）。
+
+## 3. Full Benchmarking 与 Skip-benchmarking 的真实区别
+
+设置（必须在 EP 注册之前）：
+
+```powershell
+$env:MIGRAPHX_SKIP_BENCHMARKING = "1"
+```
+
+MIGraphX 将选择**首个**解而非基准测试选出的最优解。实测（ocr_det，F03 六
+Shape 集，n=3，R04R-04）：
+
+| 指标 | Full | Skip | 差分 |
+|---|---:|---:|---|
+| 冷编译合计（6 Shape） | 406.7 s | 87.4 s | **−78.5%** |
+| 热态推理（t_run4） | 未测得显著差异 | | |
+| 输出一致性 | 6 个 Shape 中 5 个摘要集合按位一致；1920×1088 在两种策略下均为执行级非确定 | | |
+
+seal_det：冷编译 −68.7%（368.4→115.1 s）。生产页尺寸（2784–4000 px）下
+skip-bench **每个新 Shape 仍需 ~95–110 s**——skip 只降低、不消除计划外
+miss 成本（`ROOT04_PRODUCTION_BUCKET_CONFIG.json` reality-check）。
+
+**按模型×Shape 的 Full/Skip 计分表：见
+`missions/FIN012/evidence/f02/FULL_VS_SKIP_SHAPE_SCORECARD.json`（F02.10）。**
+
+## 4. 各模型适合什么策略？
+
+模型级推荐表（内联证据引用；由实测决策矩阵 `TUNING_POLICY_DECISION.json` 生成）：
+
+| 模型 | 研究 Shape | 推荐默认 | 证据 |
+|---|---|---|---|
+| ocr_det | 960×1344、1920×1088、2496×3456、4000×2816 | 见计分表（标注 F02-pending 处为未定） | f02 raw cells |
+| seal_det | 同上 4 个 | 见计分表 | f02 raw cells |
+| ocr_rec | 48×{640,1280,2560} | 见计分表 | f02 raw cells |
+| table_cls | 224×224 固定 | 一次性编译；预热后策略无关紧要 | f02 raw cells |
+| table_unet | 512×512（准入 Shape；输入实为动态——MODEL_LOCK 已更正） | 见计分表 | f02 raw cells |
+| layout / mfr / slanet | — | 本 EP 未准入（上游问题）；CPU 显式路由为过渡 | MB-R04/05/06 |
+| VLM（2.5-Pro 1.2B Q8） | 不适用 | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE（原生 HIP llama.cpp） | MODEL_LOCK |
+
+## 5. 为什么不能只看首次编译速度
+
+热态延迟、确定性与缓存体积都可能不同。决策优先级（任务令冻结）：
+**内容正确性 > 确定性 > 用户实际等待 > 生命周期成本 > 存储**。是否值得
+为更快的稳态而接受更慢的编译，由回收次数计算决定（§7）。
+
+## 6. 如何选择有限 Shape Buckets
+
+- 检测模型：pad-up 到 /128 倍数（保几何：右/下补零，输出图裁回 /32 区域；
+  比例不变）。**resize-snap** 变体（改变缩放比例）未通过预注册的
+  IoU≥0.90@90% 门禁——禁止使用（F03.4）。
+- 每个桶必须通过桶内等价性门禁（框数精确、IoU、小目标召回、OCR 字符串
+  相等、金融字段）：`QUALIFIED_SHAPE_BUCKET_MATRIX.json`。
+- ocr_rec：宽度在 [320, 2560] 内 pad-up 对 CTC 良性（上游本就补零）；
+  18 桶词表冻结于 `ROOT04_PRODUCTION_BUCKET_CONFIG.json`。
+- 4000 px 侧边按管线合同封顶；超过它的桶不予准入。
+
+## 7. 调优投入回收次数的计算
+
+```
+C_full  = Full 首次编译 (s)           C_skip = Skip 首次编译 (s)
+L_full  = Full 热态 p50 (s)           L_skip = Skip 热态 p50 (s)
+Break-even = (C_full − C_skip) / (L_skip − L_full)   [仅当 L_skip > L_full]
+```
+若 Full 无稳定热态优势：报告 `NO_POSITIVE_TIME_BREAK_EVEN`——不得虚构有限
+回收次数。按 Shape 数值：`TUNING_BREAK_EVEN_ANALYSIS.json`（含场景敏感性
+网格；业务频率为显式假设，非实测流量）。
+
+## 8. 离线预热（首要缓解手段）
+
+```powershell
+cd <repo>
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache            # 实测策略
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache -Resume    # 跳过已完成桶
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache -ProgressOnly
+```
+脚本读取 `missions/FIN012/evidence/f02/TUNING_POLICY_DECISION.json`（按
+（模型，桶）的实测裁决）——策略绝不硬编码。每个桶在其策略命名空间内编译；
+未准入桶被跳过并记录。证据：实测 68 桶预热（ocr 25 + seal 25 + rec 18），
+缓存 17.5 GB，新进程 68/68 全热（R04R-07）。
+
+## 9. 如何验证缓存确实被复用
+
+```powershell
+deploy\verify-performance-cache.ps1 -CacheDir D:\mineru\migx_cache
+```
+三个**相互独立**的门禁（绝不只凭耗时推断命中）：
+`CACHE_INTEGRITY_PASS`（清单 sha256 匹配）、`CACHE_REUSE_PASS`（隔离副本
+重跑期间零新增 `.mxr`）、`CACHE_LATENCY_PASS`（热态首推理 ≤ 1.5 s——T2
+验收门禁；诊断口径的 <10 s 不是验收）。
+
+## 10. 如何避免缓存无限增长
+
+- 每个（模型，Shape，策略命名空间）一个 `.mxr`：生产页尺寸下单个文件可达
+  **1.51 GB**（实测最大值；旧报告的 “262 MB” 只描述小型 A/B 研究缓存——
+  F00 已更正）。
+- 产品缓存实测 30.66 GiB / 421 文件；预热库存 16.3 GiB / 68 文件
+  （`CACHE_FOOTPRINT_REPORT.json`）。
+- 使用按模型配额 + LRU 逐出 + 过期/损坏隔离
+  （`mineru_rocm.radeon_ep_perf.CacheManager.enforce_budget/quarantine`）。
+- Full 与 Skip 缓存**必须**放在不相交目录：无证据表明 EP 缓存键包含调优
+  策略（F02 T-X 诊断）。
+
+## 11. 凌晨三点出现全新 Shape 怎么办
+
+选项（按顺序）：(1) 落入已预热的 pad-up 桶——无事发生；(2) 计划外
+miss——以 `MIGRAPHX_SKIP_BENCHMARKING=1` 编译（大 Shape ~95–110 s，向调用
+方披露；队列状态 COMPILING），随后可选地离线重新资格认证进 Full 命名空间；
+(3) 超出管线合同（>4000 px 侧边）的 Shape 直接拒绝，绝不静默 resize。
+
+## 12. 驱动 / EP / 模型更新后如何安全重建缓存
+
+缓存身份 = {GPU 架构、驱动、EP 包、EP DLL 版本、模型 sha256、Shape 桶、
+精度、编译器选项、调优策略}（`ROOT04_PRODUCTION_BUCKET_CONFIG.json` 绑定
+元组）。任一组件变化 → 新命名空间版本（`v2`），旧命名空间保留至新命名空间
+通过验证后再隔离——绝不原地删除。一条命令重建：对新版本根目录带 `-Resume`
+预热。
+
+## 13. 如何处理非确定性
+
+- 单元格内按位确定性：检查每格 `unique_digests == 1`（F02 行记录了第
+  1,2,3,5,10,25,50,100 次运行的摘要）。
+- 1920×1088 在两种策略下（含热态）均出现检测模型执行级非确定性——发布任何
+  按位一致声明前先分类：编译解选择差异 vs 执行级非确定 vs 浮点舍入 vs 语义
+  变化（任务令 F02.7 分类法）。
+- 若金融字段发生变化 → 无论速度如何，该策略/桶不得进入生产。
+
+## 14. 如何定位分钟级性能问题
+
+1. 新 Shape 编译？→ 观察缓存目录 `.mxr` 文件数（文件级编译证据；绝不只看
+   耗时）。
+2. `MIGraphX_TIME_PASSES=1 / TRACE_COMPILE=1` 插桩运行做 pass 级归因
+   （R04R-05 模式）。
+3. 用因果探针做冷/热 A/B（`deploy\profile-cold-start.ps1` /
+   `profile-warm-start.ps1`）——隔离缓存目录，绝不碰生产缓存。
+4. 注意驱动着色器缓存与文件系统缓存预热：交叉安排各臂，不要跨重启平均。
+
+## 15. 在其他 Radeon GPU 上重新资格认证
+
+逐 GPU 重复：EP 8 点验证、组件准入电池（各模型对 CPU 的等价性）、在**你的**
+Shape 分布上重跑 F02 四臂矩阵、桶等价门禁、然后预热。使跨机可移植性失效的
+身份项：gfx 架构、驱动、EP 包/DLL、MIGraphX 构建。
+
+## 16. 已知限制（如实）
+
+- 仅研究单块 GPU；无跨 Radeon 结论。
+- Shape 分布证据存在合成语料偏差（563/570 与 377/377 页集中于 4000×2816）
+  ——真实语料再资格认证为长期事项。
+- 3/8 ONNX 模型未 GPU 准入（上游 EP 缺陷；ROOT-01/02/03）。
+- 主机重启缓存持久性单元格本窗口 NOT_RUN（服务重启持久性已证：单文档
+  64.0×，P2 臂）。
+- Full-bench 离线预热档（P4）本窗口未重跑。
+
+机器可读策略：`missions/FIN012/evidence/f02/MINERU_TUNING_BEST_PRACTICES.json`。
+English version: `MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_EN.md`.

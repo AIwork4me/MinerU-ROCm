@@ -1,0 +1,212 @@
+# MinerU on Windows + ROCm (gfx1100 / RX 7900 XTX): MIGraphX Tuning Best Practices
+
+FIN01.2 deliverable F03 (EN). Evidence-based: every number cites a run under
+the frozen platform `FIN012_PLATFORM_REVISION_2` (RX 7900 XTX, driver
+32.0.32029.2010 / Adrenalin 26.11.2, ROCm 10.2 user-mode wheels, AMDGPU EP
+`Microsoft.WinML.AMD.GPU.EP.Framework.2` v2.2611.67.0, EP DLL 7.15.2611.126,
+MinerU 4.2.3). Full/Skip A/B evidence: `missions/FIN012/evidence/f02/`.
+
+> **Scope warning**: these measurements are for ONE GPU (RX 7900 XTX, RDNA3,
+> gfx1100). Do NOT extrapolate to other Radeon GPUs without re-qualification
+> (§15). Three of eight MinerU ONNX models (layout, FormulaNet, SLANet) do
+> not yet run on this EP build at all (§2.4).
+
+---
+
+## 1. Why is the FIRST MIGraphX execution so slow?
+
+Every **new (model, input-shape) pair** triggers a full MIGraphX compile
+before the first inference returns. Measured on ocr_det (R04R-04/05):
+
+| What | Time | Evidence |
+|---|---:|---|
+| Session create | 0.02–0.06 s | `ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json` |
+| First inference @64×64 (full benchmarking) | 65.3 s | same |
+| — of which compiler passes (`MIGraphX_TIME_PASSES`) | 23.1 s | 274,807-line capture |
+| — of which benchmarking (causal A−E delta) | ~50.6 s | R04R-04 A/E arms |
+| First inference @4000×2816 (production page) | ~100–300 s | F02 matrix (§6) |
+
+Benchmarking = MIGraphX compiling *candidate solutions per operator* and
+**timing each on-GPU to pick the fastest**. That is the dominant cold-path
+cost, and it scales with shape size.
+
+## 2. How this differs from MIOpen auto-tuning
+
+- There is **no MIOpen on this EP path** (4-fold proof, R04R-01:
+  `ROOT04_BACKEND_ATTRIBUTION.json`). `MIOPEN_FIND_MODE=FAST` is a no-op
+  here (negative control B arm: identical timings, n=3).
+- MIOpen caches kernel selections in its own solver DB; MIGraphX here
+  persists compiled programs as **`.mxr` files** under the EP `cache_dir`
+  provider option you pass via `SessionOptions.add_provider_for_devices`.
+- Tuning therefore happens **per shape**, not per operator-config alone —
+  a new page size is a new compile unless you bucket inputs (§6).
+
+## 3. Full Benchmarking vs Skip-benchmarking — what actually differs
+
+`MIGraphX` picks the *first* solution instead of the benchmarked-best when
+
+```powershell
+$env:MIGRAPHX_SKIP_BENCHMARKING = "1"   # set BEFORE EP registration
+```
+
+Measured consequences (ocr_det, 6-shape F03 set, n=3, R04R-04):
+
+| Metric | Full | Skip | Delta |
+|---|---:|---:|---|
+| Cold compile sum (6 shapes) | 406.7 s | 87.4 s | **−78.5%** |
+| Warm inference (t_run4) | no significant difference measured | | |
+| Output parity | bit-identical digest sets on 5/6 shapes; 1920×1088 execution-nondeterministic under both | | |
+
+Seal_det: −68.7% cold (368.4→115.1 s). At production page sizes (2784–4000 px)
+skip-bench **still costs ~95–110 s per new shape** — skip reduces, never
+eliminates, the unplanned-miss cost (`ROOT04_PRODUCTION_BUCKET_CONFIG.json`
+reality-check).
+
+**Full/Skip scorecard per model and shape: see
+`missions/FIN012/evidence/f02/FULL_VS_SKIP_SHAPE_SCORECARD.json` (F02.10).**
+
+## 4. Which model should use which strategy?
+
+Model-level recommendation table (evidence refs inline; generated from the
+measured decision matrix `TUNING_POLICY_DECISION.json`):
+
+| Model | Shapes studied | Recommended default | Evidence |
+|---|---|---|---|
+| ocr_det | 960×1344, 1920×1088, 2496×3456, 4000×2816 | see scorecard (F02-pending where marked) | f02 raw cells |
+| seal_det | same 4 | see scorecard | f02 raw cells |
+| ocr_rec | 48×{640,1280,2560} | see scorecard | f02 raw cells |
+| table_cls | 224×224 fixed | one-time compile; policy immaterial after prewarm | f02 raw cells |
+| table_unet | 512×512 (admission shape; input is dynamic — MODEL_LOCK corrected) | see scorecard | f02 raw cells |
+| layout / mfr / slanet | — | NOT_ADMITTED on this EP (upstream); CPU-explicit interim | MB-R04/05/06 |
+| VLM (2.5-Pro 1.2B Q8) | n/a | MIGRAPHX_BENCHMARKING_NOT_APPLICABLE (native HIP llama.cpp) | MODEL_LOCK |
+
+## 5. Why first-compile speed is the wrong sole metric
+
+Warm-path latency, determinism, and cache footprint can differ. Decision
+priority (frozen in the order): **content correctness > determinism >
+user-visible wait > lifecycle cost > storage**. Break-even math (§7) decides
+when paying a slower compile pays back at inference time.
+
+## 6. Choosing finite shape buckets
+
+- Detection models: pad-up to /128 multiples (geometry-preserving: pad
+  right/bottom, crop output map back to the /32 region; ratios unchanged).
+  The **resize-snap** variant (changing the resize ratio) FAILED the
+  preregistered IoU≥0.90@90% gate — do not use it (F03.4).
+- Bucket parity must be proven per bucket (box count exact, IoU, small-object
+  recall, OCR string equality, financial fields): `QUALIFIED_SHAPE_BUCKET_MATRIX.json`.
+- ocr_rec: width pad-up within [320, 2560] is CTC-benign (upstream already
+  zero-pads width); 18-bucket vocabulary frozen in `ROOT04_PRODUCTION_BUCKET_CONFIG.json`.
+- A 4000 px side clamps at the pipeline cap (4000); buckets above it are not
+  admitted.
+
+## 7. Computing the tuning break-even
+
+```
+C_full  = full-benchmarking first compile (s)      C_skip = skip-bench first compile (s)
+L_full  = steady p50 inference, full cache (s)     L_skip = steady p50 inference, skip cache (s)
+Break-even invocations = (C_full − C_skip) / (L_skip − L_full)   [only when L_skip > L_full]
+```
+If full-bench has no stable warm advantage: report
+`NO_POSITIVE_TIME_BREAK_EVEN` — do not fabricate a finite payback number.
+Per-shape values: `TUNING_BREAK_EVEN_ANALYSIS.json` (scenario sensitivity
+grid included; business frequencies are explicit assumptions, not measured
+traffic).
+
+## 8. Offline prewarm (the primary mitigation)
+
+```powershell
+cd <repo>
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache            # measured policy
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache -Resume    # skip done buckets
+deploy\prewarm-mineru.ps1 -CacheDir D:\mineru\migx_cache -ProgressOnly
+```
+The script reads `missions/FIN012/evidence/f02/TUNING_POLICY_DECISION.json`
+(measured verdicts per (model, bucket)) — policy is never hardcoded. Each
+bucket compiles in its own policy namespace; unadmitted buckets are skipped
+and recorded. Evidence: measured 68-bucket prewarm (ocr 25 + seal 25 + rec
+18), 17.5 GB cache, fresh-process 68/68 warm (R04R-07).
+
+## 9. Verifying the cache is genuinely reused
+
+```powershell
+deploy\verify-performance-cache.ps1 -CacheDir D:\mineru\migx_cache
+```
+Three SEPARATE gates (never infer a hit from elapsed time alone):
+`CACHE_INTEGRITY_PASS` (manifest sha256 match), `CACHE_REUSE_PASS`
+(zero new `.mxr` files during an isolated-copy re-run),
+`CACHE_LATENCY_PASS` (warm first inference ≤ 1.5 s — the T2 acceptance gate;
+the <10 s figure seen in diagnostics is NOT acceptance).
+
+## 10. Keeping the cache from growing without bound
+
+- One `.mxr` per (model, shape, policy-namespace): at production page sizes
+  single files reach **1.51 GB** (measured max; the old "262 MB" line
+  described only the small A/B study caches — corrected in F00).
+- Product cache measured 30.66 GiB / 421 files; prewarm inventory 16.3 GiB /
+  68 files (`CACHE_FOOTPRINT_REPORT.json`).
+- Use per-model quotas + LRU eviction + stale/quarantine isolation
+  (`mineru_rocm.radeon_ep_perf.CacheManager.enforce_budget/quarantine`).
+- Full-bench and skip-bench caches MUST live in disjoint directories: the EP
+  cache key is not known to encode the tuning policy (F02 T-X diagnostic).
+
+## 11. A brand-new shape shows up at 3 a.m.
+
+Options (in order): (1) it falls into a prewarmed pad-up bucket — nothing
+happens; (2) unplanned miss — compile with `MIGRAPHX_SKIP_BENCHMARKING=1`
+(~95–110 s at large shapes, disclosed to the caller; queue state COMPILING),
+then optionally re-qualify into the full-bench namespace offline; (3) shapes
+outside the pipeline contract (>4000 px side) are rejected, never resized
+silently.
+
+## 12. Rebuilding the cache safely after driver/EP/model updates
+
+Cache identity = {gpu arch, driver, EP package, EP DLL version, model
+  sha256, shape bucket, precision, compiler options, tuning policy}
+(`ROOT04_PRODUCTION_BUCKET_CONFIG.json` binding). Any component change →
+new namespace version (`v2`), old namespace kept until the new one passes
+verification, then quarantined — never deleted in place. One-command
+rebuild: prewarm with `-Resume` into the new versioned root.
+
+## 13. Handling non-determinism
+
+- Within-cell bitwise determinism: check `unique_digests == 1` per cell
+  (F02 rows record digests at runs 1,2,3,5,10,25,50,100).
+- 1920×1088 showed execution-level nondeterminism on det models under BOTH
+  policies (warm included) — classify before shipping any bit-exactness
+  claim: compile-solution selection vs execution nondeterminism vs float
+  rounding vs semantic delta (order F02.7 taxonomy).
+- If a financial field changes → that policy/bucket cannot enter production
+  regardless of speed.
+
+## 14. Diagnosing minute-scale stalls
+
+1. New-shape compile? → watch `.mxr` file count in the cache dir (file-level
+   compile evidence; never time-only inference).
+2. `MIGraphX_TIME_PASSES=1 / TRACE_COMPILE=1` instrumented run for pass-level
+   attribution (R04R-05 pattern).
+3. Cold-vs-warm A/B with the causal probe (`deploy\profile-cold-start.ps1`
+   / `profile-warm-start.ps1`) — isolated cache dirs, never your production
+   cache.
+4. Remember driver shader cache and FS cache warm-up: interleave arms,
+   don't average across reboots.
+
+## 15. Re-qualifying on another Radeon GPU
+
+Repeat, per GPU: EP 8-point verification, component admission battery
+(parity vs CPU per model), the F02 four-arm matrix on YOUR shape
+distribution, bucket parity gates, then prewarm. Identities that invalidate
+cross-portability: gfx arch, driver, EP package/DLL, MIGraphX build.
+
+## 16. Known limitations (honest)
+
+- Single GPU studied; no cross-Radeon claims.
+- Shape distribution evidence is synthetic-corpus biased (563/570 and
+  377/377 pages at 4000×2816) — real-corpus re-qualification standing.
+- 3/8 ONNX models not GPU-admitted (upstream EP defects; ROOT-01/02/03).
+- Host-reboot cache-persistence cell NOT_RUN this window (service-restart
+  persistence proven: 64.0× single-doc, P2 arm).
+- Full-bench offline prewarm tier (P4) not re-executed this window.
+
+Machine-readable policy: `missions/FIN012/evidence/f02/MINERU_TUNING_BEST_PRACTICES.json`.
+中文版: `MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_CN.md`.
