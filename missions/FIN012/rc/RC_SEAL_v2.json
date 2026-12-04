@@ -2,9 +2,9 @@
  "schema_version": 1,
  "artifact_id": "MINERU_ROCM_RC_SEAL_V2",
  "rc_version": "1.2.0-rc.2",
- "sealed_utc": "PENDING-FINAL-COMMIT",
- "mineru_rocm_head_at_seal": "90decf7b8584a5aa750901a14425bf4905ceef52",
- "inclusive_jobbot_head_at_seal": "a468d3e1a79a70da65b2c29c15233734dce79f02",
+ "sealed_utc": "2026-12-04T19:40:41Z",
+ "mineru_rocm_head_at_seal": "2082742d48785af505484575fca67edd76c7bee8",
+ "inclusive_jobbot_head_at_seal": "2f702eb9e74605ae78b5f9a1950fd335356e534e",
  "locks": {
   "tuning_policy_sha256": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87",
   "bucket_matrix_sha256": "1f2b8e9bc78d88ef511183f883876d180ef920d3c8c92705ab90353d0a64ebce",
