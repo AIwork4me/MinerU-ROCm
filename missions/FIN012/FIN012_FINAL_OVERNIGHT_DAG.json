@@ -26,7 +26,7 @@
    "timeout_min": 30,
    "retry": 2,
    "checkpoint": "per-section",
-   "status": "READY",
+   "status": "DONE",
    "next_action": "execute now"
   },
   {
@@ -41,7 +41,7 @@
    "timeout_min": 10,
    "retry": 1,
    "checkpoint": "verdict",
-   "status": "READY",
+   "status": "DONE-DENIED (FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION persists; registry d59bf050…)",
    "next_action": "execute after F00"
   },
   {
@@ -56,7 +56,7 @@
    "timeout_min": 30,
    "retry": 1,
    "checkpoint": "per-model",
-   "status": "READY",
+   "status": "DONE (review artifact; Layer-2 BLOCKED_ON_MODEL_ADMISSION)",
    "next_action": "execute after F00"
   },
   {
@@ -71,7 +71,7 @@
    "timeout_min": 20,
    "retry": 2,
    "checkpoint": "per-model",
-   "status": "PENDING",
+   "status": "DONE",
    "next_action": "await deps"
   },
   {
@@ -86,7 +86,7 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-source",
-   "status": "PENDING",
+   "status": "DONE (synthetic-bias disclosure frozen)",
    "next_action": "await deps"
   },
   {
@@ -102,7 +102,7 @@
    "timeout_min": 20,
    "retry": 1,
    "checkpoint": "frozen",
-   "status": "PENDING",
+   "status": "DONE (frozen before execution)",
    "next_action": "await deps"
   },
   {
@@ -117,7 +117,7 @@
    "timeout_min": 150,
    "retry": 2,
    "checkpoint": "per model-cell",
-   "status": "PENDING",
+   "status": "RUNNING (launch-2; launch-1 input-spec defect caught+purged, INCIDENTS.md)",
    "next_action": "await deps"
   },
   {
@@ -207,7 +207,7 @@
    "timeout_min": 60,
    "retry": 1,
    "checkpoint": "per-section",
-   "status": "PENDING",
+   "status": "IN_PROGRESS (guides drafted b0b5544; JSON policy generator ready, numbers pending F02)",
    "next_action": "await deps"
   },
   {
@@ -235,7 +235,7 @@
    "timeout_min": 30,
    "retry": 1,
    "checkpoint": "frozen",
-   "status": "PENDING",
+   "status": "DONE (CACHE_FOOTPRINT_REPORT committed e818d3a)",
    "next_action": "await deps"
   },
   {
@@ -250,7 +250,7 @@
    "timeout_min": 90,
    "retry": 2,
    "checkpoint": "per-component",
-   "status": "PENDING",
+   "status": "DONE (code+tests committed 0b260d7)",
    "next_action": "await deps"
   },
   {
@@ -322,7 +322,7 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-test",
-   "status": "PENDING",
+   "status": "DONE (6/6 negative controls PASS, IJB a395354f)",
    "next_action": "await deps"
   },
   {
