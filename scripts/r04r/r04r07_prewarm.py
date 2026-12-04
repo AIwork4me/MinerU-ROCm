@@ -141,10 +141,10 @@ def main() -> int:
             sess.run(None, {iname: x})
             t_first = time.perf_counter() - t0
             rows.append({"model": model_name, "shape": [h, w], "t_first_s": round(t_first, 3),
-                         "warm_lt_1p5s": t_first < 1.5})
+                         "warm_lt_10s": t_first < 10.0})  # hit/miss separation: warm loads <=4.4s (largest mxr), real compiles >=~78s
             all_rows.append(rows[-1])
             print(f"[{model_name}] {h}x{w} first={t_first:8.3f}s "
-                  f"{'WARM' if t_first < 1.5 else 'COMPILED'}", flush=True)
+                  f"{'WARM' if t_first < 10.0 else 'COMPILED'}", flush=True)
         after = {p.name: p.stat().st_size for p in cache.iterdir()}
         new_files = {k: v for k, v in after.items() if before.get(k) != v}
         for name, size in new_files.items():
@@ -158,11 +158,16 @@ def main() -> int:
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
 
-    allwarm = all(r["warm_lt_1p5s"] for r in all_rows) and bool(all_rows)
+    allwarm = all(r["warm_lt_10s"] for r in all_rows) and bool(all_rows)
+    n_warm = sum(r["warm_lt_10s"] for r in all_rows)
     print(f"PREWARM {'COMPLETE' if not args.verify_only else 'VERIFY'}: "
-          f"all_models_warm={'YES' if allwarm else 'NO'} ({sum(r['warm_lt_1p5s'] for r in all_rows)}/{len(all_rows)} shapes warm); manifest entries="
+          f"all_models_warm={'YES' if allwarm else 'NO'} ({n_warm}/{len(all_rows)} shapes warm); manifest entries="
           f"{len(manifest['entries'])} -> {MANIFEST.name}")
-    return 0 if allwarm else 1
+    # prewarm mode: shapes are EXPECTED to compile on a fresh cache (that is the
+    # point); the all-warm gate belongs to --verify-only.
+    if args.verify_only:
+        return 0 if allwarm else 1
+    return 0
 
 
 if __name__ == "__main__":

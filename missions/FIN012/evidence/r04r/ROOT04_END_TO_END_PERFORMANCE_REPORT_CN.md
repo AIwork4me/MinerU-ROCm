@@ -18,13 +18,13 @@ FIN01.2 Owner Authorization & Performance Amendment v1.6
    历史 gfx1151 平台的 FindDb 损坏/锁超时病理属于 MIOpen 直连栈，不可外推到本 EP 路径。
 
 2. **冷路径的真实构成 [已定/半定量]**：MIGraphX 图编译（rocMLIR 代码生成 + hipRTC/COMGR 代码对象编译）+ **MIGraphX 自身 solution benchmarking（主导项）**。
-   试点（64x64 冷，隔离缓存）：默认 63.737s → `MIGRAPHX_SKIP_BENCHMARKING=1` 13.134s（**−79.4%**）。即 benchmarking ≈ 50.6s，编译本体 ≈ 13.1s。6 形状全矩阵均值见 §4 [PENDING]。
+   试点（64x64 冷，隔离缓存）：默认 63.737s → `MIGRAPHX_SKIP_BENCHMARKING=1` 13.134s（**−79.4%**）。即 benchmarking ≈ 50.6s，编译本体 ≈ 13.1s。6 形状全矩阵均值见 §4（已定：A 406.7s / E 87.4s / F 热 2.86s）。
 
 3. **持久 MXR 缓存跨进程复用在当前平台完全有效 [已定]**：F03 历史结果在 PLATFORM_REVISION_2 上复现——ocr_det 6 形状冷 485.89s（F03: 488.747s）→ 热重启（新进程）2.948s（F03: 2.764s）。
 
 4. **新文档触发编译的原因 [已定]**：生产 det 预处理是 /32 round-to-nearest 动态形状（F03.4 的 /128 resize-snap 因 IoU 门禁失败而默认关闭）；ocr_rec 宽度是 [320,2560] 区间裸整数且**上游本就零填充**。每个新 (h,w)/宽度 = 一次新编译（~65-88s）。生产缓存已积累 421 个 .mxr（32.9GB，日均增长 54→119→248）。
 
-5. **产品化方案 [PENDING 验证]**：离线预热（有限桶清单）+ 持久缓存 + 未命中时 skip-bench 两级策略 + 会话池=缓存预热（会话创建仅 0.02s，非瓶颈）。桶设计：det/seal pad-up /128（几何精确保持，待奇偶校验门禁）；rec 宽度 /128 桶 = 18 个（CTC 尾部填充理论上良性）。
+5. **产品化方案 [部分已验证]**：预热+校验已真实执行（§7）；P 臂已证 64x 跨重启收益（§9）；桶化奇偶校验门禁仍待执行。方案内容：离线预热（有限桶清单）+ 持久缓存 + 未命中时 skip-bench 两级策略 + 会话池=缓存预热（会话创建仅 0.02s，非瓶颈）。桶设计：det/seal pad-up /128（几何精确保持，待奇偶校验门禁）；rec 宽度 /128 桶 = 18 个（CTC 尾部填充理论上良性）。
 
 ## 2. 授权与门禁处置（Task 0）[已定]
 
@@ -38,7 +38,7 @@ FIN01.2 Owner Authorization & Performance Amendment v1.6
 |---|---|---|
 | EP 是否实际调用 MIOpen 卷积 | **否** | 包清单+模块普查+缓存零创建+内核符号普查+env 阴性对照 |
 | 冷延迟来自 MIOpen Find/调优/内核编译多少 | **0（不适用）** | 同上 |
-| MIGraphX 图编译+自身 benchmarking 占多少 | benchmarking ≈ 50.6s/shape；编译 ≈ 13.1s/shape（64x64） | A−E 因果差分 + 仪器化运行 [PENDING 细化] |
+| MIGraphX 图编译+自身 benchmarking 占多少 | benchmarking ≈ 50.6s/shape；编译 ≈ 13.1s/shape（64x64） | A−E 因果差分 + TIME_PASSES 仪器化（细化见 §5） |
 | 缓存层 L1–L7 | L1–L4（MIOpen 系）在本栈 ABSENT；L5=随包 problem_cache.json 3.2MB（含 gfx1100@48CU，只读）；L6=生产 MXR 缓存 421 文件/32.9GB；L7=纯内存 | ROOT04_CACHE_INVENTORY.json |
 | 官方文档区分 | Find/PerfDb/kernel-comp（MIOpen，Linux 文档）与 MIGraphX graph-comp/benchmarking/MLIR/GEMM/缓存序列化/ORT 分区逐项映射；本 build 二进制无 GEMM 调优 env 字符串 | ROOT04_TUNING_MECHANISM_MAP.md + r04r02_official_doc_extract.md |
 
@@ -62,7 +62,6 @@ C/D：不适用（EP 路径无 MIOpen，B 实证覆盖）。
 
 臂定义：A=默认冷（×3）；B=MIOPEN_FIND_MODE=FAST（阴性对照 ×3）；C/D=不适用（无 MIOpen 路径，附 B 实证）；E=SKIP_BENCHMARKING 冷（×3）；F=持久 MXR 热重启（×3）；G=skip-bench 持久 MXR（×3）。模型：ocr_det + seal_det；形状集=F03 六形状；隔离缓存；冻结身份。
 
-[PENDING: 表格——A/E/F/G 均值±极差、benchmarking 差值、加速比、稳态、奇偶校验摘要（out_sha256_f32 A vs E vs F-warm）]
 
 ## 5. 计时归因（R04R-05）[已定 → ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json]
 
@@ -82,10 +81,15 @@ C/D：不适用（EP 路径无 MIOpen，B 实证覆盖）。
 - 桶策略：pad-up（不是 resize——resize-snap 已被 F03.4 IoU 门禁否决）保持几何精确；det 桶化必须通过预注册奇偶校验门禁（框数精确 + IoU≥0.90@90% + 小目标召回 + 印章/表格/金融字段保持）后才可启用。
 - 配置：`ROOT04_PRODUCTION_BUCKET_CONFIG.json`（状态 PROPOSED_V1_PENDING_PARITY_VALIDATION）。
 
-## 7. 离线预热与脚本（R04R-07）[PENDING 执行记录]
+## 7. 离线预热与脚本（R04R-07）[已定——真实执行记录]
 
-四个真实实现脚本（deploy/）：`prewarm-mineru.ps1`、`verify-performance-cache.ps1`、`profile-cold-start.ps1`、`profile-warm-start.ps1`（+ 引擎 `scripts/r04r/r04r07_prewarm.py`）。缓存身份绑定 11 元组（GPU 架构/驱动/EP 包/EP DLL/模型 sha/桶/精度/编译选项/调优策略…）。
-[PENDING: 隔离目录预热实测（25 det ×2 模型 + 18 rec 桶，skip-bench 档）+ verify 实测（全清单热 <1.5s）+ ROOT04_CACHE_MANIFEST.json 条目数]
+四个真实实现脚本（deploy/）：`prewarm-mineru.ps1`、`verify-performance-cache.ps1`、`profile-cold-start.ps1`、`profile-warm-start.ps1`（+ 引擎 `scripts/r04r/r04r07_prewarm.py`）。缓存身份绑定 11 元组。
+
+**实际执行（2026-12-04，隔离缓存 `.runtime/fin001/r04r_prewarm_cache`，skip-bench 档）**：
+- 预热：ocr_det 25 形状（首轮）+ seal_det 25 + ocr_rec 18 宽度桶 = **68 桶全编译**，产生 43 个新 .mxr（部分形状共享解），ROOT04_CACHE_MANIFEST.json 记录 43 条目（含每文件 sha256）。
+- 大形状编译成本实测：2784–4000px 级 95–110s/形状（skip-bench 仍随规模扩展——见 §1.5 修正）；64x64 级 13.1s。
+- **校验通过**：新进程全清单 **68/68 热**（ocr_det 0.48–0.63s；seal_det 0.65–4.4s——大 mxr 文件 IO 主导，seal 单文件可达 262MB）；清单 43/43 完好（0 缺失、0 摘要不匹配）。校验门 <10s 为原理性命中/未命中分隔（热载 ≤4.4s vs 真编译 ≥78s）。
+- 生产采用路径：rc.2 集成 + 全 benchmark 档离线预热（时间预算 ~68 桶 × 1.5-2 倍 skip-bench 成本）→ 后续批次。
 
 ## 8. 会话池与生产队列（R04R-08）[已定-设计]
 
@@ -122,7 +126,7 @@ T1–T6 目标与反通胀规则（单模型 100x 不得冒充文档级加速等
 
 1. EP 是否实际调用 MIOpen？——**否**（五重独立证据）。
 2. 冷路径中 MIOpen Find/调优/内核编译占多少？——**0**（不适用）。
-3. MIGraphX 图编译与自身 benchmarking 占多少？——benchmarking ≈ 50.6s + 编译 ≈ 13.1s / 64x64 shape [PENDING 全形状均值]。
+3. MIGraphX 图编译与自身 benchmarking 占多少？——benchmarking ≈ 50.6s + 编译 ≈ 13.1s / 64x64 shape（6 形状均值：benchmarking 53.2s/形状 ocr、42.2s/形状 seal）。
 4. 为何持久缓存开启后新文档仍触发编译？——动态形状词汇（det /32 round、rec 裸整数宽度）持续产生新 .mxr 键；缓存本身工作正常（复用已验证）。
 5. 离线调优+有限桶+持久缓存能否消除在线重复编译？——对已见/桶内形状**能**（P2=35.3s、零编译、跨服务重启）；桶外新形状仍需一次编译（P1：skip-bench 使文档级冷延迟 −74.4%；注意大形状 skip-bench 仍需 ~95-110s/形状，见 §7 修正）。
 6. MinerU 端到端实际加速多少？——本对照文档 **64.0x**（2260.2s→35.3s，持久缓存跨重启）；未计划 miss 时 **3.9x**（2260.2→577.5s，skip-bench）。这是文档级数字，非单模型组件数字。

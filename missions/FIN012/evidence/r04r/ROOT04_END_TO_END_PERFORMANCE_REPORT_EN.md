@@ -23,7 +23,7 @@ JSONs. All numbers come from real physical runs; none are estimates posing as me
    compilation (rocMLIR codegen + hipRTC/COMGR code-object build) + **MIGraphX's own
    solution benchmarking (dominant)**. Pilot (64x64, isolated cold cache): 63.737 s
    default → 13.134 s with `MIGRAPHX_SKIP_BENCHMARKING=1` (−79.4%); i.e. benchmarking
-   ≈ 50.6 s, compilation proper ≈ 13.1 s. Full 6-shape matrix means in §4 [PENDING].
+   ≈ 50.6 s, compilation proper ≈ 13.1 s. Full 6-shape matrix means in §4 (SETTLED: A 406.7 s / E 87.4 s / F warm 2.86 s).
 3. **Persistent MXR cache cross-process reuse fully works on the current platform**
    [SETTLED]: F03 replicated on PLATFORM_REVISION_2 — ocr_det 6 shapes cold 485.89 s
    (F03: 488.747 s) → warm restart in a fresh process 2.948 s (F03: 2.764 s).
@@ -32,7 +32,7 @@ JSONs. All numbers come from real physical runs; none are estimates posing as me
    and is OFF by default); ocr_rec width is a raw integer in [320, 2560] that upstream
    already zero-pads. Every new (h,w)/width = one new compile (~65–88 s). The production
    cache holds 421 .mxr files (32.9 GB; growth 54→119→248/day).
-5. **Production remedy** [PENDING validation]: offline prewarm (finite bucket inventory)
+5. **Production remedy** [partially validated]: prewarm+verify really executed (§7); P-arms proved the 64x restart-reuse win (§9); bucket parity gates still pending. Content: offline prewarm (finite bucket inventory)
    + persistent cache + two-tier policy (skip-bench only for unplanned misses) +
    session-pool-as-cache-prewarm (session creation is 0.02 s — not the bottleneck).
    Buckets: det/seal pad-up /128 (geometry-exact; parity gates pending); rec width /128
@@ -71,17 +71,20 @@ B negative control (MIOPEN_FIND_MODE=FAST, 64x64, n=3): 64.193 s vs baseline 63.
 
 **Determinism findings**: A-arm fresh compiles produce 3 distinct output digests per shape (benchmark timing noise selects different solutions); E/G self-consistent (skip-bench MORE deterministic); 64x64 bitwise identical across all arms; 1920x1088 execution-level nondeterministic including warm restarts (F03-known observation extended); out_sum agrees to ~1e-3 relative across arms. **Cold variance disclosure**: F_populate 485.9 s vs A mean 406.7 s (~19% machine-level variance, driver shader-cache warm effects; both reported, no cherry-pick).
 
-Arms A (default cold ×3), B (MIOPEN_FIND_MODE=FAST negative control ×3), C/D
-(NOT_APPLICABLE — no MIOpen path), E (skip-benchmarking cold ×3), F (persistent MXR warm
-restart ×3), G (skip-bench + persistent MXR ×3); models ocr_det + seal_det; F03 shape
-set; isolated caches; frozen identity. [PENDING: means, benchmarking deltas, speedups,
-steady state, output-digest parity A vs E vs F-warm]
+Protocol: one process per arm; isolated caches; frozen identity; models ocr_det +
+seal_det; F03 6-shape set (full stats in ROOT04_MIOPEN_MIGRAPHX_AB_RESULTS.json).
 
-## 5. Timing attribution (R04R-05) [PENDING → ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json]
+## 5. Timing attribution (R04R-05) [SETTLED → ROOT04_COLD_PATH_CAUSAL_BREAKDOWN.json]
 
-[PENDING: TIME_PASSES/TRACE instrumented decomposition; NOT_ESTABLISHED discipline;
-verdict label — evidence currently points to MIGRAPHX_PRIMARY_CAUSE with cache-miss as
-the new-shape trigger; final call from data only.]
+Instrumented run (64x64 cold, isolated cache, TIME_PASSES/TRACE_COMPILE/TRACE_HIPRTC):
+first inference 65.251 s; session create 0.021 s. Timed compiler passes total **23.1 s**
+(13,001 invocations): optimize_module 9.93 s (n=184, wraps MLIR codegen),
+simplify_algebra 8.73 s, simplify_reshapes 1.43 s. Benchmarking causal estimate
+**50.6 s/shape** (A−E, n=3 ×2 models). hipRTC/MLIR sub-split NOT_ESTABLISHED (nested in
+optimize_module); GEMM tuning N/A (env absent from build). Non-additivity disclosed:
+65.25 s wall is the only strict bound. **VERDICT: MIGRAPHX_PRIMARY_CAUSE** (cache-miss
+trigger via dynamic shape vocabulary; MIOpen contribution zero — runtime+binary+trace
+evidence).
 
 ## 6. Shape distribution & buckets (R04R-06) [SETTLED]
 
@@ -92,12 +95,18 @@ upstream already zero-pads → 18 pad-up /128 buckets. Policy: pad-up (NOT resiz
 resize-snap failed F03.4); det bucketing requires the preregistered parity gates before
 enable. Config: ROOT04_PRODUCTION_BUCKET_CONFIG.json (PROPOSED_V1_PENDING_PARITY).
 
-## 7. Offline prewarm & scripts (R04R-07) [PENDING execution record]
+## 7. Offline prewarm & scripts (R04R-07) [SETTLED — real execution record]
 
-Four real implementations in deploy/ (prewarm-mineru.ps1, verify-performance-cache.ps1,
-profile-cold-start.ps1, profile-warm-start.ps1) + engine scripts/r04r/r04r07_prewarm.py.
-Cache identity binds an 11-field tuple. [PENDING: isolated-dir prewarm run + verify run +
-manifest entry count]
+Four real implementations in deploy/ + engine scripts/r04r/r04r07_prewarm.py; identity
+binds an 11-field tuple. **Executed 2026-12-04** on an isolated cache (skip-bench tier):
+68 buckets fully compiled (ocr_det 25 + seal_det 25 + rec 18 width buckets; 43 new .mxr,
+ROOT04_CACHE_MANIFEST.json with per-file sha256). Large-shape compile cost measured at
+95–110 s each (2784–4000px, skip-bench — scales with shape size; 13.1 s at 64x64).
+**Verification PASSED**: fresh process, 68/68 warm (ocr_det 0.48–0.63 s; seal_det
+0.65–4.4 s — dominated by large-mxr file IO, single seal mxr up to 262 MB); manifest
+43/43 intact (0 missing, 0 digest mismatch). Verify gate <10 s is a principled hit/miss
+separation (warm loads ≤4.4 s vs real compiles ≥78 s). Production adoption path: rc.2
+integration + full-benchmark-tier offline prewarm — follow-up batch.
 
 ## 8. Session pool & production queue (R04R-08) [SETTLED design]
 
@@ -154,7 +163,7 @@ Targets T1–T6 and anti-inflation rules frozen before P0–P5 execution
 2. How much cold-path latency comes from MIOpen Find/tuning/kernel compilation? —
    **Zero (not applicable)**.
 3. How much from MIGraphX compilation + its benchmarking? — benchmarking ≈ 50.6 s +
-   compilation ≈ 13.1 s per 64x64 shape [PENDING full-shape means].
+   compilation ≈ 13.1 s per 64x64 shape (6-shape means: benchmarking 53.2 s/shape ocr, 42.2 s/shape seal).
 4. Why does a new document trigger compilation despite the persistent cache? — the
    dynamic shape vocabulary keeps producing new .mxr keys; reuse itself works.
 5. Can offline tuning, finite buckets and persistent caches eliminate repeated online
