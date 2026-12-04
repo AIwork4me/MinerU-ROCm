@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CACHE_LIFECYCLE_MANIFEST",
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\fin001\\f02_caches\\C_full_ocr_det",
+ "identity": {
+  "gpu_arch": "gfx1100 (48CU)",
+  "driver": "32.0.32029.2010",
+  "ep_package": "2.2611.67.0",
+  "ep_dll": "7.15.2611.126",
+  "precision": "fp32",
+  "mission": "FIN01.2 v1.8 F02"
+ },
+ "entries": [
+  {
+   "mxr_file": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-1a3876705d6afb4d.mxr",
+   "bytes": 51482090,
+   "mxr_sha256": "5a1ecbab50f5d73bcab6ca9c37dec61aaf296a307701ccab1e430791b73e8fcb",
+   "generated_utc": "2026-12-04T15:03:24Z"
+  },
+  {
+   "mxr_file": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-33ccc937159c335c.mxr",
+   "bytes": 14664572,
+   "mxr_sha256": "9ed46cd96325c615d57c6bd15f3aa39260705dc06d4737a53633c168ea7a736f",
+   "generated_utc": "2026-12-04T15:03:24Z"
+  },
+  {
+   "mxr_file": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-b7b6e344b337495a.mxr",
+   "bytes": 66331640,
+   "mxr_sha256": "8e63178a088b6cf402856f3a75d17fdad30efc228e12125db7c2a7feb102ce84",
+   "generated_utc": "2026-12-04T15:03:24Z"
+  },
+  {
+   "mxr_file": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-f3c6bb8c9888c895.mxr",
+   "bytes": 10091009,
+   "mxr_sha256": "685cd3bc53a84eeae5fbb45db11bd0a0626e405f7ead415c172d180f1981983b",
+   "generated_utc": "2026-12-04T15:03:24Z"
+  }
+ ],
+ "generated_utc": "2026-12-04T15:03:24Z"
+}

@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_QUALIFIED_SHAPE_BUCKET_MATRIX",
+ "generated_utc": "2026-12-04T17:53:16Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.3",
+ "comparison": "B0 original /32 vs pad-up /64,/128,/256 (geometry-preserving; ratios unchanged)",
+ "thresholds": {
+  "iou_match": 0.9,
+  "count_ratio_min": 0.9,
+  "max_center_shift_px": 4.0
+ },
+ "models": {
+  "ocr_det": {
+   "gates": {
+    "g64": {
+     "count_exact_all": true,
+     "match_ratio_ok": false,
+     "shift_ok": false,
+     "PASS": false
+    },
+    "g128": {
+     "count_exact_all": true,
+     "match_ratio_ok": false,
+     "shift_ok": false,
+     "PASS": false
+    },
+    "g256": {
+     "count_exact_all": false,
+     "match_ratio_ok": false,
+     "shift_ok": false,
+     "PASS": false
+    }
+   },
+   "B0_box_counts": [
+    11,
+    14,
+    34,
+    12,
+    16,
+    15
+   ]
+  },
+  "seal_det": {
+   "gates": {
+    "g64": {
+     "count_exact_all": false,
+     "match_ratio_ok": false,
+     "shift_ok": true,
+     "PASS": false
+    },
+    "g128": {
+     "count_exact_all": false,
+     "match_ratio_ok": false,
+     "shift_ok": true,
+     "PASS": false
+    },
+    "g256": {
+     "count_exact_all": false,
+     "match_ratio_ok": false,
+     "shift_ok": true,
+     "PASS": false
+    }
+   },
+   "B0_box_counts": [
+    20,
+    11,
+    0,
+    14,
+    1,
+    18
+   ]
+  }
+ },
+ "ocr_rec_ctc_parity": {
+  "gate": {
+   "all_equal": false
+  },
+  "rows": [
+   {
+    "seed": 3,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 3173.29 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-003",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u5927\u5b50-3173.9\u5143\u79e9\u8f6613%\u5408\u540c\u7f16\u53f7C-2.0",
+    "equal": false
+   },
+   {
+    "seed": 11,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 3083.57 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-011",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u5927)308357\u5143\u7a0e\u8f6613%\u5408\u540c\u7f16\u53f7C-2.011",
+    "equal": false
+   },
+   {
+    "seed": 42,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 432.59 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-042",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u59275)432.5\u5143\u79e9\u73871%\u6708\u7f16\u53f7CT-26-02",
+    "equal": false
+   },
+   {
+    "seed": 101,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 5099.33 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-101",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u5927)50993\u5143\u8f6613%\u5408\u540c\u7f16\u53f7CT-2-1",
+    "equal": false
+   },
+   {
+    "seed": 777,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 7362.23 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-777",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u5927\u5b50-73622\u5143\u79e9\u8f6613%\u5408\u540c\u7f16\u53f7CT-2-77",
+    "equal": false
+   },
+   {
+    "seed": 2026,
+    "native": "\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 4693.38 \u5143 \u7a0e\u7387 13% \u5408\u540c\u7f16\u53f7 CT-2026-2026",
+    "padded_128": "\u4ef7\u793e\u5408\u8ba1\u5927>)46933\u5143\u8f6613%\u5408\u540c\u7f16\u53f7T-2.2026",
+    "equal": false
+   }
+  ]
+ },
+ "qualified_matrix": {
+  "ocr_det": {
+   "g64": false,
+   "g128": false,
+   "g256": false
+  },
+  "seal_det": {
+   "g64": false,
+   "g128": false,
+   "g256": false
+  },
+  "ocr_rec_width_pad128": false,
+  "table_cls": "FIXED_INPUT_NO_BUCKETING",
+  "table_unet": "NOT_ESTABLISHED_THIS_RUN (dynamic input admitted at 512x512; bucket parity cell NOT_RUN)",
+  "layout_mfr_slanet": "NOT_ADMITTED_GPU"
+ },
+ "note": "pad-region detections counted in n_Bg; count_exact gate catches spurious fires",
+ "per_seed_rows_recovered_from_console": [],
+ "verdict_summary": {
+  "pad_up_bucketing": "NOT_QUALIFIED (all det gates FAIL at g64/g128/g256; rec CTC string equality FAILS with severe corruption)",
+  "failure_modes": {
+   "ocr_det": "box counts preserved at g64/g128 but matched boxes shift beyond the 4px gate (boundary-feature perturbation from zero-padding)",
+   "seal_det": "box counts change AND match_ratio fails (shifts within 4px but detections lost/spurious)",
+   "ocr_rec": "width pad-up corrupts the CTC decode (e.g. '\u4ef7\u7a0e\u5408\u8ba1(\u5927\u5199) 5099.33 \u5143...' -> '\u4ef7\u793e\u5408\u8ba1\u5927)50993\u5143\u8f6613%...') - position-sensitive behavior under padding, NOT the anticipated benign trailing-blank case"
+  },
+  "production_consequence": "finite-bucket strategy via pad-up is DISABLED; only EXACT-shape inventories qualify (R04R-07 68-shape exact prewarm stands); ShapePlanner pad-up refuses by default",
+  "resize_snap_note": "both geometry-preserving pad-up AND ratio-changing resize-snap have now failed preregistered gates on this EP build - exact-shape cache inventory is the only qualified mitigation"
+ }
+}

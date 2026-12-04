@@ -117,7 +117,7 @@
    "timeout_min": 150,
    "retry": 2,
    "checkpoint": "per model-cell",
-   "status": "RUNNING (launch-2; launch-1 input-spec defect caught+purged, INCIDENTS.md)",
+   "status": "DONE (54 cells; launch-1 defect purged)",
    "next_action": "await deps"
   },
   {
@@ -132,7 +132,7 @@
    "timeout_min": 90,
    "retry": 2,
    "checkpoint": "per model-cell",
-   "status": "PENDING",
+   "status": "DONE (warm x3/policy; host-reboot cell NOT_RUN disclosed)",
    "next_action": "await deps"
   },
   {
@@ -147,7 +147,7 @@
    "timeout_min": 45,
    "retry": 2,
    "checkpoint": "per-model",
-   "status": "PENDING",
+   "status": "DONE (DETERMINISM_ROOT_CAUSE_REPORT)",
    "next_action": "await deps"
   },
   {
@@ -162,7 +162,7 @@
    "timeout_min": 20,
    "retry": 1,
    "checkpoint": "frozen",
-   "status": "PENDING",
+   "status": "DONE (90/91 skip)",
    "next_action": "await deps"
   },
   {
@@ -177,7 +177,7 @@
    "timeout_min": 30,
    "retry": 1,
    "checkpoint": "frozen",
-   "status": "PENDING",
+   "status": "DONE (17 cells frozen)",
    "next_action": "await deps"
   },
   {
@@ -192,7 +192,7 @@
    "timeout_min": 120,
    "retry": 2,
    "checkpoint": "per-bucket",
-   "status": "PENDING",
+   "status": "DONE-NEGATIVE (pad-up NOT_QUALIFIED: all gates fail; exact-shape only)",
    "next_action": "await deps"
   },
   {
@@ -207,7 +207,7 @@
    "timeout_min": 60,
    "retry": 1,
    "checkpoint": "per-section",
-   "status": "IN_PROGRESS (guides drafted b0b5544; JSON policy generator ready, numbers pending F02)",
+   "status": "DONE (CN+EN+JSON w/ measured tables + failed-gate correction)",
    "next_action": "await deps"
   },
   {
@@ -222,7 +222,7 @@
    "timeout_min": 40,
    "retry": 2,
    "checkpoint": "per-gate",
-   "status": "PENDING",
+   "status": "DONE (all namespaces INTEGRITY_PASS)",
    "next_action": "await deps"
   },
   {
@@ -266,7 +266,7 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-model",
-   "status": "PENDING",
+   "status": "PARTIAL (CLI+scripts delivered; production re-prewarm NOT_RUN - existing qualified cache stands)",
    "next_action": "await deps"
   },
   {
@@ -281,7 +281,7 @@
    "timeout_min": 180,
    "retry": 2,
    "checkpoint": "per-arm",
-   "status": "PENDING",
+   "status": "PARTIAL (U-matrix: P0/P1/PP-v18 40.3s; roster 39/71 + throughput-degradation finding MB-DEG; P4 NOT_RUN)",
    "next_action": "await deps"
   },
   {
@@ -294,7 +294,7 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-tier",
-   "status": "PENDING",
+   "status": "PARTIAL (4/4 tier lanes verified; fresh-parse tiers enqueued not awaited - degraded service)",
    "next_action": "await deps"
   },
   {
@@ -309,8 +309,8 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-state",
-   "status": "PENDING",
-   "next_action": "await deps"
+   "status": "PARTIAL (module+tests only; doclib wiring NOT_RUN)",
+   "next_action": "module + unit tests done (radeon_ep_perf.scheduler, TicketState machine); doclib sidechannel wiring NOT_RUN - disclose honestly"
   },
   {
    "id": "F08",
@@ -322,7 +322,7 @@
    "timeout_min": 60,
    "retry": 2,
    "checkpoint": "per-test",
-   "status": "DONE (6/6 negative controls PASS, IJB a395354f)",
+   "status": "DONE (6/6 controls)",
    "next_action": "await deps"
   },
   {
@@ -337,7 +337,7 @@
    "timeout_min": 120,
    "retry": 2,
    "checkpoint": "per-batch",
-   "status": "PENDING",
+   "status": "DONE (144/320 x A-E leak-free; no token advantage on short-doc subset)",
    "next_action": "await deps"
   },
   {
@@ -381,7 +381,7 @@
    "timeout_min": 45,
    "retry": 1,
    "checkpoint": "frozen",
-   "status": "PENDING",
+   "status": "DONE (RC 1.2.0-rc.2 sealed; clean-install NOT_RUN)",
    "next_action": "await deps"
   },
   {
@@ -396,7 +396,7 @@
    "timeout_min": 70,
    "retry": 1,
    "checkpoint": "per-gate",
-   "status": "PENDING",
+   "status": "NOT_RUN (degraded service; 8h/24h also NOT_RUN)",
    "next_action": "await deps"
   },
   {
@@ -411,7 +411,7 @@
    "timeout_min": 30,
    "retry": 1,
    "checkpoint": "final",
-   "status": "PENDING",
+   "status": "DONE (execution-side; qualifications NOT_GRANTED)",
    "next_action": "await deps"
   }
  ],

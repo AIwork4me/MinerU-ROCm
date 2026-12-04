@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RC_SEAL_V2",
+ "rc_version": "1.2.0-rc.2",
+ "sealed_utc": "PENDING-FINAL-COMMIT",
+ "mineru_rocm_head_at_seal": "90decf7b8584a5aa750901a14425bf4905ceef52",
+ "inclusive_jobbot_head_at_seal": "a468d3e1a79a70da65b2c29c15233734dce79f02",
+ "locks": {
+  "tuning_policy_sha256": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87",
+  "bucket_matrix_sha256": "1f2b8e9bc78d88ef511183f883876d180ef920d3c8c92705ab90353d0a64ebce",
+  "best_practices_sha256": "7a4020f74f9c8f2e38600794eb2872f1f1a697262f94ec63785c54cfac4408e8",
+  "cache_lifecycle_sha256": "487ce045d91daaa205dca3120bcf625a206c75233b8db2baf877ea8d1361d20d",
+  "determinism_report_sha256": "5439c742b5703a3dde5659b4c650b15e40ffcb0798e289b3b59232e8406662f8"
+ },
+ "note": "final heads written by the closing commit; seal binds artifacts by sha256"
+}

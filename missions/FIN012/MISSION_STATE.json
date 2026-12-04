@@ -3,8 +3,8 @@
  "mission": "FIN01.2",
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
- "updated_utc": "2026-12-04",
- "current_phase": "AMENDMENT v1.6 / ROOT-04R FIRST TRANSCHE EXECUTED 2026-12-04 (all evidence pushed): R04R-01 no-MIOpen-on-EP-path closed (4-fold proof); R04R-04 A-G matrix n3 (benchmarking 78.5%/68.7% of cold; F warm 170x/126x; MIOPEN_FAST no-op; determinism findings); R04R-05 VERDICT MIGRAPHX_PRIMARY_CAUSE; R04R-07 prewarm executed (68 buckets, 43-entry manifest) + VERIFY PASS (68/68 warm cross-process); R04R-09 P-arms (crosstab_01: P0 2260.2s/36 compiles, P1 577.5s -74.4%, P2 35.3s 64x restart-reuse, PP 35.3s; tier=flash substitution disclosed); REMAINING (next batch): bucket parity gates -> P3/P5, 71-doc roster + W04 320-task NOT_RUN re-verification, full-bench offline prewarm tier, rc.2 integration, queue-state implementation; v1.6 formal benchmark stays BLOCKED-auth fail-closed (independent reviewer NOT_ASSIGNED, A04 package ready); Layer-2 BLOCKED_ON_MODEL_ADMISSION (no 2B passport)",
+ "updated_utc": "2026-12-05",
+ "current_phase": "FINAL OVERNIGHT v1.8 CLOSED 2026-12-05 ~04:10 +0800: F02 Full-vs-Skip science complete (17-cell skip-default matrix; determinism report; T-X policy-blind cache key; pad-up bucketing NOT_QUALIFIED); F03 guides CN/EN+JSON; F04 manager+cache lifecycle; F05 U-matrix + roster 39/71 + MB-DEG degradation finding (0.17->0.010 page/s post-HIP-fault, restart-insufficient); F08 isolation 6/6; F09L1 leak-free five-arm (no token advantage short docs); F06 lanes verified; F12 NOT_RUN; RC 1.2.0-rc.2 sealed; morning reports CN/EN final; all qualifications remain NOT_GRANTED (independent review NOT_ASSIGNED); formal benchmark BLOCKED-auth; Layer-2 BLOCKED-admission",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
@@ -108,9 +108,12 @@
   "MB-R05 mfr MIGraphX non-standard-layout (upstream EP-side)",
   "MB-R06 slanet PARSE_TILE dynamic-shape (upstream EP-side)",
   "MB-A01 data-use authorization: OmniDocBench-v1.6 gate DENIED at overnight preflight (registry DRAFT_READY / no admission record / EFFECTIVE_SCOPE_LIMITED != APPROVED) => FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION; 6 FIN011-roster decisions PENDING_REVIEW; reviewer NOT_ASSIGNED",
-  "A03 CLOSED for prebuilt engine (IJB ca0b5dff/90a2e818: strict residency R1-R6, FULL_GPU_RESIDENCY=TRUE, 2% CPU input-staging disclosed per A09 adjudication); source-built engine residency re-adjudication deferred to its own qualification"
+  "A03 CLOSED for prebuilt engine (IJB ca0b5dff/90a2e818: strict residency R1-R6, FULL_GPU_RESIDENCY=TRUE, 2% CPU input-staging disclosed per A09 adjudication); source-built engine residency re-adjudication deferred to its own qualification",
+  "MB-DEG (new): post-HIP-fault parse-throughput degradation 0.17->0.010 page/s; service restart insufficient; host reset pending owner decision"
  ],
  "independent_review": "NOT_ASSIGNED",
  "status_axes_convention": "C04 disambiguation (order v1.1): status = terse execution summary; status_axes separates execution/evidence/independent_review/qualification. \"PASS\" NEVER means qualified: all qualifications remain NOT_GRANTED until independent review approves.",
- "platform_revision": "FIN012_PLATFORM_REVISION_2 (ENVIRONMENT_LOCK_V2)"
+ "platform_revision": "FIN012_PLATFORM_REVISION_2 (ENVIRONMENT_LOCK_V2)",
+ "v18_order": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md (sha256 9337be3d…)",
+ "v18_dag": "missions/FIN012/FIN012_FINAL_OVERNIGHT_DAG.json (live statuses)"
 }

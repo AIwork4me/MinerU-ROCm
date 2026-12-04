@@ -101,7 +101,9 @@ def build_input(model_slot: str, meta, shape_hint, rng):
       fixed models: session metadata must be all-concrete; copied verbatim.
     """
     sym = [i for i, d in enumerate(meta.shape) if not (isinstance(d, int) and d > 0)]
-    if model_slot in ("ocr_det", "seal_det"):
+    if model_slot in ("ocr_det", "seal_det", "table_unet"):
+        # table_unet input is ['batch',3,'height','width'] (MODEL_LOCK "fixed"
+        # note corrected by introspection 2026-12-04); B03 admission fed 512x512
         h, w = shape_hint
         dims = [1, 3, int(h), int(w)]
     elif model_slot == "ocr_rec":

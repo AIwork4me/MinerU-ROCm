@@ -1,0 +1,96 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CACHE_LIFECYCLE_MANIFEST",
+ "generated_utc": "2026-12-04T15:03:34Z",
+ "identity": {
+  "gpu_arch": "gfx1100 (48CU)",
+  "driver": "32.0.32029.2010",
+  "ep_package": "2.2611.67.0",
+  "ep_dll": "7.15.2611.126",
+  "precision": "fp32",
+  "mission": "FIN01.2 v1.8 F02"
+ },
+ "namespaces": {
+  "C_full_ocr_det": {
+   "manifest_entries": 4,
+   "on_disk_files": 4,
+   "intact": 4,
+   "integrity_pass": true,
+   "total_bytes": 142569311,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_ocr_det.json"
+  },
+  "C_full_ocr_rec": {
+   "manifest_entries": 3,
+   "on_disk_files": 3,
+   "intact": 3,
+   "integrity_pass": true,
+   "total_bytes": 110171803,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_ocr_rec.json"
+  },
+  "C_full_seal_det": {
+   "manifest_entries": 4,
+   "on_disk_files": 4,
+   "intact": 4,
+   "integrity_pass": true,
+   "total_bytes": 3022207514,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_seal_det.json"
+  },
+  "C_full_table_cls": {
+   "manifest_entries": 1,
+   "on_disk_files": 1,
+   "intact": 1,
+   "integrity_pass": true,
+   "total_bytes": 7030386,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_table_cls.json"
+  },
+  "C_full_table_unet": {
+   "manifest_entries": 1,
+   "on_disk_files": 1,
+   "intact": 1,
+   "integrity_pass": true,
+   "total_bytes": 9348672,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_full_table_unet.json"
+  },
+  "C_skip_ocr_det": {
+   "manifest_entries": 5,
+   "on_disk_files": 5,
+   "intact": 5,
+   "integrity_pass": true,
+   "total_bytes": 144498095,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_ocr_det.json"
+  },
+  "C_skip_ocr_rec": {
+   "manifest_entries": 3,
+   "on_disk_files": 3,
+   "intact": 3,
+   "integrity_pass": true,
+   "total_bytes": 109938164,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_ocr_rec.json"
+  },
+  "C_skip_seal_det": {
+   "manifest_entries": 4,
+   "on_disk_files": 4,
+   "intact": 4,
+   "integrity_pass": true,
+   "total_bytes": 3021309969,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_seal_det.json"
+  },
+  "C_skip_table_cls": {
+   "manifest_entries": 1,
+   "on_disk_files": 1,
+   "intact": 1,
+   "integrity_pass": true,
+   "total_bytes": 7002378,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_table_cls.json"
+  },
+  "C_skip_table_unet": {
+   "manifest_entries": 1,
+   "on_disk_files": 1,
+   "intact": 1,
+   "integrity_pass": true,
+   "total_bytes": 9156956,
+   "manifest_path": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\f04\\CACHE_MANIFEST_C_skip_table_unet.json"
+  }
+ },
+ "discipline": "verify is read-only; integrity = sha256 digest match vs atomic manifest; no repair, no absorption of new artifacts"
+}

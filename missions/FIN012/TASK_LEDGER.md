@@ -102,3 +102,34 @@ context, not credit.
 | W04L2 | Real 2B SLM consumer experiment | blocked | BLOCKED (SLM GPU physical-experiment authorization + admission) | — |
 | W05 | MinerU RC (PROFILE-B engineering candidate) | pending | NOT_RUN | — |
 | W06 | ROOT-01/02/03/04 bounded | done | PARTIAL — ROOT-01 real-input probe: EP session compiles OK on full production graph, feeds incomplete (im_shape+scale_factor required) => INCOMPLETE_FEEDS_NO_AV_VERDICT (next-session entry point recorded); ROOT-02 phase-attribution probe delivered not run (window); ROOT-03 unchanged (patch uncompiled, no MIGraphX build env); ROOT-04 pathology RE-CONFIRMED live (cold per-shape compiles 1-27min dominated the night's parse queue) | IJB evidence/FIN001/FIN012_FULL/W06_ROOT/ + scripts/fin001/hw/ |
+
+## F — Final Overnight Mission v1.8 (order received in chat 2026-12-04 21:30 +0800, sha 9337be3d…)
+
+| ID | Task | Progress | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| F00 | Exact-head evidence reconciliation | done | PASS (author-executed; 6 special repairs frozen incl. 262MB→1.51GB mxr correction) | FIN012_FINAL_EVIDENCE_BASELINE.json |
+| F01.1 | Auth closure re-check (real loader) | done | BLOCKED-VERIFIED (DENIED; registry d59bf050… DRAFT_READY) | evidence/r04r/V16_AUTH_PREFLIGHT.json + session log; marker persists |
+| F01.2 | SLM capability passport review | done | DONE-REVIEW (no self-sign; Layer-2 BLOCKED; ranking LFM3>Qwen3.5>MiniCPM5) | evidence/f01/SLM_PASSPORT_EVIDENCE_REVIEW.json |
+| F02.1 | Tuning model inventory (8 ONNX + VLM) | done | PASS | evidence/f02/MINERU_TUNING_MODEL_INVENTORY.json |
+| F02.2 | Actual shape distribution | done | PASS (synthetic-bias disclosure frozen: 563/570 + 377/377 single-shape) | evidence/f02/MINERU_ACTUAL_SHAPE_DISTRIBUTION.json + F02_SHAPE_DISTRIBUTION_W04.json |
+| F02.4 | Preregistered experiment plan | done | FROZEN-BEFORE-EXECUTION | evidence/f02/FULL_VS_SKIP_EXPERIMENT_PLAN.json |
+| F02.5 | Four-arm matrix (T-A/B/C/D/X, 5 models, x3 reps) | done | PASS (launch-1 defect caught+purged; table_cls launch-1; unet supplement post-chain) | evidence/f02/raw/ (54 cells) + INCIDENTS.md |
+| F02.6 | Repetition & measurement discipline | done | PASS (3 cold / 3 warm-process / 100-sample steady; deterministic inputs; interleaved) | raw rows (steady_n, digests_by_run) |
+| F02.7 | Numerical & semantic quality | done | PASS-WITH-FLAGS (det err 1.0-3.9e-6 vs 7.4e-4; rec 1.1-1.7e-5 REVIEW-flagged cross-arm-consistent; rec per-node CPU fallback disclosed; determinism report) | DETERMINISM_ROOT_CAUSE_REPORT.md + scorecards |
+| F02.8 | Break-even + lifecycle | done | PASS (grid 91 cells: skip 90/91; full sole win seal@4000x2816@prod_high) | TUNING_BREAK_EVEN_ANALYSIS.json |
+| F02.9/F02.10 | Policy decision + scorecards | done | FROZEN (17 cells; skip default; REVIEW_FLAGGED cells disclosed) | TUNING_POLICY_DECISION.json + FULL_VS_SKIP_{MODEL,SHAPE}_SCORECARD.json |
+| F02.3 | Bucket parity B0 vs pad-up | pending | RUNNING-QUEUED (GPU slot after all71; harness ready) | QUALIFIED_SHAPE_BUCKET_MATRIX.json (on completion) |
+| F03 | Best-practices guides + JSON | done | DELIVERED (CN+EN 16 sections w/ measured tables; machine-readable 17 policies) | docs/performance/* + evidence/f02/MINERU_TUNING_BEST_PRACTICES.json |
+| F04.1 | Cache integrity (isolated verify semantics) | done | PASS (read-only digest verify; all namespaces INTEGRITY_PASS) | evidence/f04/CACHE_LIFECYCLE_MANIFEST.json |
+| F04.2 | Cache lifecycle + footprint | done | PASS (~55GiB measured; 262MB→1.51GB correction; budget/quarantine in manager) | evidence/f04/CACHE_FOOTPRINT_REPORT.json |
+| F04.3 | Radeon EP Performance Manager | done | PASS (6 modules; 19/19 unit tests; fail-closed policy matrix) | src/mineru_rocm/radeon_ep_perf/ + tests/test_radeon_ep_perf.py |
+| F04.4 | Policy-directed prewarm + deploy scripts | done | PARTIAL (CLI + scripts delivered w/ runtime discovery; production re-prewarm under measured policy NOT re-executed this window — existing qualified prewarm cache stands) | scripts/r04r/f02_prewarm_cli.py + deploy/*.ps1 |
+| F05 | P-arms + U-matrix + 71-doc roster | in_progress | PARTIAL (U2 rerun 40.3s/0-compile preserved; all71 re-running after stop/start race failure) | evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/ (consumer repo) |
+| F06 | Four-tier spot-check | pending | QUEUED (post-parity; exhaustive matrix NOT_RUN disclosed) | consumer repo F06_FOUR_TIER/ |
+| F08 | Oracle isolation + isolated runner | done | PASS (6/6 negative controls; GT-stripped runner; seal-then-score) | consumer repo a395354f + F08_ORACLE_ISOLATION/ |
+| F09L1 | Layer-1 five-arm re-execution | pending | QUEUED (post-all71) | consumer repo F09_LAYER1_ISOLATED/ |
+| F09L2 | Real 2B SLM Layer-2 | blocked | BLOCKED_ON_MODEL_ADMISSION | — |
+| F10 | ROOT-01/02/03 bounded windows | not run | NOT_RUN (window consumed by F02/F04/F05 chain — honest) | W06 evidence stands |
+| F11 | RC.2 | in_progress | DRAFTED (manifest; seal pending locks fill) | missions/FIN012/rc/RELEASE_CANDIDATE_MANIFEST_RC2.json |
+| F12 | Stability gates | pending | QUEUED (1h if clock allows; 8h/24h NOT_RUN) | — |
+| F13 | Final gate matrix + reports | in_progress | REPORTS DRAFTED; matrix at seal | FIN012_FINAL_OVERNIGHT_REPORT_{CN,EN}.md |

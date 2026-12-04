@@ -1,0 +1,128 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FINAL_GATE_MATRIX",
+ "generated_utc": "2026-12-04T19:37:44Z",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F13",
+ "gates_G00_G17": {
+  "G00": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING (thresholds PROPOSED, reviewer NOT_ASSIGNED)",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "note": "M00 audit + preregistration frozen; PROPOSED thresholds await independent reviewer (NOT_ASSIGNED); overall G00 stays REVIEW_PENDING until that approval"
+  },
+  "G01": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "note": "re-verified 2026-12-03 under PLATFORM_REVISION_2: sanity all-PASS, 600s sustained 488081 iters 813.47 it/s 0 errors bitwise; driver 32.0.32029.2010 = ROCm 10.2 matrix Adrenalin 26.11.2 satisfied; MB-010 CLOSED; REVIEW_PENDING"
+  },
+  "G02": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "note": "re-verified 2026-12-03 under PLATFORM_REVISION_2: 8/8 points PASS (direct registration, DXGI identity, node attribution, parity, 4-session, 5x restart, structured negative); REVIEW_PENDING"
+  },
+  "G03": {
+   "status": "PARTIAL",
+   "status_axes": {
+    "execution_status": "PARTIAL (5/8 components)",
+    "evidence_status": "PASS (failures evidenced and attributed upstream EP-side)",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED (FULL_GPU_GO withheld)"
+   },
+   "note": "re-established 5/8 on new driver; A06 controlled comparison: layout 0xC0000005 / mfr loop-layout / slanet PARSE_TILE persist IDENTICALLY => upstream EP-side, driver exonerated; P2 source-level attack is the path to FULL_GPU_GO; REVIEW_PENDING"
+  },
+  "G04": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "note": "A12 complete (IJB ca0b5dff): functional requalification 11/12 + 5/5 negative controls under frozen OFFICIAL_GENERATION_CONTRACT; max_context = real 4-dense-page capacity boundary with product-contract disposition (<=2 dense pages + W02 segmentation); formal M05 predictions BLOCKED on data-use authorization (gate DENIED at overnight preflight)"
+  },
+  "G05": "NOT_RUN",
+  "G06": "NOT_RUN",
+  "G07": "NOT_RUN",
+  "G08": "NOT_RUN",
+  "G09": "NOT_RUN",
+  "G10": "NOT_RUN",
+  "G11": "NOT_RUN",
+  "G12": "NOT_RUN",
+  "G13": "NOT_RUN",
+  "G14": "NOT_RUN",
+  "G15": "NOT_RUN",
+  "G16": "NOT_RUN",
+  "G17": "NOT_RUN"
+ },
+ "v18_execution_sections": {
+  "F02_full_vs_skip": {
+   "status": "EXECUTED",
+   "decisions": 13,
+   "models_scored": 5,
+   "evidence": "missions/FIN012/evidence/f02/"
+  },
+  "F02.3_bucket_parity": {
+   "status": "EXECUTED",
+   "qualified_matrix": {
+    "ocr_det": {
+     "g64": false,
+     "g128": false,
+     "g256": false
+    },
+    "seal_det": {
+     "g64": false,
+     "g128": false,
+     "g256": false
+    },
+    "ocr_rec_width_pad128": false,
+    "table_cls": "FIXED_INPUT_NO_BUCKETING",
+    "table_unet": "NOT_ESTABLISHED_THIS_RUN (dynamic input admitted at 512x512; bucket parity cell NOT_RUN)",
+    "layout_mfr_slanet": "NOT_ADMITTED_GPU"
+   }
+  },
+  "F03_best_practices": {
+   "status": "DELIVERED-CN-EN+JSON"
+  },
+  "F05": {
+   "status": "see R04R09_P_ARMS + F05 artifact (composition disclosed per arm)"
+  },
+  "F08": {
+   "status": "6/6 negative controls PASS (IJB a395354f)"
+  },
+  "F12": {
+   "status": "1h gate status: see W08_STABILITY; 8h/24h NOT_RUN this window"
+  }
+ },
+ "exec_notes": {
+  "G04": "PASS unchanged (A12 artifacts); M05 formal predictions remain BLOCKED-auth"
+ },
+ "profile_verdicts": {
+  "MINERU_GFX1100_AMDGPU_EP_FULL_GPU_GO": "NOT_GRANTED",
+  "MINERU_GFX1100_ROCM102_HIP_VLM_GO": "NOT_GRANTED",
+  "MINERU_OMNIDOCBENCH_V16_FULL_EVALUATED": "NOT_GRANTED",
+  "MINERU_OFFICIAL_QUALITY_ALIGNMENT_GO": "NOT_GRANTED",
+  "MINERU_AGENT_FIRST_QUALIFICATION_GO": "NOT_GRANTED",
+  "MINERU_PERFORMANCE_GO": "NOT_GRANTED",
+  "MINERU_24H_STABILITY_GO": "NOT_GRANTED",
+  "MINERU_RELEASE_CANDIDATE_GO": "NOT_GRANTED",
+  "FIN012_MINERU_CONSUMER_GO": "NOT_GRANTED",
+  "FIN012_MINERU_PRODUCTION_QUALIFIED_GO": "NOT_GRANTED",
+  "TUNING_BEST_PRACTICES_ESTABLISHED": "EXECUTED (execution-side; PROPOSED until independent review)",
+  "VLM_FUNCTIONAL_GO": "engine-lane PASS (M03); formal quality BLOCKED-auth"
+ },
+ "discipline": "PASS never means qualified; independent review NOT_ASSIGNED; owner authorization covers execution only"
+}

@@ -40,23 +40,44 @@ class ShapePlan:
 
 
 class ShapePlanner:
-    """Plans geometry-preserving pad-up buckets; raises on unadmitted input."""
+    """Plans shape routing; pad-up bucketing is DISABLED BY DEFAULT.
+
+    F02.3 verdict (2026-12-05): pad-up FAILED every preregistered parity gate
+    on this EP build (det box shifts > 4px / lost boxes; rec CTC decode
+    corruption). Exact-shape inventories are the only qualified mitigation;
+    enable_pad_up() requires an explicit override + evidence reference."""
 
     DET_MAX_SIDE = 4000
-    DET_GRANULARITY = 128               # PROPOSED_V1 pending F02.3 parity
+    DET_GRANULARITY = 128               # NOT_QUALIFIED (F02.3 gates failed)
+    PAD_UP_QUALIFIED = False
     REC_HEIGHT = 48
     REC_WIDTH_MIN = 320
     REC_WIDTH_MAX = 2560
     REC_GRANULARITY = 128
 
     def __init__(self, granularity_det: int = 128, granularity_rec: int = 128,
-                 admitted_fixed: Optional[dict[str, tuple[int, int]]] = None):
+                 admitted_fixed: Optional[dict[str, tuple[int, int]]] = None,
+                 enable_pad_up: bool = False, pad_up_evidence_ref: str = ""):
         self.g_det = granularity_det
         self.g_rec = granularity_rec
         self.admitted_fixed = dict(admitted_fixed or {})
+        self.pad_up = enable_pad_up and bool(pad_up_evidence_ref)
+        if enable_pad_up and not self.pad_up:
+            raise ValueError("pad-up bucketing NOT_QUALIFIED (F02.3 gates failed "
+                             "2026-12-05); explicit evidence reference required")
 
     # -- detection (ocr_det, seal_det) ------------------------------------
     def plan_det(self, model: str, h: int, w: int) -> ShapePlan:
+        if not self.pad_up:
+            # qualified route: EXACT shape (R04R-07 inventory semantics)
+            if h <= 0 or w <= 0:
+                raise ValueError(f"{model}: degenerate shape {(h, w)}")
+            if max(h, w) > self.DET_MAX_SIDE:
+                raise ValueError(f"{model}: side beyond pipeline cap")
+            return ShapePlan(model=model, raw_shape=(h, w), bucket_shape=(h, w),
+                             bucket_kind=BucketKind.DYNAMIC_PADUP, granularity=1,
+                             pad_h=0, pad_w=0, crop_back=(h, w),
+                             transform_note="EXACT shape (pad-up NOT_QUALIFIED per F02.3)")
         if h <= 0 or w <= 0:
             raise ValueError(f"{model}: degenerate shape {(h, w)}")
         if max(h, w) > self.DET_MAX_SIDE:

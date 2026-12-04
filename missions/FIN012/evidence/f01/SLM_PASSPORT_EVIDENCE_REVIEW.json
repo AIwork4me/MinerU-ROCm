@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_SLM_PASSPORT_EVIDENCE_REVIEW",
+ "generated_utc_local": "2026-12-04 (+0800)",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F01.2",
+ "question": "Which ~2B candidate has sufficient capability evidence for Layer-2, and what is the legal admission path?",
+ "evidence_reviewed": {
+  "ijeval_IJ07_admission_matrix": {
+   "platform": "prior gfx1151/Vulkan workstation lane (context evidence, NOT this platform)",
+   "initial_round": "A(MiniCPM5) B(LFM3) D(Qwen3.5) E(F..Granite) F G H: all FAIL on schema/exception probes (b12359 object tool_choice treated as auto)",
+   "strict_second_round": "B LFM3 / D Qwen3.5 / E / F / G + reference H PASS 10-probe; A MiniCPM5 passes normal-dialog + strict-schema but FAILS native-tool first-round + streaming pair",
+   "file": "IJEVAL reports/IJ07_MODEL_ADMISSION_MATRIX.md"
+  },
+  "ijnano_atlas_P1": "A1 1300-case uncaptured-reasoning + B 690 CAVEATED by EAE audit (reference-INCORRECT classification; semantic-wrong distinction preserved); C22 construction claim withdrawn",
+  "ijeval_R0": "released N14A-R0 (checksum 452cf6b3…, IJB f0328a5) + diagnostic interpreter; admission-contract discipline: eae_pin != leg pin; acceptance verdict must be exactly ACCEPTED"
+ },
+ "candidate_ranking_for_layer2_when_approved": {
+  "1": "LFM3-1.7B — strict 10-probe PASS incl. native tool calling + streaming pair (strongest existing capability evidence)",
+  "2": "Qwen3.5-2B — strict 10-probe PASS; prior-round normal-dialog budget issue on old lane (disclosed)",
+  "3": "MiniCPM5-2B — normal+schema PASS; native-tool first-round + streaming FAIL in strict round (would need re-test on this platform)"
+ },
+ "verdict": "NO candidate holds an independently approved Model Capability Passport on THIS frozen platform (RX 7900 XTX / ROCm 10.2 / b9892 win-hip). Historical evidence is prior-platform context. Layer-2 remains BLOCKED_ON_MODEL_ADMISSION. Per order F01.2: 不得自签独立 Passport — a minimal admission experiment package + reviewer handoff is the only legal path.",
+ "minimal_admission_package_required_when_reviewer_assigned": [
+  "model file identity (sha256) + quantization + engine build identity on gfx1100",
+  "physical GPU admission probe (residency, VRAM, decode determinism at temp 0 with logprob deltas — per llamacpp-lora-admission gotchas, single-answer probes are insufficient)",
+  "tool-calling probe battery ported to b9892 win-hip on gfx1100 (normal dialog, native tool round-trip, streaming pair, strict schema, exception inputs)",
+  "IJEVAL-contract acceptance verdict exactly ACCEPTED from the independent lane (eae_pin discipline)"
+ ],
+ "no_gpu_inference_ran": "no SLM GPU inference executed under this review (authorization discipline); review is document/evidence-only"
+}

@@ -6,19 +6,17 @@
  "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F11",
  "candidate_label": "HYBRID_ENGINEERING_RC (PROFILE-B) + Radeon EP Performance Manager. NOT HYBRID_PROFILE_QUALIFIED, NOT FULL_GPU, NOT PRODUCTION_QUALIFIED — independent acceptance pending (reviewer NOT_ASSIGNED).",
  "supersedes": "1.1.0-rc.1 (overnight W05; unchanged in scope: engineering candidate)",
-
  "identity": {
   "package": "mineru-rocm",
   "package_version_at_base": "1.0.0 (pyproject @ merge-base 5057cef)",
   "rc_version": "1.2.0-rc.2",
   "source_repository": "https://github.com/AIwork4me/MinerU-ROCm",
   "source_branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
-  "source_commit": "<BOUND AT SEAL — see RC_SEAL_v2>",
+  "source_commit": "<SEALED AT END OF RUN — see RC_SEAL_v2.json>",
   "consumer_repository": "https://github.com/AIwork4me/Inclusive-JobBot",
   "consumer_branch": "mission/fin012-mineru-production-qualified-integration",
   "consumer_pin_mode": "immutable git commit"
  },
-
  "platform_identity": {
   "platform_revision": "FIN012_PLATFORM_REVISION_2",
   "os": "Native Windows 11 26H2 (build 26300.9974; MB-011 informational)",
@@ -27,39 +25,64 @@
   "rocm": "10.2.0 (user-mode wheels)",
   "environment_lock": "missions/FIN012/ENVIRONMENT_LOCK_V2.json"
  },
-
  "model_identity": {
   "model_lock": "missions/FIN012/MODEL_LOCK.json",
   "vlm": "MinerU2.5-Pro-2605-1.2B Q8_0 GGUF + mmproj (MODEL_LOCK-pinned)",
   "onnx_pipeline": "8 learned models; GPU admission 5/8; MODEL_LOCK table_unet 'fixed' note corrected (input is dynamic; admission shape 512x512)"
  },
-
  "runtime_identity": {
   "vlm_engine_production": "official llama.cpp b9892 win-hip PREBUILT llama-server (MODEL_LOCK sha aaf567c3…)",
   "vlm_engine_research_alternate": "source-built b9892 gfx1100 HIP 38582d16 — A/B-equivalence PROVEN under A08 protocol ONLY; never displaces the production pin without re-qualification",
   "onnx_execution": "Windows ML AMDGPU EP (direct registration; persistent MIGraphX cache_dir), MIGraphX develop snapshot",
   "onnx_routing": {
-   "gpu": ["ocr_det", "ocr_rec", "seal_det", "table_cls", "table_unet"],
-   "cpu_explicit_disclosed": ["layout PP-DocLayoutV2 (ROOT-01)", "mfr PP-FormulaNet_plus-M (ROOT-02)", "slanet-plus (ROOT-03)"],
+   "gpu": [
+    "ocr_det",
+    "ocr_rec",
+    "seal_det",
+    "table_cls",
+    "table_unet"
+   ],
+   "cpu_explicit_disclosed": [
+    "layout PP-DocLayoutV2 (ROOT-01)",
+    "mfr PP-FormulaNet_plus-M (ROOT-02)",
+    "slanet-plus (ROOT-03)"
+   ],
    "silent_fallback": "NONE permitted; CPU routes declared on every artifact"
   },
   "generation_contract": "OFFICIAL_GENERATION_CONTRACT.json (frozen A12.1)",
   "capacity_boundary": "raw VLM path <= 2 dense pages per request (A12); W02 segmentation controller extends to 64+ pages"
  },
-
  "new_in_rc2": {
   "radeon_ep_performance_manager": {
    "module": "src/mineru_rocm/radeon_ep_perf/",
-   "components": ["ShapePlanner", "TuningPolicyMatrix (fail-closed)", "CacheManager (isolated verify, namespaces, budget/quarantine)", "PrewarmEngine (policy-directed)", "CompileScheduler (bounded queue, TicketState machine, recovery)", "PerformanceObserver (file-level compile evidence + latency ledger)"],
+   "components": [
+    "ShapePlanner",
+    "TuningPolicyMatrix (fail-closed)",
+    "CacheManager (isolated verify, namespaces, budget/quarantine)",
+    "PrewarmEngine (policy-directed)",
+    "CompileScheduler (bounded queue, TicketState machine, recovery)",
+    "PerformanceObserver (file-level compile evidence + latency ledger)"
+   ],
    "tests": "tests/test_radeon_ep_perf.py — 19/19 PASS (no GPU required)",
    "policy_source": "missions/FIN012/evidence/f02/TUNING_POLICY_DECISION.json (measured; policy never hardcoded)"
   },
-  "tuning_policy_lock": "<FILL_AT_SEAL: policy_version + sha256 of TUNING_POLICY_DECISION.json>",
-  "bucket_lock": "<FILL_AT_SEAL: QUALIFIED_SHAPE_BUCKET_MATRIX.json sha256 + qualified summary>",
-  "cache_manifest": "<FILL_AT_SEAL: CACHE_LIFECYCLE_MANIFEST.json sha256 + namespace inventory>",
+  "tuning_policy_lock": {
+   "policy_version": "f02-2026-12-04",
+   "artifact": "missions/FIN012/evidence/f02/TUNING_POLICY_DECISION.json",
+   "sha256": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87"
+  },
+  "bucket_lock": {
+   "artifact": "missions/FIN012/evidence/f02/QUALIFIED_SHAPE_BUCKET_MATRIX.json",
+   "sha256": "1f2b8e9bc78d88ef511183f883876d180ef920d3c8c92705ab90353d0a64ebce",
+   "verdict": "NOT_QUALIFIED (all det gates FAIL at g64/g128/g256; rec CTC string equality FAILS with severe corruption)",
+   "consequence": "exact-shape inventories only; pad-up NOT_QUALIFIED"
+  },
+  "cache_manifest": {
+   "artifact": "missions/FIN012/evidence/f04/CACHE_LIFECYCLE_MANIFEST.json",
+   "sha256": "487ce045d91daaa205dca3120bcf625a206c75233b8db2baf877ea8d1361d20d"
+  },
   "queue_state_machine": "radeon_ep_perf.CompileScheduler (module-level, unit-tested); doclib side-channel wiring NOT included in rc.2 (disclosed)"
  },
-
  "deploy_assets": [
   "deploy/prewarm-mineru.ps1 (policy-directed; -Resume/-ProgressOnly; runtime discovery)",
   "deploy/verify-performance-cache.ps1 (runtime discovery)",
@@ -67,7 +90,6 @@
   "docs/performance/MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_CN.md / _EN.md",
   "missions/FIN012/evidence/f02/MINERU_TUNING_BEST_PRACTICES.json (machine-readable)"
  ],
-
  "known_limitations": [
   "formal OmniDocBench v1.6 quality number NOT measured (FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION — gate fail-closed; reviewer NOT_ASSIGNED)",
   "3 ONNX components CPU-routed pending upstream EP fixes (ROOT-01/02/03; MB-R04/R05/R06)",
@@ -77,13 +99,11 @@
   "queue doclib wiring NOT included (module-level only)",
   "shape-distribution evidence synthetic-biased; real-corpus re-qualification standing"
  ],
-
  "qualification_status": {
   "HYBRID_ENGINEERING_RC": "THIS RELEASE",
   "HYBRID_PROFILE_QUALIFIED": "NOT_GRANTED",
   "FULL_GPU_RESEARCH_CANDIDATE": "PROFILE-C research continues",
   "PRODUCTION_QUALIFIED": "NOT_GRANTED"
  },
-
  "rollback": "git checkout <previous consumer pin commit> + service restart; engine/models digest-pinned and unchanged by RC upgrades (ROLLBACK_GUIDE.md); cache namespaces versioned — rollback never deletes newer namespaces"
 }

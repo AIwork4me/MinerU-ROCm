@@ -24,11 +24,20 @@ class TestShapePlanner(unittest.TestCase):
         self.sp = ShapePlanner(admitted_fixed={"table_cls": (224, 224),
                                                "table_unet": (224, 224)})
 
-    def test_det_padup(self):
+    def test_det_default_is_exact_after_failed_gates(self):
+        # F02.3 (2026-12-05): pad-up FAILED all parity gates -> exact routing
         p = self.sp.plan_det("ocr_det", 960, 1344)
+        self.assertEqual(p.bucket_shape, (960, 1344))
+        self.assertEqual((p.pad_h, p.pad_w), (0, 0))
+
+    def test_det_padup_requires_explicit_evidence(self):
+        with self.assertRaises(ValueError):
+            ShapePlanner(enable_pad_up=True)          # no evidence ref -> refuse
+        sp = ShapePlanner(enable_pad_up=True,
+                          pad_up_evidence_ref="hypothetical future qualification")
+        p = sp.plan_det("ocr_det", 960, 1344)
         self.assertEqual(p.bucket_shape, (1024, 1408))
         self.assertEqual((p.pad_h, p.pad_w), (64, 64))
-        self.assertEqual(p.bucket_kind, BucketKind.DYNAMIC_PADUP)
 
     def test_det_cap_clamp(self):
         # 4000px sides clamp at the cap (no /128 alignment possible beyond it)

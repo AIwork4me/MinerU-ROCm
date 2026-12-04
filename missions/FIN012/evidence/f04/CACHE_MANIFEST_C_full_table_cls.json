@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_CACHE_LIFECYCLE_MANIFEST",
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\fin001\\f02_caches\\C_full_table_cls",
+ "identity": {
+  "gpu_arch": "gfx1100 (48CU)",
+  "driver": "32.0.32029.2010",
+  "ep_package": "2.2611.67.0",
+  "ep_dll": "7.15.2611.126",
+  "precision": "fp32",
+  "mission": "FIN01.2 v1.8 F02"
+ },
+ "entries": [
+  {
+   "mxr_file": "21200-382e51a24cc59072-9880cf1608079e0d-32-0-ea2c2f2c9b5341e2.mxr",
+   "bytes": 7030386,
+   "mxr_sha256": "5e157f9caa278502cec9e1040a7ec07b1aae36ba47392d83c3e3aae520140c96",
+   "generated_utc": "2026-12-04T15:03:29Z"
+  }
+ ],
+ "generated_utc": "2026-12-04T15:03:29Z"
+}
