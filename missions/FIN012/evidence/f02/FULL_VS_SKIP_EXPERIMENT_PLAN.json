@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FULL_VS_SKIP_EXPERIMENT_PLAN",
+ "generated_utc_local": "2026-12-04 (+0800), frozen BEFORE any F02.5 execution",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.4-F02.6",
+ "status": "PREREGISTERED (PROPOSED until independent review; owner authorization standing)",
+ "question": "Which MinerU models and input shapes should use Full Benchmarking, and which should use Skip-benchmarking, based on measured quality, determinism, latency and lifecycle cost?",
+ "models_in_scope": ["ocr_det", "ocr_rec", "seal_det", "table_cls", "table_unet"],
+ "models_excluded": {
+  "layout/mfr/slanet": "NOT_ADMITTED on GPU (MB-R04/05/06); CPU results may not stand in for EP tuning results",
+  "vlm": "MIGRAPHX_BENCHMARKING_NOT_APPLICABLE (native HIP lane)"
+ },
+ "shape_selection_rationale": "synthetic corpora are ~single-shape (disclosed in F02.2); diversity drawn from standard-format vocabulary + boundary + known-nondeterministic shapes",
+ "shape_matrix": {
+   "ocr_det": [[4000,2816],[960,1344],[1920,1088],[2496,3456]],
+   "seal_det": [[4000,2816],[960,1344],[1920,1088],[2496,3456]],
+   "ocr_rec": [[48,640],[48,1280],[48,2560]],
+   "table_cls": "SESSION_INTROSPECTED_FIXED",
+  "table_unet": "SESSION_INTROSPECTED_FIXED"
+ },
+ "shape_roles": {
+  "[4000,2816]": "most-common (both synthetic corpora; also near size cap)",
+  "[960,1344]": "standard-format small (prewarm vocabulary)",
+  "[1920,1088]": "known execution-nondeterministic (R04R-04)",
+  "[2496,3456]": "portrait medium / boundary",
+  "rec widths 640/1280/2560": "bucket low/mid/max of the 18-bucket vocabulary",
+  "table fixed": "fixed-shape models must cover their full supported input config (the one they run at)"
+ },
+ "arms": {
+  "T-A_full_cold": "fresh isolated cache per rep; default benchmarking; x3 independent cold compiles",
+  "T-B_skip_cold": "fresh isolated cache per rep; MIGRAPHX_SKIP_BENCHMARKING=1 set BEFORE EP registration; x3",
+  "T-C_full_warm": "reuses T-A rep1 cache namespace (C_full): x3 independent processes; same-session variant recorded in-process (run1 vs run2 of first probe)",
+  "T-D_skip_warm": "reuses T-B rep1 cache namespace (C_skip): x3 independent processes",
+  "T-X_cross_policy_diagnostic": "ocr_det only: skip-env process against C_full namespace -> answers whether the EP cache key encodes tuning policy (recompile = key differs; warm load = shared key)"
+ },
+ "cache_namespace_isolation": "C_full_<model> and C_skip_<model> are disjoint directory trees; never validated against each other",
+ "repetitions": {
+  "cold": 3,
+  "warm_process": 3,
+  "steady_state_samples": "100 per model x shape x policy (fixed 100; large-shape cells time-bounded at 600s with CENSORED disclosure if hit)"
+ },
+ "frozen_identities_per_cell": ["model_sha256", "input_sha256 (deterministic rng 20261204, values recorded)", "exact_shape", "precision fp32", "gpu gfx1100", "driver 32.0.32029.2010", "ep_package 2.2611.67.0", "ep_dll 7.15.2611.126", "runtime onnxruntime+EP-embedded MIGraphX", "compiler_options default EP", "cache_policy cache_dir per-namespace", "tuning_policy full|skip"],
+ "input_note": "deterministic synthetic tensors at exact production shapes (rng 20261204, distribution N(0.45, 0.1)); INPUT REALISM DISCLOSED: semantic-content quality is separately established by F02.3 bucket-parity on real dev images + M02 admission parity; the A/B isolates compile/latency/determinism effects of the TUNING POLICY variable",
+ "metrics_recorded": ["session_create_s", "first_inference_s (= cold compile+exec or cache load+exec)", "warm_inference_s (run2)", "steady p50/p95/p99 over 100 samples", "out_sha256_f32 per run (determinism)", "out_absmax/out_sum", "cpu_reference max_abs_err (1 run per model x shape)", "process RSS before/after (psutil)", "gpu_local_usage_mb (best-effort perf counter; honest if unavailable)", "cache file count/bytes delta per shape (compile evidence)", "input_sha256", "model_sha256"],
+ "run_order_randomization": "arms interleaved per model (A1,B1,A2,B2,A3,B3,warmC1..3,warmD1..3) to spread thermal/driver-cache drift; single-GPU lease held throughout",
+ "gpu_sync_discipline": "all timings are sess.run() wall-clock returns (ORT synchronizes execution before returning on EP path); no enqueue-only timing",
+ "quality_gates": {
+  "numerical": "vs CPU reference: finite outputs; max_abs_err within M02 admission envelopes (ocr_det 7.4e-4, ocr_rec 5.9e-6, seal_det 1.4e-7, table_cls 1.5e-8, table_unet bitwise) OR better",
+  "policy_equivalence": "T-A vs T-B digest sets compared per shape; differences classified (compile-solution-selection vs execution-nondeterminism vs float-rounding) per order F02.7",
+  "semantic": "established by F02.3 (real images, OCR string equality, financial fields); a policy failing numerical/semantic gates CANNOT enter production regardless of speed"
+ },
+ "budget_and_fallback": "priority 1: all five models covered; priority 2: high-frequency + boundary shapes double-policy; remaining buckets stay NOT_ESTABLISHED with no recommendation. Extremely expensive compiles carry explicit budget labels; no cell is silently dropped",
+ "break_even_prereg": "Break-even = (C_full - C_skip) / (L_skip - L_full) when L_skip > L_full, else NO_POSITIVE_TIME_BREAK_EVEN; lifecycle model per order F02.8 with explicit assumption grid (one-off, daily-low, mid, high-frequency production, restart-heavy, version-churn, multi-shape long docs)"
+}

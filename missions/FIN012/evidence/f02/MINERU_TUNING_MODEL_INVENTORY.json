@@ -1,0 +1,73 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_MINERU_TUNING_MODEL_INVENTORY",
+ "generated_utc_local": "2026-12-04 (+0800)",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.1",
+ "scope": "all eight MinerU 4.2.3 ONNX models + native HIP VLM lane; tuning-relevance fields per model",
+ "onnx_models_root": "IJB .runtime/mineru/models/MinerU-4_models_onnx",
+ "gpu_admission_status_source": "M02_COMPONENT_ADMISSION.json (re-run under PLATFORM_REVISION_2)",
+ "models": {
+  "ocr_det": {
+   "file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+   "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+   "gpu_admission": "ADMITTED (parity 7.4e-4, AMDGPU-node-attributed)",
+   "shape_class": "DYNAMIC HxW (det_resize min-side 960, cap 4000, /32 round)",
+   "benchmark_relevance": "high - every unique page shape = cold compile",
+   "migx_benchmarking_applicability": "APPLICABLE"
+  },
+  "ocr_rec": {
+   "file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+   "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+   "gpu_admission": "ADMITTED (parity 5.9e-6)",
+   "shape_class": "DYNAMIC width, fixed h=48 (CTC decode; upstream pads width already)",
+   "benchmark_relevance": "high - unbounded width vocabulary by design",
+   "migx_benchmarking_applicability": "APPLICABLE"
+  },
+  "seal_det": {
+   "file": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+   "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0",
+   "gpu_admission": "ADMITTED (parity 1.4e-7)",
+   "shape_class": "DYNAMIC HxW (same DetResizeForTest contract)",
+   "benchmark_relevance": "high",
+   "migx_benchmarking_applicability": "APPLICABLE"
+  },
+  "table_cls": {
+   "file": "Table/PP-LCNet_x1_0_table_cls.onnx",
+   "gpu_admission": "ADMITTED (parity 1.5e-8)",
+   "shape_class": "FIXED input (verify at session create)",
+   "benchmark_relevance": "single-shape: one-time compile only",
+   "migx_benchmarking_applicability": "APPLICABLE (single config)"
+  },
+  "table_unet": {
+   "file": "Table/unet.onnx",
+   "gpu_admission": "ADMITTED (bitwise)",
+   "shape_class": "FIXED input (verify at session create)",
+   "benchmark_relevance": "single-shape: one-time compile only",
+   "migx_benchmarking_applicability": "APPLICABLE (single config)"
+  },
+  "layout": {
+   "file": "Layout/PP-DocLayoutV2/inference.onnx",
+   "gpu_admission": "NOT_ADMITTED (MB-R04 EP access violation, upstream)",
+   "shape_class": "would-be dynamic",
+   "migx_benchmarking_applicability": "NOT_ASSESSED_GPU (no CPU results may stand in for EP tuning results)"
+  },
+  "mfr": {
+   "file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+   "gpu_admission": "NOT_ADMITTED (MB-R05 non-standard-layout, upstream)",
+   "shape_class": "would-be dynamic",
+   "migx_benchmarking_applicability": "NOT_ASSESSED_GPU"
+  },
+  "slanet": {
+   "file": "Table/slanet-plus.onnx",
+   "gpu_admission": "NOT_ADMITTED (MB-R06 PARSE_TILE dynamic shape, upstream)",
+   "shape_class": "would-be dynamic",
+   "migx_benchmarking_applicability": "NOT_ASSESSED_GPU"
+  }
+ },
+ "vlm_lane": {
+  "model": "MinerU2.5-Pro-2605-1.2B Q8_0 GGUF (MODEL_LOCK)",
+  "engine": "official llama.cpp b9892 win-hip (native HIP)",
+  "migx_benchmarking_applicability": "MIGRAPHX_BENCHMARKING_NOT_APPLICABLE (not an ORT/EP model; excluded from Full/Skip study by construction)"
+ },
+ "rule_reminder": "未通过 GPU 准入的 ONNX 模型不得用 CPU 结果冒充 AMDGPU EP 调优结果 (order F02.1)"
+}

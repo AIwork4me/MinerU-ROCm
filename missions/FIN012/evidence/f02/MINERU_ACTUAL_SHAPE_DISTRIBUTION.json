@@ -1,0 +1,34 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_MINERU_ACTUAL_SHAPE_DISTRIBUTION",
+ "generated_utc_local": "2026-12-04 (+0800)",
+ "order_ref": "missions/FIN012/MISSION_ORDER_V1_8_FINAL_OVERNIGHT.md F02.2",
+ "corpora": {
+  "synthetic_570p": {
+   "root": "IJB .runtime/fin001/dev_docs/synthetic (120 pdfs, 570 pages)",
+   "v32_unique_shapes": 3,
+   "top": [["4000x2816", 563], ["4000x2912", 5], ["2496x3456", 2]],
+   "source": "ROOT04_SHAPE_DISTRIBUTION.json (R04R-06)"
+  },
+  "frozen_71doc_roster_w04": {
+   "root": "IJB .runtime/fin001/dev_docs/synthetic/w04 (71 pdfs, 377 pages)",
+   "v32_unique_shapes": 1,
+   "top": [["4000x2816", 377]],
+   "pad_up_waste": {"g64": 0.0079, "g128": 0.0234, "g256": 0.0234},
+   "source": "F02_SHAPE_DISTRIBUTION_W04.json (this mission, pypdfium2 render + production det_resize math)"
+  },
+  "standard_format_vocabulary": {
+   "description": "22 standard-format det shapes from the prewarm inventory (real consumer-scan format vocabulary, geometry-derived)",
+   "shapes": [[960,1344],[1152,1664],[1344,960],[1376,1984],[1504,1984],[1504,2656],[1664,1152],[1664,2336],[1696,2208],[1696,2816],[1984,1376],[1984,1504],[1984,2784],[2208,1696],[2208,3392],[2336,1664],[2336,3296],[2656,1504],[2784,1984],[2816,1696],[3296,2336],[3392,2208]],
+   "source": "ROOT04_PRODUCTION_BUCKET_CONFIG.json prewarm_inventory_v1"
+  },
+  "ocr_rec_width_vocabulary": "18 buckets /128 in [384..2560] at fixed h=48 (ROOT04_PRODUCTION_BUCKET_CONFIG); true line-width distribution requires real corpus text lines - NOT_MEASURED",
+  "table_cls_unet": "fixed input sizes (session-introspected at F02.5 execution; recorded in raw results)"
+ },
+ "synthetic_corpus_bias_disclosure": "BOTH synthetic corpora are ~99% single-shape (563/570 and 377/377 pages at 4000x2816). These distributions MUST NOT be treated as real production distributions (order F02.2). No authorized real-document corpus exists tonight: OmniDocBench gate DENIED; only synthetic + frozen dev rosters are legal. Shape-diversity for the Full/Skip study therefore comes from the standard-format vocabulary + preregistered boundary/nondeterministic shapes. Real-corpus re-qualification is a standing limitation.",
+ "missing_observables": [
+  "per-crop ocr_rec widths from real pipelines (requires real corpus)",
+  "page density / crop counts per document type (parse artifacts do not persist input shapes; instrumentation of the live pipeline is F04.3 PerformanceObserver work)",
+  "MXR key -> shape mapping is EP-internal; compile counts inferred from cache-file deltas"
+ ]
+}
