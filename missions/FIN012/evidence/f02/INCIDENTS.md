@@ -13,3 +13,21 @@
   invalid raw rows + polluted cache namespaces purged; relaunch-2 for
   table_unet/ocr_rec/ocr_det/seal_det. SMOKE2 verified real compile at 48x640
   (49.3 s full-bench cold) before relaunch.
+
+## 2026-12-04 launch-2 rec-cell EP node fallback (disclosed)
+
+- Symptom: each ocr_rec cell logs `POOLING: padded input length (1) <
+  dilated kernel length (2) ... spatial axis 0` + EP_FAIL node message;
+  process exit rc!=0 (post-write), all rows/digests present, outputs finite,
+  unique_digests==1.
+- Attribution: compact rec graph's deepest pooling sees a length-1 spatial
+  axis (48 -> ... -> 1 across strides) which MIGraphX rejects; ORT executes
+  that node via its CPU fallback path. Per-node CPU fallback is DISCLOSED
+  (order: no hidden fallback); it does not affect determinism measurements;
+  latency rows for rec are therefore mixed-execution at the node level and
+  are labelled as such in the scorecard caveat.
+- T-X cross-policy diagnostic RESULT: skip-env process against the
+  C_full namespace loaded warm at ALL four det shapes (0.52-0.81 s, zero new
+  mxr) => the EP cache key does NOT encode the tuning policy. Full/Skip
+  namespace isolation remains MANDATORY (first-compile-wins semantics would
+  otherwise silently control which policy's kernels a namespace contains).
