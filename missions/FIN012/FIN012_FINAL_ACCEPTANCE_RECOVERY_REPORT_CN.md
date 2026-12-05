@@ -130,5 +130,8 @@
 - `evidence/fa06/AS06_REVIEW_PACKAGE.json`：五域统一评审包（A ODB v1.6 三轴授权—DENIED 轴与 reviewer 动作逐条列出；B ocr_rec/table_cls GPU 重准入—FA03 语义证据+门禁；C LFM3-1.7B Capability Passport—前置件与"不预设 Agent-first 节省 token"；D 正式质量/性能/稳定性标准—AS01-04 契约+锚点；E FIN-001 消费者资格—证据集+明确非主张【生产 GPU 3/8 等】）。
 - 正式 gate_use ALLOWED 后：全量 OmniDocBench v1.6（1651 页重生成+官方评分+独立复算）立即执行；SLM passport+物理执行授权后 LFM3-1.7B 五臂对照（短中长文档、真实 tokenizer、运行时 token 记账）。
 
-### AS07 专用生产稳定性战役 — 执行中（见下）
-- 1h 真实负载门（新 harness）→ 连续 24h 专用稳定性（8h 中间验核=同一运行快照；窗口内无其它 GPU 任务；真实覆盖 fresh/cached/混合长度/四档/未知 shape/worker 失败/取消语义/缓存恢复/队列背压/来源绑定验证）。
+### AS07 专用生产稳定性战役 — 链式执行中（监督器 detached）
+- **R2（1h）**：运行中段即捕获真实校准发现 — w04_invoice_dup_27（合法短文档，179 字符，身份+结构标记均真）触犯 harness 的 200 字符内容下限 → **检测逻辑正确、阈值失准**；已校准为 100 字符（红绿套件 7/7 复验）；R2 的 FAIL 即该发现的证据（ledger 保留）。
+- **R3（1h，校准后 harness）**：由 as07_supervisor.py 在 R2 终态后顺序启动（单 worker 纪律：绝不同时双门）。
+- **24h 战役（AS07-24H-R1）**：仅在 R3 PASS 后由监督器启动；每小时 SNAPSHOTS/hour_NN.json（8h 中间验核=同一未中断运行的快照，不拼接）；RESULT.json 于 +24h 定稿；窗口内无其它 GPU 任务。
+- 覆盖（按令）：fresh 解析 / 缓存读取 / 混合文档长度（71 文档名册含 16 页 crosstab）/ flash 档全路径（guard 逐推理准入 ledger）/ 未知 shape（CPU 隔离记账）/ worker 失败（恢复 A：parse-server kill）/ 取消语义（恢复 B：消费者中断 no-zombie + 产品无取消 API 缺口）/ 缓存复用 / 队列背压 / 来源绑定验证（身份 sha256 + 内容重取）。
