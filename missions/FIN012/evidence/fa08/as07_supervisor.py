@@ -40,12 +40,31 @@ def result_of(run_id):
         return None
 
 
-def wait_final(run_id, timeout_s):
+def gate_alive(run_id):
+    out = subprocess.run(
+        ["powershell", "-NoProfile", "-Command",
+         f"@(Get-CimInstance Win32_Process | Where-Object {{$_.CommandLine -like '*run-id {run_id}*'}}).Count"],
+        capture_output=True, text=True, timeout=60).stdout.strip()
+    try:
+        return int(out) > 0
+    except ValueError:
+        return False
+
+
+def wait_final(run_id, timeout_s, allow_relaunch=True):
+    """Wait for final; if the gate process dies before finalizing and a
+    relaunch budget remains, relaunch once (crash resilience)."""
     t0 = time.time()
+    gave_over = False
     while time.time() - t0 < timeout_s:
         r = result_of(run_id)
         if r and r.get("final"):
             return r
+        if not gave_over and time.time() - t0 > 600 and not gate_alive(run_id):
+            log(f"{run_id} process died before final; relaunching once")
+            launch(run_id + "b", 3600) if run_id.startswith("AS07-1H") else None
+            run_id = run_id + "b"
+            gave_over = True
         time.sleep(60)
     return None
 
@@ -63,11 +82,10 @@ def launch(run_id, duration_s):
 
 def main():
     log("supervisor start")
-    r2 = wait_final("AS07-1H-R2", 5400)
-    log(f"R2 final: {r2 and r2.get('verdict')}")
-    launch("AS07-1H-R3", 3600)
-    r3 = wait_final("AS07-1H-R3", 5400)
-    log(f"R3 final: {r3 and r3.get('verdict')}")
+    run_id = "AS07-1H-R4"
+    launch(run_id, 3600)
+    r3 = wait_final(run_id, 9000)
+    log(f"{run_id} final: {r3 and r3.get('verdict')}")
     if r3 and r3.get("verdict") == "STABILITY_GATE_PASS":
         launch("AS07-24H-R1", 86400)
         log("24h campaign launched; snapshots hourly; RESULT finalizes at +24h")

@@ -1,0 +1,26 @@
+{
+ "run_id": "AS07-1H-R3",
+ "t_s": 336,
+ "captured_local": "2026-12-06T01:57:37",
+ "service": {
+  "pid": 15764,
+  "uptime_s": 14399
+ },
+ "service_same_pid": true,
+ "gpu_mb": 4750.4,
+ "counters": {
+  "requests_accepted": 97,
+  "requests_rejected": 0,
+  "cache_hit_reads": 65,
+  "fresh_parses_completed": 32,
+  "failed_parses": 0,
+  "superseded": 0,
+  "cancelled": 0,
+  "pending_at_end": 0,
+  "content_validation_failures": 0,
+  "identity_validation_failures": 0,
+  "forced_reparse_completions": 32,
+  "timeout_awaits": 0,
+  "duplicate_submissions": 0
+ }
+}

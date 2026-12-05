@@ -224,7 +224,18 @@ class StabilityGate:
         if not ok:
             self.counters.inc("identity_validation_failures")
             return False, detail
-        content = self.client.doc_content(info["short_id"], tier)
+        try:
+            content = self.client.doc_content(info["short_id"], tier)
+        except urllib.error.HTTPError as e:
+            # transient content-endpoint race (e.g. recovery window): retry
+            # once, then record a fetch failure WITHOUT crashing the run
+            time.sleep(5)
+            try:
+                content = self.client.doc_content(info["short_id"], tier)
+            except Exception as exc:  # noqa: BLE001
+                self.counters.inc("content_validation_failures")
+                return False, {"content_fetch_error":
+                               f"HTTP {e.code}; retry {type(exc).__name__}"}
         body = content.get("content") or ""
         digest = hashlib.sha256(body.encode("utf-8", "surrogatepass")).hexdigest()
         detail["content_sha256_16"] = digest[:16]
