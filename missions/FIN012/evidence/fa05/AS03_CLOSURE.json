@@ -1,0 +1,40 @@
+{
+  "artifact": "AS03_FINANCIAL_ORACLE_EVIDENCE_CORRECTNESS",
+  "captured_local": "2026-12-05T23:10:00+08:00",
+  "typed_oracle": {
+    "module": "missions/FIN012/lib/typed_oracle.py",
+    "semantics": "Amount (Decimal, scale-normalized) / Currency (CNY-USD-EUR-GBP by symbol+word) / Unit (万元/亿元/%/件...) / Sign (paren, 负, 红冲) / Field / doc identity compared as INDEPENDENT dimensions",
+    "red_line_enforced": "cross-currency equivalence UNREACHABLE by construction (¥X vs $X -> CURRENCY_MISMATCH); currency-symbol stripping comparator retired",
+    "unit_tests": "tests/test_typed_oracle_as03.py 8/8 PASS (cross-currency, format tolerance, signs, units, bare-vs-marked, percent, strict text, non-money)"
+  },
+  "sealed_rescore": {
+    "artifact": "AS03_RESCORE.json (frozen F09 transcripts, read-only)",
+    "arms": {
+      "A": {"allocated": 320, "attempted": 144, "completed": 132, "correct": 63, "rate": 0.4773},
+      "B": {"allocated": 320, "attempted": 144, "completed": 144, "correct": 0, "rate": 0.0},
+      "C": {"allocated": 320, "attempted": 144, "completed": 144, "correct": 1, "rate": 0.0069},
+      "D": {"allocated": 320, "attempted": 144, "completed": 132, "correct": 63, "rate": 0.4773},
+      "E": {"allocated": 320, "attempted": 144, "completed": 132, "correct": 63, "rate": 0.4773}
+    },
+    "abstention_A": {"valid": 25, "invalid": 26},
+    "field_verdicts": {"EXACT": 573, "FORMAT_EQ": 75, "TEXT_MISMATCH": 326, "VALUE_MISMATCH": 25, "MISSING": 78},
+    "dimension_mismatch_count": 0,
+    "vs_historical": "FA05 tolerant A/D/E 48.48% (64/132) -> typed 47.73% (63/132): one task's gain rescinded by dimension-strict comparison; historical 11.21% / 9.09% / 48.48% and denominators preserved verbatim in-artifact"
+  },
+  "computed_answer_audit_44": {
+    "result": "ALL 25 tasks (44 field-rows in FA05 row counting) with verbatim-missing canonical values are computed-by-design: F5_reconcile x12 (oracle_rule reconcile_decimal_eq2 - 2dp equality verdicts) + F6_adversarial x13 (conflict_detect - same-inv_no-different-totals verdicts). ZERO real index-missing rows; ZERO extractor defects in this class.",
+    "note": "index-missing was a row-count of canonical values absent VERBATIM; the oracle rules for these families REQUIRE computation (sum/compare), so verbatim absence is by design"
+  },
+  "l2_l3_source_verification": {
+    "sealed": {"checked_fields": 999, "present_in_doc": 736, "present_on_claimed_page": 736, "page_unverified": 0, "not_found_in_doc": 263},
+    "rerun": {"checked_fields": 924, "present_in_doc": 708, "present_on_claimed_page": 708, "page_unverified": 0, "not_found_in_doc": 216},
+    "note": "every value found in its document also sits on the roster-claimed page (locator validity); not-found values are the computed-by-design classes plus arm B/C non-emission"
+  },
+  "leak_free_rerun": {
+    "command": "f09_layer1_rerun.py --out-dir evidence/FIN001/FIN012_FULL/AS03_LAYER1_RERUN (script extended with --out-dir; sealed F09 dir untouched)",
+    "rows": "720 (144 dev-attemptable tasks x 5 arms)",
+    "typed_result": "AS03_RERUN_TYPED.json - A/D/E 63/132 = 0.4773 (identical to sealed), B 0/144 (identical), C 1/104 completed-variance",
+    "confirm_set_rule": "confirm-split (118) tasks remain not_run (docs outside the parsed dev index); dev results are NOT reported as confirmation scores"
+  },
+  "verdict": "AS03_CLOSED_TYPED_ORACLE_REScore_AUDIT_SOURCEVERIFIED_RERUN"
+}

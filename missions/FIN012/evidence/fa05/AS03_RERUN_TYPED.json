@@ -1,0 +1,476 @@
+{
+ "artifact": "AS03_TYPED_RESCORE",
+ "started_local": "2026-12-05T22:15:19",
+ "historical_rates_preserved": {
+  "v1.8_strict": 0.1121,
+  "fa05_strict_ADE": 0.0909,
+  "fa05_tolerant_ADE": 0.4848,
+  "denominators": "v1.8: dev-split completed rows; FA05: 132 completed per arm"
+ },
+ "arm": {
+  "A": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "correct": 63,
+   "wrong": 18,
+   "abstention_valid": 25,
+   "abstention_invalid": 26,
+   "not_run": 176,
+   "rate_correct_over_completed": 0.4773
+  },
+  "B": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 144,
+   "correct": 0,
+   "wrong": 58,
+   "abstention_valid": 37,
+   "abstention_invalid": 49,
+   "not_run": 176,
+   "rate_correct_over_completed": 0.0
+  },
+  "C": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 104,
+   "correct": 1,
+   "wrong": 37,
+   "abstention_valid": 25,
+   "abstention_invalid": 41,
+   "not_run": 176,
+   "rate_correct_over_completed": 0.0096
+  },
+  "D": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "correct": 63,
+   "wrong": 18,
+   "abstention_valid": 25,
+   "abstention_invalid": 26,
+   "not_run": 176,
+   "rate_correct_over_completed": 0.4773
+  },
+  "E": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "correct": 63,
+   "wrong": 18,
+   "abstention_valid": 25,
+   "abstention_invalid": 26,
+   "not_run": 176,
+   "rate_correct_over_completed": 0.4773
+  }
+ },
+ "audit_44": {
+  "row_count": 25,
+  "rows": [
+   {
+    "task_id": "T0223",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_0",
+     "recon_amount_b_0"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0224",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_1",
+     "recon_amount_b_1"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0225",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_2",
+     "recon_amount_b_2"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0226",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_3",
+     "recon_amount_b_3"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0247",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_0",
+     "recon_amount_b_0"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0248",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_1",
+     "recon_amount_b_1"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0249",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_2",
+     "recon_amount_b_2"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0250",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_3",
+     "recon_amount_b_3"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0251",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_0",
+     "recon_amount_b_0"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0252",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_1",
+     "recon_amount_b_1"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0253",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_2",
+     "recon_amount_b_2"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0254",
+    "family": "F5_reconcile",
+    "split": "dev",
+    "oracle_rule": "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT",
+    "missing_fields": [
+     "recon_amount_a_3",
+     "recon_amount_b_3"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0295",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0296",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0297",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0298",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0299",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0300",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0301",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0302",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0303",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0304",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0305",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0306",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   },
+   {
+    "task_id": "T0307",
+    "family": "F6_adversarial",
+    "split": "confirm",
+    "oracle_rule": "conflict_detect: same inv_no different totals",
+    "missing_fields": [
+     "total_duplicate"
+    ],
+    "classification": "computed_by_design"
+   }
+  ],
+  "summary": {
+   "computed_by_design": 25
+  },
+  "by_rule": {
+   "reconcile_decimal_eq2: amounts equal at 2dp -> CONSISTENT else CONFLICT": 12,
+   "conflict_detect: same inv_no different totals": 13
+  }
+ },
+ "source_verification": {
+  "checked_fields": 924,
+  "present_in_doc": 708,
+  "present_on_claimed_page": 708,
+  "page_unverified": 0,
+  "not_found_in_doc": 216
+ },
+ "meter_totals": {
+  "A": {
+   "input_tokens": 65492,
+   "search": 0,
+   "read": 0,
+   "recover": 0,
+   "tool_calls": 0
+  },
+  "B": {
+   "input_tokens": 60153,
+   "search": 194,
+   "read": 0,
+   "recover": 0,
+   "tool_calls": 194
+  },
+  "C": {
+   "input_tokens": 36514,
+   "search": 90,
+   "read": 90,
+   "recover": 0,
+   "tool_calls": 180
+  },
+  "D": {
+   "input_tokens": 66562,
+   "search": 371,
+   "read": 161,
+   "recover": 68,
+   "tool_calls": 600
+  },
+  "E": {
+   "input_tokens": 68074,
+   "search": 573,
+   "read": 164,
+   "recover": 68,
+   "tool_calls": 805
+  }
+ },
+ "field_verdicts": {
+  "A|EXACT": 180,
+  "A|FORMAT_EQ": 25,
+  "A|TEXT_MISMATCH": 18,
+  "B|EXACT": 14,
+  "B|TEXT_MISMATCH": 126,
+  "B|MISSING": 29,
+  "B|VALUE_MISMATCH": 25,
+  "C|TEXT_MISMATCH": 69,
+  "C|EXACT": 21,
+  "D|EXACT": 180,
+  "D|FORMAT_EQ": 25,
+  "D|TEXT_MISMATCH": 18,
+  "E|EXACT": 180,
+  "E|FORMAT_EQ": 25,
+  "E|TEXT_MISMATCH": 18
+ },
+ "content_fetch": {
+  "w04_bankflow_01": "ok",
+  "w04_bankflow_02": "ok",
+  "w04_bankflow_03": "ok",
+  "w04_bankflow_04": "no_parse_index",
+  "w04_bankflow_05": "no_parse_index",
+  "w04_bankflow_06": "no_parse_index",
+  "w04_bankflow_07": "no_parse_index",
+  "w04_bankflow_08": "no_parse_index",
+  "w04_contract_01": "ok",
+  "w04_contract_02": "no_parse_index",
+  "w04_contract_03": "no_parse_index",
+  "w04_contract_04": "no_parse_index",
+  "w04_contract_05": "no_parse_index",
+  "w04_contract_06": "no_parse_index",
+  "w04_contract_07": "ok",
+  "w04_contract_08": "ok",
+  "w04_contract_09": "no_parse_index",
+  "w04_contract_10": "no_parse_index",
+  "w04_contract_11": "no_parse_index",
+  "w04_contract_12": "no_parse_index",
+  "w04_contract_13": "no_parse_index",
+  "w04_crosstab_01": "ok",
+  "w04_crosstab_02": "no_parse_index",
+  "w04_crosstab_03": "no_parse_index",
+  "w04_crosstab_04": "no_parse_index",
+  "w04_crosstab_05": "no_parse_index",
+  "w04_crosstab_06": "no_parse_index",
+  "w04_crosstab_07": "no_parse_index",
+  "w04_crosstab_08": "no_parse_index",
+  "w04_crosstab_09": "no_parse_index",
+  "w04_crosstab_10": "no_parse_index",
+  "w04_invoice_01": "ok",
+  "w04_invoice_02": "ok",
+  "w04_invoice_03": "ok",
+  "w04_invoice_04": "ok",
+  "w04_invoice_05": "ok",
+  "w04_invoice_06": "ok",
+  "w04_invoice_07": "ok",
+  "w04_invoice_08": "ok",
+  "w04_invoice_09": "ok",
+  "w04_invoice_10": "ok",
+  "w04_invoice_11": "ok",
+  "w04_invoice_12": "ok",
+  "w04_invoice_13": "ok",
+  "w04_invoice_14": "ok",
+  "w04_invoice_15": "ok",
+  "w04_invoice_16": "ok",
+  "w04_invoice_17": "ok",
+  "w04_invoice_18": "ok",
+  "w04_invoice_19": "ok",
+  "w04_invoice_20": "ok",
+  "w04_invoice_21": "ok",
+  "w04_invoice_22": "ok",
+  "w04_invoice_23": "ok",
+  "w04_invoice_24": "ok",
+  "w04_invoice_25": "ok",
+  "w04_invoice_26": "ok",
+  "w04_statement_01": "no_parse_index",
+  "w04_statement_02": "no_parse_index",
+  "w04_statement_03": "no_parse_index",
+  "w04_statement_04": "ok",
+  "w04_statement_05": "ok",
+  "w04_statement_06": "ok",
+  "w04_statement_07": "ok",
+  "w04_statement_08": "no_parse_index",
+  "w04_statement_09": "no_parse_index",
+  "w04_statement_10": "no_parse_index",
+  "w04_statement_11": "no_parse_index",
+  "w04_statement_12": "ok",
+  "w04_statement_13": "ok"
+ },
+ "verdict": "AS03_RESCORED",
+ "captured_local": "2026-12-05T22:15:19"
+}
