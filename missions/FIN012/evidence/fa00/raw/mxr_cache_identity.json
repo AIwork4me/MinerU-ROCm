@@ -1,0 +1,159 @@
+{
+ "cache_dir": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\migx_cache",
+ "file_count": 30,
+ "total_bytes": 1420133673,
+ "total_mb": 1354.3,
+ "dir_manifest_sha256": "84af5231924a537cc52afe983579526a4d8cb62b72b9ffecf43664cfe297a0a5",
+ "files": [
+  {
+   "rel": "21200-97aaa5ea1f7408a4-9880cf1608079e0d-32-0-3d6e90c3374893c8.mxr",
+   "bytes": 30912620,
+   "sha256_16": "887c784d36f97c35"
+  },
+  {
+   "rel": "21200-97aaa5ea1f7408a4-9880cf1608079e0d-32-0-d3fcadcff3f1fad8.mxr",
+   "bytes": 25704939,
+   "sha256_16": "4e5568f0172d1fba"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-10ab1a1772d3c004.mxr",
+   "bytes": 92651160,
+   "sha256_16": "a8590c3d4537043a"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-21761a718a9e460b.mxr",
+   "bytes": 49010295,
+   "sha256_16": "8a8edb692acda17a"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-3a4db02c502cf9a6.mxr",
+   "bytes": 81539866,
+   "sha256_16": "66d695e54f746ea0"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-62119124d6c15c84.mxr",
+   "bytes": 96601364,
+   "sha256_16": "75652df97d3c3c91"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-749e43704219d501.mxr",
+   "bytes": 106893039,
+   "sha256_16": "549c4585b10cd24d"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-7c9fcb703afd6a2e.mxr",
+   "bytes": 53012948,
+   "sha256_16": "ad8465512c9f357b"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-95bdf709a1171376.mxr",
+   "bytes": 106838110,
+   "sha256_16": "d561bf557099bcd5"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-968e656de3680056.mxr",
+   "bytes": 75290854,
+   "sha256_16": "8bab6573b59b71c9"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-b08fe78738790930.mxr",
+   "bytes": 100585652,
+   "sha256_16": "4d88d21627a55bb4"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-b7fe73e69527f41e.mxr",
+   "bytes": 140696108,
+   "sha256_16": "8399d00c1f44931f"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-dbfd518f9312ebf6.mxr",
+   "bytes": 73048462,
+   "sha256_16": "178f399b421f528f"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-f391d478b7d8033b.mxr",
+   "bytes": 56141066,
+   "sha256_16": "d50a8f25c3e3dbcf"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-f8888339777fc59.mxr",
+   "bytes": 123828407,
+   "sha256_16": "b34e4461b28c2062"
+  },
+  {
+   "rel": "21200-a97bcacc0af09251-9880cf1608079e0d-32-0-ff1b5ef6be05baf5.mxr",
+   "bytes": 116384542,
+   "sha256_16": "8b25c39467a65c64"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-10ab1a1772d3c004.mxr",
+   "bytes": 6574828,
+   "sha256_16": "1f78f01ff22203de"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-21761a718a9e460b.mxr",
+   "bytes": 4655629,
+   "sha256_16": "37e952267e9d4509"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-3a4db02c502cf9a6.mxr",
+   "bytes": 6056025,
+   "sha256_16": "1a7d5fefba1222cf"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-62119124d6c15c84.mxr",
+   "bytes": 6749649,
+   "sha256_16": "fd93241e1e5d0790"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-749e43704219d501.mxr",
+   "bytes": 7203420,
+   "sha256_16": "f9023dd777af031a"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-7c9fcb703afd6a2e.mxr",
+   "bytes": 4845605,
+   "sha256_16": "68354eb1315a1b2a"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-95bdf709a1171376.mxr",
+   "bytes": 7208639,
+   "sha256_16": "f55451f36b312ab5"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-968e656de3680056.mxr",
+   "bytes": 5800431,
+   "sha256_16": "ef95f92f3488abf0"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-b08fe78738790930.mxr",
+   "bytes": 6958280,
+   "sha256_16": "6defe5de25e9a4c8"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-b7fe73e69527f41e.mxr",
+   "bytes": 8731589,
+   "sha256_16": "fc4ae10a08cf567d"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-dbfd518f9312ebf6.mxr",
+   "bytes": 5645239,
+   "sha256_16": "0d5920707575d791"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-f391d478b7d8033b.mxr",
+   "bytes": 4946678,
+   "sha256_16": "06c488cf502d10c6"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-f8888339777fc59.mxr",
+   "bytes": 7971031,
+   "sha256_16": "e45694a99d6c0e74"
+  },
+  {
+   "rel": "21200-de254daaa0b80dfc-9880cf1608079e0d-32-0-ff1b5ef6be05baf5.mxr",
+   "bytes": 7647198,
+   "sha256_16": "63586dc1a49c7c3c"
+  }
+ ]
+}

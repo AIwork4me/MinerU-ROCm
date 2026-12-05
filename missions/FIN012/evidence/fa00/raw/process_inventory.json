@@ -1,0 +1,408 @@
+﻿[
+    {
+        "ProcessId":  14896,
+        "ParentProcessId":  2004,
+        "Name":  "SearchHost.exe",
+        "CreationDate":  "\/Date(1796339530478)\/",
+        "Cmd":  "\"C:\\WINDOWS\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe\" -ServerName:CortanaUI.AppXstmwaab17q5s3y22tp6apqz7a45vwv65.mca"
+    },
+    {
+        "ProcessId":  11852,
+        "ParentProcessId":  2004,
+        "Name":  "StartMenuExperienceHost.exe",
+        "CreationDate":  "\/Date(1796339530480)\/",
+        "Cmd":  "\"C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe\" -ServerName:FullTrustApp.AppXykjsye98af63ez2annt9djke8trg8stn.mca"
+    },
+    {
+        "ProcessId":  19744,
+        "ParentProcessId":  2004,
+        "Name":  "WidgetBoard.exe",
+        "CreationDate":  "\/Date(1796339530524)\/",
+        "Cmd":  "\"C:\\Program Files\\WindowsApps\\MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy\\WidgetBoard.exe\" -RegisterProcessAsComServer -ServerName:Microsoft.Windows.WidgetBoardServer"
+    },
+    {
+        "ProcessId":  20496,
+        "ParentProcessId":  2004,
+        "Name":  "WidgetService.exe",
+        "CreationDate":  "\/Date(1796339530720)\/",
+        "Cmd":  "\"C:\\Program Files\\WindowsApps\\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\\WidgetService\\WidgetService.exe\" -RegisterProcessAsComServer -Embedding"
+    },
+    {
+        "ProcessId":  3968,
+        "ParentProcessId":  14896,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339530933)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=SearchHost.exe --webview-exe-version=2609.12000.100.0 --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\" --noerrdialogs --disable-features=msSmartScreenProtection --edge-webview-enable-mojo-ipcz --enable-features=msEdgeFluentOverlayScrollbar --user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26300.9974) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26300 IsWebView2/True (WebView2Version 158.0.4370.45)\" --lang=zh-Hans-CN --mojo-named-platform-channel-pipe=14896.8776.11253818520323764345 /pfhostedapp:79efec7308532907f94234f369473759a0c79053"
+    },
+    {
+        "ProcessId":  24824,
+        "ParentProcessId":  3968,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339530972)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView /prefetch:4 /pfhostedapp:79efec7308532907f94234f369473759a0c79053 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=308,65568 --database=C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=158.0.4370.45 --initial-client-data=0x188,0x18c,0x190,0x184,0x198,0x7ffda5284650,0x7ffda5284660,0x7ffda5284670"
+    },
+    {
+        "ProcessId":  23300,
+        "ParentProcessId":  3968,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339531267)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26300.9974) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26300 IsWebView2/True (WebView2Version 158.0.4370.45)\" --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\" --webview-exe-name=SearchHost.exe --webview-exe-version=2609.12000.100.0 --embedded-browser-webview=1 --startup-read-main-dll --metrics-shmem-handle=2264,i,6924619000719906960,15812086563236736359,524288 --field-trial-handle=2104,i,10750443451630485430,4842052367952827797,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection --variations-seed-version --pseudonymization-salt-handle=2124,i,10890811411141674908,17677083585616174217,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2440 /prefetch:11 /pfhostedapp:79efec7308532907f94234f369473759a0c79053"
+    },
+    {
+        "ProcessId":  25160,
+        "ParentProcessId":  3968,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339531268)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26300.9974) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26300 IsWebView2/True (WebView2Version 158.0.4370.45)\" --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\" --webview-exe-name=SearchHost.exe --webview-exe-version=2609.12000.100.0 --embedded-browser-webview=1 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1924,i,15267669804725138440,15972573699963702442,262144 --field-trial-handle=2104,i,10750443451630485430,4842052367952827797,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection --variations-seed-version --pseudonymization-salt-handle=2124,i,10890811411141674908,17677083585616174217,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2096 /prefetch:2 /pfhostedapp:79efec7308532907f94234f369473759a0c79053"
+    },
+    {
+        "ProcessId":  19484,
+        "ParentProcessId":  3968,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339531297)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26300.9974) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26300 IsWebView2/True (WebView2Version 158.0.4370.45)\" --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\" --webview-exe-name=SearchHost.exe --webview-exe-version=2609.12000.100.0 --embedded-browser-webview=1 --startup-read-main-dll --metrics-shmem-handle=2680,i,11836370512930679379,14114605873943067697,524288 --field-trial-handle=2104,i,10750443451630485430,4842052367952827797,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection --variations-seed-version --pseudonymization-salt-handle=2124,i,10890811411141674908,17677083585616174217,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2484 /prefetch:13 /pfhostedapp:79efec7308532907f94234f369473759a0c79053"
+    },
+    {
+        "ProcessId":  21720,
+        "ParentProcessId":  3968,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339531351)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26300.9974) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26300 IsWebView2/True (WebView2Version 158.0.4370.45)\" --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\LocalState\\EBWebView\" --webview-exe-name=SearchHost.exe --webview-exe-version=2609.12000.100.0 --embedded-browser-webview=1 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=63770873695 --metrics-shmem-handle=3756,i,17660122794950311532,11851203412933689303,1048576 --field-trial-handle=2104,i,10750443451630485430,4842052367952827797,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection --variations-seed-version --pseudonymization-salt-handle=2124,i,10890811411141674908,17677083585616174217,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3772 /pfhostedapp:79efec7308532907f94234f369473759a0c79053 /prefetch:1"
+    },
+    {
+        "ProcessId":  11168,
+        "ParentProcessId":  2004,
+        "Name":  "TextInputHost.exe",
+        "CreationDate":  "\/Date(1796339535768)\/",
+        "Cmd":  "\"C:\\WINDOWS\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe\" -ServerName:InputApp.AppXk0k6mrh4r2q0ct33a9wgbez0x7v9cz5y.mca"
+    },
+    {
+        "ProcessId":  13748,
+        "ParentProcessId":  12664,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339535977)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" "
+    },
+    {
+        "ProcessId":  7172,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339536981)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe --type=crashpad-handler --user-data-dir=C:\\Users\\Rocm\\AppData\\Roaming\\ZCode /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\\Users\\Rocm\\.zcode\\v2\\crash\\live --annotation=_productName=ZCode --annotation=_version=4.1.2 --annotation=plat=Win64 --annotation=prod=Electron --annotation=ver=44.7.0 --initial-client-data=0x628,0x624,0x630,0x470,0x634,0x7ff612157898,0x7ff6121578a8,0x7ff6121578b8"
+    },
+    {
+        "ProcessId":  9888,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339537055)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2016 /prefetch:2"
+    },
+    {
+        "ProcessId":  3508,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339537069)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2304 /prefetch:11"
+    },
+    {
+        "ProcessId":  11280,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339537193)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=node.mojom.NodeService --lang=zh-CN --service-sandbox-type=none --no-warnings --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3756 /prefetch:14"
+    },
+    {
+        "ProcessId":  10324,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339537809)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=renderer --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --app-user-model-id=dev.zcode.app --app-path=\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\app.asar\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=63777329642 --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=2700 --device-id=5c51a05a-8719-4e06-b456-97f1be057063 /prefetch:1"
+    },
+    {
+        "ProcessId":  13416,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339538322)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=node.mojom.NodeService --lang=zh-CN --service-sandbox-type=none --no-warnings --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=2696 /prefetch:14"
+    },
+    {
+        "ProcessId":  17420,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339542239)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=node.mojom.NodeService --lang=zh-CN --service-sandbox-type=none --no-warnings --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708993808206286 --mojo-platform-channel-handle=2728 /prefetch:14"
+    },
+    {
+        "ProcessId":  17440,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339542248)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=node.mojom.NodeService --lang=zh-CN --service-sandbox-type=none --no-warnings --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708994745248135 --mojo-platform-channel-handle=4788 /prefetch:14"
+    },
+    {
+        "ProcessId":  23860,
+        "ParentProcessId":  13416,
+        "Name":  "zcode-runtime-host.exe",
+        "CreationDate":  "\/Date(1796339543287)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\tools\\runtime-host\\zcode-runtime-host.exe \\\\.\\pipe\\zcode-runtime-2f4cc851-818b-4d8b-8c06-376a9c9e8502 13416 Local\\zcode-runtime-47711149-62bd-487d-9589-4d4884ffb7ec C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs app-server --stdio --surface desktop"
+    },
+    {
+        "ProcessId":  23272,
+        "ParentProcessId":  13416,
+        "Name":  "zcode-runtime-host.exe",
+        "CreationDate":  "\/Date(1796339543292)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\tools\\runtime-host\\zcode-runtime-host.exe \\\\.\\pipe\\zcode-runtime-dd104bee-d55b-4a35-ab6c-5de7468a626e 13416 Local\\zcode-runtime-091e7cf5-8515-4fb0-9c8d-3f603bc3bdf8 C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs app-server --stdio --surface desktop"
+    },
+    {
+        "ProcessId":  12388,
+        "ParentProcessId":  23860,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339543307)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" \"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs\" \"app-server\" \"--stdio\" \"--surface\" \"desktop\""
+    },
+    {
+        "ProcessId":  21748,
+        "ParentProcessId":  23272,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339543311)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" \"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs\" \"app-server\" \"--stdio\" \"--surface\" \"desktop\""
+    },
+    {
+        "ProcessId":  9716,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339545512)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\documents\\0.2.10/dist/server.mjs"
+    },
+    {
+        "ProcessId":  15892,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339545520)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\presentations\\0.2.10/dist/server.mjs"
+    },
+    {
+        "ProcessId":  8404,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339545661)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\node-repl-host\\0.7.2\\dist\\mcp\\server.js"
+    },
+    {
+        "ProcessId":  3792,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339545669)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\spreadsheets\\0.2.10/dist/server.mjs"
+    },
+    {
+        "ProcessId":  16108,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796339545907)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\pdf\\0.2.11/dist/server.mjs"
+    },
+    {
+        "ProcessId":  4680,
+        "ParentProcessId":  12664,
+        "Name":  "OneDrive.exe",
+        "CreationDate":  "\/Date(1796339564884)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background"
+    },
+    {
+        "ProcessId":  2508,
+        "ParentProcessId":  12248,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567699)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=12248.3928.8748466594746008838 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437"
+    },
+    {
+        "ProcessId":  25060,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567714)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView /prefetch:4 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=320,65568 --database=C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=158.0.4370.45 --initial-client-data=0x184,0x188,0x18c,0x160,0x194,0x7ffda5284650,0x7ffda5284660,0x7ffda5284670"
+    },
+    {
+        "ProcessId":  15192,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567790)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1928,i,2424108157638223494,6291203576669371069,262144 --field-trial-handle=2096,i,11354259680516649525,11532088032133032081,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,800252236394374283,4927965870535483259,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2092 /prefetch:2 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437"
+    },
+    {
+        "ProcessId":  7120,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567792)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2296,i,17881283796436535532,18413034274809447370,524288 --field-trial-handle=2096,i,11354259680516649525,11532088032133032081,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,800252236394374283,4927965870535483259,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2292 /prefetch:11 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437"
+    },
+    {
+        "ProcessId":  18700,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567811)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2684,i,2476964158095018014,12898588292682528907,524288 --field-trial-handle=2096,i,11354259680516649525,11532088032133032081,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,800252236394374283,4927965870535483259,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2704 /prefetch:13 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437"
+    },
+    {
+        "ProcessId":  11520,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567845)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=63807369310 --metrics-shmem-handle=3988,i,10638251020573095856,13736788330861955018,1048576 --field-trial-handle=2096,i,11354259680516649525,11532088032133032081,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,800252236394374283,4927965870535483259,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4000 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437 /prefetch:1"
+    },
+    {
+        "ProcessId":  5976,
+        "ParentProcessId":  2508,
+        "Name":  "msedgewebview2.exe",
+        "CreationDate":  "\/Date(1796339567857)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\" --webview-exe-name=GameViewer.exe --webview-exe-version=4.48.4.6020 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --skip-read-main-dll --launch-time-ticks=63807381539 --metrics-shmem-handle=4352,i,11274978975170324399,5124448957739142917,1048576 --field-trial-handle=2096,i,11354259680516649525,11532088032133032081,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,800252236394374283,4927965870535483259,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=4140 /pfhostedapp:b7e8cfb08cb9c1ff5eb395e2b1e4e89389b1f437 /prefetch:1"
+    },
+    {
+        "ProcessId":  21512,
+        "ParentProcessId":  23204,
+        "Name":  "copilotapp.exe",
+        "CreationDate":  "\/Date(1796339569385)\/",
+        "Cmd":  "\"C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe\" --type=crashpad-handler \"--user-data-dir=C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\Copilot\\User Data\" /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=656,65568 \"--database=C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\Copilot\\User Data\\Crashpad\" --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe\" --annotation=plat=Win64 --annotation=prod=Copilot --annotation=ver=158.0.4370.45 --initial-client-data=0x18c,0x298,0x29c,0x188,0x2a4,0x7ffda5284650,0x7ffda5284660,0x7ffda5284670"
+    },
+    {
+        "ProcessId":  24640,
+        "ParentProcessId":  2004,
+        "Name":  "ShellExperienceHost.exe",
+        "CreationDate":  "\/Date(1796339867270)\/",
+        "Cmd":  "\"C:\\WINDOWS\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe\" -ServerName:App.AppXtk181tbxbce2qsex02s8tw7hfxa9xb3t.mca"
+    },
+    {
+        "ProcessId":  14396,
+        "ParentProcessId":  13748,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796342083516)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\Rocm\\AppData\\Roaming\\ZCode\" --standard-schemes=zcode-media,zcode-sandbox,zcode-html --secure-schemes=zcode-media,zcode-sandbox,zcode-html --cors-schemes=zcode-html --fetch-schemes=zcode-sandbox,zcode-html --streaming-schemes=zcode-media --field-trial-handle=2028,i,779643462276569963,10885273035672217435,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2040,i,13626641335705370272,4817561344030572662,4 --trace-process-track-uuid=3190708997556373682 --mojo-platform-channel-handle=5172 /prefetch:12"
+    },
+    {
+        "ProcessId":  13924,
+        "ParentProcessId":  22608,
+        "Name":  "OneDrive.Sync.Service.exe",
+        "CreationDate":  "\/Date(1796362645766)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\OneDrive\\26.213.1101.0009\\OneDrive.Sync.Service.exe\" /silentConfig"
+    },
+    {
+        "ProcessId":  10820,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796391420508)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\zcode-site\\0.5.1/dist/server.mjs"
+    },
+    {
+        "ProcessId":  15216,
+        "ParentProcessId":  12388,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796396912646)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796391476129-ma5wyb.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_b29be87c-7cc0-4147-862d-53cffac66d78/embedded-search-startup-d7d447f8e5247255.sh\ncd \\\"C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\\" \u0026\u0026 until python -c \\\"\nimport json,sys\ntry:\n    d = json.load(open(\u0027evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/R04R09_PP.json\u0027, encoding=\u0027utf-8\u0027))\n    sys.exit(0 if d.get(\u0027doc_set\u0027) == \u0027all71\u0027 else 1)\nexcept Exception:\n    sys.exit(1)\n\\\" 2\u003e/dev/null; do sleep 120; done; echo \\\"all71 PP done $(date -Is)\\\"; sleep 20; cd ../MinerU-ROCm \u0026\u0026 \\\"C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\mineru\\venv\\Scripts\\python.exe\\\" -I scripts/r04r/f02_bucket_parity.py 2\u003e\u00261 | tail -25\""
+    },
+    {
+        "ProcessId":  8752,
+        "ParentProcessId":  15216,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796396912671)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796391476129-ma5wyb.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_b29be87c-7cc0-4147-862d-53cffac66d78/embedded-search-startup-d7d447f8e5247255.sh\ncd \\\"C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\\" \u0026\u0026 until python -c \\\"\nimport json,sys\ntry:\n    d = json.load(open(\u0027evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/R04R09_PP.json\u0027, encoding=\u0027utf-8\u0027))\n    sys.exit(0 if d.get(\u0027doc_set\u0027) == \u0027all71\u0027 else 1)\nexcept Exception:\n    sys.exit(1)\n\\\" 2\u003e/dev/null; do sleep 120; done; echo \\\"all71 PP done $(date -Is)\\\"; sleep 20; cd ../MinerU-ROCm \u0026\u0026 \\\"C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\mineru\\venv\\Scripts\\python.exe\\\" -I scripts/r04r/f02_bucket_parity.py 2\u003e\u00261 | tail -25\""
+    },
+    {
+        "ProcessId":  2188,
+        "ParentProcessId":  12388,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796400748327)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796391476129-ma5wyb.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_b29be87c-7cc0-4147-862d-53cffac66d78/embedded-search-startup-d7d447f8e5247255.sh\nuntil python -c \\\"\nimport json,sys\ntry:\n    d = json.load(open(\u0027C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/R04R09_PP.json\u0027, encoding=\u0027utf-8\u0027))\n    sys.exit(0 if d.get(\u0027doc_set\u0027) == \u0027all71\u0027 else 1)\nexcept Exception:\n    sys.exit(1)\n\\\" 2\u003e/dev/null; do sleep 180; done; echo \\\"all71 done $(date -Is)\\\"\""
+    },
+    {
+        "ProcessId":  16092,
+        "ParentProcessId":  2188,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796400748350)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796391476129-ma5wyb.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_b29be87c-7cc0-4147-862d-53cffac66d78/embedded-search-startup-d7d447f8e5247255.sh\nuntil python -c \\\"\nimport json,sys\ntry:\n    d = json.load(open(\u0027C:/Users/Rocm/Desktop/Job/Inclusive-JobBot/evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/R04R09_PP.json\u0027, encoding=\u0027utf-8\u0027))\n    sys.exit(0 if d.get(\u0027doc_set\u0027) == \u0027all71\u0027 else 1)\nexcept Exception:\n    sys.exit(1)\n\\\" 2\u003e/dev/null; do sleep 180; done; echo \\\"all71 done $(date -Is)\\\"\""
+    },
+    {
+        "ProcessId":  14276,
+        "ParentProcessId":  14176,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412378080)\/",
+        "Cmd":  "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\mineru\\venv\\Scripts\\python.exe -m mineru.doclib.app"
+    },
+    {
+        "ProcessId":  18276,
+        "ParentProcessId":  14276,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412378087)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m mineru.doclib.app"
+    },
+    {
+        "ProcessId":  7228,
+        "ParentProcessId":  18276,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412381577)\/",
+        "Cmd":  "C:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\.runtime\\mineru\\venv\\Scripts\\python.exe -m mineru.parser.api_server --tier standard --host 127.0.0.1 --port 16580 --preload-models --log-level warning"
+    },
+    {
+        "ProcessId":  23832,
+        "ParentProcessId":  7228,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412381584)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m mineru.parser.api_server --tier standard --host 127.0.0.1 --port 16580 --preload-models --log-level warning"
+    },
+    {
+        "ProcessId":  20548,
+        "ParentProcessId":  18276,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412409787)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"-c\" \"from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=18276, pipe_handle=2404)\" \"--multiprocessing-fork\""
+    },
+    {
+        "ProcessId":  12528,
+        "ParentProcessId":  18276,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796412409792)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"-c\" \"from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=18276, pipe_handle=2420)\" \"--multiprocessing-fork\""
+    },
+    {
+        "ProcessId":  18568,
+        "ParentProcessId":  23832,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1796413037336)\/",
+        "Cmd":  "\"C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"-c\" \"from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=23832, pipe_handle=2996)\" \"--multiprocessing-fork\""
+    },
+    {
+        "ProcessId":  4584,
+        "ParentProcessId":  12388,
+        "Name":  "ZCode.exe",
+        "CreationDate":  "\/Date(1796428185153)\/",
+        "Cmd":  "C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\ZCode.exe C:\\Users\\Rocm\\AppData\\Local\\Programs\\ZCode\\resources\\glm\\zcode.cjs __zcode-plugin-host C:\\Users\\Rocm\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\zcode-site\\0.5.1/dist/server.mjs"
+    },
+    {
+        "ProcessId":  10428,
+        "ParentProcessId":  12388,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796428380552)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796428194182-42t41t.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_a7d86b6a-e756-47ee-8950-74816049cc63/embedded-search-startup-d7d447f8e5247255.sh\ncat \u003e \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\" \u003c\u003c\u0027EOF\u0027\n$ErrorActionPreference = \\\"SilentlyContinue\\\"\n$out = \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\raw\\\"\n\n# 1. Process inventory with command lines (GPU-relevant)\n$procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \u0027minieru|mineru|doclib|llama|hip|rocm|onnx|migraph|f09|server\u0027 -or $_.Name -match \u0027python|llama\u0027 } |\n  Select-Object ProcessId,ParentProcessId,Name,CreationDate,@{n=\u0027Cmd\u0027;e={$_.CommandLine}}\n$procs | ConvertTo-Json -Depth 3 | Out-File \\\"$out\\process_inventory.json\\\" -Encoding utf8\n\n# 2. GPU engine + memory performance counters (per-adapter VRAM via GPU adapter memory)\nGet-Counter \u0027\\GPU Process Memory(*)\\Total Committed\u0027 -SampleInterval 1 -MaxSamples 1 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 100MB } |\n  Select-Object InstanceName, @{n=\u0027CommittedMB\u0027;e={[math]::Round($_.CookedValue/1MB,1)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_mem_counters.json\\\" -Encoding utf8\n\n# 3. GPU utilization counters (engine groups)\nGet-Counter \u0027\\GPU Engine(*)\\Utilization Percentage\u0027 -SampleInterval 1 -MaxSamples 3 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 1 } |\n  Select-Object InstanceName, @{n=\u0027UtilPct\u0027;e={[math]::Round($_.CookedValue,2)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_util_counters.json\\\" -Encoding utf8\n\n# 4. dxdiag full telemetry snapshot\ndxdiag /t \\\"$out\\dxdiag_snapshot.txt\\\"\nWrite-Output \\\"HOST_CAPTURE_DONE\\\"\nEOF\npowershell -NoProfile -ExecutionPolicy Bypass -File \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\"\n__zcode_status=$?\nif [ \\\"$__zcode_status\\\" -eq 0 ]; then pwd -P \u003e \u0027/c/Users/Rocm/AppData/Local/Temp/zcode-6f0f49c1-0108-456b-947a-cb8c58d54f02-cwd\u0027; fi\nexit \\\"$__zcode_status\\\"\""
+    },
+    {
+        "ProcessId":  9228,
+        "ParentProcessId":  10428,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796428380575)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796428194182-42t41t.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_a7d86b6a-e756-47ee-8950-74816049cc63/embedded-search-startup-d7d447f8e5247255.sh\ncat \u003e \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\" \u003c\u003c\u0027EOF\u0027\n$ErrorActionPreference = \\\"SilentlyContinue\\\"\n$out = \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\raw\\\"\n\n# 1. Process inventory with command lines (GPU-relevant)\n$procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \u0027minieru|mineru|doclib|llama|hip|rocm|onnx|migraph|f09|server\u0027 -or $_.Name -match \u0027python|llama\u0027 } |\n  Select-Object ProcessId,ParentProcessId,Name,CreationDate,@{n=\u0027Cmd\u0027;e={$_.CommandLine}}\n$procs | ConvertTo-Json -Depth 3 | Out-File \\\"$out\\process_inventory.json\\\" -Encoding utf8\n\n# 2. GPU engine + memory performance counters (per-adapter VRAM via GPU adapter memory)\nGet-Counter \u0027\\GPU Process Memory(*)\\Total Committed\u0027 -SampleInterval 1 -MaxSamples 1 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 100MB } |\n  Select-Object InstanceName, @{n=\u0027CommittedMB\u0027;e={[math]::Round($_.CookedValue/1MB,1)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_mem_counters.json\\\" -Encoding utf8\n\n# 3. GPU utilization counters (engine groups)\nGet-Counter \u0027\\GPU Engine(*)\\Utilization Percentage\u0027 -SampleInterval 1 -MaxSamples 3 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 1 } |\n  Select-Object InstanceName, @{n=\u0027UtilPct\u0027;e={[math]::Round($_.CookedValue,2)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_util_counters.json\\\" -Encoding utf8\n\n# 4. dxdiag full telemetry snapshot\ndxdiag /t \\\"$out\\dxdiag_snapshot.txt\\\"\nWrite-Output \\\"HOST_CAPTURE_DONE\\\"\nEOF\npowershell -NoProfile -ExecutionPolicy Bypass -File \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\"\n__zcode_status=$?\nif [ \\\"$__zcode_status\\\" -eq 0 ]; then pwd -P \u003e \u0027/c/Users/Rocm/AppData/Local/Temp/zcode-6f0f49c1-0108-456b-947a-cb8c58d54f02-cwd\u0027; fi\nexit \\\"$__zcode_status\\\"\""
+    },
+    {
+        "ProcessId":  21860,
+        "ParentProcessId":  9228,
+        "Name":  "bash.exe",
+        "CreationDate":  "\/Date(1796428380620)\/",
+        "Cmd":  "\"C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe\" -c \". /c/Users/Rocm/.zcode/cli/exec/shell-snapshots/snapshot-bash-1796428194182-42t41t.sh 2\u003e/dev/null || true\n. /c/Users/Rocm/.zcode/cli/exec/bash-startup/sess_a7d86b6a-e756-47ee-8950-74816049cc63/embedded-search-startup-d7d447f8e5247255.sh\ncat \u003e \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\" \u003c\u003c\u0027EOF\u0027\n$ErrorActionPreference = \\\"SilentlyContinue\\\"\n$out = \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\raw\\\"\n\n# 1. Process inventory with command lines (GPU-relevant)\n$procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \u0027minieru|mineru|doclib|llama|hip|rocm|onnx|migraph|f09|server\u0027 -or $_.Name -match \u0027python|llama\u0027 } |\n  Select-Object ProcessId,ParentProcessId,Name,CreationDate,@{n=\u0027Cmd\u0027;e={$_.CommandLine}}\n$procs | ConvertTo-Json -Depth 3 | Out-File \\\"$out\\process_inventory.json\\\" -Encoding utf8\n\n# 2. GPU engine + memory performance counters (per-adapter VRAM via GPU adapter memory)\nGet-Counter \u0027\\GPU Process Memory(*)\\Total Committed\u0027 -SampleInterval 1 -MaxSamples 1 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 100MB } |\n  Select-Object InstanceName, @{n=\u0027CommittedMB\u0027;e={[math]::Round($_.CookedValue/1MB,1)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_mem_counters.json\\\" -Encoding utf8\n\n# 3. GPU utilization counters (engine groups)\nGet-Counter \u0027\\GPU Engine(*)\\Utilization Percentage\u0027 -SampleInterval 1 -MaxSamples 3 |\n  Select-Object -ExpandProperty CounterSamples |\n  Where-Object { $_.CookedValue -gt 1 } |\n  Select-Object InstanceName, @{n=\u0027UtilPct\u0027;e={[math]::Round($_.CookedValue,2)}} |\n  ConvertTo-Json | Out-File \\\"$out\\gpu_util_counters.json\\\" -Encoding utf8\n\n# 4. dxdiag full telemetry snapshot\ndxdiag /t \\\"$out\\dxdiag_snapshot.txt\\\"\nWrite-Output \\\"HOST_CAPTURE_DONE\\\"\nEOF\npowershell -NoProfile -ExecutionPolicy Bypass -File \\\"C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1\\\"\n__zcode_status=$?\nif [ \\\"$__zcode_status\\\" -eq 0 ]; then pwd -P \u003e \u0027/c/Users/Rocm/AppData/Local/Temp/zcode-6f0f49c1-0108-456b-947a-cb8c58d54f02-cwd\u0027; fi\nexit \\\"$__zcode_status\\\"\""
+    },
+    {
+        "ProcessId":  7984,
+        "ParentProcessId":  21860,
+        "Name":  "powershell.exe",
+        "CreationDate":  "\/Date(1796428380627)\/",
+        "Cmd":  "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\evidence\\fa00\\fa00_capture_host.ps1"
+    }
+]

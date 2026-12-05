@@ -1,0 +1,46 @@
+﻿[
+    {
+        "InstanceName":  "pid_10484_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  133.9
+    },
+    {
+        "InstanceName":  "pid_12528_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  275.1
+    },
+    {
+        "InstanceName":  "pid_12664_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  125.7
+    },
+    {
+        "InstanceName":  "pid_15388_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  359.9
+    },
+    {
+        "InstanceName":  "pid_18276_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  7590.3
+    },
+    {
+        "InstanceName":  "pid_18568_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  275.1
+    },
+    {
+        "InstanceName":  "pid_20548_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  275.1
+    },
+    {
+        "InstanceName":  "pid_23832_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  2655
+    },
+    {
+        "InstanceName":  "pid_24000_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  115.7
+    },
+    {
+        "InstanceName":  "pid_8092_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  117.2
+    },
+    {
+        "InstanceName":  "pid_9888_luid_0x00000000_0x0001285c_phys_0",
+        "CommittedMB":  236.6
+    }
+]

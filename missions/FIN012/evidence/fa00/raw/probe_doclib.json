@@ -1,0 +1,36 @@
+{
+ "started_local": "2026-12-05T08:12:40",
+ "submit_response": {
+  "sha256": "80527d1375cdd83e07e03684bee58f31cf5fafc8d9c42659410e377ed30cd4e8",
+  "short_id": "80527d1",
+  "tier": "flash",
+  "page_range": "1-7",
+  "status": "pending",
+  "cache_hit": false,
+  "wait_parse_ids": [
+   490
+  ],
+  "created_parse_ids": [
+   490
+  ],
+  "reused_parse_ids": [],
+  "tip": null
+ },
+ "parse_id": 490,
+ "final_status": "done",
+ "final_row": {
+  "id": 490,
+  "status": "done",
+  "tier": "flash",
+  "error_code": null,
+  "error_msg": null,
+  "created_at": 1796429560641,
+  "updated_at": 1796429593343,
+  "done_at": 1796429593343
+ },
+ "wall_s": 40.2,
+ "pages": 7,
+ "pages_per_s": 0.174,
+ "reference_pre_fault": "U2/PP v18: 40.3s whole-doc flash warm-cache (0.17 page/s)",
+ "captured_local": "2026-12-05T08:13:20"
+}

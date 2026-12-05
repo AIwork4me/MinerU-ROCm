@@ -1,0 +1,79 @@
+﻿[
+    {
+        "TimeCreated":  "\/Date(1796426755414)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796426630102)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "Background Intelligent Transfer Service 服务的启动类型从 按需启动 更改为 自动启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796410885572)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796410706216)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "Background Intelligent Transfer Service 服务的启动类型从 按需启动 更改为 自动启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796407316154)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "IsolationSession 服务的启动类型从 自动启动 更改为 按需启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796407265844)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "IsolationSession 服务的启动类型从 按需启动 更改为 自动启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796407253069)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "IsolationSession 服务的启动类型从 自动启动 更改为 按需启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796407211677)\/",
+        "Id":  7040,
+        "ProviderName":  "Service Control Manager",
+        "LevelDisplayName":  "信息",
+        "Message":  "IsolationSession 服务的启动类型从 按需启动 更改为 自动启动。"
+    },
+    {
+        "TimeCreated":  "\/Date(1796402151786)\/",
+        "Id":  21,
+        "ProviderName":  "Microsoft-Windows-HAL",
+        "LevelDisplayName":  "错误",
+        "Message":  "未设置硬件实时时钟，因为评估 ACPI 时间和警报设备方法失败。 状态： 0xC0000001."
+    },
+    {
+        "TimeCreated":  "\/Date(1796402151704)\/",
+        "Id":  21,
+        "ProviderName":  "Microsoft-Windows-HAL",
+        "LevelDisplayName":  "错误",
+        "Message":  "未设置硬件实时时钟，因为评估 ACPI 时间和警报设备方法失败。 状态： 0xC0000001."
+    },
+    {
+        "TimeCreated":  "\/Date(1796402151621)\/",
+        "Id":  21,
+        "ProviderName":  "Microsoft-Windows-HAL",
+        "LevelDisplayName":  "错误",
+        "Message":  "未设置硬件实时时钟，因为评估 ACPI 时间和警报设备方法失败。 状态： 0xC0000001."
+    }
+]

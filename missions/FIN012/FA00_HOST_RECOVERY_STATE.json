@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FA00_HOST_RECOVERY_STATE",
+ "generated_local": "2026-12-05T08:20:00+08:00",
+ "phase": "A+B complete; owner reboot decision PENDING",
+ "recovery_entry": "missions/FIN012/FA00_HOST_RECOVERY_RESUME.md",
+ "fault_state_baseline": "missions/FIN012/evidence/fa00/FA00_FAULT_STATE_BASELINE.json",
+
+ "steps": {
+  "A_fault_state_capture": {
+   "status": "DONE",
+   "covers": "GPU/driver telemetry (dxdiag+CIM), Windows Event Log (no TDR/WHEA), process/module inventory (3 server stacks, 12.2GB GPU commit), GPU mem/util counters, HIP runtime identity (dll sha match), AMDGPU EP state (MSIX+dll), MXR cache identity (manifest 84af5231), fault record reconciliation (raw stack lost, summary retained)"
+  },
+  "B_fixed_input_probes": {
+   "status": "DONE - 5/5 paths probed, ALL HEALTHY",
+   "matrix": "HIP kernel 720GB/s | GEMM 87TFLOPS | VLM 21.2tps | EP 2.94ms | MinerU parse 0.174-0.195 page/s (baseline 0.17)",
+   "anomaly": "mineru-venv torch kernels hipErrorInvalidKernelFile (install-level, hook-independent, production-irrelevant, pre-existing NOT_ESTABLISHED)"
+  },
+  "C_persist_recovery_entry": {
+   "status": "DONE (this file + FA00_HOST_RECOVERY_RESUME.md)"
+  },
+  "C2_owner_reboot_decision": {
+   "status": "PENDING - host currently HEALTHY; see baseline artifact reboot_decision_input"
+  },
+  "D_post_reboot_reverification": {
+   "status": "BLOCKED on owner decision (only if reboot approved)",
+   "plan": "reboot -> re-run probe chain (fa00_run_probes.cmd + rocm102 GPU probe) -> compare all 5 numbers -> classify"
+  },
+  "E_final_classification": {
+   "status": "PROVISIONAL: no host-level persistent degradation; 03:11-03:40 slowdown re-attributed to concurrent F06/F09L1 load; 00:13 HIP fault = single user-mode event, root cause NOT_ESTABLISHED, never reproduced",
+   "final_after": "owner decision + optional post-reboot verification"
+  }
+ },
+
+ "blocking_notes": "None for downstream FA01-FA05/FA07 work; FA08 stability gates should start only after the owner decision (reboot or explicit skip) so qualification runs on a deliberate host baseline."
+}

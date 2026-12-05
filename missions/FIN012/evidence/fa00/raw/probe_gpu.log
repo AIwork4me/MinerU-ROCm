@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa00\fa00_probe_gpu.py", line 97, in <module>
+    main()
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa00\fa00_probe_gpu.py", line 44, in main
+    a = torch.randn(n, device="cuda", dtype=torch.float32)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: invalid kernel file
+Search for `hipErrorInvalidKernelFile' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+Device-side assertion tracking was not enabled by user.

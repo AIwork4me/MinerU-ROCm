@@ -1,0 +1,39 @@
+﻿
+
+Loading model... 
+
+鈻勨杽 鈻勨杽
+鈻堚枅 鈻堚枅
+鈻堚枅 鈻堚枅  鈻€鈻€鈻堚杽 鈻堚枅鈻堚杽鈻堚枅鈻堚杽  鈻€鈻€鈻堚杽    鈻勨枅鈻堚枅鈻?鈻堚枅鈻堚枅鈻?鈻堚枅鈻堚枅鈻?
+鈻堚枅 鈻堚枅 鈻勨枅鈻€鈻堚枅 鈻堚枅 鈻堚枅 鈻堚枅 鈻勨枅鈻€鈻堚枅    鈻堚枅    鈻堚枅 鈻堚枅 鈻堚枅 鈻堚枅
+鈻堚枅 鈻堚枅 鈻€鈻堚杽鈻堚枅 鈻堚枅 鈻堚枅 鈻堚枅 鈻€鈻堚杽鈻堚枅 鈻堚枅 鈻€鈻堚枅鈻堚枅 鈻堚枅鈻堚枅鈻€ 鈻堚枅鈻堚枅鈻€
+                                    鈻堚枅    鈻堚枅
+                                    鈻€鈻€    鈻€鈻€
+
+build      : b12359-b1b770d90
+model      : C:\Users\Rocm\Desktop\Job\IJSDK\models\ij_sdk\LFM3-1.7B-GGUF\LFM3-1.7B-Q8_0.gguf
+ftype      : Q8_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Count from 1 to 20, separated by commas.
+
+[Start thinking]
+
+We need to count from 1 to 20, separated by commas. So just list numbers 1 through 20 with commas between them.
+
+The answer should be: "1, 2, 3, ..., 20". But we need to ensure proper formatting: likely as a single line or sentence? The instruction: "Count from 1 to 20, separated by commas." So output the numbers separated by commas. I'll produce: 1, 2
+
+[ Prompt: 85.5 t/s | Generation: 21.2 t/s ]
+
+> 
+
+Exiting...

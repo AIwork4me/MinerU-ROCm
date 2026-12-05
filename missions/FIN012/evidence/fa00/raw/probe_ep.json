@@ -1,0 +1,26 @@
+{
+ "ort_version": "1.24.4",
+ "captured_local": "2026-12-05T08:07:21",
+ "model_sha256_16": "193bab7a04fca699",
+ "ep_dll": "C:\\Program Files\\WindowsApps\\Microsoft.WinML.AMD.GPU.EP.Framework.2_2.2611.67.0_x64__8wekyb3d8bbwe\\ExecutionProvider\\amdgpu-ep.dll",
+ "ep_devices": [
+  "<onnxruntime.capi.onnxruntime_pybind11_state.OrtEpDevice object at 0x0000029030A169F0>",
+  "<onnxruntime.capi.onnxruntime_pybind11_state.OrtEpDevice object at 0x0000029030A173B0>"
+ ],
+ "session_init_s": 0.061,
+ "providers": [
+  "AMDGPUExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "input_shape": [
+  1,
+  3,
+  960,
+  960
+ ],
+ "median_ms": 2.94,
+ "min_ms": 2.79,
+ "max_ms": 3.85,
+ "output_digest_16": "a46f2729c47ad459",
+ "reference_f03_warm_ms": "2-9 ms (F03 EP cache evidence)"
+}
