@@ -1,0 +1,40 @@
+{
+  "artifact": "AS02_PRODUCTION_TUNING_POLICY_WIRING",
+  "captured_local": "2026-12-05T22:20:00+08:00",
+  "wheel": "mineru_rocm-1.2.0rc4 (new RC; RC.3 artifacts untouched)",
+  "components": {
+    "runtime_guard": "src/mineru_rocm/radeon_ep_perf/runtime_guard.py - per-inference admission on (model sha256, actual tensor shape, precision, policy cell); pin-checked artifact (sha b1c60470df44…, RC_SEAL_v2 anchor); unknown shape -> CPU isolated + recorded; review-pending -> CPU strict; model-name-only admission structurally impossible (no API)",
+    "guarded_session": "src/mineru_rocm/radeon_ep_perf/guarded_session.py - per-run dispatch; EP sessions bound to the verdict's OWN cache namespace; full ORT interface delegation (incl. get_modelmeta)",
+    "hook_wiring": "Inclusive-JobBot src/fin01/mineru_hooks/fin012_amdgpu_hook.py - GuardedSession replaces direct session creation; import of the guard is MANDATORY for any EP admission (fail-closed); model sha256 identity binding at session creation; runtime admission ledger",
+    "cache_namespaces": "migx_cache/<model>__<verdict>__v1 - Full/Skip MXR caches disjoint by construction (EP cache key is policy-blind, F02 finding)"
+  },
+  "unit_tests": "tests/radeon_ep_perf/test_runtime_guard_as02.py - 8/8 PASS (R1 name-only impossible, R2 unknown->CPU+ledger, R3 review->CPU, R4 full/skip disjoint, R5 pin tamper fail-closed, R6 unknown verdict refuses artifact, R7 dispatch uses own namespace, bucket derivation)",
+  "live_production_evidence": {
+    "service": "doclib pid 20536 lineage, RC.4 in venv, hook active in doclib AND managed parse-server processes",
+    "production_pipeline_shapes": "CRITICAL FINDING: production det inputs are per-crop shapes (observed 96x960..192x928), NOT the whole-page measured buckets; under exact-shape admission ALL production-lane det inference routes CPU-isolated with UNKNOWN_SHAPE recorded",
+    "production_content_parity": "flash invoice_02 content 282 chars == FA04 qualified baseline 282 (byte-count equal); basic 10.4s / standard 10.2s == FA04 baseline (10.4/7.7) - no throughput or content regression; the historical all-EP det route was de-facto CPU via the EP's silent fallback (documented pathology), now explicit and recorded",
+    "runtime_ledger": "MINERU_HOME/policy/runtime_admissions.jsonl - every production inference recorded (23+ entries at capture)"
+  },
+  "cell_reverification": {
+    "cold_run": "AS02_CELL_REVERIFY.json - AS02_CELL_REVERIFY_PASS (5/5 cells)",
+    "warm_run": "AS02_CELL_REVERIFY_WARM.json - AS02_CELL_REVERIFY_PASS",
+    "cells": [
+      {"model": "seal_det", "bucket": [4000, 2816], "expected": "FULL_BENCHMARK_OFFLINE", "route": "EP", "ns": "seal_det__FULL_BENCHMARK_OFFLINE__v1", "cold_s": 119.46, "warm_s": 3.55},
+      {"model": "ocr_det", "bucket": [960, 1344], "expected": "SKIP_BENCHMARK_OFFLINE", "route": "EP", "ns": "ocr_det__SKIP_BENCHMARK_OFFLINE__v1", "cold_s": 69.16, "warm_s": 0.53},
+      {"model": "table_unet", "bucket": [512, 512], "expected": "SKIP_BENCHMARK_ON_DEMAND", "route": "EP", "ns": "table_unet__SKIP_BENCHMARK_ON_DEMAND__v1", "cold_s": 41.61, "warm_s": 0.48},
+      {"model": "ocr_rec", "bucket": [48, 640], "expected": "REVIEW->CPU", "route": "CPU", "ns": null, "cold_s": 0.07, "warm_s": 0.08},
+      {"model": "ocr_det", "bucket": [1472, 1984], "expected": "UNKNOWN->CPU", "route": "CPU", "ns": null, "cold_s": 0.14, "warm_s": 0.15}
+    ],
+    "warm_reuse_proof": "exactly ONE mxr per namespace after cold+warm runs (no new files warm); 34x/130x/87x speedups",
+    "cross_load_negative": "namespaces disjoint by construction + ledger/session-route evidence of the bound namespace per run; a skip-admitted run has no code path to the FULL directory",
+    "determinism_note": "det cold-vs-warm output digests differ on EP cells (recorded v1.8 det execution-nondeterminism class); CPU cells digest-stable"
+  },
+  "compile_scheduler_composition": "FA04-E ALL_SCENARIOS_REAL_PASS (real EP compiles, worker isolation, cancel, backpressure) + guard namespaces: CompileTicket.cache_dir_for() := guard.namespace_for(model, verdict) - the composition point for isolated qualification compiles; production admission itself never auto-submits (no auto-approval)",
+  "gpu_route_accounting": {
+    "production_gpu_route": "3/8 model families EP-admissible (ocr_det, seal_det, table_unet) when shape+policy cell admits; ocr_rec + table_cls CPU (review); layout/mfr/slanet CPU (not admitted); VLM native HIP lane separate",
+    "historical_component_experiments": "5/8 (F02-era component matrix) - NOT the production route; no conflation",
+    "slanet_note": "old hook leaked slanet into EP-kind handling (silent CPU fallback); guarded hook routes it CPU-UNKNOWN explicitly (matches FIN011 B03 blocked intent)"
+  },
+  "pad_up": "NOT_QUALIFIED retained (no new qualification paths added by this wiring)",
+  "verdict": "AS02_WIRED_AND_REVERIFIED"
+}

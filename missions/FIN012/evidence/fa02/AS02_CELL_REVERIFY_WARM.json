@@ -1,0 +1,153 @@
+{
+ "started_local": "2026-12-05T22:05:25",
+ "policy_sha16": "b1c60470df44b65f",
+ "policy_version": "f02-2026-12-04",
+ "cells": [
+  {
+   "model": "seal_det",
+   "bucket": [
+    4000,
+    2816
+   ],
+   "expected": "FULL_BENCHMARK_OFFLINE",
+   "verdict": "FULL_BENCHMARK_OFFLINE",
+   "route": "AMDGPUExecutionProvider",
+   "cache_namespace": "seal_det__FULL_BENCHMARK_OFFLINE__v1",
+   "first_inference_s": 3.55,
+   "output_digest16": "9129bf25a3d7f115",
+   "session_routes": [
+    "AMDGPUExecutionProvider@[4000, 2816] ns=seal_det__FULL_BENCHMARK_OFFLINE__v1"
+   ],
+   "ns_full_before_after": [
+    1,
+    1
+   ],
+   "ns_skip_ocrdet_files": [
+    1,
+    1
+   ],
+   "ns_unet_files": [
+    1,
+    1
+   ]
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    960,
+    1344
+   ],
+   "expected": "SKIP_BENCHMARK_OFFLINE",
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "route": "AMDGPUExecutionProvider",
+   "cache_namespace": "ocr_det__SKIP_BENCHMARK_OFFLINE__v1",
+   "first_inference_s": 0.53,
+   "output_digest16": "4420545eb8c5e81b",
+   "session_routes": [
+    "AMDGPUExecutionProvider@[960, 1344] ns=ocr_det__SKIP_BENCHMARK_OFFLINE__v1"
+   ],
+   "ns_full_before_after": [
+    1,
+    1
+   ],
+   "ns_skip_ocrdet_files": [
+    1,
+    1
+   ],
+   "ns_unet_files": [
+    1,
+    1
+   ]
+  },
+  {
+   "model": "table_unet",
+   "bucket": [
+    512,
+    512
+   ],
+   "expected": "SKIP_BENCHMARK_ON_DEMAND",
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "route": "AMDGPUExecutionProvider",
+   "cache_namespace": "table_unet__SKIP_BENCHMARK_ON_DEMAND__v1",
+   "first_inference_s": 0.48,
+   "output_digest16": "5647f05ec1895894",
+   "session_routes": [
+    "AMDGPUExecutionProvider@[512, 512] ns=table_unet__SKIP_BENCHMARK_ON_DEMAND__v1"
+   ],
+   "ns_full_before_after": [
+    1,
+    1
+   ],
+   "ns_skip_ocrdet_files": [
+    1,
+    1
+   ],
+   "ns_unet_files": [
+    1,
+    1
+   ]
+  },
+  {
+   "model": "ocr_rec",
+   "bucket": [
+    48,
+    640
+   ],
+   "expected": "REVIEW->CPU",
+   "verdict": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "route": "CPUExecutionProvider",
+   "cache_namespace": null,
+   "first_inference_s": 0.08,
+   "output_digest16": "3d0b6aa8e378f4b0",
+   "session_routes": [
+    "CPUExecutionProvider@[48, 640]"
+   ],
+   "ns_full_before_after": [
+    1,
+    1
+   ],
+   "ns_skip_ocrdet_files": [
+    1,
+    1
+   ],
+   "ns_unet_files": [
+    1,
+    1
+   ]
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    1472,
+    1984
+   ],
+   "expected": "UNKNOWN->CPU",
+   "verdict": "UNKNOWN_SHAPE",
+   "route": "CPUExecutionProvider",
+   "cache_namespace": null,
+   "first_inference_s": 0.15,
+   "output_digest16": "9796d39ef331f285",
+   "session_routes": [
+    "CPUExecutionProvider@[1472, 1984]"
+   ],
+   "ns_full_before_after": [
+    1,
+    1
+   ],
+   "ns_skip_ocrdet_files": [
+    1,
+    1
+   ],
+   "ns_unet_files": [
+    1,
+    1
+   ]
+  }
+ ],
+ "verdict": "AS02_CELL_REVERIFY_PASS",
+ "cross_load_negative": {
+  "full_ns_files": 1,
+  "note": "namespaces are disjoint by construction; ledger + session routes prove which namespace each run bound to"
+ },
+ "captured_local": "2026-12-05T22:05:31"
+}
