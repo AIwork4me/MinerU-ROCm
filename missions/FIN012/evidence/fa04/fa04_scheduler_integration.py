@@ -55,7 +55,7 @@ def compile_fn(ticket, cache_dir, heartbeat, stop_event):
     timeout_s = getattr(compile_fn, "timeout_s", 900.0)
     killed_for = None
     while p.poll() is None:
-        if stop_event.is_set():
+        if stop_event.is_set() or (ticket.result or {}).get("cancel_requested"):
             killed_for = "cancel"; p.kill(); break
         if time.time() - t0 > timeout_s:
             killed_for = "timeout"; p.kill(); break
@@ -73,7 +73,8 @@ def compile_fn(ticket, cache_dir, heartbeat, stop_event):
     if killed_for == "timeout":
         raise TimeoutError(f"compile exceeded {timeout_s}s (worker killed {p.pid})")
     if killed_for == "cancel":
-        return {"cancelled": True, "worker_pid": p.pid}
+        # keep the flag so the scheduler's final check finalizes as CANCELLED
+        return {"cancel_requested": True, "cancelled": True, "worker_pid": p.pid}
     if p.returncode != 0:
         raise RuntimeError(f"worker rc={p.returncode}: {(p.stdout.read() if p.stdout else '')[:200]}")
     out = json.loads(res.read_text(encoding="utf-8"))

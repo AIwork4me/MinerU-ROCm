@@ -1,0 +1,75 @@
+{
+ "started_local": "2026-12-05T09:09:04",
+ "captured_local": "2026-12-05T09:14:18",
+ "scenarios": {
+  "compiling_status": {
+   "states_observed": [
+    "COMPILING"
+   ],
+   "COMPILING_seen": true
+  },
+  "heartbeat": {
+   "count_during_compile": 45,
+   "sample": [
+    {
+     "utc": "2026-12-05T01:09:10Z",
+     "msg": "session-created 0.0s"
+    },
+    {
+     "utc": "2026-12-05T01:09:12Z",
+     "msg": "session-created 0.0s"
+    },
+    {
+     "utc": "2026-12-05T01:09:14Z",
+     "msg": "session-created 0.0s"
+    },
+    {
+     "utc": "2026-12-05T01:09:16Z",
+     "msg": "session-created 0.0s"
+    }
+   ]
+  },
+  "worker_isolation": {
+   "worker_pid": 5816,
+   "different_from_scheduler_pid": true,
+   "first_inference_s": 90.36
+  },
+  "timeout": {
+   "state": "TIMEOUT",
+   "error": "compile exceeded 8s"
+  },
+  "gpu_release": {
+   "committed_mb_before_compile": 9733.6,
+   "committed_mb_after_completion": 9728.6,
+   "note": "worker processes exited; only the long-lived doclib stack remains"
+  },
+  "cache_recovery": {
+   "killed_worker_pid": 8572,
+   "retry_state": "COMPLETE",
+   "retry_first_inference_s": 93.55,
+   "note": "killed mid-compile at t+12s; retry completed and produced a digest"
+  },
+  "cancellation": {
+   "queued_cancel_state": "CANCELLED",
+   "mid_compile_cancel_state": "CANCELLED",
+   "worker_pid_killed": 24152,
+   "worker_joined": true,
+   "note": "rerun with fixed cancel propagation (ticket cancel_requested polled in kill loop)"
+  },
+  "backpressure": {
+   "queue_capacity": 2,
+   "third_submit_accepted": false,
+   "note": "bounded queue rejects beyond capacity (working>=max_queue)",
+   "t6_t7_accepted": [
+    true,
+    true
+   ]
+  },
+  "restart_recovery": {
+   "finalized_incomplete": []
+  }
+ },
+ "real_compile_context": "AMDGPU EP production construction, persistent migx_cache, unplanned det shapes",
+ "doclib_context": "doclib service (15980) alive throughout; unplanned-shape semantics per BP guide section 11 (queue state COMPILING disclosed to callers)",
+ "verdict": "ALL_SCENARIOS_REAL_PASS"
+}

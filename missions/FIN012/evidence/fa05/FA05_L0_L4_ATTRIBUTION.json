@@ -1,0 +1,281 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FA05_L0_L4_ATTRIBUTION",
+ "generated_local": "2026-12-05T09:17:25",
+ "root_cause_finding": {
+  "v18_comparator": "norm = strip-whitespace + lower only; NO currency-symbol / thousand-separator / full-width tolerance",
+  "example": "canonical '5,875,665.93' vs extracted '¥5,875,665.93' -> scored WRONG",
+  "impact": "A/D/E raw ~9-11% -> format-tolerant ~48%; B/C genuinely fail extraction (0 fields emitted)"
+ },
+ "per_arm": {
+  "A": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "failed": 12,
+   "not_run": 176,
+   "classes": {
+    "correct_format_rescued": 52,
+    "partial_correct": 12,
+    "field_extraction_failure": 26,
+    "true_wrong_value": 5,
+    "tool_failure": 12,
+    "correct_strict": 12,
+    "oracle_no_answer": 25
+   },
+   "meters": {
+    "search": 0,
+    "read": 0,
+    "tool_calls": 0
+   },
+   "rate_strict": 0.0909,
+   "rate_tolerant": 0.4848
+  },
+  "B": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 144,
+   "failed": 0,
+   "not_run": 176,
+   "classes": {
+    "true_wrong_value": 53,
+    "partial_correct": 2,
+    "field_extraction_failure": 64,
+    "oracle_no_answer": 25
+   },
+   "meters": {
+    "search": 302,
+    "read": 0,
+    "tool_calls": 302
+   },
+   "rate_strict": 0.0,
+   "rate_tolerant": 0.0
+  },
+  "C": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 144,
+   "failed": 0,
+   "not_run": 176,
+   "classes": {
+    "true_wrong_value": 52,
+    "partial_correct": 25,
+    "correct_format_rescued": 1,
+    "field_extraction_failure": 41,
+    "oracle_no_answer": 25
+   },
+   "meters": {
+    "search": 302,
+    "read": 223,
+    "tool_calls": 525
+   },
+   "rate_strict": 0.0,
+   "rate_tolerant": 0.0069
+  },
+  "D": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "failed": 12,
+   "not_run": 176,
+   "classes": {
+    "correct_format_rescued": 52,
+    "partial_correct": 12,
+    "field_extraction_failure": 26,
+    "true_wrong_value": 5,
+    "tool_failure": 12,
+    "correct_strict": 12,
+    "oracle_no_answer": 25
+   },
+   "meters": {
+    "search": 472,
+    "read": 174,
+    "tool_calls": 764
+   },
+   "rate_strict": 0.0909,
+   "rate_tolerant": 0.4848
+  },
+  "E": {
+   "allocated": 320,
+   "attempted": 144,
+   "completed": 132,
+   "failed": 12,
+   "not_run": 176,
+   "classes": {
+    "correct_format_rescued": 52,
+    "partial_correct": 12,
+    "field_extraction_failure": 26,
+    "true_wrong_value": 5,
+    "tool_failure": 12,
+    "correct_strict": 12,
+    "oracle_no_answer": 25
+   },
+   "meters": {
+    "search": 728,
+    "read": 177,
+    "tool_calls": 1023
+   },
+   "rate_strict": 0.0909,
+   "rate_tolerant": 0.4848
+  }
+ },
+ "l0_l1_funnel": {
+  "parse_missing": 0,
+  "index_missing": 204,
+  "index_ok": 355,
+  "unknown_doc": 0
+ },
+ "content_fetch_status": {
+  "w04_invoice_01": "ok",
+  "w04_invoice_02": "ok",
+  "w04_invoice_03": "ok",
+  "w04_invoice_04": "ok",
+  "w04_invoice_05": "ok",
+  "w04_invoice_06": "ok",
+  "w04_invoice_07": "ok",
+  "w04_invoice_08": "ok",
+  "w04_invoice_09": "ok",
+  "w04_invoice_10": "ok",
+  "w04_invoice_11": "ok",
+  "w04_invoice_12": "ok",
+  "w04_invoice_13": "ok",
+  "w04_invoice_14": "ok",
+  "w04_invoice_15": "ok",
+  "w04_invoice_16": "ok",
+  "w04_invoice_17": "ok",
+  "w04_invoice_18": "ok",
+  "w04_invoice_19": "ok",
+  "w04_invoice_20": "ok",
+  "w04_invoice_21": "ok",
+  "w04_invoice_22": "ok",
+  "w04_invoice_23": "ok",
+  "w04_invoice_24": "ok",
+  "w04_invoice_25": "ok",
+  "w04_invoice_26": "ok",
+  "w04_contract_01": "ok",
+  "w04_contract_07": "error:HTTPError",
+  "w04_contract_08": "error:HTTPError",
+  "w04_statement_04": "error:HTTPError",
+  "w04_statement_05": "error:HTTPError",
+  "w04_statement_06": "error:HTTPError",
+  "w04_statement_07": "error:HTTPError",
+  "w04_statement_12": "error:HTTPError",
+  "w04_statement_13": "error:HTTPError",
+  "w04_crosstab_01": "ok",
+  "w04_bankflow_01": "ok",
+  "w04_bankflow_02": "ok",
+  "w04_bankflow_03": "ok"
+ },
+ "l0l1_caveat": "index_missing counts include docs whose content artifacts were lost in the v1.8 crash (not_cached) - re-derived after FA04-D re-establishes all content",
+ "field_stats": {
+  "fields": 1308,
+  "raw_eq": 438,
+  "tol_eq": 648,
+  "missing": 313,
+  "wrong": 347
+ },
+ "examples": {
+  "correct_format_rescued": [
+   {
+    "task": "T0001",
+    "exp": {
+     "inv_no": "241284351733",
+     "date": "2026-05-16",
+     "seller": "样例设备（苏州）虚构厂",
+     "total": "5,875,665.93"
+    },
+    "got": {
+     "inv_no": "241284351733",
+     "date": "2026-05-16",
+     "seller": "样例设备（苏州）虚构厂",
+     "total": "¥5,875,665.93"
+    }
+   },
+   {
+    "task": "T0002",
+    "exp": {
+     "buyer": "示例商贸（北京）虚构公司",
+     "tax_buyer": "91DEMO000000000AA",
+     "deal_ref": "DL-214169"
+    },
+    "got": {
+     "buyer": "示例商贸(北京)虚构公司",
+     "tax_buyer": "91DEMO000000000AA",
+     "deal_ref": "DL-214169"
+    }
+   },
+   {
+    "task": "T0003",
+    "exp": {
+     "inv_no": "241258554544",
+     "date": "2026-09-23",
+     "seller": "测试科技（上海）虚构公司",
+     "total": "9,556,392.72"
+    },
+    "got": {
+     "inv_no": "241258554544",
+     "date": "2026-09-23",
+     "seller": "测试科技（上海)虚构公司",
+     "total": "¥9,556,392.72"
+    }
+   }
+  ],
+  "true_wrong_value": [
+   {
+    "task": "T0127",
+    "exp": {
+     "科目01-00": "21,145,640.64"
+    },
+    "got": {
+     "科目01-00": "\\|本期金额¥21,145,640.64"
+    }
+   },
+   {
+    "task": "T0128",
+    "exp": {
+     "科目01-01": "8,961,332.01"
+    },
+    "got": {
+     "科目01-01": "\\|本期金额¥8,961,332.01"
+    }
+   },
+   {
+    "task": "T0193",
+    "exp": {
+     "CT01-001": "103,903.84"
+    },
+    "got": {
+     "CT01-001": "数量68|金额¥549,903.39</td></tr><tr><td></td><td>CT01-012数量91|金额¥-589,164.86</td></tr><tr><td></td><td>CT01-013|数量11"
+    }
+   }
+  ],
+  "index_missing": [
+   {
+    "task": "T0079",
+    "doc": "w04_contract_07",
+    "answers_not_in_parse": [
+     "1,182,256.97",
+     "DL-900945"
+    ]
+   },
+   {
+    "task": "T0080",
+    "doc": "w04_contract_07",
+    "answers_not_in_parse": [
+     "829,270.69",
+     "DL-900945"
+    ]
+   },
+   {
+    "task": "T0081",
+    "doc": "w04_contract_07",
+    "answers_not_in_parse": [
+     "1,150,396.25",
+     "DL-900945"
+    ]
+   }
+  ]
+ },
+ "l2_l3_note": "arm meters aggregated (search/read/tool_calls); per-read content analysis requires arm transcripts (phase 2 if needed)",
+ "denominator_fix": "allocated=320; attempted=rows; completed=done; failed=non-done; not_run=320-attempted; rates over completed-with-answers"
+}

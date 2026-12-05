@@ -1,0 +1,61 @@
+{
+ "started_local": "2026-12-05T09:15:40",
+ "tier": "flash",
+ "docs_total": 71,
+ "rows": [
+  {
+   "i": 1,
+   "doc": "w04_bankflow_01.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 2,
+   "doc": "w04_bankflow_02.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 3,
+   "doc": "w04_bankflow_03.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 4,
+   "doc": "w04_bankflow_04.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 5,
+   "doc": "w04_bankflow_05.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 30.2
+  },
+  {
+   "i": 6,
+   "doc": "w04_bankflow_06.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 30.3
+  },
+  {
+   "i": 7,
+   "doc": "w04_bankflow_07.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 30.2
+  }
+ ],
+ "done": 7,
+ "cache_hits": 4,
+ "failed": 0,
+ "completion": "7/71",
+ "wall_total_s": 91.1
+}
