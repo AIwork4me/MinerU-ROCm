@@ -89,3 +89,46 @@
 6. ocr_rec/table_cls GPU 重准入 — 待独立语义验收
 
 执行窗口关闭 ≠ FIN01.2 正式完成；真实证据优先于 PASS 数量。
+
+## AS 窗口（2026-12-05 晚；Acceptance Seal AS00–AS08）
+
+### AS00 安全与主机状态 — CLOSED（ROTATED_AND_INJECTED）
+- 审计发现：doclib Bearer token 硬编码于 6 个 FA 证据脚本，且已推送到**公开** GitHub mission 分支（4 个提交；main 不可达）。缓解：服务仅绑定 127.0.0.1（15980/16580）。
+- **轮换已执行**：旧 token 401 验证死亡；新 token 生效（服务重启、未重启主机）；陈旧 r04r home 的同值 token 全部置空。
+- **安全配置注入**：`missions/FIN012/lib/doclib_creds.py`（env FIN012_DOCLIB_TOKEN > FIN012_DOCLIB_HOME > 默认 gitignored home；fail-closed；永不打印）。6 脚本全部改接；跟踪树 0 残留。
+- 历史未重写（按令）；poc_token（ODB v16 数据集内容内 URL 参数）审查后 DISMISSED。
+- 单/双 Worker 吞吐差异已入 CN+EN 调优指南第 17 节；HIP unspecified launch failure 根因保持 NOT_ESTABLISHED；parse_workers=1 保持。
+- 证据：`evidence/fa00/AS00_CREDENTIAL_AUDIT.json`。
+
+### AS01 稳定性验收 harness 重建 — 完成（历史 1082 请求已重分类）
+- 新 `evidence/fa08/fa08_stability_gate.py`：per-request JSONL ledger（parse id、终态等待、文档身份 sha256 对账、工件摘要、真实内容、tier/via、时间戳——未暴露相位记 null 不虚构）；分类计数（accepted/cache-hit/fresh-completed/failed/superseded/pending/validation-failure/forced-reparse）；恢复 A（parse-server kill：pid 变化+新文档完整解析+被打断任务终态）；恢复 B（消费者中断 no-zombie；**产品缺口如实记录：doclib 4.2.3 无客户端取消 API，cancelled 结构性为 0**）。
+- CLI run-id + duration；拒绝覆盖非空历史目录；heartbeat/RESULT 实时原子落盘；每小时 SNAPSHOTS（8h 中间验核=同一未中断运行的快照，不拼接）。
+- 红转绿 7/7（enqueue-as-completion、空产物、错身份、zombie 中断、恢复未完成、green、no-overwrite）。实机 smoke：34 请求 / 17 cache-hit 验证 / 17 fresh 完成+验证 / 0 失败。
+- **历史 1082 请求重分类为 request-level load smoke 证据**（完成数=enqueue 计数），在新工件内声明并被取代。
+
+### AS02 生产调优策略接线（RC.4）— WIRED_AND_REVERIFIED
+- 新 `radeon_ep_perf.runtime_guard` + `guarded_session`（mineru_rocm 1.2.0rc4，wheel sha 94f8adb5d232ed10…）：每次真实推理按 **模型 sha256 × 实际张量 shape × 精度 × 已批准策略格** 准入；pin 校验 fail-closed；未知 shape CPU 隔离并记账；review-pending 严格 CPU；**模型名准入结构性不存在**；Full/Skip MXR 缓存目录不相交（`migx_cache/<model>__<verdict>__v1`）。hook 重接线：guard 导入失败 ⇒ 拒绝任何 EP 准入。
+- 单测 8/8（篡改/命名空间/分发/桶推导）。实机复验 5/5 格 PASS（冷+热）：seal_det@4000×2816 FULL 119.5s→3.55s（FULL ns 1390MB 单 mxr）；ocr_det@960×1344 SKIP 69.2→0.53s；table_unet@512 41.6→0.48s；ocr_rec@48×640 REVIEW→CPU；未知 shape→CPU。
+- **关键发现：生产 det 输入为逐裁剪 shape（96–192px），不匹配任何已测格 ⇒ 生产管线 det 全 CPU 隔离**（与 FA04 合格基线完全一致：内容 282c/304c、墙钟 10.4/10.2s；历史"全 EP det"实为 EP 静默回退 CPU）。slanet 由旧 hook 的 EP-kind 泄漏改为显式 CPU-UNKNOWN（符合 FIN011 B03 意图）。
+- 运行账本：`<MINERU_HOME>/policy/runtime_admissions.jsonl`；GPU 路由口径：生产 3/8（历史组件 5/8 不混用）；pad-up NOT_QUALIFIED 保持。CompileScheduler 组合点=cache_dir_for:=guard 命名空间（FA04-E 已证 8/8）。
+
+### AS03 金融 Oracle 与证据正确性 — CLOSED
+- `missions/FIN012/lib/typed_oracle.py`：类型化 Decimal Oracle（金额/币种/单位/符号/字段/文档身份独立维度；**跨币种等价结构性不可达**；8/8 单测）。FA05 删符号比较器退役。
+- 封存转录 typed 重评：A/D/E 63/132=**47.73%**（FA05 容忍 64/132=48.48% — 1 任务被维度严格比较收回；历史 11.21%/9.09%/48.48% 与分母原样保留）；B 0/144、C 1/144 复现。
+- 44 行审计：**全部 computed-by-design**（F5_reconcile×12 + F6_adversarial×13；真实索引缺失 0、抽取器缺陷 0）。
+- L2/L3 来源验证：封存 736/736、重跑 708/708 命中值都在 roster 声称页上。
+- 无泄漏 320-task 重跑：`AS03_LAYER1_RERUN`（720 行；脚本增 --out-dir，封存目录未动）；confirm-split 保持 not_run（不以开发集充当确认集）。
+
+### AS04 全量消费者资格 — PASS
+- `scripts/fin001/as04_consumer_acceptance.py`：六类链 6/6 解析+身份绑定（sha256 对账）；**先绑同一业务身份再判冲突**（inv_no 241258554544 相同 ⇒ 价税合计 5,875,665.93 vs 6,169,449.23 → CONFLICT，typed 判定；不同身份不再按金额集误判）；972/972 金额 locator 经**真实读取接口**（page_range 参数）重取验证；11/11 必要字段对独立 oracle（封存 ORACLE_LOCK）typed 校验；**mutation 5/5 检出**（缺页/重复页/错页号/错字段/冲突身份）；**完整证据账本**（LEDGER.jsonl，无 80 条截断）；正则命中数仅作上下文不作成功标准。
+
+### AS05 全产品清洁部署（RC.4）
+- 链：新应用级隔离 venv → 冻结 MinerU 4.2.3 + 合格运行时 pin（服务 freeze 中的 ROCm SDK 编译链 pin 非 PyPI 运行时依赖，缺席差异如实披露）→ 安装真实版本化 wheel RC.4 → hook+pin 策略部署 → EP/HIP 验证 → 全新独立服务（own home/token/端口 15981；models 以 junction 共享不可变数据）→ 真实 GPU 解析 → Search/Read/Locator → 重启 → 缓存复用 → 回滚 RC.3 → 升级回 RC.4。
+- 工件：`evidence/fa07/AS05_CLEAN_DEPLOYMENT.json`；RC.4 manifest + SBOM_RC4 + 不可变消费者依赖（deployed-lock）；RC.3 工件未覆盖。
+
+### AS06 独立授权收口 — 包就绪（不自签）
+- `evidence/fa06/AS06_REVIEW_PACKAGE.json`：五域统一评审包（A ODB v1.6 三轴授权—DENIED 轴与 reviewer 动作逐条列出；B ocr_rec/table_cls GPU 重准入—FA03 语义证据+门禁；C LFM3-1.7B Capability Passport—前置件与"不预设 Agent-first 节省 token"；D 正式质量/性能/稳定性标准—AS01-04 契约+锚点；E FIN-001 消费者资格—证据集+明确非主张【生产 GPU 3/8 等】）。
+- 正式 gate_use ALLOWED 后：全量 OmniDocBench v1.6（1651 页重生成+官方评分+独立复算）立即执行；SLM passport+物理执行授权后 LFM3-1.7B 五臂对照（短中长文档、真实 tokenizer、运行时 token 记账）。
+
+### AS07 专用生产稳定性战役 — 执行中（见下）
+- 1h 真实负载门（新 harness）→ 连续 24h 专用稳定性（8h 中间验核=同一运行快照；窗口内无其它 GPU 任务；真实覆盖 fresh/cached/混合长度/四档/未知 shape/worker 失败/取消语义/缓存恢复/队列背压/来源绑定验证）。
