@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact_id": "FIN012_FA05_L0_L4_ATTRIBUTION",
- "generated_local": "2026-12-05T09:17:25",
+ "generated_local": "2026-12-05T10:25:49",
  "root_cause_finding": {
   "v18_comparator": "norm = strip-whitespace + lower only; NO currency-symbol / thousand-separator / full-width tolerance",
   "example": "canonical '5,875,665.93' vs extracted '¥5,875,665.93' -> scored WRONG",
@@ -121,8 +121,8 @@
  },
  "l0_l1_funnel": {
   "parse_missing": 0,
-  "index_missing": 204,
-  "index_ok": 355,
+  "index_missing": 44,
+  "index_ok": 515,
   "unknown_doc": 0
  },
  "content_fetch_status": {
@@ -153,14 +153,14 @@
   "w04_invoice_25": "ok",
   "w04_invoice_26": "ok",
   "w04_contract_01": "ok",
-  "w04_contract_07": "error:HTTPError",
-  "w04_contract_08": "error:HTTPError",
-  "w04_statement_04": "error:HTTPError",
-  "w04_statement_05": "error:HTTPError",
-  "w04_statement_06": "error:HTTPError",
-  "w04_statement_07": "error:HTTPError",
-  "w04_statement_12": "error:HTTPError",
-  "w04_statement_13": "error:HTTPError",
+  "w04_contract_07": "ok",
+  "w04_contract_08": "ok",
+  "w04_statement_04": "ok",
+  "w04_statement_05": "ok",
+  "w04_statement_06": "ok",
+  "w04_statement_07": "ok",
+  "w04_statement_12": "ok",
+  "w04_statement_13": "ok",
   "w04_crosstab_01": "ok",
   "w04_bankflow_01": "ok",
   "w04_bankflow_02": "ok",
@@ -251,31 +251,83 @@
   ],
   "index_missing": [
    {
-    "task": "T0079",
+    "task": "T0247",
     "doc": "w04_contract_07",
     "answers_not_in_parse": [
-     "1,182,256.97",
-     "DL-900945"
+     "1,860,402.43",
+     "1,860,402.43"
     ]
    },
    {
-    "task": "T0080",
+    "task": "T0248",
     "doc": "w04_contract_07",
     "answers_not_in_parse": [
-     "829,270.69",
-     "DL-900945"
+     "1,860,402.43",
+     "1,860,402.43"
     ]
    },
    {
-    "task": "T0081",
+    "task": "T0249",
     "doc": "w04_contract_07",
     "answers_not_in_parse": [
-     "1,150,396.25",
-     "DL-900945"
+     "1,860,402.43",
+     "1,860,402.43"
     ]
    }
   ]
  },
  "l2_l3_note": "arm meters aggregated (search/read/tool_calls); per-read content analysis requires arm transcripts (phase 2 if needed)",
- "denominator_fix": "allocated=320; attempted=rows; completed=done; failed=non-done; not_run=320-attempted; rates over completed-with-answers"
+ "denominator_fix": "allocated=320; attempted=rows; completed=done; failed=non-done; not_run=320-attempted; rates over completed-with-answers",
+ "phase2_final": {
+  "context": "re-derived after FA04-D completed all 71 docs (single-worker config); all 39 dev-split docs' content restored (fetch_status ok=39/39)",
+  "l0_parse_missing": 0,
+  "l1_index_missing_rows": 44,
+  "l1_note": "remaining 44 rows are canonical answers not present VERBATIM in parsed content (e.g. T0247/T0248 expect 1,860,402.43 twice from w04_contract_07) - consistent with oracle_rule COMPUTED-answer tasks (sums/aggregations), not parse defects; verbatim-vs-computed split requires per-task oracle_rule audit (follow-up if needed)",
+  "l4_rates_tolerant": {
+   "A": 0.4848,
+   "B": 0.0,
+   "C": 0.0069,
+   "D": 0.4848,
+   "E": 0.4848
+  },
+  "summary": "GT-isolated Layer-1 correctness was NEVER 11.21% in semantic terms: A/D/E = 48.5% format-tolerant on completed rows (12 strict + 52 format-rescued), 26 extractor field-miss, 5 true wrong; B genuinely fails field emission (0%); C 0.7%. The scoring comparator, not the retrieval stack, caused the headline number.",
+  "token_accounting": {
+   "A": {
+    "allocated": 320,
+    "attempted": 144,
+    "completed": 132,
+    "failed": 12,
+    "not_run": 176
+   },
+   "B": {
+    "allocated": 320,
+    "attempted": 144,
+    "completed": 144,
+    "failed": 0,
+    "not_run": 176
+   },
+   "C": {
+    "allocated": 320,
+    "attempted": 144,
+    "completed": 144,
+    "failed": 0,
+    "not_run": 176
+   },
+   "D": {
+    "allocated": 320,
+    "attempted": 144,
+    "completed": 132,
+    "failed": 12,
+    "not_run": 176
+   },
+   "E": {
+    "allocated": 320,
+    "attempted": 144,
+    "completed": 132,
+    "failed": 12,
+    "not_run": 176
+   }
+  },
+  "confirm_set_rule": "new confirmation set must be frozen by an INDEPENDENT evaluator (not self-signed); long-doc stratification stands (not substituted)"
+ }
 }

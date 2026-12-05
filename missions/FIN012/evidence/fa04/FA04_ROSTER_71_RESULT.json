@@ -86,11 +86,426 @@
    "cache_hit": false,
    "status": "done",
    "wall_s": 197.8
+  },
+  {
+   "i": 13,
+   "doc": "w04_contract_05.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 601.2
+  },
+  {
+   "i": 14,
+   "doc": "w04_contract_06.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 120.3
+  },
+  {
+   "i": 15,
+   "doc": "w04_contract_07.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 30.1
+  },
+  {
+   "i": 16,
+   "doc": "w04_contract_08.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 17,
+   "doc": "w04_contract_09.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 151.4
+  },
+  {
+   "i": 18,
+   "doc": "w04_contract_10.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 405.9
+  },
+  {
+   "i": 19,
+   "doc": "w04_contract_11.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 480.9
+  },
+  {
+   "i": 20,
+   "doc": "w04_contract_12.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.3
+  },
+  {
+   "i": 21,
+   "doc": "w04_contract_13.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 390.8
+  },
+  {
+   "i": 22,
+   "doc": "w04_crosstab_01.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 23,
+   "doc": "w04_crosstab_02.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.2
+  },
+  {
+   "i": 24,
+   "doc": "w04_crosstab_03.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 120.3
+  },
+  {
+   "i": 25,
+   "doc": "w04_crosstab_04.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 210.5
+  },
+  {
+   "i": 26,
+   "doc": "w04_crosstab_05.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 27,
+   "doc": "w04_crosstab_06.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 210.3
+  },
+  {
+   "i": 28,
+   "doc": "w04_crosstab_07.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 210.3
+  },
+  {
+   "i": 29,
+   "doc": "w04_crosstab_08.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 30,
+   "doc": "w04_crosstab_09.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 31,
+   "doc": "w04_crosstab_10.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 32,
+   "doc": "w04_invoice_01.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 33,
+   "doc": "w04_invoice_02.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 34,
+   "doc": "w04_invoice_03.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 35,
+   "doc": "w04_invoice_04.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 36,
+   "doc": "w04_invoice_05.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 37,
+   "doc": "w04_invoice_06.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 38,
+   "doc": "w04_invoice_07.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 39,
+   "doc": "w04_invoice_08.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 40,
+   "doc": "w04_invoice_09.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 41,
+   "doc": "w04_invoice_10.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 42,
+   "doc": "w04_invoice_11.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 43,
+   "doc": "w04_invoice_12.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 44,
+   "doc": "w04_invoice_13.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 45,
+   "doc": "w04_invoice_14.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 46,
+   "doc": "w04_invoice_15.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 47,
+   "doc": "w04_invoice_16.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 48,
+   "doc": "w04_invoice_17.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 49,
+   "doc": "w04_invoice_18.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 50,
+   "doc": "w04_invoice_19.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 51,
+   "doc": "w04_invoice_20.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 52,
+   "doc": "w04_invoice_21.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 53,
+   "doc": "w04_invoice_22.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 54,
+   "doc": "w04_invoice_23.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 55,
+   "doc": "w04_invoice_24.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 56,
+   "doc": "w04_invoice_25.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 57,
+   "doc": "w04_invoice_26.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.0
+  },
+  {
+   "i": 58,
+   "doc": "w04_invoice_dup_27.pdf",
+   "cache_hit": true,
+   "status": "done",
+   "wall_s": 0.1
+  },
+  {
+   "i": 59,
+   "doc": "w04_statement_01.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 60,
+   "doc": "w04_statement_02.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 210.4
+  },
+  {
+   "i": 61,
+   "doc": "w04_statement_03.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.1
+  },
+  {
+   "i": 62,
+   "doc": "w04_statement_04.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.2
+  },
+  {
+   "i": 63,
+   "doc": "w04_statement_05.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.2
+  },
+  {
+   "i": 64,
+   "doc": "w04_statement_06.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.3
+  },
+  {
+   "i": 65,
+   "doc": "w04_statement_07.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 30.4
+  },
+  {
+   "i": 66,
+   "doc": "w04_statement_08.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 120.3
+  },
+  {
+   "i": 67,
+   "doc": "w04_statement_09.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.2
+  },
+  {
+   "i": 68,
+   "doc": "w04_statement_10.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 120.4
+  },
+  {
+   "i": 69,
+   "doc": "w04_statement_11.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 120.4
+  },
+  {
+   "i": 70,
+   "doc": "w04_statement_12.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.2
+  },
+  {
+   "i": 71,
+   "doc": "w04_statement_13.pdf",
+   "cache_hit": false,
+   "status": "done",
+   "wall_s": 15.3
   }
  ],
- "done": 12,
- "cache_hits": 5,
+ "done": 71,
+ "cache_hits": 34,
  "failed": 0,
- "completion": "12/71",
- "wall_total_s": 439.8
+ "completion": "71/71",
+ "wall_total_s": 4188.2,
+ "verdict": "ROSTER_COMPLETE",
+ "history_note": "39/71 v1.8 results preserved as cache hits (no force, no invalidate); difficult docs included"
 }
