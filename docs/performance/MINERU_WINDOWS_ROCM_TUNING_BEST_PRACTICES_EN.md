@@ -100,14 +100,20 @@ when paying a slower compile pays back at inference time.
 
 ## 6. Choosing finite shape buckets
 
-- Detection models: pad-up to /128 multiples (geometry-preserving: pad
-  right/bottom, crop output map back to the /32 region; ratios unchanged).
-  The **resize-snap** variant (changing the resize ratio) FAILED the
-  preregistered IoU≥0.90@90% gate — do not use it (F03.4).
-- Bucket parity must be proven per bucket (box count exact, IoU, small-object
-  recall, OCR string equality, financial fields): `QUALIFIED_SHAPE_BUCKET_MATRIX.json`.
-- ocr_rec: width pad-up within [320, 2560] is CTC-benign (upstream already
-  zero-pads width); 18-bucket vocabulary frozen in `ROOT04_PRODUCTION_BUCKET_CONFIG.json`.
+- **Measured verdict (F02.3, 2026-12-05): pad-up bucketing FAILED the
+  preregistered equivalence gates on this EP build** — ocr_det keeps box
+  counts at /64 and /128 but matched box centers shift beyond the 4 px gate
+  (zero-padding perturbs convolution boundary features); seal_det loses or
+  adds boxes; ocr_rec width pad-up **corrupts CTC decoding** (e.g.
+  `价税合计(大写) 5099.33 元…` -> `价社合计大)50993元车13%…`) — the expected
+  benign trailing-blank behavior does not hold. The earlier **resize-snap**
+  variant also failed the IoU≥0.90@90% gate (F03.4) — do not use either.
+- Conclusion: on this platform **only an exact-shape inventory is a qualified
+  mitigation** (the R04R-07 68-bucket exact prewarm remains valid);
+  `ShapePlanner` routes exactly by default; pad-up requires an explicit
+  evidence reference before it may be enabled.
+- Gate details and data: `QUALIFIED_SHAPE_BUCKET_MATRIX.json` (per-seed det
+  rows truncated by the console; gate booleans computed on the full data).
 - A 4000 px side clamps at the pipeline cap (4000); buckets above it are not
   admitted.
 
@@ -163,8 +169,9 @@ the <10 s figure seen in diagnostics is NOT acceptance).
 
 ## 11. A brand-new shape shows up at 3 a.m.
 
-Options (in order): (1) it falls into a prewarmed pad-up bucket — nothing
-happens; (2) unplanned miss — compile with `MIGRAPHX_SKIP_BENCHMARKING=1`
+Options (in order): (1) exact-shape hit in the prewarmed inventory — nothing
+happens (pad-up buckets are NOT a qualified option on this platform, §6);
+(2) unplanned miss — compile with `MIGRAPHX_SKIP_BENCHMARKING=1`
 (~95–110 s at large shapes, disclosed to the caller; queue state COMPILING),
 then optionally re-qualify into the full-bench namespace offline; (3) shapes
 outside the pipeline contract (>4000 px side) are rejected, never resized

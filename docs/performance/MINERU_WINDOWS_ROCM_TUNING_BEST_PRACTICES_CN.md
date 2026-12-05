@@ -152,7 +152,8 @@ deploy\verify-performance-cache.ps1 -CacheDir D:\mineru\migx_cache
 
 ## 11. 凌晨三点出现全新 Shape 怎么办
 
-选项（按顺序）：(1) 落入已预热的 pad-up 桶——无事发生；(2) 计划外
+选项（按顺序）：(1) 命中已预热的**精确 Shape 库存**——无事发生（pad-up 桶
+在本平台**未获资格**，见 §6）；(2) 计划外
 miss——以 `MIGRAPHX_SKIP_BENCHMARKING=1` 编译（大 Shape ~95–110 s，向调用
 方披露；队列状态 COMPILING），随后可选地离线重新资格认证进 Full 命名空间；
 (3) 超出管线合同（>4000 px 侧边）的 Shape 直接拒绝，绝不静默 resize。

@@ -20,7 +20,8 @@
    "status": "DONE (this file + FA00_HOST_RECOVERY_RESUME.md)"
   },
   "C2_owner_reboot_decision": {
-   "status": "PENDING - host currently HEALTHY; see baseline artifact reboot_decision_input"
+   "status": "ASKED 2026-12-05 ~08:25 +08:00 (reboot / skip / defer + stale-stack stop confirmation); NO ANSWER YET - reboot NOT performed, no processes stopped; proceeding with decision-independent work (FA01+)",
+   "host_currently_healthy": true
   },
   "D_post_reboot_reverification": {
    "status": "BLOCKED on owner decision (only if reboot approved)",

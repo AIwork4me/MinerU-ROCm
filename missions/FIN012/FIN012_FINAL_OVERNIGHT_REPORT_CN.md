@@ -117,3 +117,36 @@ G00–G17 Gate Matrix（FIN012_FINAL_GATE_MATRIX.json）· 科学发现与负证
 exact-head 证据索引 · GitHub 提交链接 · 剩余独立批准清单 · 精确恢复命令。
 
 （未完成项以真实状态标注；本报告不含任何虚构 PASS。）
+
+---
+
+## FA01 勘误附录（2026-12-05，日间窗口；历史正文保持原样）
+
+以冻结可信源重新核对（`evidence/fa01/FA01_EXACT_HEAD_RECONCILIATION.json`）：
+
+1. **"17 格"归属更正**：`FULL_VS_SKIP_SHAPE_SCORECARD.json` 实为 **13 行**；
+   17 = `MINERU_TUNING_BEST_PRACTICES.json` 的 17 条策略 = **13 个实测 Shape 格
+   + 4 个模型级条目**（layout/mfr/slanet NOT_ADMITTED_GPU；VLM 不适用
+   MIGraphX 基准）。四个"缺失单元"并非缺失测量，而是**按设计不存在**。
+2. **90/91 生命周期网格核实**：91 行，90 skip / 1 full（seal_det@4000×2816
+   仅 prod_high 场景）。频率为显式假设，非实测流量。
+3. **OCR Det 大 Shape 有限 break-even（点估计，含不确定性）**：
+   ocr_det@4000×2816 ≈ **12,511** 次；ocr_det@2496×3456 ≈ **31,238** 次
+   （基于 Δ稳态 p50 仅 1.7 ms——数量级参考，非两位精度）；
+   seal_det@4000×2816 ≈ **7,440**；seal_det@2496×3456 ≈ **11,818**。
+   seal@4000 唯一 full 胜出格**不能**外推为"其他 Shape 永远不适合 Full"。
+4. **Table UNet 实测**：Full 39.964 s / Skip 12.897 s（n=3），已按原始行核实。
+5. **Pad-up 矛盾修正**：EN 指南 §6 原推荐 pad-up /128 与 ocr_rec 18 桶词表
+   （F02.3 前文本）与 CN §6 "pad-up 未通过门禁" 矛盾——EN §6/§11 与
+   CN §11 已统一为 F02.3 裁决（仅精确 Shape 库存合格）。
+6. **RC.2 Manifest**：`<FILL_AT_SEAL>` 占位已按实际状态填写（1h 门禁
+   NOT_RUN 及原因），见 `rc/RELEASE_CANDIDATE_MANIFEST_RC2.json`。
+7. **G00–G17 现状**：18 门；PASS=G00/G01/G02/G04；PARTIAL=G03；
+   NOT_RUN=G05–G17。
+8. **A12 多页历史容量描述（权威链）**：A09 19.11MiB 输入暂存实测 →
+   A12 因单图/轮物证（`<|txt_contd_src|>`）重分类 → VLM 功能再资格：
+   2 图多页在官方合同下 PASS（N4 跨页证据 PASS）；≥4 密集页为**真实容量
+   边界**而非生成缺陷。正确表述：默认单图/轮；2 图多页合同合法；≥4 密集页
+   为披露的容量边界。
+9. 全部历史负面证据保留（pad-up 门禁失败、确定性报告、T-X 缓存键、
+   rec CPU 节点、REVIEW_FLAGGED 包络、39/71 名册）。

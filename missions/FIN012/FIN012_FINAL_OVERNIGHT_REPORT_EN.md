@@ -124,3 +124,39 @@ negative evidence · exact-head evidence index · GitHub commit links ·
 remaining independent approvals · exact resume commands.
 
 (Incomplete items carry their true status; no fabricated PASS in this report.)
+
+---
+
+## FA01 Corrections Addendum (2026-12-05, day window; historical body above kept verbatim)
+
+Re-verified against frozen trusted sources (`evidence/fa01/FA01_EXACT_HEAD_RECONCILIATION.json`):
+
+1. **"17 cells" attribution corrected**: `FULL_VS_SKIP_SHAPE_SCORECARD.json` has
+   **13 rows**; 17 = `MINERU_TUNING_BEST_PRACTICES.json` policies = **13 measured
+   shape cells + 4 model-level entries** (layout/mfr/slanet NOT_ADMITTED_GPU;
+   VLM not applicable to MIGraphX benchmarking). The four "missing cells" are
+   absent BY DESIGN, not missing measurements.
+2. **90/91 lifecycle grid verified**: 91 rows, 90 skip / 1 full (seal_det@4000x2816,
+   prod_high scenario only). Frequencies are explicit assumptions, not measured traffic.
+3. **OCR det large-shape finite break-evens (point estimates, with uncertainty)**:
+   ocr_det@4000x2816 ~ **12,511** invocations; ocr_det@2496x3456 ~ **31,238**
+   (rests on a 1.7 ms steady-p50 delta — order-of-magnitude, not two-digit precision);
+   seal_det@4000x2816 ~ **7,440**; seal_det@2496x3456 ~ **11,818**.
+   seal@4000 being the sole full-wins cell must NOT be extrapolated to "other shapes
+   never suit full".
+4. **Table UNet measured**: Full 39.964 s / Skip 12.897 s (n=3), verified against raw rows.
+5. **Pad-up contradiction fixed**: EN guide section 6 previously recommended pad-up
+   /128 + an ocr_rec 18-bucket vocabulary (pre-F02.3 text), contradicting CN section 6's
+   gate-failure verdict — EN sections 6/11 and CN section 11 now carry the unified
+   F02.3 verdict (exact-shape inventory is the only qualified mitigation).
+6. **RC.2 manifest**: the `<FILL_AT_SEAL>` placeholder is filled with the actual
+   status (1h gate NOT_RUN and why); see `rc/RELEASE_CANDIDATE_MANIFEST_RC2.json`.
+7. **G00-G17 current**: 18 gates; PASS = G00/G01/G02/G04; PARTIAL = G03;
+   NOT_RUN = G05-G17.
+8. **A12 multi-page capacity history (authoritative chain)**: A09 19.11 MiB input
+   staging measurement -> A12 reclassified on the single-page-per-turn finding
+   (`<|txt_contd_src|>`) -> VLM functional requalification: 2-image multipage
+   PASSES under the official contract (N4 cross-page evidence PASS); >=4 dense
+   pages is a REAL capacity boundary, not a generation defect.
+9. All historical negative evidence retained (pad-up gate failures, determinism
+   report, T-X cache key, rec CPU nodes, REVIEW_FLAGGED envelopes, 39/71 roster).

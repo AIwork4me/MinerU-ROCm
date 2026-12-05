@@ -93,7 +93,7 @@
  "known_limitations": [
   "formal OmniDocBench v1.6 quality number NOT measured (FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION — gate fail-closed; reviewer NOT_ASSIGNED)",
   "3 ONNX components CPU-routed pending upstream EP fixes (ROOT-01/02/03; MB-R04/R05/R06)",
-  "24h/8h stability gates NOT run; 1h engineering gate status: <FILL_AT_SEAL>",
+  "24h/8h stability gates NOT run; 1h engineering gate status: NOT_RUN (v1.8 window closed without the 1h loaded gate; measuring under MB-DEG contention was meaningless; FA08 will run 1h/8h/24h after the FA00 host-health decision) [filled 2026-12-05 FA01; was <FILL_AT_SEAL> placeholder]",
   "Layer-2 SLM consumer experiment BLOCKED_ON_MODEL_ADMISSION (no independent passport)",
   "host-reboot cache-persistence cell NOT_RUN (service-restart persistence proven)",
   "queue doclib wiring NOT included (module-level only)",
@@ -105,5 +105,8 @@
   "FULL_GPU_RESEARCH_CANDIDATE": "PROFILE-C research continues",
   "PRODUCTION_QUALIFIED": "NOT_GRANTED"
  },
- "rollback": "git checkout <previous consumer pin commit> + service restart; engine/models digest-pinned and unchanged by RC upgrades (ROLLBACK_GUIDE.md); cache namespaces versioned — rollback never deletes newer namespaces"
+ "rollback": "git checkout <previous consumer pin commit> + service restart; engine/models digest-pinned and unchanged by RC upgrades (ROLLBACK_GUIDE.md); cache namespaces versioned — rollback never deletes newer namespaces",
+ "fa01_corrections": {
+  "fill_at_seal_resolved_local": "2026-12-05"
+ }
 }
