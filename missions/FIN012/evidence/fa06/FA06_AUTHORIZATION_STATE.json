@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FA06_AUTHORIZATION_STATE",
+ "generated_local": "2026-12-05T09:40:00+08:00",
+ "owner_authorization": "machine-owner authorization for host operations REMAINS VALID (no re-ask performed, per mission FA06; the FA00 reboot question is a separate pending owner decision)",
+ "gate_check": {
+  "checked": "src/fin01/authorization.py::gate_use for OmniDocBench-v1.6 / internal_research_evaluation / both bound digests (v1.8 W00.2 invocation, still current)",
+  "result": "DENIED fail-closed on three axes",
+  "axes": [
+   "registry review_status=DRAFT_READY (independent review NOT_ASSIGNED)",
+   "dataset missing from the admission registry",
+   "decision EFFECTIVE_SCOPE_LIMITED != APPROVED"
+  ],
+  "marker": "FORMAL_BENCHMARK_BLOCKED_AUTHORIZATION",
+  "evidence": "IJB evidence/FIN001/FIN012_FULL/OVERNIGHT_AUTH_PREFLIGHT.json"
+ },
+ "checklist_state": {
+  "omnidocbench_license_review": "PENDING independent reviewer (re-verify at formal evaluation admission)",
+  "dataset_admission": "MISSING from registry (owner/reviewer action)",
+  "independent_reviewer": "NOT_ASSIGNED",
+  "registry_independent_review": "PENDING (6 decisions PENDING_REVIEW; F02 governance exception recorded for FIN01.1 B07 only)",
+  "effective_authorization": "EFFECTIVE_SCOPE_LIMITED - not APPROVED",
+  "independent_threshold_approval": "PENDING",
+  "slm_capability_passport": "NOT_ISSUED (Layer-2 admission BLOCKED)"
+ },
+ "self_sign_prohibition": "enforced: no qualification, review, or acceptance was self-signed in the FA window; all independent-verdict fields remain NOT_GRANTED / PENDING / NOT_ASSIGNED",
+ "ready_to_execute_once_allowed": {
+  "omnidocbench_v16_full": "complete 1651-page regeneration + official scoring; runner assets staged from M05",
+  "priority_lane": "independent Native HIP VLM Q3c qualification first (A03/M03 lineage)",
+  "trigger": "gate_use returns ALLOWED AND other preregistered prerequisites pass"
+ },
+ "conclusion": "formal benchmark and SLM experiments remain BLOCKED-auth; all authorization-independent engineering work continued per mission mandate"
+}
