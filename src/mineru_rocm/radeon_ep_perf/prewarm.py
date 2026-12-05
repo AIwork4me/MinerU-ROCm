@@ -68,6 +68,14 @@ class PrewarmEngine:
                                     "verdict": verdict.value,
                                     "action": "SKIPPED_NO_QUALIFIED_VERDICT"})
                 continue
+            if not self.matrix.production_admissible(model, tuple(bucket)):
+                # FA02: review-pending cells (REVIEW_FLAGGED_*) are real
+                # artifact states but MUST NOT be compiled into any production
+                # namespace until the semantic-quality review passes.
+                res.skipped.append({"model": model, "bucket": list(bucket),
+                                    "verdict": verdict.value,
+                                    "action": "SKIPPED_REVIEW_PENDING_NOT_ADMITTED"})
+                continue
             policy = ("skip_benchmark" if verdict in (
                 PolicyVerdict.SKIP_BENCHMARK_OFFLINE, PolicyVerdict.SKIP_BENCHMARK_ON_DEMAND)
                 else "full_benchmark")

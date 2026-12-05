@@ -104,6 +104,20 @@ class ShapePlanner:
     def plan_rec(self, width: int, height: int = 48) -> ShapePlan:
         if height != self.REC_HEIGHT:
             raise ValueError(f"ocr_rec height must be {self.REC_HEIGHT}, got {height}")
+        if width <= 0:
+            raise ValueError(f"ocr_rec: degenerate width {width}")
+        if not self.pad_up:
+            # qualified route (F02.3): EXACT width - width pad-up corrupts CTC
+            # decoding (e.g. 价税合计 -> 价社合计大)50993... on this EP build)
+            if width > self.REC_WIDTH_MAX:
+                raise ValueError(
+                    f"ocr_rec width {width} exceeds admitted max "
+                    f"{self.REC_WIDTH_MAX}; explicit route required")
+            return ShapePlan(model="ocr_rec", raw_shape=(height, width),
+                             bucket_shape=(height, width),
+                             bucket_kind=BucketKind.FIXED, granularity=1,
+                             pad_h=0, pad_w=0, crop_back=(height, width),
+                             transform_note="EXACT width (rec pad-up NOT_QUALIFIED per F02.3 CTC corruption)")
         bw = max(math.ceil(width / self.g_rec) * self.g_rec, self.REC_WIDTH_MIN)
         bw = min(bw, self.REC_WIDTH_MAX)
         if bw < width:

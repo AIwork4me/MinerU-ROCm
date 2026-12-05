@@ -49,8 +49,17 @@ class TestShapePlanner(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.sp.plan_det("ocr_det", 4001, 2816)  # input exceeds pipeline contract
 
-    def test_rec_width_padup(self):
+    def test_rec_width_exact_by_default(self):
+        # FA02/F02.3: rec width pad-up corrupts CTC decode on this EP build;
+        # default route is EXACT width (pad-up needs explicit evidence).
         p = self.sp.plan_rec(641)
+        self.assertEqual(p.bucket_shape, (48, 641))
+        self.assertEqual((p.pad_h, p.pad_w), (0, 0))
+
+    def test_rec_width_padup_requires_evidence(self):
+        sp = ShapePlanner(enable_pad_up=True,
+                          pad_up_evidence_ref="hypothetical future qualification")
+        p = sp.plan_rec(641)
         self.assertEqual(p.bucket_shape, (48, 768))
 
     def test_rec_refuses_over_max(self):
