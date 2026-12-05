@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_FA03_FINAL_TUNING_POLICY",
+ "policy_version": "fa03-2026-12-05",
+ "generated_local": "2026-12-05T08:50:00+08:00",
+ "supersedes": "f02 MINERU_TUNING_BEST_PRACTICES.json policies (frozen historical artifact retained verbatim; this file is the CURRENT production policy)",
+ "platform_applicability": "gfx1100 / driver 32.0.32029.2010 / EP 2.2611.67.0 / ROCm 10.2 wheels (FIN012_PLATFORM_REVISION_2)",
+
+ "default_policy": "SKIP_BENCHMARKING is the platform default performance candidate",
+ "full_benchmarking_rule": "ONLY in quality-verified configurations with real lifecycle benefit (break-even + frequency conditions stated)",
+
+ "break_even_point_estimates": {
+  "formula": "BE = (C_full - C_skip) / (L_skip - L_full), steady p50 latencies, 3-sample compile means",
+  "cells": {
+   "seal_det@4000x2816": 7440,
+   "seal_det@2496x3456": 11818,
+   "ocr_det@4000x2816": 12511,
+   "ocr_det@2496x3456": 31238
+  },
+  "statistical_uncertainty": "point estimates; ocr_det@2496x3456 rests on a 1.7 ms steady-p50 delta and ocr_det@4000x2816 on 4.3 ms - order-of-magnitude reliability only; 3-sample compile means unweighted",
+  "business_frequency_condition": "BE must be compared against the deployment's ACTUAL invocation frequency over the cache lifetime; the v1.8 scenario grid (91 rows, explicit assumptions) is the sensitivity reference",
+  "no_extrapolation_rule": "seal_det@4000x2816 being the sole full-wins cell (prod_high only) does NOT generalize to 'other shapes never suit full'; each (model, shape, frequency) tuple is decided on its own measured cells"
+ },
+
+ "lifecycle_grid_summary": {"rows": 91, "skip_favored": 90, "full_favored": 1,
+  "full_only_cell": "seal_det@4000x2816 @ prod_high (~333 inv/day x 30d)"},
+
+ "review_flagged_resolution": {
+  "cells": ["ocr_rec@48x640", "ocr_rec@48x1280", "ocr_rec@48x2560", "table_cls@224x224"],
+  "numeric_finding": "skip-vs-full cpu_ref_max_abs_err 1.1e-5..1.7e-5 vs 5.9e-6 envelope (ocr_rec), 1.19e-7 vs 1.5e-8 (table_cls)",
+  "fa03_semantic_quality": {
+   "ocr_rec": {"evidence": "FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json", "result": "40/40 real text lines from w04_crosstab_01 + w04_invoice_02 pages 1-2, exact decoded-string equality CPU vs AMDGPU-EP(skip cache), 2 width buckets 640/1280", "verdict": "SEMANTIC_PASS"},
+   "table_cls": {"evidence": "FA03_TABLE_CLS_SEMANTIC_CHECK.json", "result": "real table band + 90-rot variant from w04_crosstab_01 page 1, argmax equality, max_abs_diff ~6e-7", "verdict": "SEMANTIC_PASS"}
+  },
+  "independent_acceptance": "PENDING - semantic evidence produced; a separate reviewer act (not self-signable) must accept before the verdicts are cleared",
+  "production_route_until_acceptance": {
+   "ocr_rec": "CPUExecutionProvider (FA02 strict rejection; hook fin012_amdgpu_hook routes CPU with logged reason)",
+   "table_cls": "CPUExecutionProvider (same gate)",
+   "admitted_gpu_models": ["ocr_det", "seal_det", "table_unet"]
+  }
+ },
+
+ "gpu_attribution_disclosure": {
+  "ocr_det": "AMDGPU EP (all 4 measured buckets admitted; skip policies)",
+  "seal_det": "AMDGPU EP (all 4 measured buckets admitted; skip policies)",
+  "table_unet": "AMDGPU EP (512x512 admitted, SKIP_BENCHMARK_ON_DEMAND)",
+  "ocr_rec": "CPU (FA02 policy gate) - historical: EP route had a disclosed per-node CPU fallback (length-1 pooling axis, F02 incident log); full-GPU attribution was NEVER established for rec",
+  "table_cls": "CPU (FA02 policy gate)",
+  "layout/mfr/slanet": "CPU explicit (upstream EP admission failed: AV / non-standard-layout / PARSE_TILE - MB-R04/R05/R06)",
+  "vlm": "native HIP llama.cpp lane (not an ORT/EP model)",
+  "full_gpu_claim": "PROHIBITED for the rec path until GPU full-node attribution + independent acceptance"
+ },
+
+ "pad_up": {
+  "verdict": "NOT_QUALIFIED (F02.3: det box centers >4px / seal box drift / rec CTC corruption; resize-snap failed IoU gate F03.4)",
+  "qualified_mitigation": "exact-shape inventory only (R04R-07 68-bucket prewarm)",
+  "planner_default": "exact routing; pad-up requires explicit evidence reference (ShapePlanner enable_pad_up + evidence)"
+ },
+
+ "deployment": {
+  "policy_artifact_install": "python scripts/fin001/install_fin012_hook.py (deploys TUNING_POLICY_DECISION.json + sha pin into <MINERU_HOME>/policy/)",
+  "env": ["FIN012_AMDGPU_ROUTE=1", "FIN012_MIGX_CACHE_DIR=<repo>/migx_cache", "MINERU_HOME=<runtime home>", "FIN012_POLICY_ARTIFACT (optional override, default <MINERU_HOME>/policy/TUNING_POLICY_DECISION.json)", "MINERU_MODEL_SMALL_BACKEND=onnx", "MINERU_MODEL_SOURCE=auto"],
+  "cache_namespaces": "disjoint per (model, policy, version) - EP cache key is policy-blind (T-X); full and skip MUST NOT share directories",
+  "policy_sha256_anchor": "RC_SEAL_v2 locks: tuning_policy b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87"
+ },
+
+ "evidence_chain": [
+  "evidence/f02/* (frozen measured cells, determinism, T-X, pad-up gates)",
+  "evidence/fa01/FA01_EXACT_HEAD_RECONCILIATION.json (head counts, break-even derivation)",
+  "evidence/fa03/FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json (rec semantics)",
+  "evidence/fa03/FA03_TABLE_CLS_SEMANTIC_CHECK.json (cls semantics)",
+  "rc/RC_SEAL_v2.json (sha anchors)"
+ ],
+
+ "negative_evidence_retained": [
+  "pad-up gate failures (QUALIFIED_SHAPE_BUCKET_MATRIX.json)",
+  "det execution nondeterminism (DETERMINISM_ROOT_CAUSE_REPORT.md: benign 1e-6..7.4e-4 envelope, every run, both policies)",
+  "EP cache key policy-blind (T-X)",
+  "ocr_rec historical per-node CPU fallback",
+  "REVIEW_FLAGGED numeric envelopes (uncleared until independent acceptance)"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "region": "table_band",
+   "cpu_argmax": 1,
+   "ep_argmax": 1,
+   "cpu_top2": [
+    0.17457,
+    0.82543
+   ],
+   "ep_top2": [
+    0.17457,
+    0.82543
+   ],
+   "max_abs_diff": 6.705522537231445e-07,
+   "argmax_match": true
+  },
+  {
+   "region": "table_band_rot90",
+   "cpu_argmax": 1,
+   "ep_argmax": 1,
+   "cpu_top2": [
+    0.16421,
+    0.83579
+   ],
+   "ep_top2": [
+    0.16421,
+    0.83579
+   ],
+   "max_abs_diff": 5.364418029785156e-07,
+   "argmax_match": true
+  }
+ ],
+ "started_local": "2026-12-05T08:42:48",
+ "verdict": "SEMANTIC_PASS",
+ "independent_acceptance": "PENDING",
+ "note": "real table band from w04_crosstab_01.pdf page 1 + 90-degree rotation; argmax equality across routes"
+}

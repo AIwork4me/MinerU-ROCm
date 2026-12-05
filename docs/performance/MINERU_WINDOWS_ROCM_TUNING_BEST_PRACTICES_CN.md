@@ -203,3 +203,53 @@ Shape 分布上重跑 F02 四臂矩阵、桶等价门禁、然后预热。使跨
 
 机器可读策略：`missions/FIN012/evidence/f02/MINERU_TUNING_BEST_PRACTICES.json`。
 English version: `MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_EN.md`.
+
+## 15. FA03 最终裁决（2026-12-05；机器可读版 `missions/FIN012/evidence/fa03/FA03_FINAL_TUNING_POLICY.json`）
+
+**默认策略**：Skip-benchmarking 为本平台默认性能候选；Full-benchmarking 仅用于
+通过质量验核且具有真实生命周期收益的配置。
+
+**大 Shape 有限 break-even（点估计 + 不确定性 + 频率条件）**：
+
+| 格 | break-even（次） | 依据 |
+|---|---|---|
+| seal_det@4000×2816 | ≈ 7,440 | ΔC=41.7s / Δp50=5.6ms |
+| seal_det@2496×3456 | ≈ 11,818 | ΔC=41.4s / Δp50=3.5ms |
+| ocr_det@4000×2816 | ≈ 12,511 | ΔC=53.8s / Δp50=4.3ms |
+| ocr_det@2496×3456 | ≈ 31,238 | ΔC=53.1s / Δp50=1.7ms |
+
+不确定性：3 样本编译均值与单批稳态 p50；ocr_det 两格的 Δp50 仅 1.7–4.3 ms，
+只具数量级参考意义。使用时必须连同业务频率（缓存生命周期内的真实调用次数）
+一起陈述；91 行敏感性网格（显式假设）为频率参考。**seal@4000×2816 是唯一
+full 胜出格（仅 prod_high 场景），不得外推为"其他 Shape 永远不适合 Full"。**
+
+**REVIEW_FLAGGED 语义质量处理（FA03 实测）**：
+- ocr_rec 3 格 + table_cls 1 格数值包络超标（1.1e-5..1.7e-5 vs 5.9e-6 等）。
+- **真实语义质量**：ocr_rec 40/40 真实文本行（crosstab+invoice 前 2 页，
+  640/1280 两个宽度桶）CPU vs AMDGPU-EP(skip) **解码字符串完全一致**；
+  table_cls 真实表格区域 argmax 一致（Δ≈6e-7）。证据：
+  `evidence/fa03/FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json`、
+  `FA03_TABLE_CLS_SEMANTIC_CHECK.json`。
+- **独立验收 PENDING**（不可自签）。验收通过前，生产路由严格走 CPU
+  （FA02 网关；hook 记录拒绝原因）：ocr_rec、table_cls → CPU；
+  ocr_det / seal_det / table_unet → AMDGPU EP。
+
+**GPU 归因披露（禁止对 rec 宣称完整 GPU）**：
+ocr_det/seal_det/table_unet = EP GPU；ocr_rec = CPU（历史：EP 路径存在
+逐节点 CPU 回退，长度 1 池化轴，F02 事故记录；全节点 GPU 归因从未建立）；
+table_cls = CPU；layout/mfr/slanet = CPU（上游 EP 准入失败）；VLM = 原生
+HIP llama.cpp 通道。
+
+**部署命令（FA02 后）**：
+```
+python scripts/fin001/install_fin012_hook.py     # 安装 hook + 策略工件(sha pin)
+# 服务环境:
+FIN012_AMDGPU_ROUTE=1
+FIN012_MIGX_CACHE_DIR=<repo>/MinerU-ROCm/migx_cache
+MINERU_HOME=<runtime home>
+# FIN012_POLICY_ARTIFACT 可选，默认 <MINERU_HOME>/policy/TUNING_POLICY_DECISION.json
+MINERU_MODEL_SMALL_BACKEND=onnx  MINERU_MODEL_SOURCE=auto
+```
+缓存命名空间：按 (model, policy, version) 不相交（T-X：EP 缓存键不编码
+调优策略）；策略工件 sha256 锚定 RC_SEAL_v2 locks
+（b1c60470df44b65f…）。

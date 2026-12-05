@@ -228,3 +228,58 @@ cross-portability: gfx arch, driver, EP package/DLL, MIGraphX build.
 
 Machine-readable policy: `missions/FIN012/evidence/f02/MINERU_TUNING_BEST_PRACTICES.json`.
 中文版: `MINERU_WINDOWS_ROCM_TUNING_BEST_PRACTICES_CN.md`.
+
+## 15. FA03 final verdict (2026-12-05; machine-readable: `missions/FIN012/evidence/fa03/FA03_FINAL_TUNING_POLICY.json`)
+
+**Default**: skip-benchmarking is the platform default performance candidate;
+full-benchmarking only in quality-verified configurations with real lifecycle
+benefit.
+
+**Large-shape finite break-evens (point estimates + uncertainty + frequency
+conditions)**:
+
+| Cell | break-even (invocations) | basis |
+|---|---|---|
+| seal_det@4000x2816 | ~7,440 | dC=41.7s / dp50=5.6ms |
+| seal_det@2496x3456 | ~11,818 | dC=41.4s / dp50=3.5ms |
+| ocr_det@4000x2816 | ~12,511 | dC=53.8s / dp50=4.3ms |
+| ocr_det@2496x3456 | ~31,238 | dC=53.1s / dp50=1.7ms |
+
+Uncertainty: 3-sample compile means and single-batch steady p50s; the two
+ocr_det cells rest on 1.7-4.3 ms deltas - order-of-magnitude reliability
+only. Always state the deployment's actual invocation frequency over the
+cache lifetime alongside (91-row sensitivity grid = explicit assumptions).
+**seal@4000x2816 is the sole full-wins cell (prod_high only) and must NOT be
+extrapolated to "other shapes never suit full".**
+
+**REVIEW_FLAGGED semantic quality (FA03 measured)**:
+- The 3 ocr_rec cells + table_cls@224 exceeded numeric envelopes.
+- **Real semantic quality**: ocr_rec 40/40 real text lines (crosstab+invoice
+  pages 1-2, width buckets 640/1280) - exact decoded-string equality CPU vs
+  AMDGPU-EP(skip); table_cls real table band argmax equality (~6e-7 diff).
+  Evidence: `evidence/fa03/FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json`,
+  `FA03_TABLE_CLS_SEMANTIC_CHECK.json`.
+- **Independent acceptance PENDING** (not self-signable). Until acceptance the
+  production route is strictly CPU (FA02 gate; hook logs the rejection
+  reason): ocr_rec + table_cls -> CPU; ocr_det / seal_det / table_unet ->
+  AMDGPU EP.
+
+**GPU attribution disclosure (no full-GPU claim for rec)**:
+ocr_det/seal_det/table_unet = EP GPU; ocr_rec = CPU (history: the EP route
+had a disclosed per-node CPU fallback - length-1 pooling axis; full-node GPU
+attribution was never established); table_cls = CPU; layout/mfr/slanet = CPU
+(upstream EP admission failed); VLM = native HIP llama.cpp lane.
+
+**Deployment commands (post-FA02)**:
+```
+python scripts/fin001/install_fin012_hook.py     # installs hook + policy artifact (sha pin)
+# service env:
+FIN012_AMDGPU_ROUTE=1
+FIN012_MIGX_CACHE_DIR=<repo>/MinerU-ROCm/migx_cache
+MINERU_HOME=<runtime home>
+# FIN012_POLICY_ARTIFACT optional, default <MINERU_HOME>/policy/TUNING_POLICY_DECISION.json
+MINERU_MODEL_SMALL_BACKEND=onnx  MINERU_MODEL_SOURCE=auto
+```
+Cache namespaces: disjoint per (model, policy, version) (T-X: the EP cache
+key does not encode the tuning policy); policy artifact sha256 anchored to
+RC_SEAL_v2 locks (b1c60470df44b65f...).

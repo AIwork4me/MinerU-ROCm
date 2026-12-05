@@ -1,0 +1,421 @@
+{
+ "started_local": "2026-12-05T08:39:44",
+ "routes": {
+  "A": "CPUExecutionProvider (reference)",
+  "B": "AMDGPUExecutionProvider + production skip cache_dir"
+ },
+ "docs": [
+  "w04_crosstab_01.pdf",
+  "w04_invoice_02.pdf"
+ ],
+ "lines_total": 40,
+ "exact_string_matches": 40,
+ "exact_match_rate": 1.0,
+ "nonempty_lines": 40,
+ "elapsed_s": 106.1,
+ "rows": [
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第11条：一般条款文本(虚构)",
+   "ep_text": "第11条：一般条款文本(虚构)",
+   "cpu_score": 0.9523,
+   "ep_score": 0.9523,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第10条:一般条款文本(虚构)",
+   "ep_text": "第10条:一般条款文本(虚构)",
+   "cpu_score": 0.9591,
+   "ep_score": 0.9591,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第9条:一般条款文本(虚构)",
+   "ep_text": "第9条:一般条款文本(虚构)",
+   "cpu_score": 0.9475,
+   "ep_score": 0.9475,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第8条:一般条款文本(虚构)",
+   "ep_text": "第8条:一般条款文本(虚构)",
+   "cpu_score": 0.9602,
+   "ep_score": 0.9602,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第7条：一般条款文本(虚构)",
+   "ep_text": "第7条：一般条款文本(虚构)",
+   "cpu_score": 0.9242,
+   "ep_score": 0.9243,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第6条:一般条款文本(虚构)",
+   "ep_text": "第6条:一般条款文本(虚构)",
+   "cpu_score": 0.9588,
+   "ep_score": 0.9588,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第5条:一般条款文本(虚构)",
+   "ep_text": "第5条:一般条款文本(虚构)",
+   "cpu_score": 0.9649,
+   "ep_score": 0.9649,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第4条:一般条款文本(虚构)",
+   "ep_text": "第4条:一般条款文本(虚构)",
+   "cpu_score": 0.9542,
+   "ep_score": 0.9542,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第3条:一般条款文本(虚构)",
+   "ep_text": "第3条:一般条款文本(虚构)",
+   "cpu_score": 0.9499,
+   "ep_score": 0.9499,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第2条:一般条款文本(虚构)",
+   "ep_text": "第2条:一般条款文本(虚构)",
+   "cpu_score": 0.9602,
+   "ep_score": 0.9602,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "第1条:一般条款文本(虚构)",
+   "ep_text": "第1条:一般条款文本(虚构)",
+   "cpu_score": 0.9372,
+   "ep_score": 0.9372,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "P001",
+   "ep_text": "P001",
+   "cpu_score": 0.9954,
+   "ep_score": 0.9954,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "价格明细文件(虚构)第1/7页",
+   "ep_text": "价格明细文件(虚构)第1/7页",
+   "cpu_score": 0.9799,
+   "ep_score": 0.9799,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "ep_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "cpu_score": 0.9849,
+   "ep_score": 0.9849,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第11条：一般条款文本(虚构)",
+   "ep_text": "第11条：一般条款文本(虚构)",
+   "cpu_score": 0.9523,
+   "ep_score": 0.9523,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第10条:一般条款文本(虚构)",
+   "ep_text": "第10条:一般条款文本(虚构)",
+   "cpu_score": 0.9591,
+   "ep_score": 0.9591,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第9条:一般条款文本(虚构)",
+   "ep_text": "第9条:一般条款文本(虚构)",
+   "cpu_score": 0.9475,
+   "ep_score": 0.9475,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第8条:一般条款文本(虚构)",
+   "ep_text": "第8条:一般条款文本(虚构)",
+   "cpu_score": 0.9602,
+   "ep_score": 0.9602,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第7条：一般条款文本(虚构)",
+   "ep_text": "第7条：一般条款文本(虚构)",
+   "cpu_score": 0.9242,
+   "ep_score": 0.9243,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第6条:一般条款文本(虚构)",
+   "ep_text": "第6条:一般条款文本(虚构)",
+   "cpu_score": 0.9588,
+   "ep_score": 0.9588,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第5条:一般条款文本(虚构)",
+   "ep_text": "第5条:一般条款文本(虚构)",
+   "cpu_score": 0.9649,
+   "ep_score": 0.9649,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第4条:一般条款文本(虚构)",
+   "ep_text": "第4条:一般条款文本(虚构)",
+   "cpu_score": 0.9542,
+   "ep_score": 0.9542,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第3条:一般条款文本(虚构)",
+   "ep_text": "第3条:一般条款文本(虚构)",
+   "cpu_score": 0.9499,
+   "ep_score": 0.9499,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第2条:一般条款文本(虚构)",
+   "ep_text": "第2条:一般条款文本(虚构)",
+   "cpu_score": 0.9602,
+   "ep_score": 0.9602,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "第1条:一般条款文本(虚构)",
+   "ep_text": "第1条:一般条款文本(虚构)",
+   "cpu_score": 0.9372,
+   "ep_score": 0.9372,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "P002",
+   "ep_text": "P002",
+   "cpu_score": 0.9871,
+   "ep_score": 0.9871,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 640,
+   "cpu_text": "价格明细文件(虚构)第 2/7 页",
+   "ep_text": "价格明细文件(虚构)第 2/7 页",
+   "cpu_score": 0.9307,
+   "ep_score": 0.9307,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_crosstab_01.pdf",
+   "page": 1,
+   "width": 1280,
+   "cpu_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "ep_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "cpu_score": 0.9849,
+   "ep_score": 0.9849,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "金额: ¥8,456,984.71；税额:¥1,099,408.01",
+   "ep_text": "金额: ¥8,456,984.71；税额:¥1,099,408.01",
+   "cpu_score": 0.9626,
+   "ep_score": 0.9626,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "价税合计: ¥9,556,392.72",
+   "ep_text": "价税合计: ¥9,556,392.72",
+   "cpu_score": 0.986,
+   "ep_score": 0.986,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "合同编号: DL-985449",
+   "ep_text": "合同编号: DL-985449",
+   "cpu_score": 0.9587,
+   "ep_score": 0.9587,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "购买方税号:91SYN0000000000XK",
+   "ep_text": "购买方税号:91SYN0000000000XK",
+   "cpu_score": 0.9988,
+   "ep_score": 0.9988,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "销售方税号:91DEMO000000000AA",
+   "ep_text": "销售方税号:91DEMO000000000AA",
+   "cpu_score": 0.9959,
+   "ep_score": 0.9959,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "购买方:示例商贸(北京)虚构公司",
+   "ep_text": "购买方:示例商贸(北京)虚构公司",
+   "cpu_score": 0.9688,
+   "ep_score": 0.9688,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "销售方:测试科技(上海)虚构公司",
+   "ep_text": "销售方:测试科技(上海)虚构公司",
+   "cpu_score": 0.9514,
+   "ep_score": 0.9514,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "开票日期: 2026-09-23",
+   "ep_text": "开票日期: 2026-09-23",
+   "cpu_score": 0.9597,
+   "ep_score": 0.9597,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "发票号码：241258554544",
+   "ep_text": "发票号码：241258554544",
+   "cpu_score": 0.9706,
+   "ep_score": 0.9706,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "P001",
+   "ep_text": "P001",
+   "cpu_score": 0.9951,
+   "ep_score": 0.9951,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 640,
+   "cpu_text": "电子发票(虚构)",
+   "ep_text": "电子发票(虚构)",
+   "cpu_score": 0.9815,
+   "ep_score": 0.9815,
+   "exact_match": true
+  },
+  {
+   "doc": "w04_invoice_02.pdf",
+   "page": 0,
+   "width": 1280,
+   "cpu_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "ep_text": "示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE",
+   "cpu_score": 0.996,
+   "ep_score": 0.996,
+   "exact_match": true
+  }
+ ],
+ "gate": "SEMANTIC_PASS if exact_match_rate == 1.0 and nonempty_lines >= 20",
+ "verdict": "SEMANTIC_PASS",
+ "independent_acceptance": "PENDING (separate reviewer act; not self-signable)"
+}
