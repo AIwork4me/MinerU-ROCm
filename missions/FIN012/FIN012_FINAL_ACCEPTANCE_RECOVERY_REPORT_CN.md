@@ -18,7 +18,7 @@
 | 9 | **Real 2B SLM value** | Layer-2 BLOCKED-admission 维持（SLM passport 未签发）；LFM3-1.7B 模型已在库（IJSDK）；准入后优先五臂对照；不预设立场 |
 | 10 | **Actual RC artifact** | **mineru_rocm-1.2.0rc3-py3-none-any.whl**（sha256 0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18），策略捆绑包内（b1c60470 sha 校验），RC3 manifest + SBOM_RC3 |
 | 11 | **Clean install** | CLEAN_INSTALL_CHAIN_PASS（隔离 venv：Install→Startup→Validate→Restart→Rollback；捆绑策略 sha 在 venv 内验证） |
-| 12 | **FIN-001 consumer integration** | CONSUMER_DEMO_PLACEHOLDER（rc.3 wheel 装入 mineru venv；六类文档真实金额/币种/字段归属/Page locator + 冲突发票 + 跨页流水） |
+| 12 | **FIN-001 consumer integration** | **FA07_DEMO_FULL_PASS** — rc.3 wheel 实际装入 mineru venv（版本+策略 sha 验证）；六类文档 972 条真实金额证据全部带 page locator（合同 154/补充协议 240/发票 3/冲突发票 1/报表 54/跨页流水 520·跨 10 页）；**冲突发票检出**（原件 5,875,665.93 vs 篡改件 6,164,449.23，双 locator）；无推断规则（W02.1） |
 | 13 | **1h/8h/24h stability** | STABILITY_PLACEHOLDER（1h loaded gate 于本 boot 真实执行/计划；8h/24h 需专用窗口） |
 | 14 | **G00–G17 final status** | 18 门：PASS=G00/G01/G02/G04；PARTIAL=G03；NOT_RUN=G05–G17（FA 窗口推进 G03/G05 相关工程但独立验收未变） |
 | 15 | **Independent qualification verdict** | **NOT_GRANTED 维持**（reviewer NOT_ASSIGNED；所有独立裁决不自签） |
