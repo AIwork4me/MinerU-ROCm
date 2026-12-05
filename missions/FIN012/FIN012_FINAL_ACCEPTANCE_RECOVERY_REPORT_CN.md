@@ -11,9 +11,9 @@
 | 2 | **MB-DEG causal status** | **重归因：并发负载测量伪影** — 03:11–03:40 慢速测量与 F06 spot+F09L1 五臂执行完全重叠（工件 03:36–03:37 落盘）；runner 退出后同一未重启 pid 18276 立即恢复基线；00:13:36 HIP fault = 真实单次用户态事件，根因 NOT_ESTABLISHED，5 路径未复现 |
 | 3 | **Exact policy loading test** | 10/10 真实工件集成测试 PASS（31/31 含 20 单元）；枚举契约修复（REVIEW_FLAGGED_* 等 3 真实状态入枚举）；sha256+命名空间+未知裁决严格拒绝 |
 | 4 | **Full/Skip final recommendations** | skip 默认；full 仅 seal_det@4000×2816 于 prod_high 胜出（break-even 7,440/11,818/12,511/31,238 点估计+不确定性+频率条件）；禁止外推；pad-up NOT_QUALIFIED |
-| 5 | **71-document completion** | ROSTER_STATUS_PLACEHOLDER（39/71 历史 cache-hit 保留 + 新解析） |
+| 5 | **71-document completion** | **ROSTER_COMPLETE 71/71** — 0 失败；34 个 cache-hit 历史结果完整保留 + 37 个真实新解析（69.8 min）；困难文档未排除；期间实测发现：双 worker 并发解析吞吐塌缩至 0.03–0.05 页/s vs 单 worker 0.4–0.49（同 boot 同策略，10× 并发塌缩 — 完整解释 v1.8 MB-DEG "17×"，服务已固定 parse_workers=1） |
 | 6 | **Four-tier end-to-end matrix** | **ALL_TIERS_DONE_WITH_CONTENT** — flash 11.5s / basic 10.4s / standard 7.7s / advanced 99.5s（tier_mismatch 已修复：managed_tier=advanced + MFR 模型本地同步）；v1.8 的 cache-hit/enqueued-not-awaited 被 supersede |
-| 7 | **Evidence correctness by layer** | L0 parse_missing=0；L1 8/39 文档内容工件在 v1.8 崩溃中丢失（真实 index 层缺失，roster 重建后复归因）；L4 root cause = **oracle 比较器格式伪影**（无币种/千分位/全半角容忍）→ A/D/E 9.09% 严格 → **48.48% 容忍**（仅 5 个真错值）；B 真实 0%（64 全字段缺失+53 错值）；token 账目 allocated/attempted/completed/failed/not_run 已修 |
+| 7 | **Evidence correctness by layer** | L0 parse_missing=0；L1 缺失行 204→44（剩余= oracle-rule 计算型答案，非解析缺陷；39/39 dev 文档内容已恢复）；L4 root cause = **oracle 比较器格式伪影**（无币种/千分位/全半角容忍）→ A/D/E 严格 9.09% → **48.48% 容忍**（仅 5 真错值，26 抽取器漏字段）；B 真实 0%（64 全字段缺失）；token 账目 per-arm allocated/attempted/completed/failed/not_run 已修 |
 | 8 | **OmniDocBench v1.6 FULL status** | **BLOCKED-auth 维持**（gate_use DENIED 三轴：registry DRAFT_READY / dataset 未准入 / EFFECTIVE_SCOPE_LIMITED≠APPROVED；独立审核 NOT_ASSIGNED，不自签） |
 | 9 | **Real 2B SLM value** | Layer-2 BLOCKED-admission 维持（SLM passport 未签发）；LFM3-1.7B 模型已在库（IJSDK）；准入后优先五臂对照；不预设立场 |
 | 10 | **Actual RC artifact** | **mineru_rocm-1.2.0rc3-py3-none-any.whl**（sha256 0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18），策略捆绑包内（b1c60470 sha 校验），RC3 manifest + SBOM_RC3 |
