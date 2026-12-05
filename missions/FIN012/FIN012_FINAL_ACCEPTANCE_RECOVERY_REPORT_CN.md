@@ -17,10 +17,10 @@
 | 8 | **OmniDocBench v1.6 FULL status** | **BLOCKED-auth 维持**（gate_use DENIED 三轴：registry DRAFT_READY / dataset 未准入 / EFFECTIVE_SCOPE_LIMITED≠APPROVED；独立审核 NOT_ASSIGNED，不自签） |
 | 9 | **Real 2B SLM value** | Layer-2 BLOCKED-admission 维持（SLM passport 未签发）；LFM3-1.7B 模型已在库（IJSDK）；准入后优先五臂对照；不预设立场 |
 | 10 | **Actual RC artifact** | **mineru_rocm-1.2.0rc3-py3-none-any.whl**（sha256 0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18），策略捆绑包内（b1c60470 sha 校验），RC3 manifest + SBOM_RC3 |
-| 11 | **Clean install** | CLEAN_INSTALL_CHAIN_PASS（隔离 venv：Install→Startup→Validate→Restart→Rollback；捆绑策略 sha 在 venv 内验证） |
+| 11 | **Clean install** | **AS05_CLEAN_DEPLOYMENT_PASS**（新应用级隔离 venv：冻结 MinerU 4.2.3 + AMD whl-next 运行时轮 + RC.4 → EP/HIP hook_active → 独立服务 15981 自有 home/token（与 dev 服务令牌互斥 401=隔离实证）→ 真实 GPU 解析 done+身份+内容 → Search/Read/Locator → 重启 pid 变化 → 缓存复用命中+内容一致 → RC.3 回滚 + RC.4 升级；v1 RC.3 链保留） |
 | 12 | **FIN-001 consumer integration** | **FA07_DEMO_FULL_PASS** — rc.3 wheel 实际装入 mineru venv（版本+策略 sha 验证）；六类文档 972 条真实金额证据全部带 page locator（合同 154/补充协议 240/发票 3/冲突发票 1/报表 54/跨页流水 520·跨 10 页）；**冲突发票检出**（原件 5,875,665.93 vs 篡改件 6,164,449.23，双 locator）；无推断规则（W02.1） |
-| 13 | **1h/8h/24h stability** | **1H_LOADED_GATE_PASS**（60.0 min 窗口：1082 解析 / 0 失败 / 360 强制重解析；服务全程同 pid 19520；MB-DEG 恢复场景 A=杀死 parse-server→自动重启→探针 OK、B=取消风暴→服务存活；GPU commit 11.5→12.2 GB 无泄漏尖峰；单 boot 单配置不拼接）；**8h/24h 未执行** — 需专用窗口（命令已备：`evidence/fa08/fa08_1h_gate.py` 改 DURATION_S 即可） |
-| 14 | **G00–G17 final status** | 18 门：PASS=G00/G01/G02/G04；PARTIAL=G03；NOT_RUN=G05–G17（FA 窗口推进 G03/G05 相关工程但独立验收未变） |
+| 13 | **1h/8h/24h stability** | 历史 1H_LOADED_GATE_PASS **重分类为 request-level smoke**（其完成数=enqueue 计数）；AS07 以 AS01 重建 harness 重跑 1h（AS07-1H-R2，逐请求终态+身份+工件+内容验证，恢复 A/B）；8h=同一未中断 24h 运行的 SNAPSHOTS 快照；24h 专用战役随 1h 通过后启动（本行随 AS07 结果更新） |
+| 14 | **G00–G17 final status** | AS 窗口后（Execution/Evidence/Independent-review/Qualification 四轴分离）：PASS=G00/G01/G02/G04/G05/G09/G10/G14/G16；PARTIAL=G03(3/8 生产 GPU 路由)/G08(SLM 臂阻断)/G13(产品无取消 API)；BLOCKED=G06/G07(auth)；REVIEW_PENDING=G15；RUNNING=G11/G12(24h 战役)；NOT_RUN=G17（FIN012_MINERU_PRODUCTION_QUALIFIED_GO 未授） |
 | 15 | **Independent qualification verdict** | **NOT_GRANTED 维持**（reviewer NOT_ASSIGNED；所有独立裁决不自签） |
 
 ## FA00 主机恢复（详）

@@ -37,12 +37,21 @@
   "G03": {
    "status": "PARTIAL",
    "status_axes": {
-    "execution_status": "PARTIAL (5/8 components)",
-    "evidence_status": "PASS (failures evidenced and attributed upstream EP-side)",
-    "independent_review_status": "REVIEW_PENDING",
-    "qualification_status": "NOT_GRANTED (FULL_GPU_GO withheld)"
+    "execution_status": "PARTIAL (3/8 production GPU route: ocr_det/seal_det/table_unet; per-crop shapes CPU-isolated - AS02 finding; historical 5/8 = component experiments only)",
+    "evidence_status": "PASS (AS02_POLICY_WIRING.json + AS02_CELL_REVERIFY cold+warm + runtime ledger)",
+    "independent_review_status": "REVIEW_PENDING (ocr_rec/table_cls semantic acceptance)",
+    "qualification_status": "NOT_GRANTED"
    },
-   "note": "re-established 5/8 on new driver; A06 controlled comparison: layout 0xC0000005 / mfr loop-layout / slanet PARSE_TILE persist IDENTICALLY => upstream EP-side, driver exonerated; P2 source-level attack is the path to FULL_GPU_GO; REVIEW_PENDING"
+   "history": {
+    "status": "PARTIAL",
+    "status_axes": {
+     "execution_status": "PARTIAL (5/8 components)",
+     "evidence_status": "PASS (failures evidenced and attributed upstream EP-side)",
+     "independent_review_status": "REVIEW_PENDING",
+     "qualification_status": "NOT_GRANTED (FULL_GPU_GO withheld)"
+    },
+    "note": "re-established 5/8 on new driver; A06 controlled comparison: layout 0xC0000005 / mfr loop-layout / slanet PARSE_TILE persist IDENTICALLY => upstream EP-side, driver exonerated; P2 source-level attack is the path to FULL_GPU_GO; REVIEW_PENDING"
+   }
   },
   "G04": {
    "status": "PASS",
@@ -54,19 +63,162 @@
    },
    "note": "A12 complete (IJB ca0b5dff): functional requalification 11/12 + 5/5 negative controls under frozen OFFICIAL_GENERATION_CONTRACT; max_context = real 4-dense-page capacity boundary with product-contract disposition (<=2 dense pages + W02 segmentation); formal M05 predictions BLOCKED on data-use authorization (gate DENIED at overnight preflight)"
   },
-  "G05": "NOT_RUN",
-  "G06": "NOT_RUN",
-  "G07": "NOT_RUN",
-  "G08": "NOT_RUN",
-  "G09": "NOT_RUN",
-  "G10": "NOT_RUN",
-  "G11": "NOT_RUN",
-  "G12": "NOT_RUN",
-  "G13": "NOT_RUN",
-  "G14": "NOT_RUN",
-  "G15": "NOT_RUN",
-  "G16": "NOT_RUN",
-  "G17": "NOT_RUN"
+  "G05": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS (four-tier awaited FA04 + AS01 smoke 34/34 + AS04 six-doc chain 6/6)",
+    "evidence_status": "PASS (typed content/identity validation)",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G06": {
+   "status": "BLOCKED",
+   "status_axes": {
+    "execution_status": "NOT_RUN (authorization)",
+    "evidence_status": "N/A",
+    "independent_review_status": "BLOCKED-auth (3 axes; AS06 package lists reviewer actions)",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G07": {
+   "status": "BLOCKED",
+   "status_axes": {
+    "execution_status": "NOT_RUN (depends on G06)",
+    "evidence_status": "N/A",
+    "independent_review_status": "BLOCKED-auth",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G08": {
+   "status": "PARTIAL",
+   "status_axes": {
+    "execution_status": "PARTIAL (five deterministic arms reproducible AS03 rerun; SLM arm blocked)",
+    "evidence_status": "PASS (AS03_RERUN_TYPED.json)",
+    "independent_review_status": "BLOCKED-admission (LFM3 passport NOT_ISSUED)",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G09": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS (AS00-06 evidence chain; full ledgers; reclassification in-artifact)",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING (package AS06_REVIEW_PACKAGE.json)",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G10": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS (FA03 break-evens + AS02 cold/warm + 10x concurrency collapse quantified)",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G11": {
+   "status": "RUNNING",
+   "status_axes": {
+    "execution_status": "RUNNING (8h intermediate = snapshot of the single 24h run)",
+    "evidence_status": "SNAPSHOTS/hour_NN.json in-run",
+    "independent_review_status": "PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G12": {
+   "status": "RUNNING",
+   "status_axes": {
+    "execution_status": "RUNNING",
+    "evidence_status": "runs/<24h-run-id>/ artifacts accumulate",
+    "independent_review_status": "PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G13": {
+   "status": "PARTIAL",
+   "status_axes": {
+    "execution_status": "PARTIAL (recovery A live-proven AS01 design + FA08 historical A; product cancel API absent - consumer-abort no-zombie + product gap recorded)",
+    "evidence_status": "PASS (red-green 7/7)",
+    "independent_review_status": "PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G14": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS (AS05 two-stage frozen install incl. AMD whl-next runtime wheels; isolated service; restart; cache reuse; RC.3 rollback + RC.4 upgrade)",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G15": {
+   "status": "REVIEW_PENDING",
+   "status_axes": {
+    "execution_status": "PASS (unified package ready)",
+    "evidence_status": "PASS (AS06_REVIEW_PACKAGE.json)",
+    "independent_review_status": "PENDING (reviewer NOT_ASSIGNED; fail-closed enforced)",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G16": {
+   "status": "PASS",
+   "status_axes": {
+    "execution_status": "PASS (AS04_CONSUMER_ACCEPTANCE_PASS: identity-bound conflict, 972/972 locator re-fetch, 11/11 oracle fields, 5/5 mutations, full ledger)",
+    "evidence_status": "PASS",
+    "independent_review_status": "REVIEW_PENDING",
+    "qualification_status": "NOT_GRANTED"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  },
+  "G17": {
+   "status": "NOT_RUN",
+   "status_axes": {
+    "execution_status": "NOT_RUN (release closure requires all gates + independent approval)",
+    "evidence_status": "final report items assembled (AS08 section)",
+    "independent_review_status": "PENDING",
+    "qualification_status": "NOT_GRANTED - FIN012_MINERU_PRODUCTION_QUALIFIED_GO not granted"
+   },
+   "history": {
+    "status": "NOT_RUN"
+   }
+  }
  },
  "v18_execution_sections": {
   "F02_full_vs_skip": {
@@ -124,5 +276,12 @@
   "TUNING_BEST_PRACTICES_ESTABLISHED": "EXECUTED (execution-side; PROPOSED until independent review)",
   "VLM_FUNCTIONAL_GO": "engine-lane PASS (M03); formal quality BLOCKED-auth"
  },
- "discipline": "PASS never means qualified; independent review NOT_ASSIGNED; owner authorization covers execution only"
+ "discipline": "PASS never means qualified; independent review NOT_ASSIGNED; owner authorization covers execution only",
+ "as_window_update": {
+  "updated_local": "2026-12-06T00:52:44",
+  "as05_verdict": "AS05_CLEAN_DEPLOYMENT_PASS",
+  "as07_1h_verdict": "RUNNING",
+  "as07_24h_state": "RUNNING",
+  "note": "axes separated per mission AS08; v1.8/FA statuses preserved under history"
+ }
 }
