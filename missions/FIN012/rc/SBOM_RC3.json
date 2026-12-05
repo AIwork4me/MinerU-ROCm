@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RC_SBOM_RC3",
+ "rc_version": "1.2.0-rc.3",
+ "generated_local": "2026-12-05T09:23:16",
+ "format": "component inventory (CycloneDX conversion still pending)",
+ "components": [
+  {
+   "type": "application",
+   "name": "mineru-rocm",
+   "version": "1.2.0rc3",
+   "wheel_sha256": "0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18",
+   "source": "git+https://github.com/AIwork4me/MinerU-ROCm@1cda1f40a3b51df17c77a78201cb573a081a954f"
+  },
+  {
+   "type": "library",
+   "name": "python-deps",
+   "items": [
+    "PyYAML>=6.0"
+   ]
+  },
+  {
+   "type": "application",
+   "name": "mineru runtime",
+   "version": "4.2.3",
+   "note": "managed doclib runtime; external contract"
+  },
+  {
+   "type": "framework",
+   "name": "Microsoft.WinML.AMD.GPU.EP.Framework.2",
+   "version": "2.2611.67.0",
+   "dll_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640"
+  },
+  {
+   "type": "driver",
+   "name": "AMD Adrenalin",
+   "version": "32.0.32029.2010 (26.11.2 WHQL)"
+  },
+  {
+   "type": "application",
+   "name": "llama.cpp win-hip prebuilt",
+   "version": "b9892",
+   "sha256_prefix": "aaf567c3 (MODEL_LOCK)"
+  },
+  {
+   "type": "data",
+   "name": "tuning-policy-bundle",
+   "files": [
+    "data/FA03_FINAL_TUNING_POLICY.json (fa044cd5…)",
+    "data/TUNING_POLICY_DECISION.json (b1c60470…)"
+   ]
+  }
+ ]
+}

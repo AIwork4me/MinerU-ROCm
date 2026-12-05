@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RELEASE_CANDIDATE_MANIFEST_RC3",
+ "rc_version": "1.2.0-rc.3",
+ "rc_date": "2026-12-05 (FA window)",
+ "order_ref": "FIN01.2 Final Acceptance Recovery FA07",
+ "candidate_label": "ENGINEERING RC with REAL BUILD ARTIFACT + policy-gated production route. NOT PRODUCTION_QUALIFIED - independent acceptance still pending.",
+ "supersedes": "1.2.0-rc.2 (engineering source candidate; sealed, not overwritten)",
+ "identity": {
+  "package": "mineru-rocm",
+  "package_version": "1.2.0rc3",
+  "wheel": "dist/mineru_rocm-1.2.0rc3-py3-none-any.whl",
+  "wheel_sha256": "0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18",
+  "source_repository": "https://github.com/AIwork4me/MinerU-ROCm",
+  "source_branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
+  "source_commit_at_manifest": "1cda1f40a3b51df17c77a78201cb573a081a954f",
+  "consumer_repository_head": "1c11e0047f8b12f089d9a4b6bd24fd48aba56cf7",
+  "immutable_consumer_pin": "pip install mineru_rocm-1.2.0rc3-py3-none-any.whl # sha256=0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18"
+ },
+ "reconciliations": {
+  "pyproject_version": "1.0.0 -> 1.2.0rc3 (was unreconciled vs RC series)",
+  "__version__": "1.0.0 -> 1.2.0rc3",
+  "mineru_dependency": "mineru==4.2.3 managed doclib runtime (external contract, documented in pyproject; not a pip dep of this GPU-free core)",
+  "amdgpu_ep_dependency": "MSIX Microsoft.WinML.AMD.GPU.EP.Framework.2 2.2611.67.0, dll sha 7045ac18… (ENVIRONMENT_LOCK_V2)",
+  "directml_default": "REMOVED for the FIN01.2 profile: pipeline routes ORT to the fin012 AMDGPU-EP hook when FIN012_AMDGPU_ROUTE=1 (DML-first was incompatible with the EP route); DML remains for other profiles",
+  "versioned_policy_bundle": "package data/: FA03_FINAL_TUNING_POLICY.json (fa044cd5…) + frozen TUNING_POLICY_DECISION.json (b1c60470…, RC_SEAL_v2 anchored); clean-install chain verifies the bundled sha"
+ },
+ "runtime_identity": {
+  "onnx_execution": "Windows ML AMDGPU EP (direct registration; persistent MIGraphX cache_dir)",
+  "onnx_routing": {
+   "gpu": [
+    "ocr_det",
+    "seal_det",
+    "table_unet"
+   ],
+   "cpu_explicit": [
+    "ocr_rec (FA02 policy gate: REVIEW_FLAGGED; semantic evidence FA03 40/40 exact; independent acceptance PENDING)",
+    "table_cls (same gate)",
+    "layout/mfr/slanet (upstream EP admission failed)"
+   ]
+  },
+  "vlm": "llama.cpp b9892 win-hip prebuilt (MODEL_LOCK pin)",
+  "driver": "32.0.32029.2010 (PLATFORM_REVISION_2)"
+ },
+ "deploy_assets": [
+  {
+   "role": "wheel",
+   "path": "rc/dist/mineru_rocm-1.2.0rc3-py3-none-any.whl",
+   "sha256": "0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18"
+  },
+  {
+   "role": "tuning-policy-final",
+   "path": "evidence/fa03/FA03_FINAL_TUNING_POLICY.json",
+   "sha256": "fa044cd584cb67a70f152fb1322d66eac3abb89963ffa72d9e50efbdcf3c4d78"
+  },
+  {
+   "role": "frozen-decision-artifact",
+   "path": "evidence/f02/TUNING_POLICY_DECISION.json",
+   "sha256": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87"
+  },
+  {
+   "role": "production-hook",
+   "path": "IJB src/fin01/mineru_hooks/fin012_amdgpu_hook.py (installed via scripts/fin001/install_fin012_hook.py)"
+  }
+ ],
+ "clean_install_chain": "evidence/fa07/FA07_CLEAN_INSTALL_CHAIN.json (CLEAN_INSTALL_CHAIN_PASS)",
+ "known_limitations": [
+  "independent qualification NOT_GRANTED (reviewer NOT_ASSIGNED)",
+  "ocr_rec/table_cls GPU admission pending independent acceptance of FA03 semantic evidence",
+  "stability gates (1h/8h/24h) deferred to FA08 after host-health decision",
+  "OmniDocBench v1.6 FULL blocked on authorization chain (FA06)"
+ ],
+ "qualification_status": "ENGINEERING_RC_ARTIFACT_REAL; qualifications NOT_GRANTED",
+ "rollback": "pip uninstall mineru-rocm; restore prior runtime hook via install_fin012_hook.py --remove; caches namespaced (no destructive rollback)",
+ "generated_local": "2026-12-05T09:23:16"
+}

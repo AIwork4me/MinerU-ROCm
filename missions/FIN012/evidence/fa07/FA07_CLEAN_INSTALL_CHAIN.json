@@ -1,0 +1,24 @@
+{
+ "wheel": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\rc\\dist\\mineru_rocm-1.2.0rc3-py3-none-any.whl",
+ "started_local": "2026-12-05T09:21:52",
+ "wheel_sha256": "0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18",
+ "install": {
+  "rc": 0,
+  "tail": " is available: 25.0.1 -> 26.3\n[notice] To update, run: C:\\Users\\Rocm\\AppData\\Local\\Temp\\fa07_clean_j48d3lfe\\venv\\Scripts\\python.exe -m pip install --upgrade pip"
+ },
+ "startup_validate": {
+  "rc": 0,
+  "out": "{\"version\": \"1.2.0rc3\", \"policy_sha16\": \"b1c60470df44b65f\", \"cells\": 13, \"SMOKE_OK\": true}",
+  "err": ""
+ },
+ "restart": {
+  "rc": 0,
+  "identical_output": true
+ },
+ "rollback": {
+  "rc": 0,
+  "package_removed": true
+ },
+ "verdict": "CLEAN_INSTALL_CHAIN_PASS",
+ "parse_search_read_note": "full product paths (parse/search/read) verified live in FA04-B/C against the doclib service via CLI/API/local-service/typed-gateway"
+}

@@ -4,7 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mineru-rocm"
-version = "1.0.0"
+# FA07 version governance: engineering RC series 1.1.0-rc.1 / 1.2.0-rc.2 were
+# sealed source candidates (missions/FIN012/rc/RC_SEAL*.json); this is rc.3.
+# Never overwrite a sealed RC. FIN01.2 profile runtime contract (not pip deps):
+# mineru==4.2.3 managed doclib runtime + AMDGPU EP MSIX 2.2611.67.0 + ROCm 10.2
+# wheels; versioned tuning/cache policy: missions/FIN012/evidence/fa03/
+# FA03_FINAL_TUNING_POLICY.json (policy artifact sha anchored in RC seal).
+version = "1.2.0rc3"
 description = "Evaluation-backed AMD ROCm port of opendatalab/MinerU (3.4 pipeline + 2.5-Pro VLM) for OmniDocBench v1.6"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -55,7 +61,10 @@ mineru-rocm = "mineru_rocm.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mineru_rocm = ["data/*.yaml"]
+# data/ carries the versioned tuning policy bundle: the FA03 final policy plus
+# the frozen F02 measured decision artifact (sha b1c60470… anchored by
+# RC_SEAL_v2 locks) so consumers pin policy and code together, immutably.
+mineru_rocm = ["data/*.yaml", "data/*.json"]
 
 [tool.ruff]
 # Ruff is pinned and the selected rule set is an explicit repository gate.

@@ -101,7 +101,10 @@ def infer_page(img: Path, platform: str, cfg: dict) -> str:
         _runner.load()
     md = _runner.extract(img)
     if platform == "windows-hip":
-        cfg.update(directml_runtime_metadata())
+        if os.environ.get("FIN012_AMDGPU_ROUTE") == "1":
+            cfg["ort_route"] = "amdgpu-ep (fin012 hook; DML default skipped)"
+        else:
+            cfg.update(directml_runtime_metadata())
     return normalize_markdown(md)
 
 
@@ -125,7 +128,13 @@ class MineruPipelineRunner:
             # Import DirectML before torch. With the Windows ROCm 7.2.1 wheel,
             # importing torch first and DirectML ORT second can deadlock during
             # DLL/runtime initialization; the reverse order is stable.
-            self.cfg.update(configure_onnxruntime_directml())
+            # FA07: on the FIN01.2 production profile the AMDGPU EP route owns
+            # ORT provider selection (fin012_amdgpu_hook, policy-gated); the
+            # legacy DML-first default is incompatible there and is skipped.
+            if os.environ.get("FIN012_AMDGPU_ROUTE") == "1":
+                self.cfg["ort_route"] = "amdgpu-ep (fin012 hook; DML default skipped)"
+            else:
+                self.cfg.update(configure_onnxruntime_directml())
 
             device_mode = os.environ["MINERU_DEVICE_MODE"]
             if device_mode.startswith("cuda"):
