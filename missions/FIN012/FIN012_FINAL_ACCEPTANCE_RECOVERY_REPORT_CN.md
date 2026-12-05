@@ -19,7 +19,7 @@
 | 10 | **Actual RC artifact** | **mineru_rocm-1.2.0rc3-py3-none-any.whl**（sha256 0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18），策略捆绑包内（b1c60470 sha 校验），RC3 manifest + SBOM_RC3 |
 | 11 | **Clean install** | CLEAN_INSTALL_CHAIN_PASS（隔离 venv：Install→Startup→Validate→Restart→Rollback；捆绑策略 sha 在 venv 内验证） |
 | 12 | **FIN-001 consumer integration** | **FA07_DEMO_FULL_PASS** — rc.3 wheel 实际装入 mineru venv（版本+策略 sha 验证）；六类文档 972 条真实金额证据全部带 page locator（合同 154/补充协议 240/发票 3/冲突发票 1/报表 54/跨页流水 520·跨 10 页）；**冲突发票检出**（原件 5,875,665.93 vs 篡改件 6,164,449.23，双 locator）；无推断规则（W02.1） |
-| 13 | **1h/8h/24h stability** | STABILITY_PLACEHOLDER（1h loaded gate 于本 boot 真实执行/计划；8h/24h 需专用窗口） |
+| 13 | **1h/8h/24h stability** | **1H_LOADED_GATE_PASS**（60.0 min 窗口：1082 解析 / 0 失败 / 360 强制重解析；服务全程同 pid 19520；MB-DEG 恢复场景 A=杀死 parse-server→自动重启→探针 OK、B=取消风暴→服务存活；GPU commit 11.5→12.2 GB 无泄漏尖峰；单 boot 单配置不拼接）；**8h/24h 未执行** — 需专用窗口（命令已备：`evidence/fa08/fa08_1h_gate.py` 改 DURATION_S 即可） |
 | 14 | **G00–G17 final status** | 18 门：PASS=G00/G01/G02/G04；PARTIAL=G03；NOT_RUN=G05–G17（FA 窗口推进 G03/G05 相关工程但独立验收未变） |
 | 15 | **Independent qualification verdict** | **NOT_GRANTED 维持**（reviewer NOT_ASSIGNED；所有独立裁决不自签） |
 
@@ -71,7 +71,9 @@
 
 ## FA08 稳定性
 
-STABILITY_SECTION_PLACEHOLDER
+- **1h loaded engineering gate: PASS**（`evidence/fa08/FA08_1H_GATE.json`）— 2026-12-05 10:26–11:26 单 boot 单配置（FA02 策略门 + parse_workers=1，generation ddc27b0a）；负载=71 文档循环 flash 解析（每 3 次强制 1 次）；1082 解析 0 失败；服务 pid 全程不变；MB-DEG 恢复场景 A（kill parse-server 10672 → doclib 自动重启 → 解析探针 OK）与 B（取消风暴 → 负载连续性保持）均过；GPU 11.5→12.2 GB 温和增长（缓存增长，无泄漏尖峰）。
+- **8h / 24h：NOT_RUN**（真实阻塞：需专用执行窗口与值班；不得与其它负载拼接）。恢复命令：将 `fa08_1h_gate.py` 的 `DURATION_S` 设为 28800/86400 后以相同 env 运行。
+- G00–G17 独立验收门维持 NOT_RUN（G05–G17）— 独立 reviewer NOT_ASSIGNED，不自签。
 
 ## FA06 授权链（贯穿）
 

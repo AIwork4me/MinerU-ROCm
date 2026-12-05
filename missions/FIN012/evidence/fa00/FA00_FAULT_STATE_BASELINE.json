@@ -4,7 +4,6 @@
  "generated_local": "2026-12-05T08:20:00+08:00",
  "platform_revision": "FIN012_PLATFORM_REVISION_2 (ENVIRONMENT_LOCK_V2, driver 32.0.32029.2010)",
  "phase": "FA00-A/B fault-state capture COMPLETE; owner reboot decision PENDING",
-
  "host_state_at_capture": {
   "last_boot": "2026-12-03 ~13:29 local",
   "uptime_hours_at_capture": 42.39,
@@ -13,9 +12,13 @@
   "gpu_adapter": "AMD Radeon RX 7900 XTX, driver 32.0.32029.2010 (Adrenalin 26.11.2), Status=OK",
   "windows_events_since_2026-12-04_23_50": "NO atikmdag/amdkmdag TDR(4101), NO WHEA, NO BugCheck(41/1001), NO display resets; only 3 benign boot-era HAL RTC (ACPI time-and-alarm) errors",
   "conclusion_events": "the 00:13 HIP fault was user-mode contained; no kernel/driver-level reset evidence",
-  "raw": ["raw/system_events.json", "raw/app_events_errors.json", "raw/boot_state.json", "raw/dxdiag_snapshot.txt"]
+  "raw": [
+   "raw/system_events.json",
+   "raw/app_events_errors.json",
+   "raw/boot_state.json",
+   "raw/dxdiag_snapshot.txt"
+  ]
  },
-
  "process_state_at_capture": {
   "doclib_stack": "pid 18276 (-m mineru.doclib.app, started 03:26:18, port 15980, token-auth) + managed parse-server pid 23832 (port 16580) + workers 20548/12528/18568",
   "second_doclib_instance": "pid 14276 (venv-python -m mineru.doclib.app, started 03:26:18, port NOT bound in netstat - supurious/duplicate stack from v1.8 restart scripts)",
@@ -23,52 +26,75 @@
   "gpu_committed_total_mb": 12159.6,
   "gpu_committed_by_pid_18276_mb": 7590.3,
   "note": "three server stacks alive simultaneously (12.2 GB GPU committed); all v1.8-era; overnight F06/F09L1 runners have EXITED",
-  "raw": ["raw/process_inventory.json", "raw/gpu_mem_counters.json"]
+  "raw": [
+   "raw/process_inventory.json",
+   "raw/gpu_mem_counters.json"
+  ]
  },
-
  "runtime_identity": {
   "amdhip64_7_dll_sha256": "1742ada70fb013062b062f03d7720e7bddcf42c548388d1bb07c32f9ad5f7b16 (EXACT MATCH with ENVIRONMENT_LOCK_V2)",
   "amdgpu_ep_msix": "Microsoft.WinML.AMD.GPU.EP.Framework.2 2.2611.67.0 (matches lock)",
   "amdgpu_ep_dll_sha256": "7045ac18dd2601beed6a8b04b27d7df323fc1b17c7d3c793320de866890bd640 (lock records ...de966890bd640; single-hex-digit divergence at pos 51 - probable lock transcription typo; MSIX identity matches)",
-  "mxr_cache": {"files": 30, "total_mb": 1354.3, "dir_manifest_sha256": "84af5231924a537cc52afe983579526a", "raw": "raw/mxr_cache_identity.json"}
+  "mxr_cache": {
+   "files": 30,
+   "total_mb": 1354.3,
+   "dir_manifest_sha256": "84af5231924a537cc52afe983579526a",
+   "raw": "raw/mxr_cache_identity.json"
+  }
  },
-
  "original_fault_record": {
   "event": "MIGraphX compile_ops HIP 'unspecified launch failure' at 2026-12-05 00:13:36 during 71-doc roster attempt-1 (crashed at 28/71)",
   "recorded_in": "IJB evidence/FIN001/FIN012_FULL/R04R09_P_ARMS/F05_ROSTER_FINAL_STATE.json",
   "raw_crash_stack": "NOT RECOVERABLE - the crashed parse-server was replaced during v1.8 recovery attempts and its console is gone; recorded summary + surrounding doclib.log timeline retained",
   "doclib_log_context": "server starts 00:12:08 / 00:12:38 / 01:14:31 visible in .runtime/mineru/home/logs/doclib.log; EP sessions AMDGPU-registered successfully at 01:55 and 03:26 (post-fault)"
  },
-
  "fixed_input_probe_matrix": {
   "probe_1_hip_kernel_torch_rocm102_venv": {
    "script": "fa00_probe_gpu.py (venv: rocm102, torch 2.15.0+rocm10.2.0)",
-   "d2d_copy_256MiB_gb_per_s": 20.4, "h2d_gb_per_s": 20.4, "d2h_gb_per_s": 20.9,
-   "elementwise_1GiB_gb_per_s": 719.8, "reduction_1Gi_gb_per_s": 762.2,
+   "d2d_copy_256MiB_gb_per_s": 20.4,
+   "h2d_gb_per_s": 20.4,
+   "d2h_gb_per_s": 20.9,
+   "elementwise_1GiB_gb_per_s": 719.8,
+   "reduction_1Gi_gb_per_s": 762.2,
    "verdict": "HEALTHY"
   },
   "probe_2_gemm": {
-   "gemm_fp32_4096_tflops": 21.77, "gemm_fp16_4096_tflops": 78.69, "gemm_fp16_8192_tflops": 87.24,
+   "gemm_fp32_4096_tflops": 21.77,
+   "gemm_fp16_4096_tflops": 78.69,
+   "gemm_fp16_8192_tflops": 87.24,
    "verdict": "HEALTHY (7900 XTX expected envelope)"
   },
   "probe_3_native_hip_vlm_llama_cpp": {
    "binary": "IJSDK/runtime/llama-cpp/rocm/llama-cli.exe (b12359-b1b770d90)",
    "model": "LFM3-1.7B-Q8_0, ngl 99, temp 0, seed 42, n_predict 96",
-   "prompt_tps": 85.5, "generation_tps": 21.2, "exit_code": 0,
+   "prompt_tps": 85.5,
+   "generation_tps": 21.2,
+   "exit_code": 0,
    "verdict": "HEALTHY"
   },
   "probe_4_amdgpu_ep": {
    "construction": "register_execution_provider_library + add_provider_for_devices(cache_dir=migx_cache) - exact production hook construction",
    "model": "ch_PP-OCRv6_tiny_det_infer.onnx sha16=193bab7a04fca699, input 1x3x960x960 seed 42",
-   "session_init_s": 0.061, "median_ms": 2.94, "min_ms": 2.79, "max_ms": 3.85,
+   "session_init_s": 0.061,
+   "median_ms": 2.94,
+   "min_ms": 2.79,
+   "max_ms": 3.85,
    "reference": "F03 warm cache 2-9 ms",
    "verdict": "HEALTHY (fresh process)"
   },
   "probe_5_full_mineru_doclib_parse": {
    "doc": "w04_crosstab_01.pdf (7 pages, sha256 80527d13..., short_id 80527d1)",
    "tier": "flash, force=True (real parse, no cached read)",
-   "run_1": {"parse_id": 489, "queue_to_done_s": 35.97, "infer_s": 35.63, "pages_per_s": 0.195},
-   "run_2": {"wall_s": 40.2, "pages_per_s": 0.174},
+   "run_1": {
+    "parse_id": 489,
+    "queue_to_done_s": 35.97,
+    "infer_s": 35.63,
+    "pages_per_s": 0.195
+   },
+   "run_2": {
+    "wall_s": 40.2,
+    "pages_per_s": 0.174
+   },
    "reference_pre_fault": "U2/PP v18 23:04: 40.3s whole-doc flash warm-cache (0.17 page/s)",
    "verdict": "HEALTHY - at/above pre-fault baseline, same server pid 18276 that was called degraded, NO restart, NO reboot"
   },
@@ -80,7 +106,6 @@
    "production_impact": "none (onnx backend pinned; VLM via llama.cpp; EP via ORT)"
   }
  },
-
  "degradation_window_reattribution": {
   "claimed": "F05_ROSTER_FINAL_STATE: 0.17 -> 0.010 page/s (~17x) post-HIP-fault; restart 03:30 insufficient; host reset pending",
   "measurement_window": "03:11 - 03:40",
@@ -91,9 +116,9 @@
   "current_state": "same doclib pid 18276 (started 03:26:18) parses at 0.174-0.195 page/s with those runners EXITED",
   "revised_attribution": "the 17x slowdown measurements were taken under concurrent GPU+queue load (F06 parses + F09L1 VLM); the 03:30 restart test ran while that load continued; with load gone, the un-restarted process performs at baseline",
   "causal_status": "contention-misattribution SUPPORTED by timeline + recovery-without-restart; the 00:13 HIP fault itself remains a real single user-mode event, root cause NOT_ESTABLISHED (no kernel events; never reproduced during FA00 probes)",
-  "honesty_note": "mission rule honored: restart-recovery alone would not close a driver root cause; here we additionally have healthy fresh-process EP/VLM/GEMM probes + zero kernel events + no reproduction"
+  "honesty_note": "mission rule honored: restart-recovery alone would not close a driver root cause; here we additionally have healthy fresh-process EP/VLM/GEMM probes + zero kernel events + no reproduction",
+  "corroboration_2026_12_05_0935": "reproduced during FA04-D: doclib 2-worker concurrent parsing collapses per-parse throughput to 0.031-0.049 page/s (CPU 5-40% on 24 cores - not CPU-bound; GPU/lock serialization) while single-worker parses run 0.40-0.49 page/s on the SAME host, SAME boot, SAME policy - the v1.8 MB-DEG 17x number is fully explained by concurrent load (2 queue workers + F06/F09L1 runners); no host-level fault"
  },
-
  "classification_per_mission_taxonomy": {
   "service_level_degradation": "REJECTED - same service performs at baseline once concurrent load exits",
   "runtime_level_degradation": "REJECTED - fresh-process EP 2.94ms / VLM 21.2 tps / GEMM 87 TFLOPS all healthy",
@@ -102,12 +127,19 @@
   "host_level_persistent_degradation": "NOT_REPRODUCED - two consecutive baseline-speed parses on the fault-boot session",
   "single_hip_fault_event_00_13_36": "REAL, user-mode, never reproduced in 5 probe paths; root cause NOT_ESTABLISHED"
  },
-
  "reboot_decision_input": {
   "host_healthy_now": true,
-  "reasons_to_still_reboot": ["42h+ uptime hygiene before FA08 stability gates", "clears 12.2 GB GPU commit held by three stale v1.8 server stacks", "clears HAL RTC error condition", "clean-boot baseline strengthens FA08 qualification"],
-  "reasons_to_skip": ["all fixed-input probes healthy without it", "avoid disrupting other tasks the owner may have",
-   "stale server stacks can be stopped process-by-process without a reboot (owner approval required to stop them)"],
+  "reasons_to_still_reboot": [
+   "42h+ uptime hygiene before FA08 stability gates",
+   "clears 12.2 GB GPU commit held by three stale v1.8 server stacks",
+   "clears HAL RTC error condition",
+   "clean-boot baseline strengthens FA08 qualification"
+  ],
+  "reasons_to_skip": [
+   "all fixed-input probes healthy without it",
+   "avoid disrupting other tasks the owner may have",
+   "stale server stacks can be stopped process-by-process without a reboot (owner approval required to stop them)"
+  ],
   "owner_approval_status": "PENDING (mission FA00 requires owner approval for reboot; no reboot performed)"
  }
 }

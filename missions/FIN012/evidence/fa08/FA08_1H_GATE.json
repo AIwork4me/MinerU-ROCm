@@ -1,0 +1,630 @@
+{
+ "started_local": "2026-12-05T10:26:39",
+ "boot_context": "single boot, FA02-gated service (policy matrix b1c60470), advanced ceiling; config frozen for the whole hour - no stitching",
+ "duration_s": 3600,
+ "samples": [
+  {
+   "t_s": 0,
+   "docs_done": 1,
+   "docs_failed": 0,
+   "gpu_mb": 10887.2,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 2904
+   }
+  },
+  {
+   "t_s": 62,
+   "docs_done": 20,
+   "docs_failed": 0,
+   "gpu_mb": 11495.8,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 2966
+   }
+  },
+  {
+   "t_s": 121,
+   "docs_done": 38,
+   "docs_failed": 0,
+   "gpu_mb": 11919.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3025
+   }
+  },
+  {
+   "t_s": 183,
+   "docs_done": 57,
+   "docs_failed": 0,
+   "gpu_mb": 11919.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3087
+   }
+  },
+  {
+   "t_s": 241,
+   "docs_done": 75,
+   "docs_failed": 0,
+   "gpu_mb": 11925.0,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3145
+   }
+  },
+  {
+   "t_s": 303,
+   "docs_done": 94,
+   "docs_failed": 0,
+   "gpu_mb": 12096.1,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3207
+   }
+  },
+  {
+   "t_s": 360,
+   "docs_done": 111,
+   "docs_failed": 0,
+   "gpu_mb": 12181.9,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3264
+   }
+  },
+  {
+   "t_s": 421,
+   "docs_done": 130,
+   "docs_failed": 0,
+   "gpu_mb": 12398.6,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3325
+   }
+  },
+  {
+   "t_s": 542,
+   "docs_done": 168,
+   "docs_failed": 0,
+   "gpu_mb": 12416.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3447
+   }
+  },
+  {
+   "t_s": 601,
+   "docs_done": 186,
+   "docs_failed": 0,
+   "gpu_mb": 12401.0,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3505
+   }
+  },
+  {
+   "t_s": 660,
+   "docs_done": 204,
+   "docs_failed": 0,
+   "gpu_mb": 12496.2,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3565
+   }
+  },
+  {
+   "t_s": 723,
+   "docs_done": 223,
+   "docs_failed": 0,
+   "gpu_mb": 12554.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3627
+   }
+  },
+  {
+   "t_s": 781,
+   "docs_done": 241,
+   "docs_failed": 0,
+   "gpu_mb": 12561.5,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3685
+   }
+  },
+  {
+   "t_s": 843,
+   "docs_done": 260,
+   "docs_failed": 0,
+   "gpu_mb": 12568.1,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3747
+   }
+  },
+  {
+   "t_s": 901,
+   "docs_done": 278,
+   "docs_failed": 0,
+   "gpu_mb": 12572.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3805
+   }
+  },
+  {
+   "t_s": 960,
+   "docs_done": 296,
+   "docs_failed": 0,
+   "gpu_mb": 12572.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3864
+   }
+  },
+  {
+   "t_s": 1022,
+   "docs_done": 315,
+   "docs_failed": 0,
+   "gpu_mb": 12572.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3926
+   }
+  },
+  {
+   "t_s": 1082,
+   "docs_done": 334,
+   "docs_failed": 0,
+   "gpu_mb": 12572.7,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3986
+   }
+  },
+  {
+   "t_s": 1143,
+   "docs_done": 353,
+   "docs_failed": 0,
+   "gpu_mb": 12312.8,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4047
+   }
+  },
+  {
+   "t_s": 1200,
+   "docs_done": 371,
+   "docs_failed": 0,
+   "gpu_mb": 12317.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4196
+   }
+  },
+  {
+   "t_s": 1321,
+   "docs_done": 380,
+   "docs_failed": 0,
+   "gpu_mb": 12317.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4226
+   }
+  },
+  {
+   "t_s": 1382,
+   "docs_done": 399,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4286
+   }
+  },
+  {
+   "t_s": 1442,
+   "docs_done": 418,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4346
+   }
+  },
+  {
+   "t_s": 1500,
+   "docs_done": 436,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4404
+   }
+  },
+  {
+   "t_s": 1562,
+   "docs_done": 455,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4466
+   }
+  },
+  {
+   "t_s": 1620,
+   "docs_done": 473,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4524
+   }
+  },
+  {
+   "t_s": 1682,
+   "docs_done": 492,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4586
+   }
+  },
+  {
+   "t_s": 1741,
+   "docs_done": 510,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4645
+   }
+  },
+  {
+   "t_s": 1803,
+   "docs_done": 529,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4707
+   }
+  },
+  {
+   "t_s": 1861,
+   "docs_done": 547,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4765
+   }
+  },
+  {
+   "t_s": 1923,
+   "docs_done": 564,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4827
+   }
+  },
+  {
+   "t_s": 1981,
+   "docs_done": 582,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4885
+   }
+  },
+  {
+   "t_s": 2040,
+   "docs_done": 600,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 4944
+   }
+  },
+  {
+   "t_s": 2102,
+   "docs_done": 619,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5006
+   }
+  },
+  {
+   "t_s": 2161,
+   "docs_done": 637,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5065
+   }
+  },
+  {
+   "t_s": 2223,
+   "docs_done": 656,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5127
+   }
+  },
+  {
+   "t_s": 2281,
+   "docs_done": 674,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5186
+   }
+  },
+  {
+   "t_s": 2341,
+   "docs_done": 692,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5245
+   }
+  },
+  {
+   "t_s": 2402,
+   "docs_done": 711,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5308
+   }
+  },
+  {
+   "t_s": 2462,
+   "docs_done": 729,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5366
+   }
+  },
+  {
+   "t_s": 2583,
+   "docs_done": 767,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5487
+   }
+  },
+  {
+   "t_s": 2642,
+   "docs_done": 785,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5546
+   }
+  },
+  {
+   "t_s": 2700,
+   "docs_done": 803,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5604
+   }
+  },
+  {
+   "t_s": 2762,
+   "docs_done": 822,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5666
+   }
+  },
+  {
+   "t_s": 2823,
+   "docs_done": 841,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5727
+   }
+  },
+  {
+   "t_s": 2882,
+   "docs_done": 859,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5786
+   }
+  },
+  {
+   "t_s": 2941,
+   "docs_done": 877,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5845
+   }
+  },
+  {
+   "t_s": 3003,
+   "docs_done": 896,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5907
+   }
+  },
+  {
+   "t_s": 3061,
+   "docs_done": 914,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 5965
+   }
+  },
+  {
+   "t_s": 3122,
+   "docs_done": 933,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6026
+   }
+  },
+  {
+   "t_s": 3183,
+   "docs_done": 952,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6087
+   }
+  },
+  {
+   "t_s": 3240,
+   "docs_done": 970,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6144
+   }
+  },
+  {
+   "t_s": 3301,
+   "docs_done": 989,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6205
+   }
+  },
+  {
+   "t_s": 3362,
+   "docs_done": 1008,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6266
+   }
+  },
+  {
+   "t_s": 3423,
+   "docs_done": 1027,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6327
+   }
+  },
+  {
+   "t_s": 3480,
+   "docs_done": 1045,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6384
+   }
+  },
+  {
+   "t_s": 3541,
+   "docs_done": 1064,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6445
+   }
+  }
+ ],
+ "docs_done": 1082,
+ "docs_failed": 0,
+ "forced_reparses": 360,
+ "recovery": {
+  "A_parse_server_kill": {
+   "killed_pid": 10672,
+   "service_after": {
+    "pid": 19520,
+    "uptime_s": 4194
+   },
+   "parse_probe_ok": true
+  },
+  "B_cancel_storm": {
+   "submitted": 3,
+   "service_alive": true,
+   "note": "cancellation semantics exercised in FA04-E; here load continuity is the check"
+  }
+ },
+ "service_at_start": {
+  "pid": 19520,
+  "uptime_s": 2903
+ },
+ "service_at_end": {
+  "pid": 19520,
+  "uptime_s": 6505
+ },
+ "service_same_pid_all_hour": true,
+ "throughput_check": {
+  "docs_done": 1082,
+  "docs_failed": 0,
+  "first_sample": {
+   "t_s": 303,
+   "docs_done": 94,
+   "docs_failed": 0,
+   "gpu_mb": 12096.1,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 3207
+   }
+  },
+  "last_sample": {
+   "t_s": 3541,
+   "docs_done": 1064,
+   "docs_failed": 0,
+   "gpu_mb": 12233.3,
+   "service": {
+    "pid": 19520,
+    "uptime_s": 6445
+   }
+  }
+ },
+ "verdict": "1H_LOADED_GATE_PASS",
+ "ended_local": "2026-12-05T11:26:41"
+}

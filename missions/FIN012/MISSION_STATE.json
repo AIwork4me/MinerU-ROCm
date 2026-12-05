@@ -4,7 +4,7 @@
  "mission_title": "MinerU Production-Grade Integration, Official Quality Alignment, Agent-first Qualification & Release Closure",
  "order": "missions/FIN012/MISSION_ORDER.md (verbatim, received in chat 2026-12-03)",
  "updated_utc": "2026-12-05",
- "current_phase": "FINAL OVERNIGHT v1.8 CLOSED 2026-12-05 ~04:10 +0800: F02 Full-vs-Skip science complete (17-cell skip-default matrix; determinism report; T-X policy-blind cache key; pad-up bucketing NOT_QUALIFIED); F03 guides CN/EN+JSON; F04 manager+cache lifecycle; F05 U-matrix + roster 39/71 + MB-DEG degradation finding (0.17->0.010 page/s post-HIP-fault, restart-insufficient); F08 isolation 6/6; F09L1 leak-free five-arm (no token advantage short docs); F06 lanes verified; F12 NOT_RUN; RC 1.2.0-rc.2 sealed; morning reports CN/EN final; all qualifications remain NOT_GRANTED (independent review NOT_ASSIGNED); formal benchmark BLOCKED-auth; Layer-2 BLOCKED-admission",
+ "current_phase": "FA RECOVERY WINDOW CLOSED 2026-12-05 ~11:30 +08: FA00 host HEALTHY w/o reboot (MB-DEG re-attributed to concurrent load; 10x 2-worker concurrency collapse measured; owner reboot decision asked-not-answered); FA01 reconciliation; FA02 policy contract + live hook gate; FA03 semantic evidence (independent acceptance PENDING); FA04 four-tier ALL_DONE + 5/5 channels + scheduler 8/8 + ROSTER_COMPLETE 71/71; FA05 comparator-artifact root cause (A/D/E 48.5% tolerant); FA06 auth BLOCKED 3 axes; FA07 rc.3 wheel + clean chain + consumer demo FULL_PASS; FA08 1h gate PASS (8h/24h window pending). All independent qualifications remain NOT_GRANTED. Final report: FIN012_FINAL_ACCEPTANCE_RECOVERY_REPORT_CN.md",
  "primary_repository": {
   "repo": "AIwork4me/MinerU-ROCm",
   "branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
