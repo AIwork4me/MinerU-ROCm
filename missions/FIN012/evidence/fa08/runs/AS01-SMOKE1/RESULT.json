@@ -1,0 +1,27 @@
+{
+ "run_id": "AS01-SMOKE1",
+ "harness": "fa08_stability_gate.py (AS01 rebuilt)",
+ "started_local": "2026-12-05T21:37:51",
+ "duration_s": 150,
+ "elapsed_s": 153,
+ "final": true,
+ "counters": {
+  "requests_accepted": 34,
+  "requests_rejected": 0,
+  "cache_hit_reads": 17,
+  "fresh_parses_completed": 17,
+  "failed_parses": 0,
+  "superseded": 0,
+  "cancelled": 0,
+  "pending_at_end": 0,
+  "content_validation_failures": 0,
+  "identity_validation_failures": 0,
+  "forced_reparse_completions": 17,
+  "timeout_awaits": 0,
+  "duplicate_submissions": 0
+ },
+ "recovery": {},
+ "fail_reasons": [],
+ "historical_fa08_1082_reclassification": "the 1082 requests of the historical 1h run are request-level load smoke evidence only (enqueue/HTTP-200 counted as done); they are NOT completion accounting and are superseded by this harness's terminal-state accounting",
+ "verdict": "STABILITY_GATE_FAIL"
+}

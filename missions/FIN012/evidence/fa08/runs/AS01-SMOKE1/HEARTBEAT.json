@@ -1,0 +1,26 @@
+{
+ "run_id": "AS01-SMOKE1",
+ "t_s": 151,
+ "captured_local": "2026-12-05T21:40:23",
+ "service": {
+  "pid": 13968,
+  "uptime_s": 1886
+ },
+ "service_same_pid": true,
+ "gpu_mb": 6012.1,
+ "counters": {
+  "requests_accepted": 34,
+  "requests_rejected": 0,
+  "cache_hit_reads": 17,
+  "fresh_parses_completed": 17,
+  "failed_parses": 0,
+  "superseded": 0,
+  "cancelled": 0,
+  "pending_at_end": 0,
+  "content_validation_failures": 0,
+  "identity_validation_failures": 0,
+  "forced_reparse_completions": 17,
+  "timeout_awaits": 0,
+  "duplicate_submissions": 0
+ }
+}
