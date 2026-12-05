@@ -1,0 +1,82 @@
+{
+ "started_local": "2026-12-05T08:50:26",
+ "doc": "w04_invoice_02.pdf",
+ "rules": "force=True; terminal state awaited; content verified",
+ "rows": [
+  {
+   "tier": "flash",
+   "submit": {
+    "status": "pending",
+    "tier": "flash",
+    "cache_hit": false,
+    "created_parse_ids": [
+     492
+    ]
+   },
+   "status": "done",
+   "error": null,
+   "queue_to_done_s": 11.5,
+   "content_len": 282,
+   "content_nonempty": true,
+   "content_head": "<!-- page 1 of 1 -->\n\n示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE\n\n电子",
+   "wall_s": 15.3
+  },
+  {
+   "tier": "basic",
+   "submit": {
+    "status": "pending",
+    "tier": "basic",
+    "cache_hit": false,
+    "created_parse_ids": [
+     493
+    ]
+   },
+   "status": "done",
+   "error": null,
+   "queue_to_done_s": 10.4,
+   "content_len": 282,
+   "content_nonempty": true,
+   "content_head": "<!-- page 1 of 1 -->\n\n示例凭证·SYNTHETIC DOCUMENT·非真实交易·仅用于研究测试·NOT FOR REAL USE\n\n电子",
+   "wall_s": 15.4
+  },
+  {
+   "tier": "standard",
+   "submit": {
+    "status": "pending",
+    "tier": "standard",
+    "cache_hit": false,
+    "created_parse_ids": [
+     494
+    ]
+   },
+   "status": "done",
+   "error": null,
+   "queue_to_done_s": 7.7,
+   "content_len": 303,
+   "content_nonempty": true,
+   "content_head": "<!-- page 1 of 1 -->\n\n示例凭证·SYNTHETIC DOCUMENT · 非真实交易 · 仅用于研究测试 · NOT FOR REAL U",
+   "wall_s": 10.3
+  },
+  {
+   "tier": "advanced",
+   "submit": {
+    "status": "pending",
+    "tier": "advanced",
+    "cache_hit": false,
+    "created_parse_ids": [
+     495
+    ]
+   },
+   "status": "done",
+   "error": null,
+   "queue_to_done_s": 99.5,
+   "content_len": 305,
+   "content_nonempty": true,
+   "content_head": "<!-- page 1 of 1 -->\n\n示例凭证·SYNTHETIC DOCUMENT · 非真实交易 · 仅用于研究测试 · NOT FOR REAL U",
+   "wall_s": 101.2
+  }
+ ],
+ "verdict": "ALL_TIERS_DONE_WITH_CONTENT",
+ "contrast_v18": "v1.8 F06: flash/basic cache-hits, standard/advanced enqueued-not-awaited; advanced actually failed tier_mismatch at 03:37",
+ "captured_local": "2026-12-05T08:52:48"
+}

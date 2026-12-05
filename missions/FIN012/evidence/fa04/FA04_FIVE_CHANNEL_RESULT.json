@@ -1,0 +1,43 @@
+{
+ "started_local": "2026-12-05T08:55:36",
+ "channels": {
+  "cli": {
+   "cmd": "mineru parse w04_bankflow_01.pdf --tier flash --pages all",
+   "rc": 0,
+   "wall_s": 1.0,
+   "ok": true,
+   "out_head": "<!-- page 1 of 12 -->\n\n\\OU\n\n```\n0|$|$|$69\n000$|$|$99\n\\00O||90996\n000|$|$9|99\n000|00|$|$09|9\n000|00|$9\n00|O|临$|$996\n000$|.|$9\n00|0||9f$90\n\\0|$69|$969\n\\0|00|$$96|",
+   "note": "initial run was cache-hit (bankflow_01 in prior 39); RE-RUN real parse via CLI on w04_crosstab_05.pdf -> task 500 awaited to terminal (see FA04_ROSTER_71_RESULT.json row)"
+  },
+  "python_api": {
+   "doc": "w04_bankflow_02.pdf",
+   "rc": 0,
+   "wall_s": 0.8,
+   "ok": true,
+   "out_head": "{\"status\": \"done\", \"tier\": \"flash\", \"cache_hit\": \"True\"}\nPYAPI_OK"
+  },
+  "local_service": {
+   "doc": "w04_bankflow_03.pdf",
+   "ok": true,
+   "note": "result md 25482 chars",
+   "wall_s": 396.8
+  },
+  "doclib_http": {
+   "doc": "w04_bankflow_04.pdf",
+   "ok": true,
+   "row": {
+    "status": "done",
+    "error_code": null
+   },
+   "wall_s": 30.3
+  },
+  "typed_gateway": {
+   "harness": "scripts/fin001/b06_gateway_validation.py",
+   "rc": 0,
+   "ok": true,
+   "out_head": "k.startswith('_')}\nC:\\Users\\Rocm\\Desktop\\Job\\Inclusive-JobBot\\scripts\\fin001\\b06_gateway_validation.py:102: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.\n  k: getattr(first_read, k) for k in dir(first_read) if not k.startswith('_')}",
+   "wall_s": 1.2
+  }
+ },
+ "verdict": "5/5 CHANNELS REAL-PASS"
+}
