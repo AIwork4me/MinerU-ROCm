@@ -184,6 +184,7 @@ class StabilityGate:
         # precompute identity anchors for document-identity validation
         self.identity = {p.name: sha256_file(p) for p in self.roster}
         self.service0 = None
+        self.heartbeat_cache = {}
         self.start_ts = now_ms()
 
     # ── ledger ──────────────────────────────────────────────────────────
@@ -210,6 +211,7 @@ class StabilityGate:
             "gpu_mb": gpu_committed_mb() if not self.a.no_gpu_sampling else None,
             "counters": self.counters.as_dict(),
         }
+        self.heartbeat_cache = hb
         atomic_write_json(self.hb_path, hb)
 
     # ── per-request lifecycle ───────────────────────────────────────────
@@ -530,6 +532,18 @@ class StabilityGate:
                 self.heartbeat(elapsed)
                 self.write_result(elapsed, final=False)
                 next_sample = elapsed + a.sample_s
+                # hourly in-run snapshots: the 8h intermediate verification
+                # report is a snapshot of ONE uninterrupted run (no stitching)
+                hour = int(elapsed // 3600)
+                snap_dir = self.out / "SNAPSHOTS"
+                if hour >= 1 and not (snap_dir / f"hour_{hour:02d}.json").exists():
+                    snap_dir.mkdir(exist_ok=True)
+                    atomic_write_json(snap_dir / f"hour_{hour:02d}.json", {
+                        "run_id": a.run_id, "t_s": round(elapsed),
+                        "counters": self.counters.as_dict(),
+                        "recovery": self.recovery,
+                        "service": self.heartbeat_cache})
+
         # drain: everything submitted must be terminal before final verdict
         self.heartbeat(time.perf_counter() - t0)
         res = self.write_result(time.perf_counter() - t0, final=True)
