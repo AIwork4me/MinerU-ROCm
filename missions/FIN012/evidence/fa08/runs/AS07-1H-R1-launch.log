@@ -1,0 +1,6 @@
+[fin012-amdgpu] policy matrix b1c60470df44b65f.. loaded (13 cells); review-pending models -> CPU: ['ocr_rec', 'table_cls']
+[fin012-amdgpu] det /128 snap disabled: upstream /32 geometry preserved (default; F03.4 verdict)
+[fin012-amdgpu] hook active; EP amdgpu-ep.dll; cache C:\Users\Rocm\Desktop\Job\MinerU-ROCm\migx_cache
+VERDICT: STABILITY_GATE_FAIL
+counters: {"requests_accepted": 710, "requests_rejected": 0, "cache_hit_reads": 472, "fresh_parses_completed": 235, "failed_parses": 0, "superseded": 0, "cancelled": 0, "pending_at_end": 0, "content_validation_failures": 10, "identity_validation_failures": 0, "forced_reparse_completions": 235, "timeout_awaits": 0, "duplicate_submissions": 0}
+recovery: {"A_parse_server_kill": "PASS", "B_consumer_abort": "FAIL"}

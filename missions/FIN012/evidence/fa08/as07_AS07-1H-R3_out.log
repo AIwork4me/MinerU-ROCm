@@ -1,0 +1,41 @@
+[fin012-amdgpu] policy matrix b1c60470df44b65f.. loaded (13 cells); review-pending models -> CPU: ['ocr_rec', 'table_cls']
+[fin012-amdgpu] det /128 snap disabled: upstream /32 geometry preserved (default; F03.4 verdict)
+[fin012-amdgpu] hook active; EP amdgpu-ep.dll; cache C:\Users\Rocm\Desktop\Job\MinerU-ROCm\migx_cache
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 598, in <module>
+    main()
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 594, in main
+    sys.exit(gate.run())
+             ^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 526, in run
+    self.one_request(doc, a.tier, force, seq)
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 351, in one_request
+    ok, detail = self.validate_done_parse(doc, tier, info)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 227, in validate_done_parse
+    content = self.client.doc_content(info["short_id"], tier)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 112, in doc_content
+    return self.call(
+           ^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\fa08_stability_gate.py", line 100, in call
+    with urllib.request.urlopen(req, timeout=timeout or self.timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\Rocm\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found

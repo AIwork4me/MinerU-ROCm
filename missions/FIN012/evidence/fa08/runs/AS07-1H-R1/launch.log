@@ -1,0 +1,4 @@
+[fin012-amdgpu] policy matrix b1c60470df44b65f.. loaded (13 cells); review-pending models -> CPU: ['ocr_rec', 'table_cls']
+[fin012-amdgpu] det /128 snap disabled: upstream /32 geometry preserved (default; F03.4 verdict)
+[fin012-amdgpu] hook active; EP amdgpu-ep.dll; cache C:\Users\Rocm\Desktop\Job\MinerU-ROCm\migx_cache
+refusing to overwrite historical artifacts: C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa08\runs\AS07-1H-R1 is non-empty; choose a fresh --run-id
