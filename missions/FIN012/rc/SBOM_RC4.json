@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RC_SBOM_RC4",
+ "rc_version": "1.2.0-rc.4",
+ "generated_local": "2026-12-05T22:51:28",
+ "format": "component inventory (CycloneDX conversion still pending)",
+ "components": [
+  {
+   "type": "application",
+   "name": "mineru-rocm",
+   "version": "1.2.0rc4",
+   "wheel_sha256": "94f8adb5d232ed103c8df2811f970ad880870b1a7a0914bff553e67dfc83c01f",
+   "source": "git+https://github.com/AIwork4me/MinerU-ROCm@47c1d55aa9b6"
+  },
+  {
+   "type": "library",
+   "name": "mineru",
+   "version": "4.2.3",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "onnxruntime-directml",
+   "version": "1.24.4",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "onnx",
+   "version": "1.23.2",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "numpy",
+   "version": "2.5.5",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "fastapi",
+   "version": "0.165.0",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "mineru-llama-cpp",
+   "version": "0.2.3",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "mineru_vl_utils",
+   "version": "2.0.9",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  },
+  {
+   "type": "library",
+   "name": "mineru-magika",
+   "version": "1.0.3",
+   "source": "PyPI (frozen; full pin list in AS05 evidence)"
+  }
+ ]
+}

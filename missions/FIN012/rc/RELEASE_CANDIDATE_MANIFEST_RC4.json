@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "artifact_id": "MINERU_ROCM_RELEASE_CANDIDATE_MANIFEST_RC4",
+ "rc_version": "1.2.0-rc.4",
+ "rc_date": "2026-12-05 (AS window)",
+ "order_ref": "FIN01.2 Final Acceptance Recovery AS02/AS05",
+ "candidate_label": "ENGINEERING RC with per-inference policy admission (AS02 guard). NOT PRODUCTION_QUALIFIED - independent acceptance still pending.",
+ "supersedes": "1.2.0-rc.3 (clean-install chain + consumer demo; sealed, not overwritten)",
+ "identity": {
+  "package": "mineru-rocm",
+  "package_version": "1.2.0rc4",
+  "wheel": "dist/mineru_rocm-1.2.0rc4-py3-none-any.whl",
+  "wheel_sha256": "94f8adb5d232ed103c8df2811f970ad880870b1a7a0914bff553e67dfc83c01f",
+  "source_repository": "https://github.com/AIwork4me/MinerU-ROCm",
+  "source_branch": "mission/mineru-windows-gfx1100-rocm102-production-rc",
+  "source_commit_at_manifest": "47c1d55aa9b6887241f6a55117d88ecb9610074f",
+  "consumer_repository_head": "5e07bfa42597213b0e3d7466e78a907d185b3c79"
+ },
+ "changes_vs_rc3": [
+  "radeon_ep_perf.runtime_guard: per-inference admission on (model sha256, actual tensor shape, precision, pinned policy cell); fail-closed pin; unknown-shape CPU-isolated; review CPU strict",
+  "radeon_ep_perf.guarded_session: per-run dispatch; EP sessions bind the verdict-OWN cache namespace (Full/Skip disjoint)",
+  "tests/radeon_ep_perf/test_runtime_guard_as02.py (8/8)"
+ ],
+ "policy_locks": {
+  "bundled_policy_sha256": "b1c60470df44b65f3dfca58b582a4763e571095a025854111739ec7275627f87",
+  "anchor": "RC_SEAL_v2 locks (unchanged from RC.3)"
+ },
+ "consumer_immutable_deps": "requirements-frozen.txt derived from the qualified service venv (131 pinned entries; captured in AS05_CLEAN_DEPLOYMENT.json)",
+ "generated_local": "2026-12-05T22:51:28"
+}

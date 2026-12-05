@@ -1,0 +1,97 @@
+{
+  "artifact": "AS06_UNIFIED_INDEPENDENT_REVIEW_PACKAGE",
+  "generated_local": "2026-12-05T23:59:00+08:00",
+  "purpose": "single package an INDEPENDENT reviewer can act on; every domain lists the concrete evidence, digests/anchors, gates, and the exact approval scope requested. Self-signing is prohibited and fail-closed everywhere; nothing here presumes approval.",
+
+  "reviewer_prerequisites": {
+    "independence": "reviewer must not be the mission executor (AI agent) or the dataset/model owner's agent; owner assigns; registry review_status moves DRAFT_READY -> UNDER_REVIEW -> APPROVED/REJECTED per src/fin01/authorization.py",
+    "repositories": {
+      "MinerU-ROCm": "https://github.com/AIwork4me/MinerU-ROCm branch mission/mineru-windows-gfx1100-rocm102-production-rc (see final report for exact head)",
+      "Inclusive-JobBot": "https://github.com/AIwork4me/Inclusive-JobBot branch mission/fin012-mineru-production-qualified-integration"
+    },
+    "note": "repositories are PUBLIC; the AS00 credential rotation is complete (old doclib token dead, 401-verified); no live credentials exist in either tree"
+  },
+
+  "domain_A_omnidocbench_v16_three_axis_authorization": {
+    "requested_approval": "gate_use(OmniDocBench-v1.6) + internal_research_evaluation for the two bound dataset digests; EFFECTIVE_SCOPE_LIMITED -> APPROVED upon review",
+    "current_state": "DENIED fail-closed on three axes (evidence/FIN001/FIN012_FULL/OVERNIGHT_AUTH_PREFLIGHT.json; FA06_AUTHORIZATION_STATE.json)",
+    "axes_to_clear": [
+      "1 registry review_status=DRAFT_READY with independent reviewer NOT_ASSIGNED -> assign reviewer; reviewer completes license review (omnidocbench_license_review PENDING)",
+      "2 dataset missing from admission registry -> reviewer admits the dataset with its digest",
+      "3 decision scope EFFECTIVE_SCOPE_LIMITED != APPROVED -> reviewer issues APPROVED with explicit scope (benchmark use only)"
+    ],
+    "evidence_for_reviewer": [
+      "dataset digests: bound in the v1.8 W00.2 gate_use invocation (OVERNIGHT_AUTH_PREFLIGHT.json)",
+      "results/omnidocbench/v16/windows-hip/mineru2.5_v16_quick_match_cdm_dataset_manifest.json (existing quick-match manifest; content-borne poc_token reviewed and DISMISSED as dataset content, AS00-F2)",
+      "planned scope: all 1651 pages regenerated, official scoring, independent recomputation (mission AS06)"
+    ],
+    "on_approval_execute": "full OmniDocBench v1.6 (the ONLY formal general-document-quality benchmark for this mission); Q3c native-HIP VLM independent arm first, then remaining formal arms"
+  },
+
+  "domain_B_ocr_rec_table_cls_gpu_readmission": {
+    "requested_approval": "lift the REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE production rejection for ocr_rec (3 cells) and table_cls@224, or confirm permanent CPU routing",
+    "current_state": "FA02/FA03: numeric envelopes exceeded preregistered gates (ocr_rec 1.1e-5..1.7e-5 vs 5.9e-6 gate); semantic quality MEASURED equal on real lines (ocr_rec 40/40 exact decoded-string equality CPU vs EP-skip; table_cls argmax equality, diff ~6e-7)",
+    "evidence_for_reviewer": [
+      "missions/FIN012/evidence/fa03/FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json",
+      "missions/FIN012/evidence/fa03/FA03_TABLE_CLS_SEMANTIC_CHECK.json",
+      "missions/FIN012/evidence/fa03/FA03_FINAL_TUNING_POLICY.json (machine-readable)",
+      "policy artifact sha anchor b1c60470df44b65f… (RC_SEAL_v2 locks)"
+    ],
+    "gate_for_reviewer": "independent acceptance of the semantic-equality evidence OR a repeat measurement under reviewer-chosen samples; reviewer states the accepted numeric envelope",
+    "effect_if_approved": "policy artifact regenerates with those cells VALID; hook review-models set shrinks; cache namespaces for the newly admitted cells compile fresh under their verdict (no reuse of review-era artifacts)"
+  },
+
+  "domain_C_lfm3_1_7b_capability_passport": {
+    "requested_approval": "SLM Capability Passport (Layer-2 admission) enabling the real A/B/C/D/E five-arm comparison with LFM3-1.7B as the agent SLM",
+    "current_state": "NOT_ISSUED; Layer-2 admission BLOCKED (FA06 checklist)",
+    "preregistered_design": "five arms over short/medium/long documents; REAL tokenizer + runtime token accounting; Agent-first token savings are a HYPOTHESIS to test, never presupposed (mission AS06 wording)",
+    "evidence_to_assemble_for_reviewer": [
+      "model identity + weights digest + license terms for LFM3-1.7B",
+      "physical execution authorization (GPU host lease) - owner-side",
+      "token-accounting methodology (MiniCPM5 tokenizer precedent: scripts/fin001/f08_isolated_runner.py Meter; F09 meters per arm)",
+      "roster: 320-task dev/confirm split with long-doc stratification (AGENT_FIRST_300_TASK_ROSTER.jsonl, sha-locked in AGENT_FIRST_ORACLE_LOCK.json)"
+    ],
+    "note": "AS03 typed-oracle rescore (this window) upgrades the scoring layer the passport runs will be judged by"
+  },
+
+  "domain_D_formal_acceptance_standards": {
+    "requested_approval": "freeze the formal quality/performance/stability acceptance standards as the qualification bar",
+    "assembled_standards": {
+      "stability": "AS01 fa08_stability_gate.py contract (terminal-state accounting; recovery A/B; red-green suite) + AS07 campaign design (1h gate -> continuous 24h; 8h intermediate check only within one uninterrupted run; success rate/P95/P99 on real completions; no stitching)",
+      "quality_financial": "AS03 typed Decimal oracle (dimension-separated; cross-currency never equal) + sealed-transcript scoring + dev/confirm split discipline",
+      "consumer": "AS04 acceptance contract (identity binding first, locator re-fetch via real read interface, mutation detection 5/5, full ledger)",
+      "policy": "AS02 per-inference admission (model sha256 x actual shape x precision x pinned cell; disjoint Full/Skip cache namespaces; unknown-shape CPU isolation)"
+    },
+    "anchors": [
+      "missions/FIN012/evidence/fa08/fa08_stability_gate.py + runs/",
+      "missions/FIN012/lib/typed_oracle.py + tests/test_typed_oracle_as03.py",
+      "scripts/fin001/as04_consumer_acceptance.py + evidence/FIN001/FIN012_FULL/AS04_ACCEPTANCE/",
+      "src/mineru_rocm/radeon_ep_perf/runtime_guard.py + tests/radeon_ep_perf/test_runtime_guard_as02.py"
+    ]
+  },
+
+  "domain_E_fin001_consumer_qualification": {
+    "requested_approval": "FIN-001 consumer qualification of the mineru-rocm product for the financial-documents lane",
+    "evidence_for_reviewer": [
+      "AS04_CONSUMER_ACCEPTANCE.json (PASS: 6/6 chain identity-bound, 972/972 locator re-fetch, 11/11 oracle fields, 5/5 mutations detected)",
+      "AS03_CLOSURE.json + AS03_RESCORE.json + AS03_RERUN_TYPED.json (typed scoring, 44-audit, reproducibility)",
+      "AS05_CLEAN_DEPLOYMENT.json (this window: clean install/EP/service/parse/search-read-locator/restart/cache-reuse/rollback chain)",
+      "RC.4 wheel + SHA256 + SBOM_RC4 + RELEASE_CANDIDATE_MANIFEST_RC4 (missions/FIN012/rc/)"
+    ],
+    "explicit_non_claims": [
+      "production GPU route is 3/8 model families (ocr_det/seal_det/table_unet when shape+policy admit); ocr_rec/table_cls CPU (review pending); layout/mfr/slanet CPU (upstream EP admission failed)",
+      "historical 5/8 component matrix is NOT a production claim",
+      "confirm-split (118 tasks) scores require an independent confirmation run; dev results are not confirmation results"
+    ]
+  },
+
+  "package_integrity": {
+    "self_sign_prohibited": "all gates fail-closed; executor cannot move any registry decision (src/fin01/authorization.py gate_use semantics)",
+    "historical_preservation": "11.21% / 9.09% / 48.48% + denominators preserved verbatim; sealed transcripts untouched; AS01 reclassified the 1082-request run in-artifact only",
+    "open_owner_decisions": [
+      "OmniDocBench v1.6 reviewer assignment + dataset admission",
+      "optional history rewrite of the public mission branch (AS00; rotation already compensates)",
+      "GPU lease window for the 24h stability campaign (AS07) and LFM3 physical execution"
+    ]
+  }
+}
