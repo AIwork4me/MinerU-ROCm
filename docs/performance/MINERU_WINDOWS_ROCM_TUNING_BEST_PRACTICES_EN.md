@@ -283,3 +283,25 @@ MINERU_MODEL_SMALL_BACKEND=onnx  MINERU_MODEL_SOURCE=auto
 Cache namespaces: disjoint per (model, policy, version) (T-X: the EP cache
 key does not encode the tuning policy); policy artifact sha256 anchored to
 RC_SEAL_v2 locks (b1c60470df44b65f...).
+
+## 17. Parse concurrency: single worker is the only qualified production setting (AS00/AS01)
+
+Measured in FA04-D (same boot, same policy, same 71-doc roster):
+
+| Setting | Steady-state throughput |
+|---|---|
+| `parse_workers: 1` | 0.40-0.49 parse/s |
+| `parse_workers: 2` (concurrent submission) | 0.03-0.05 parse/s |
+
+A ~**10x** concurrency collapse; this fully explains the v1.8 MB-DEG 17x
+degradation (concurrent F06/F09L1 load stacking at the time). Mechanism: two
+parse processes contend for the same MIGraphX/EP compile cache and GPU memory
+bandwidth, cold-compiling each other out (evict-recompile cycles).
+
+**Production rules**:
+1. Keep `parse_workers: 1` in the service config (fixed from this window on).
+2. Clients must not fan out concurrent fresh parses either - queue backpressure
+   is correct behavior; concurrent submission only amplifies compile thrash.
+3. Any throughput comparison must state worker count and submission mode
+   (the historical 1082-request load evidence is request-level smoke, not
+   completion throughput - reclassified under AS01).

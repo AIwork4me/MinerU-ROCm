@@ -5,13 +5,19 @@ Fixed input: w04_crosstab_01 (7 pages, sha256 80527d13...) — same doc as the
 Submits force=True so a real parse runs (no cached-read shortcut), then polls
 until the parse reaches a terminal state. Identical script post-reboot (FA00-D).
 """
+import sys as _sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / "lib"
+if str(_LIB) not in _sys.path:
+    _sys.path.insert(0, str(_LIB))
+from doclib_creds import load_doclib_token  # noqa: E402  (AS00 secure injection)
 import json
 import sys
 import time
 import urllib.request
 
 BASE = "http://127.0.0.1:15980"
-TOKEN = "WyE1em5doKjxMpTVWBm1dWrnRfoeYcTt5bAD24J8WKA"
+TOKEN = load_doclib_token()  # AS00: secure injection, never hardcoded
 OUT = r"C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa00\raw\probe_doclib.json"
 DOC_PATH_QUERY = "/api/v1/docs/by-path?path=w04_crosstab_01.pdf"
 PAGES = 7

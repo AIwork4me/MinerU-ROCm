@@ -253,3 +253,23 @@ MINERU_MODEL_SMALL_BACKEND=onnx  MINERU_MODEL_SOURCE=auto
 缓存命名空间：按 (model, policy, version) 不相交（T-X：EP 缓存键不编码
 调优策略）；策略工件 sha256 锚定 RC_SEAL_v2 locks
 （b1c60470df44b65f…）。
+
+## 17. 解析并发：单 Worker 是本平台的唯一合格生产配置（AS00/AS01）
+
+FA04-D 实测（同一次开机、同一策略、同一 71 文档名册）：
+
+| 配置 | 稳态吞吐 |
+|---|---|
+| `parse_workers: 1` | 0.40–0.49 parse/s |
+| `parse_workers: 2`（并发提交） | 0.03–0.05 parse/s |
+
+双 Worker 并发塌缩约 **10×**，且该现象完全解释 v1.8 MB-DEG 的 17× 退化
+（当时并发 F06/F09L1 负载叠加）。机制归因：两个 parse 进程争用同一
+MIGraphX/EP 编译缓存与 GPU 内存带宽，冷编译互逐（驱逐—重编译循环）。
+
+**生产规则**：
+1. 服务配置保持 `parse_workers: 1`（本轮起固定）。
+2. 客户端也不得并发提交多个 fresh parse 后弃之不顾——排队背压是正确行为，
+   并发提交只会放大冷编译互逐。
+3. 任何吞吐对比必须标注 worker 数与提交模式（历史 1082 请求负载证据即
+   request-level smoke，不代表完成吞吐，见 AS01 重分类）。

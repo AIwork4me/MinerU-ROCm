@@ -9,6 +9,12 @@ L4: per-field verdicts -> row classes:
     field_extraction_failure / tool_failure / oracle_no_answer
 Denominators: allocated / attempted / completed / failed / not_run per arm.
 """
+import sys as _sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / "lib"
+if str(_LIB) not in _sys.path:
+    _sys.path.insert(0, str(_LIB))
+from doclib_creds import load_doclib_token  # noqa: E402  (AS00 secure injection)
 import json
 import pathlib
 import re
@@ -22,7 +28,7 @@ ORACLE = IJB / "datasets/FIN001/fin012/AGENT_FIRST_ORACLE_LOCK.json"
 OUT = pathlib.Path(r"C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012"
                    r"\evidence\fa05\FA05_L0_L4_ATTRIBUTION.json")
 BASE = "http://127.0.0.1:15980"
-TOKEN = "WyE1em5doKjxMpTVWBm1dWrnRfoeYcTt5bAD24J8WKA"
+TOKEN = load_doclib_token()  # AS00: secure injection, never hardcoded
 
 CURRENCY = "¥￥＄$€"
 SEP = ",，、"

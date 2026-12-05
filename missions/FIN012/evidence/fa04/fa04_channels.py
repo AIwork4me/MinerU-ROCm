@@ -2,6 +2,12 @@
 Doclib HTTP, Typed Gateway). Every channel awaits a real parse completion on
 its own fixed doc (force or fresh doc), no enqueue/cache-hit shortcuts.
 """
+import sys as _sys
+from pathlib import Path as _Path
+_LIB = _Path(__file__).resolve().parents[1] / "lib"
+if str(_LIB) not in _sys.path:
+    _sys.path.insert(0, str(_LIB))
+from doclib_creds import load_doclib_token  # noqa: E402  (AS00 secure injection)
 import json
 import os
 import pathlib
@@ -20,7 +26,7 @@ OUT = pathlib.Path(
     r"C:\Users\Rocm\Desktop\Job\MinerU-ROCm\missions\FIN012\evidence\fa04"
     r"\FA04_FIVE_CHANNEL_RESULT.json")
 BASE = "http://127.0.0.1:15980"
-TOKEN = "WyE1em5doKjxMpTVWBm1dWrnRfoeYcTt5bAD24J8WKA"
+TOKEN = load_doclib_token()  # AS00: secure injection, never hardcoded
 ENV = {**os.environ, "MINERU_HOME": str(HOME)}
 
 
