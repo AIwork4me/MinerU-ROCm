@@ -213,11 +213,15 @@ def main():
         stdout=open(APP / "svc.log", "w", encoding="utf-8"),
         stderr=subprocess.STDOUT)
     up = False
-    for i in range(60):
-        time.sleep(3)
+    t_boot0 = time.perf_counter()
+    # cold boot in the isolated env (models junction scan + telemetry db
+    # init) takes >10 min; allow 25 min
+    while time.perf_counter() - t_boot0 < 1500:
+        time.sleep(5)
         try:
             st = call("GET", "/api/v1/server/status", token=token, timeout=8)
             res["service_pid"] = st.get("pid")
+            res["service_boot_s"] = round(time.perf_counter() - t_boot0, 1)
             up = True
             break
         except Exception:
@@ -257,7 +261,9 @@ def main():
     srl = {}
     if up and parse_res and parse_res.get("status") == "done":
         try:
-            s = call("GET", "/api/v1/search?q=发票&limit=5", token=token, timeout=60)
+            from urllib.parse import quote
+            s = call("GET", f"/api/v1/search?query={quote('发票')}&limit=5",
+                     token=token, timeout=60)
             srl["search_hits"] = len(s.get("results", s if isinstance(s, list) else []))
         except Exception as exc:
             srl["search_error"] = repr(exc)[:120]
@@ -291,8 +297,9 @@ def main():
             stdout=open(APP / "svc2.log", "w", encoding="utf-8"),
             stderr=subprocess.STDOUT)
         up2, new_pid = False, None
-        for i in range(60):
-            time.sleep(3)
+        t_r0 = time.perf_counter()
+        while time.perf_counter() - t_r0 < 900:
+            time.sleep(5)
             try:
                 st = call("GET", "/api/v1/server/status", token=token, timeout=8)
                 new_pid = st.get("pid")

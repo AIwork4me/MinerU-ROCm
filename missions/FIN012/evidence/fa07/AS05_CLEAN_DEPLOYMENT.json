@@ -1,0 +1,136 @@
+{
+ "artifact": "AS05_CLEAN_DEPLOYMENT",
+ "started_local": "2026-12-06T00:47:37",
+ "wheel_rc4": "C:\\Users\\Rocm\\Desktop\\Job\\MinerU-ROCm\\missions\\FIN012\\rc\\dist\\mineru_rocm-1.2.0rc4-py3-none-any.whl",
+ "wheel_rc4_sha256": "94f8adb5d232ed103c8df2811f970ad880870b1a7a0914bff553e67dfc83c01f",
+ "wheel_rc3_sha256": "0398ae4381d4c9c1c5649efa93e3a2f1120f635672f3ae60879c46b4dffe1f18",
+ "venv_created": true,
+ "prestaged": {
+  "imports_ok": true,
+  "rc4": "1.2.0rc4"
+ },
+ "amd_runtime_stage": {
+  "rc": 0,
+  "prestaged": true
+ },
+ "frozen_deps": {
+  "rc": 0,
+  "prestaged": true,
+  "installed_count": 69,
+  "absent_vs_service_freeze": [
+   "aiofiles",
+   "brotli",
+   "cobble",
+   "cryptography",
+   "et_xmlfile",
+   "flatbuffers",
+   "fonttools",
+   "gradio_client",
+   "groovy",
+   "hf-gradio",
+   "httpcore",
+   "httpx-retries",
+   "jinja2",
+   "jiter",
+   "latex2mathml",
+   "mammoth",
+   "markdown-it-py",
+   "markupsafe",
+   "mathml2omml",
+   "mdurl",
+   "metafile-render",
+   "modelscope-hub",
+   "mpmath",
+   "networkx",
+   "nh3",
+   "olefile",
+   "openpyxl",
+   "orjson",
+   "pandas",
+   "psutil",
+   "pydub",
+   "pygments",
+   "pylatexenc",
+   "pypptx-with-oxml",
+   "python-dateutil",
+   "python-docx",
+   "pytz",
+   "regex",
+   "resvg_py",
+   "rl_accel",
+   "rocm",
+   "rocm-bootstrap",
+   "rocm-sdk-core",
+   "rocm-sdk-libraries",
+   "safehttpx",
+   "semantic-version",
+   "setuptools",
+   "shellingham",
+   "soupsieve",
+   "sympy",
+   "tomlkit",
+   "tzdata",
+   "wcwidth",
+   "webencodings",
+   "xlsxwriter",
+   "ziafont",
+   "ziamath"
+  ],
+  "absent_note": "staged deterministically (--no-deps, exact freeze versions + AMD whl-next local-tag wheels); absent = build/test extras not imported by the service",
+  "tail": ""
+ },
+ "install_rc4": {
+  "rc": 0,
+  "version": "1.2.0rc4"
+ },
+ "hook_deployed": {
+  "hook_sha16": "82c77594e136a33e",
+  "policy_sha16": "b1c60470df44b65f"
+ },
+ "ep_hip_verify": {
+  "rc": 0,
+  "hook_active": true,
+  "stdout_tail": "70df44b65f.. loaded (13 cells); review-pending models -> CPU: ['ocr_rec', 'table_cls']\n[fin012-amdgpu] det /128 snap disabled: upstream /32 geometry preserved (default; F03.4 verdict)\n[fin012-amdgpu] hook active; EP amdgpu-ep.dll; cache C:\\Users\\Rocm\\Desktop\\Job\\.as05_app\\migx_cache\nHOOK_ACTIVE True",
+  "stderr_tail": ""
+ },
+ "models_junction": true,
+ "service_pid": 17456,
+ "service_boot_s": 5.2,
+ "service_up": true,
+ "gpu_parse": {
+  "status": "done",
+  "wall_s": 10.2,
+  "sha_match": true,
+  "content_len": 281,
+  "content_nonempty": true
+ },
+ "search_read_locator": {
+  "search_hits": 1,
+  "read_content_len": 281,
+  "locator_page1_len": 281
+ },
+ "runtime_admissions_lines": 72,
+ "restart": {
+  "up": true,
+  "pid_changed": true
+ },
+ "cache_reuse": {
+  "cache_hit": true,
+  "wall_s": 0.3,
+  "content_sha16": "4285e8f9edac1639",
+  "content_identical": true
+ },
+ "version_matrix": {
+  "rollback_to_rc3": {
+   "rc": 0,
+   "version": "1.2.0rc3"
+  },
+  "upgrade_back_rc4": {
+   "rc": 0,
+   "version": "1.2.0rc4"
+  }
+ },
+ "verdict": "AS05_CLEAN_DEPLOYMENT_PASS",
+ "captured_local": "2026-12-06T00:48:10",
+ "app_env_removed": true
+}
