@@ -1,0 +1,388 @@
+{
+ "schema_version": 1,
+ "artifact_id": "FIN012_TUNING_POLICY_DECISION",
+ "generated_utc": "2026-12-06T04:43:48Z",
+ "policy_version": "f02-2026-12-06-as02b",
+ "priority": [
+  "content_correctness",
+  "determinism_reliability",
+  "user_wait",
+  "lifecycle_cost",
+  "storage"
+ ],
+ "decisions": [
+  {
+   "model": "ocr_det",
+   "bucket": [
+    960,
+    1344
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells ocr_det@[960, 1344]",
+   "quality_gate": "cpu_ref_max_abs_err [1.0244548320770264e-06] vs envelope 0.00074"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    1920,
+    1088
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells ocr_det@[1920, 1088]",
+   "quality_gate": "cpu_ref_max_abs_err [1.6774283722043037e-06] vs envelope 0.00074"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    2496,
+    3456
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells ocr_det@[2496, 3456]",
+   "quality_gate": "cpu_ref_max_abs_err [2.2939639165997505e-06] vs envelope 0.00074"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    4000,
+    2816
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells ocr_det@[4000, 2816]",
+   "quality_gate": "cpu_ref_max_abs_err [3.9298320189118385e-06] vs envelope 0.00074"
+  },
+  {
+   "model": "ocr_rec",
+   "bucket": [
+    48,
+    640
+   ],
+   "verdict": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 640]",
+   "quality_gate": "cpu_ref_max_abs_err [1.5914440155029297e-05] vs envelope 5.9e-06"
+  },
+  {
+   "model": "ocr_rec",
+   "bucket": [
+    48,
+    1280
+   ],
+   "verdict": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 1280]",
+   "quality_gate": "cpu_ref_max_abs_err [1.1265277862548828e-05] vs envelope 5.9e-06"
+  },
+  {
+   "model": "ocr_rec",
+   "bucket": [
+    48,
+    2560
+   ],
+   "verdict": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells ocr_rec@[48, 2560]",
+   "quality_gate": "cpu_ref_max_abs_err [1.6510486602783203e-05] vs envelope 5.9e-06"
+  },
+  {
+   "model": "seal_det",
+   "bucket": [
+    960,
+    1344
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells seal_det@[960, 1344]",
+   "quality_gate": "cpu_ref_max_abs_err [1.2987928244001523e-07] vs envelope 1.4e-07"
+  },
+  {
+   "model": "seal_det",
+   "bucket": [
+    1920,
+    1088
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells seal_det@[1920, 1088]",
+   "quality_gate": "cpu_ref_max_abs_err [1.3577256652297365e-07] vs envelope 1.4e-07"
+  },
+  {
+   "model": "seal_det",
+   "bucket": [
+    2496,
+    3456
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells seal_det@[2496, 3456]",
+   "quality_gate": "cpu_ref_max_abs_err [1.3497560047426305e-07] vs envelope 1.4e-07"
+  },
+  {
+   "model": "seal_det",
+   "bucket": [
+    4000,
+    2816
+   ],
+   "verdict": "FULL_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells seal_det@[4000, 2816]",
+   "quality_gate": "cpu_ref_max_abs_err [1.3628396544618226e-07] vs envelope 1.4e-07"
+  },
+  {
+   "model": "table_cls",
+   "bucket": [
+    224,
+    224
+   ],
+   "verdict": "REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "F02 raw cells table_cls@[224, 224]",
+   "quality_gate": "cpu_ref_max_abs_err [1.1920928955078125e-07] vs envelope 1.5e-08"
+  },
+  {
+   "model": "table_unet",
+   "bucket": [
+    512,
+    512
+   ],
+   "verdict": "SKIP_BENCHMARK_ON_DEMAND",
+   "evidence_ref": "F02 raw cells table_unet@[512, 512]",
+   "quality_gate": "cpu_ref_max_abs_err [0.0] vs envelope 0.0"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    96,
+    960
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 1.71e-05 <= 0.0001; ep 1.67ms < cpu 7.43ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    256
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 1.83e-06 <= 0.0001; ep 1.59ms < cpu 2.24ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    608
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 3.30e-05 <= 0.0001; ep 1.88ms < cpu 3.03ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    672
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.49e-05 <= 0.0001; ep 1.78ms < cpu 3.37ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    864
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.99e-05 <= 0.0001; ep 1.75ms < cpu 3.73ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    960
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 6.56e-05 <= 0.0001; ep 1.81ms < cpu 3.94ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    608
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 8.18e-05 <= 0.0001; ep 1.87ms < cpu 3.52ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    928
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 8.50e-05 <= 0.0001; ep 1.9ms < cpu 4.65ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    224
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 1.28e-07 <= 0.0001; ep 1.63ms < cpu 1.69ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    576
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.49e-05 <= 0.0001; ep 1.67ms < cpu 2.66ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    800
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 9.57e-05 <= 0.0001; ep 2.13ms < cpu 3.36ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    832
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 8.59e-05 <= 0.0001; ep 2.0ms < cpu 4.03ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    864
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 7.65e-05 <= 0.0001; ep 1.87ms < cpu 4.08ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    896
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.58e-05 <= 0.0001; ep 1.87ms < cpu 4.31ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    128,
+    960
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 5.70e-05 <= 0.0001; ep 1.87ms < cpu 3.4ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    704
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.09e-05 <= 0.0001; ep 2.01ms < cpu 3.43ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    768
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.57e-05 <= 0.0001; ep 1.92ms < cpu 3.36ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    832
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 4.50e-05 <= 0.0001; ep 1.8ms < cpu 3.65ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    160,
+    928
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 5.56e-05 <= 0.0001; ep 1.97ms < cpu 3.77ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    768
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 8.11e-05 <= 0.0001; ep 2.04ms < cpu 3.88ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    192,
+    960
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 7.99e-05 <= 0.0001; ep 1.95ms < cpu 4.59ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  },
+  {
+   "model": "ocr_det",
+   "bucket": [
+    960,
+    544
+   ],
+   "verdict": "SKIP_BENCHMARK_OFFLINE",
+   "evidence_ref": "missions/FIN012/evidence/fa02/AS02B_PRODUCTION_SHAPE_QUALIFICATION.json",
+   "quality_gate": "max_abs_diff 8.30e-05 <= 0.0001; ep 2.98ms < cpu 13.12ms",
+   "measured_utc": "2026-12-06T04:43:48Z"
+  }
+ ],
+ "amendment_note": "AS02b: adds MEASURED production-crop cells (the original matrix measured whole-page shapes; production feeds per-crop shapes). Original 13 cells unchanged; review-pending semantics unchanged."
+}

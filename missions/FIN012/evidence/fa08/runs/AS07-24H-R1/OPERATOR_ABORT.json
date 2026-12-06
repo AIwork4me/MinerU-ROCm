@@ -1,0 +1,22 @@
+{
+ "aborted_local": "2026-12-06T12:45:10",
+ "reason": "configuration correction: production GPU route restoration (AS02b policy v2 - measured crop-shape cells). The R1 run exercised the CPU-routed config; superseded by AS07-24H-R2 on the GPU-routed config. NOT a stitch - R2 is a fresh uninterrupted run.",
+ "at_abort": {
+  "t_s": 14515,
+  "counters": {
+   "requests_accepted": 4930,
+   "requests_rejected": 0,
+   "cache_hit_reads": 3287,
+   "fresh_parses_completed": 1643,
+   "failed_parses": 0,
+   "superseded": 0,
+   "cancelled": 0,
+   "pending_at_end": 0,
+   "content_validation_failures": 0,
+   "identity_validation_failures": 0,
+   "forced_reparse_completions": 1643,
+   "timeout_awaits": 0,
+   "duplicate_submissions": 0
+  }
+ }
+}
