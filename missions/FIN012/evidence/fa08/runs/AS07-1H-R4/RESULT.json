@@ -3,25 +3,46 @@
  "harness": "fa08_stability_gate.py (AS01 rebuilt)",
  "started_local": "2026-12-06T06:55:33",
  "duration_s": 3600,
- "elapsed_s": 338,
- "final": false,
+ "elapsed_s": 3611,
+ "final": true,
  "counters": {
-  "requests_accepted": 94,
+  "requests_accepted": 1160,
   "requests_rejected": 0,
-  "cache_hit_reads": 63,
-  "fresh_parses_completed": 31,
+  "cache_hit_reads": 772,
+  "fresh_parses_completed": 388,
   "failed_parses": 0,
   "superseded": 0,
   "cancelled": 0,
   "pending_at_end": 0,
   "content_validation_failures": 0,
   "identity_validation_failures": 0,
-  "forced_reparse_completions": 31,
+  "forced_reparse_completions": 388,
   "timeout_awaits": 0,
   "duplicate_submissions": 0
  },
- "recovery": {},
+ "recovery": {
+  "A_parse_server_kill": {
+   "verdict": "PASS",
+   "scenario": "A_parse_server_kill",
+   "victim_doc": "w04_crosstab_07.pdf",
+   "old_pid": 10132,
+   "killed": true,
+   "new_pid": 4760,
+   "respawn_waited_s": 19.7,
+   "new_doc_parse_ok": true,
+   "interrupted_1910_status": "done"
+  },
+  "B_consumer_abort": {
+   "verdict": "PASS",
+   "scenario": "B_consumer_abort",
+   "product_gap": "doclib 4.2.3 has no client-facing cancel API; cancelled counter is structurally 0",
+   "status_at_abort": "parsing",
+   "final_status": "done",
+   "abandoned_parse_validated": true,
+   "next_task_outcome": "COMPLETED_VALIDATED"
+  }
+ },
  "fail_reasons": [],
  "historical_fa08_1082_reclassification": "the 1082 requests of the historical 1h run are request-level load smoke evidence only (enqueue/HTTP-200 counted as done); they are NOT completion accounting and are superseded by this harness's terminal-state accounting",
- "verdict": "STABILITY_GATE_RUNNING"
+ "verdict": "STABILITY_GATE_PASS"
 }

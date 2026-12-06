@@ -1,0 +1,46 @@
+{
+ "run_id": "AS07-24H-R1",
+ "t_s": 10816,
+ "counters": {
+  "requests_accepted": 3694,
+  "requests_rejected": 0,
+  "cache_hit_reads": 2463,
+  "fresh_parses_completed": 1231,
+  "failed_parses": 0,
+  "superseded": 0,
+  "cancelled": 0,
+  "pending_at_end": 0,
+  "content_validation_failures": 0,
+  "identity_validation_failures": 0,
+  "forced_reparse_completions": 1231,
+  "timeout_awaits": 0,
+  "duplicate_submissions": 0
+ },
+ "recovery": {},
+ "service": {
+  "run_id": "AS07-24H-R1",
+  "t_s": 10816,
+  "captured_local": "2026-12-06T10:56:12",
+  "service": {
+   "pid": 15764,
+   "uptime_s": 46714
+  },
+  "service_same_pid": true,
+  "gpu_mb": 4979.8,
+  "counters": {
+   "requests_accepted": 3694,
+   "requests_rejected": 0,
+   "cache_hit_reads": 2463,
+   "fresh_parses_completed": 1231,
+   "failed_parses": 0,
+   "superseded": 0,
+   "cancelled": 0,
+   "pending_at_end": 0,
+   "content_validation_failures": 0,
+   "identity_validation_failures": 0,
+   "forced_reparse_completions": 1231,
+   "timeout_awaits": 0,
+   "duplicate_submissions": 0
+  }
+ }
+}

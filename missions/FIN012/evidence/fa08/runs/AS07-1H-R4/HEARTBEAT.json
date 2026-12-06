@@ -1,25 +1,25 @@
 {
  "run_id": "AS07-1H-R4",
- "t_s": 338,
- "captured_local": "2026-12-06T07:01:12",
+ "t_s": 3609,
+ "captured_local": "2026-12-06T07:55:42",
  "service": {
   "pid": 15764,
-  "uptime_s": 32614
+  "uptime_s": 35885
  },
  "service_same_pid": true,
- "gpu_mb": 5167.1,
+ "gpu_mb": 4997.5,
  "counters": {
-  "requests_accepted": 94,
+  "requests_accepted": 1160,
   "requests_rejected": 0,
-  "cache_hit_reads": 63,
-  "fresh_parses_completed": 31,
+  "cache_hit_reads": 772,
+  "fresh_parses_completed": 388,
   "failed_parses": 0,
   "superseded": 0,
   "cancelled": 0,
   "pending_at_end": 0,
   "content_validation_failures": 0,
   "identity_validation_failures": 0,
-  "forced_reparse_completions": 31,
+  "forced_reparse_completions": 388,
   "timeout_awaits": 0,
   "duplicate_submissions": 0
  }
