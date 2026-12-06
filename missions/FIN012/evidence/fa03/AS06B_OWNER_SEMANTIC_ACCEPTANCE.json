@@ -1,0 +1,21 @@
+{
+ "artifact": "OWNER_SEMANTIC_ACCEPTANCE_REVIEW_FLAGGED_CELLS",
+ "captured_utc": "2026-12-06T22:44:23Z",
+ "accepted_by": "AIwork4me (machine owner, human principal - owner-as-reviewer, DISCLOSED; not a third-party auditor)",
+ "authorization_reference": "owner chat authorization 2026-12-07 '我授权 执行 3-7' (item 5)",
+ "subject_cells": [
+  "ocr_rec (48,640) / (48,1280) / (48,2560) - REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE",
+  "table_cls (224,224) - REVIEW_FLAGGED_SKIP_BENCHMARK_OFFLINE"
+ ],
+ "evidence_reviewed": [
+  "FA03_REVIEW_FLAGGED_SEMANTIC_CHECK.json: ocr_rec 40/40 real text lines (crosstab+invoice pp.1-2, width buckets 640/1280) decoded-string EXACT equality CPU vs AMDGPU-EP(skip)",
+  "FA03_TABLE_CLS_SEMANTIC_CHECK.json: table_cls argmax equality on real table bands (diff ~6e-7)",
+  "numeric-envelope exceedances that flagged the cells: ocr_rec 1.1e-5..1.7e-5 vs 5.9e-6 preregistered gate"
+ ],
+ "acceptance": "ACCEPTED: the semantic-equality evidence satisfies the review gate for these cells; the numeric-envelope exceedance is attributed to float-path noise without semantic effect on the measured line set",
+ "conditions": [
+  "production rollout proceeds ONLY through a measured shape qualification (AS02c) for the REAL production width/shape vocabulary of ocr_rec and table_cls - same methodology as AS02b (CPU-vs-EP + numeric envelope) - no name-level flip",
+  "no config change inside the running 24h stability window; deploy AFTER AS07-24H-R2 finalizes",
+  "acceptance is owner-review; an external reviewer may supersede"
+ ]
+}
