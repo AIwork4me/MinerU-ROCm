@@ -178,6 +178,8 @@ class StabilityGate:
         self.counters = Counters()
         self.recovery = {}
         self.reasons = []
+        self.tier_pattern = ([t.strip() for t in args.tier_pattern.split(",")]
+                             if getattr(args, "tier_pattern", None) else None)
         self.roster = sorted(pathlib.Path(args.roster).glob("*.pdf"))
         if not self.roster:
             raise SystemExit(f"no PDFs in roster {args.roster}")
@@ -534,7 +536,9 @@ class StabilityGate:
                 break
             doc = self.roster[seq % len(self.roster)]
             force = (seq % a.force_every) == (a.force_every - 1)
-            self.one_request(doc, a.tier, force, seq)
+            tier = (self.tier_pattern[seq % len(self.tier_pattern)]
+                    if self.tier_pattern else a.tier)
+            self.one_request(doc, tier, force, seq)
             seq += 1
             if (not a_done and elapsed >= a.duration_s * a.recovery_a_frac):
                 a_done = True
@@ -579,6 +583,10 @@ def build_parser():
     p.add_argument("--out-root", default=str(pathlib.Path(__file__).parent
                                              / "runs"))
     p.add_argument("--tier", default="flash")
+    p.add_argument("--tier-pattern", default=None,
+                   help="CSV tier rotation, e.g. 'flash,flash,flash,standard,"
+                        "flash,basic,flash,advanced' (AS07 four-tier route "
+                        "coverage; default = --tier only)")
     p.add_argument("--force-every", type=int, default=3,
                    help="every Nth request forces a fresh reparse")
     p.add_argument("--recovery-a-frac", type=float, default=0.33)
